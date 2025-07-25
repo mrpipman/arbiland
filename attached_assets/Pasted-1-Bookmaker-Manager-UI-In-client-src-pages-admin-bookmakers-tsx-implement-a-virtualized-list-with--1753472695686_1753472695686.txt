@@ -1,0 +1,89 @@
+1. Bookmaker Manager UI
+In client/src/pages/admin/bookmakers.tsx, implement a virtualized list with react-window that fetches from GET /api/bookmakers?limit=100&page=1, handling 400+ bookmakers with infinite scroll, full-text search, and filters by country and sport, ensuring render times remain under 100ms even with 1000 records.
+
+2. Odds Feed Sharding & Caching
+In server/routes/surebets.ts, modify GET /api/get_surebets to shard requests based on region (Redis hashing):
+
+Cache each shard in Cloudflare Workers with TTL of 5 seconds.
+
+Add header X-Cache-Status.
+
+Use the origin as fallback on cache misses.
+
+3. Live vs Pre-match Statistics
+In client/src/pages/dashboard.tsx, add a Chart.js chart displaying two series (live vs pre-match) from /api/stats/live (updated every 5 sec) and /api/stats/prematch (every 30 sec). Show distinct “last updated” timestamps.
+
+4. Dedicated Refresh Patterns
+In server/scheduler.ts, configure two cronjobs:
+
+fetchLiveOdds() every 5 seconds
+
+fetchPrematchOdds() every 30 seconds
+Expose /api/status/last-update with timestamps and display "Live/Pre-match" badges on the client.
+
+5. Advanced Dutch Matcher UI
+In client/src/pages/matcher.tsx, create a multi-step form allowing market selection, bankroll input, commission/slippage options, and a risk slider. Invoke POST /api/matcher/calculate and display stakes, profit, and ROI per bookmaker.
+
+6. Advanced Matcher Parameters
+In server/predictive-delivery-optimizer.ts, extend the algorithm to include commission and slippage with options configurable via environment variables. Add unit tests in tests/matcher.spec.ts covering scenarios with 1% commission and 0.5% slippage.
+
+7. On-Demand ML Inference
+Implement in server/routes/ml.ts a POST /api/predict-probability that:
+
+Receives eventIds: string[].
+
+Calls gRPC methods PredictTrueProbability and ClassifyValueBet.
+
+Saves results into a TrueProbability table.
+
+Add integration tests in tests/ml-client.spec.ts.
+
+8. ETL & Analytics Notebooks
+Create a nightly script scripts/etl.sh that:
+
+Extracts BetResult and SureBet.
+
+Loads data into BigQuery using the bq CLI.
+
+Add analytics/notebooks/roi_heatmap.ipynb for visualizing ROI by sport and bookmaker.
+
+9. Direct Betslip Navigation
+In extension/content-script.ts, intercept "Place Bet" clicks, compute the URL using bookmaker.betUrlTemplate.replace('{selection}', leg.selectionId), and open it via window.open(url, '_blank').
+
+10. Mobile Background Sync
+In client/src/sw.js, configure Workbox background-sync queue actionsQueue for /api/place_bet and /api/mark-read, ensuring queued actions replay upon reconnect.
+
+11. SDK Client Generation
+Use swagger-codegen on monitoring/openapi.json to generate npm package @arbiboard/sdk (TypeScript) and PyPI package arbiboard-sdk. Add an npm script npm run generate-sdk.
+
+12. Live Docs Playground
+In client/src/pages/docs.tsx, integrate Swagger UI loading openapi.json, enabling API-Key auth and interactive snippets.
+
+13. In-App Paywall & Upsell
+Create a client/src/components/Paywall.tsx HOC named withPaidAccess(feature) showing an UpgradeModal if !user.features.includes(feature). Apply this to Live, Value-Bet, and Dutch Matcher tabs.
+
+14. Referral Dashboard
+In client/src/pages/affiliate.tsx, build a TanStack Table from /api/partner-stats displaying invites, clicks, conversion rates, ERC-20 bonuses, and payout statuses.
+
+15. Master Data Bookmakers
+In server/scripts/importBookmakers.ts, import a CSV containing 400+ bookmakers (id,name,siteUrl,betUrlTemplate,logoUrl,country), upsert to Bookmaker and document in README.
+
+16. Master Data Sports
+In server/scripts/importSports.ts, import a JSON containing 50+ sports (id,name,icon), upsert to Sport, establish a relationship with BookmakerSport, and expose via GET /api/sports.
+
+17. i18n Setup
+Configure react-i18next in client/src/i18n.ts. Generate locales/{en,it,es,fr,pt,zh,ar}/common.json and add a persistent language switcher in the header.
+
+18. Date & Number Formatting
+In client/src/utils/format.ts, create functions formatDate and formatCurrency using Intl, dynamically adjusting based on the selected language (i18n.language). Apply globally to all dates and prices.
+
+19. RTL Support
+In client/src/App.tsx, set the dir attribute dynamically as dir={i18n.language==='ar'?'rtl':'ltr'} on the <html> element. Test thoroughly for RTL layouts.
+
+20. Accessibility Audit & Fixes
+Conduct an axe-core audit within Playwright tests, addressing color contrasts, focus states, and adding aria-label attributes to buttons/forms throughout client/src/components/*.
+
+21. E2E Full Flow & Load Testing
+Write a Playwright E2E test in tests/e2e/fullFlow.spec.ts covering (signup → dashboard → bet → mint → withdraw).
+
+Develop a k6 load test script scripts/load-test.js simulating 10,000 requests per second on /api/get_surebets, ensuring the 95th percentile response remains under 200ms.
