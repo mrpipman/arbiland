@@ -96,8 +96,8 @@ export class DatabaseStorage implements IStorage {
 
   // Bookmaker operations
   async getBookmakers(limit = 100, offset = 0, search?: string, country?: string): Promise<{ bookmakers: Bookmaker[]; total: number }> {
-    let query = db.select().from(bookmakers);
-    let countQuery = db.select({ count: count() }).from(bookmakers);
+    const query = db.select().from(bookmakers);
+    const countQuery = db.select({ count: count() }).from(bookmakers);
 
     const conditions = [];
     if (search) {

@@ -89,12 +89,12 @@ export function withPaidAccess<P extends object>(
     const [showPaywall, setShowPaywall] = React.useState(false);
 
     React.useEffect(() => {
-      if (user && !user.features?.includes(options.feature)) {
+      if (user && !(user as any).features?.includes(options.feature)) {
         setShowPaywall(true);
       }
     }, [user]);
 
-    if (user && !user.features?.includes(options.feature)) {
+    if (user && !(user as any).features?.includes(options.feature)) {
       return (
         <>
           <div className="relative">
