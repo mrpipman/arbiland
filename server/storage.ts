@@ -96,8 +96,8 @@ export class DatabaseStorage implements IStorage {
 
   // Bookmaker operations
   async getBookmakers(limit = 100, offset = 0, search?: string, country?: string): Promise<{ bookmakers: Bookmaker[]; total: number }> {
-    const query = db.select().from(bookmakers);
-    const countQuery = db.select({ count: count() }).from(bookmakers);
+    let query = db.select().from(bookmakers);
+    let countQuery = db.select({ count: count() }).from(bookmakers);
 
     const conditions = [];
     if (search) {
@@ -108,18 +108,17 @@ export class DatabaseStorage implements IStorage {
     }
 
     if (conditions.length > 0) {
-      query = query.where(and(...conditions));
-      countQuery = countQuery.where(and(...conditions));
+      const whereCondition = and(...conditions);
+      query = query.where(whereCondition);
+      countQuery = countQuery.where(whereCondition);
     }
 
-    const [bookmakerResults, totalResults] = await Promise.all([
-      query.limit(limit).offset(offset).orderBy(bookmakers.name),
-      countQuery,
-    ]);
+    const bookmakerResults = await query.limit(limit).offset(offset).orderBy(bookmakers.name);
+    const totalResults = await countQuery;
 
     return {
       bookmakers: bookmakerResults,
-      total: totalResults[0].count,
+      total: totalResults[0]?.count || 0,
     };
   }
 
