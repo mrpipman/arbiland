@@ -1,0 +1,132 @@
+# replit.md
+
+## Overview
+
+ArbiBoard is a professional sports betting arbitrage platform built with a modern full-stack architecture. The application provides real-time odds aggregation across 400+ bookmakers, ML-powered predictions, and comprehensive trader tools to find guaranteed profit opportunities in sports betting.
+
+## User Preferences
+
+Preferred communication style: Simple, everyday language.
+
+## System Architecture
+
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript
+- **Build Tool**: Vite with custom configuration for development and production
+- **Styling**: Tailwind CSS with shadcn/ui component library
+- **State Management**: TanStack Query (React Query) for server state management
+- **Routing**: Wouter for client-side routing
+- **Internationalization**: react-i18next with support for 7 languages (English, Spanish, French, Italian, Portuguese, Arabic, Chinese)
+- **UI Components**: Comprehensive component library built on Radix UI primitives
+
+### Backend Architecture
+- **Runtime**: Node.js with Express.js framework
+- **Language**: TypeScript with ES modules
+- **Authentication**: Replit Auth with OpenID Connect integration
+- **Session Management**: Express sessions with PostgreSQL storage
+- **API Design**: RESTful API with structured route handlers
+
+### Data Storage Solutions
+- **Primary Database**: PostgreSQL with Neon serverless hosting
+- **ORM**: Drizzle ORM with full TypeScript support
+- **Schema Management**: Drizzle Kit for migrations and schema evolution
+- **Session Storage**: PostgreSQL-backed session store using connect-pg-simple
+
+### Authentication and Authorization
+- **Provider**: Replit Auth (OpenID Connect)
+- **Session Management**: Secure HTTP-only cookies with 1-week TTL
+- **User Management**: Custom user storage with profile data and subscription tiers
+- **Access Control**: Route-level authentication middleware with plan-based feature gating
+
+## Key Components
+
+### Database Schema
+The application uses a comprehensive PostgreSQL schema with the following main entities:
+- **Users**: Profile data, subscription plans, and feature access
+- **Bookmakers**: 400+ bookmaker records with status tracking
+- **Sports**: Categorized sports with icons and active status
+- **Events**: Live and pre-match betting events
+- **Odds**: Real-time odds data from multiple bookmakers
+- **Opportunities**: Calculated arbitrage opportunities
+- **Bets**: User betting history and tracking
+- **True Probabilities**: ML-generated probability predictions
+- **Referrals**: Affiliate tracking system
+
+### Core Features
+1. **Dashboard**: Real-time metrics, profit tracking, and live opportunities
+2. **Bookmaker Management**: Virtualized list with search and filtering
+3. **Dutch Matcher**: Multi-step calculator for stake optimization
+4. **Analytics**: Live vs pre-match statistics with Chart.js integration
+5. **ML Predictions**: gRPC-based probability predictions
+6. **Affiliate System**: Referral tracking and commission management
+7. **API Documentation**: Interactive Swagger playground
+
+### UI/UX Design
+- **Design System**: shadcn/ui with custom theming
+- **Responsive**: Mobile-first design with breakpoint management
+- **Accessibility**: Full ARIA compliance and keyboard navigation
+- **Dark Mode**: System-level dark mode support
+- **RTL Support**: Full right-to-left language support for Arabic
+
+## Data Flow
+
+### Real-time Updates
+- **Live Odds**: WebSocket connections for real-time odds updates
+- **Statistics**: Polling-based updates (live: 5s, pre-match: 30s)
+- **Notifications**: Toast-based user feedback system
+
+### API Communication
+- **Query Client**: Centralized API client with authentication handling
+- **Error Handling**: Comprehensive error boundaries with user-friendly messages
+- **Caching**: Intelligent caching strategies with stale-while-revalidate
+- **Offline Support**: Graceful degradation for offline scenarios
+
+### State Management
+- **Server State**: TanStack Query for all server interactions
+- **Client State**: React hooks for local component state
+- **Global State**: Minimal global state using React Context
+- **Form State**: React Hook Form with Zod validation
+
+## External Dependencies
+
+### Core Dependencies
+- **Database**: @neondatabase/serverless for PostgreSQL connectivity
+- **ORM**: drizzle-orm with drizzle-zod for validation
+- **UI**: Comprehensive Radix UI component collection
+- **Styling**: Tailwind CSS with PostCSS processing
+- **Authentication**: openid-client for OIDC integration
+- **Validation**: Zod for runtime type validation
+- **Date Handling**: date-fns for date manipulation
+- **Internationalization**: react-i18next with translation resources
+
+### Development Tools
+- **TypeScript**: Strict type checking with path mapping
+- **ESLint/Prettier**: Code quality and formatting
+- **Vite Plugins**: Runtime error overlay and development enhancements
+- **Testing**: Planned integration with Jest/Vitest
+
+## Deployment Strategy
+
+### Build Process
+- **Frontend**: Vite build with optimized bundling and code splitting
+- **Backend**: esbuild compilation to ESM format
+- **Assets**: Static asset optimization with cache headers
+- **Environment**: Environment-specific configuration management
+
+### Production Setup
+- **Server**: Express.js with production middleware
+- **Database**: Neon PostgreSQL with connection pooling
+- **Static Files**: Served through Express with proper caching
+- **Security**: HTTPS enforcement, CORS configuration, and secure headers
+
+### Development Environment
+- **Hot Reload**: Vite HMR with Express integration
+- **Database**: Local development with Drizzle migrations
+- **Authentication**: Replit Auth integration for development
+- **Debugging**: Source maps and runtime error overlays
+
+### Scalability Considerations
+- **Database**: Connection pooling and query optimization
+- **Caching**: Planned Redis integration for session and data caching
+- **CDN**: Asset delivery optimization
+- **Load Balancing**: Horizontal scaling capability with session affinity

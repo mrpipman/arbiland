@@ -1,0 +1,599 @@
+import { useEffect, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { useAuth } from '@/hooks/useAuth';
+import { useToast } from '@/hooks/use-toast';
+import { isUnauthorizedError } from '@/lib/authUtils';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Input } from '@/components/ui/input';
+import { Separator } from '@/components/ui/separator';
+import { formatCurrency, formatPercentage, formatRelativeTime } from '@/utils/format';
+import { useTranslation } from 'react-i18next';
+import { 
+  TrendingUp, 
+  Search, 
+  Bell, 
+  Crown, 
+  Calculator,
+  Clock,
+  ExternalLink,
+  RefreshCw,
+  Building,
+  BarChart3,
+  Globe,
+  Settings
+} from 'lucide-react';
+
+// Sidebar Component
+function Sidebar() {
+  const { t, i18n } = useTranslation();
+  const { user } = useAuth();
+
+  const navigation = [
+    { name: t('dashboard'), href: '/', icon: BarChart3, current: true },
+    { name: t('liveOpportunities'), href: '/opportunities', icon: Search, badge: '47' },
+    { name: t('dutchMatcher'), href: '/matcher', icon: Calculator, premium: true },
+    { name: t('bookmakers'), href: '/bookmakers', icon: Building },
+    { name: t('analytics'), href: '/analytics', icon: BarChart3 },
+    { name: t('mlPredictions'), href: '/predictions', icon: TrendingUp, premium: true },
+    { name: t('referrals'), href: '/affiliate', icon: Globe },
+    { name: t('apiDocs'), href: '/docs', icon: Settings },
+    { name: t('settings'), href: '/settings', icon: Settings },
+  ];
+
+  return (
+    <aside className="w-64 bg-white shadow-lg border-r border-surface-200 flex flex-col">
+      {/* Logo */}
+      <div className="p-6 border-b border-surface-200">
+        <div className="flex items-center space-x-3">
+          <div className="w-10 h-10 bg-primary-500 rounded-lg flex items-center justify-center">
+            <TrendingUp className="text-white w-6 h-6" />
+          </div>
+          <div>
+            <h1 className="text-xl font-inter font-bold text-gray-900">ArbiBoard</h1>
+            <p className="text-sm text-gray-500">Professional</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Navigation */}
+      <nav className="flex-1 py-4">
+        <div className="px-4 space-y-1">
+          {navigation.map((item) => (
+            <a
+              key={item.name}
+              href={item.href}
+              className={`flex items-center px-3 py-2 rounded-lg font-medium ${
+                item.current
+                  ? 'bg-primary-50 text-primary-700'
+                  : 'text-gray-700 hover:bg-surface-100'
+              }`}
+            >
+              <item.icon className="w-5 h-5 mr-3" />
+              {item.name}
+              {item.badge && (
+                <Badge className="ml-auto bg-success-500 text-white text-xs">
+                  {item.badge}
+                </Badge>
+              )}
+              {item.premium && (
+                <Badge variant="secondary" className="ml-auto bg-warning-500 text-white text-xs">
+                  PRO
+                </Badge>
+              )}
+            </a>
+          ))}
+        </div>
+      </nav>
+
+      {/* User Profile */}
+      <div className="p-4 border-t border-surface-200">
+        <div className="flex items-center space-x-3">
+          <img 
+            src={user?.profileImageUrl || "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face"} 
+            alt="User profile" 
+            className="w-10 h-10 rounded-full object-cover" 
+          />
+          <div className="flex-1">
+            <p className="text-sm font-medium text-gray-900">
+              {user?.firstName || user?.email || 'User'}
+            </p>
+            <p className="text-xs text-gray-500">Pro Trader</p>
+          </div>
+          <Button variant="ghost" size="sm">
+            <Settings className="w-4 h-4" />
+          </Button>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+// Header Component
+function Header() {
+  const { t, i18n } = useTranslation();
+  const { user } = useAuth();
+
+  const handleLanguageChange = (value: string) => {
+    i18n.changeLanguage(value);
+  };
+
+  return (
+    <header className="bg-white shadow-sm border-b border-surface-200 px-6 py-4">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center space-x-4">
+          <h2 className="text-2xl font-inter font-bold text-gray-900">{t('dashboard')}</h2>
+          <div className="flex items-center space-x-2 text-sm text-gray-500">
+            <div className="flex items-center">
+              <div className="w-2 h-2 bg-success-500 rounded-full mr-2 animate-pulse"></div>
+              Live Data
+            </div>
+            <span>•</span>
+            <span>Updated 2s ago</span>
+          </div>
+        </div>
+
+        <div className="flex items-center space-x-4">
+          {/* Language Switcher */}
+          <Select value={i18n.language} onValueChange={handleLanguageChange}>
+            <SelectTrigger className="w-32">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="en">🇺🇸 English</SelectItem>
+              <SelectItem value="es">🇪🇸 Español</SelectItem>
+              <SelectItem value="fr">🇫🇷 Français</SelectItem>
+              <SelectItem value="it">🇮🇹 Italiano</SelectItem>
+              <SelectItem value="pt">🇧🇷 Português</SelectItem>
+              <SelectItem value="zh">🇨🇳 中文</SelectItem>
+              <SelectItem value="ar">🇸🇦 العربية</SelectItem>
+            </SelectContent>
+          </Select>
+
+          {/* Notifications */}
+          <Button variant="ghost" size="sm" className="relative">
+            <Bell className="w-5 h-5" />
+            <Badge className="absolute -top-1 -right-1 w-5 h-5 bg-error-500 text-white text-xs flex items-center justify-center">
+              3
+            </Badge>
+          </Button>
+
+          {/* Balance */}
+          <div className="bg-success-50 px-4 py-2 rounded-lg">
+            <div className="text-xs text-success-700 font-medium">{t('balance')}</div>
+            <div className="text-lg font-mono font-bold text-success-700">
+              {formatCurrency(parseFloat(user?.balance || '0'))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+// Metrics Cards Component
+function MetricsCards() {
+  const { t } = useTranslation();
+  const { user } = useAuth();
+  const { toast } = useToast();
+
+  const { data: metrics, isLoading } = useQuery({
+    queryKey: ['/api/dashboard/metrics'],
+    onError: (error: Error) => {
+      if (isUnauthorizedError(error)) {
+        toast({
+          title: "Unauthorized",
+          description: "You are logged out. Logging in again...",
+          variant: "destructive",
+        });
+        setTimeout(() => {
+          window.location.href = "/api/login";
+        }, 500);
+        return;
+      }
+    },
+  });
+
+  if (isLoading) {
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {[...Array(4)].map((_, i) => (
+          <Card key={i} className="animate-pulse">
+            <CardContent className="p-6">
+              <div className="h-4 bg-gray-200 rounded w-1/2 mb-2"></div>
+              <div className="h-8 bg-gray-200 rounded w-3/4 mb-2"></div>
+              <div className="h-3 bg-gray-200 rounded w-1/2"></div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    );
+  }
+
+  const metricsData = [
+    {
+      title: t('todayProfit'),
+      value: formatCurrency(metrics?.todayProfit || 0),
+      change: "+12.4% from yesterday",
+      trend: "up",
+      icon: TrendingUp,
+      color: "success"
+    },
+    {
+      title: t('liveOpportunities'),
+      value: metrics?.liveOpportunities || 0,
+      change: "Across 15 sports",
+      icon: Search,
+      color: "primary"
+    },
+    {
+      title: t('monthlyROI'),
+      value: formatPercentage(metrics?.monthlyROI || 0),
+      change: "Above target (5%)",
+      trend: "up",
+      icon: BarChart3,
+      color: "warning"
+    },
+    {
+      title: t('activeBookmakers'),
+      value: `${metrics?.activeBookmakers || 0}/47`,
+      change: "API connections stable",
+      icon: Building,
+      color: "neutral"
+    }
+  ];
+
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {metricsData.map((metric, index) => (
+        <Card key={index}>
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-gray-600">{metric.title}</p>
+                <p className={`text-2xl font-bold font-mono text-${metric.color}-600`}>
+                  {metric.value}
+                </p>
+                {metric.change && (
+                  <p className={`text-xs mt-1 ${
+                    metric.trend === 'up' ? 'text-success-600' : 'text-gray-500'
+                  }`}>
+                    {metric.trend === 'up' && <TrendingUp className="inline w-3 h-3 mr-1" />}
+                    {metric.change}
+                  </p>
+                )}
+              </div>
+              <div className={`w-12 h-12 bg-${metric.color}-100 rounded-lg flex items-center justify-center`}>
+                <metric.icon className={`text-${metric.color}-600 w-6 h-6`} />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  );
+}
+
+// Statistics Chart Component
+function StatisticsChart() {
+  const { t } = useTranslation();
+  const [liveStats, setLiveStats] = useState<any>(null);
+  const [prematchStats, setPrematchStats] = useState<any>(null);
+
+  // Fetch live stats every 5 seconds
+  useQuery({
+    queryKey: ['/api/stats/live'],
+    refetchInterval: 5000,
+    onSuccess: (data) => setLiveStats(data),
+  });
+
+  // Fetch pre-match stats every 30 seconds
+  useQuery({
+    queryKey: ['/api/stats/prematch'],
+    refetchInterval: 30000,
+    onSuccess: (data) => setPrematchStats(data),
+  });
+
+  return (
+    <Card className="lg:col-span-2">
+      <CardHeader>
+        <div className="flex items-center justify-between">
+          <CardTitle>Live vs Pre-match Performance</CardTitle>
+          <div className="flex items-center space-x-4 text-sm">
+            <div className="flex items-center">
+              <div className="w-3 h-3 bg-primary-500 rounded-full mr-2"></div>
+              <span className="text-gray-600">Live</span>
+              <span className="text-xs text-gray-500 ml-2">
+                {liveStats?.lastUpdate ? formatRelativeTime(liveStats.lastUpdate) : 'Loading...'}
+              </span>
+            </div>
+            <div className="flex items-center">
+              <div className="w-3 h-3 bg-success-500 rounded-full mr-2"></div>
+              <span className="text-gray-600">Pre-match</span>
+              <span className="text-xs text-gray-500 ml-2">
+                {prematchStats?.lastUpdate ? formatRelativeTime(prematchStats.lastUpdate) : 'Loading...'}
+              </span>
+            </div>
+          </div>
+        </div>
+      </CardHeader>
+      <CardContent>
+        {/* Chart Placeholder - In real implementation, use Chart.js */}
+        <div className="h-64 bg-gradient-to-br from-primary-50 to-success-50 rounded-lg flex items-center justify-center relative overflow-hidden">
+          <div className="absolute inset-0 opacity-20">
+            <svg className="w-full h-full" viewBox="0 0 400 200">
+              <path d="M0,150 Q100,120 200,100 T400,80" stroke="#1976D2" strokeWidth="3" fill="none"/>
+              <path d="M0,160 Q100,140 200,130 T400,110" stroke="#388E3C" strokeWidth="3" fill="none"/>
+            </svg>
+          </div>
+          <div className="text-center">
+            <BarChart3 className="w-12 h-12 text-gray-400 mb-3 mx-auto" />
+            <p className="text-gray-600 font-medium">Real-time performance data</p>
+            <p className="text-sm text-gray-500">Chart updates every 5 seconds</p>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4 mt-6">
+          <div className="text-center">
+            <p className="text-2xl font-bold text-primary-600 font-mono">
+              {formatCurrency(liveStats?.total_profit || 0)}
+            </p>
+            <p className="text-sm text-gray-600">Live Profit (24h)</p>
+          </div>
+          <div className="text-center">
+            <p className="text-2xl font-bold text-success-600 font-mono">
+              {formatCurrency(prematchStats?.total_profit || 0)}
+            </p>
+            <p className="text-sm text-gray-600">Pre-match Profit (24h)</p>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+// Quick Actions Component
+function QuickActions() {
+  const { t } = useTranslation();
+  const [bankroll, setBankroll] = useState('1000');
+  const [market, setMarket] = useState('match_winner');
+
+  const handleCalculate = () => {
+    // This would normally call the Dutch matcher API
+    console.log('Calculating stakes for:', { bankroll, market });
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Premium Feature Card */}
+      <Card className="bg-gradient-to-br from-warning-500 to-warning-600 text-white">
+        <CardContent className="p-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h4 className="font-inter font-semibold mb-2">{t('premiumFeatures')}</h4>
+              <p className="text-sm text-warning-100 mb-4">
+                Unlock ML predictions & advanced tools
+              </p>
+              <Button className="bg-white text-warning-600 hover:bg-warning-50">
+                {t('upgradeNow')}
+              </Button>
+            </div>
+            <Crown className="w-12 h-12 text-warning-200" />
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Quick Dutch Matcher */}
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center">
+            <Calculator className="w-5 h-5 mr-2" />
+            Quick Dutch Matcher
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Bankroll
+            </label>
+            <Input
+              type="number"
+              value={bankroll}
+              onChange={(e) => setBankroll(e.target.value)}
+              placeholder="1000"
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">
+              Market
+            </label>
+            <Select value={market} onValueChange={setMarket}>
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="match_winner">Match Winner</SelectItem>
+                <SelectItem value="over_under">Over/Under 2.5</SelectItem>
+                <SelectItem value="both_teams_score">Both Teams to Score</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <Button className="w-full" onClick={handleCalculate}>
+            Calculate Stakes
+          </Button>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+// Opportunities Table Component
+function OpportunitiesTable() {
+  const { t } = useTranslation();
+
+  const { data: opportunities, isLoading } = useQuery({
+    queryKey: ['/api/opportunities'],
+    refetchInterval: 5000, // Refresh every 5 seconds
+  });
+
+  if (isLoading) {
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center">
+            <Search className="w-5 h-5 mr-2 text-warning-500" />
+            Live Arbitrage Opportunities
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="animate-pulse space-y-4">
+            {[...Array(5)].map((_, i) => (
+              <div key={i} className="h-12 bg-gray-200 rounded"></div>
+            ))}
+          </div>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  return (
+    <Card>
+      <CardHeader>
+        <div className="flex items-center justify-between">
+          <CardTitle className="flex items-center">
+            <Search className="w-5 h-5 mr-2 text-warning-500" />
+            Live Arbitrage Opportunities
+          </CardTitle>
+          <div className="flex items-center space-x-3">
+            <Select defaultValue="all_sports">
+              <SelectTrigger className="w-32">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all_sports">All Sports</SelectItem>
+                <SelectItem value="football">Football</SelectItem>
+                <SelectItem value="tennis">Tennis</SelectItem>
+                <SelectItem value="basketball">Basketball</SelectItem>
+              </SelectContent>
+            </Select>
+            <Select defaultValue="1">
+              <SelectTrigger className="w-32">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="1">Min 1% Profit</SelectItem>
+                <SelectItem value="2">Min 2% Profit</SelectItem>
+                <SelectItem value="3">Min 3% Profit</SelectItem>
+              </SelectContent>
+            </Select>
+            <div className="flex items-center space-x-2 text-sm text-gray-500">
+              <div className="w-2 h-2 bg-success-500 rounded-full animate-pulse"></div>
+              <span>Auto-refresh: 5s</span>
+            </div>
+          </div>
+        </div>
+      </CardHeader>
+      <CardContent>
+        {opportunities?.opportunities?.length > 0 ? (
+          <div className="space-y-4">
+            {opportunities.opportunities.slice(0, 5).map((opp: any, index: number) => (
+              <div key={index} className="flex items-center justify-between p-4 border rounded-lg hover:bg-surface-50">
+                <div className="flex items-center space-x-4">
+                  <div className="w-8 h-8 bg-surface-200 rounded-full flex items-center justify-center">
+                    <TrendingUp className="w-4 h-4 text-gray-600" />
+                  </div>
+                  <div>
+                    <div className="font-medium text-gray-900">
+                      {opp.home_team} vs {opp.away_team}
+                    </div>
+                    <div className="text-sm text-gray-500">{opp.league}</div>
+                  </div>
+                </div>
+                <div className="flex items-center space-x-4">
+                  <Badge className="bg-success-100 text-success-800">
+                    +{formatPercentage(parseFloat(opp.profit || '0'))}
+                  </Badge>
+                  <div className="flex items-center text-sm text-gray-500">
+                    <Clock className="w-4 h-4 mr-1" />
+                    {formatRelativeTime(opp.expires_at)}
+                  </div>
+                  <Button size="sm">
+                    Quick Bet
+                  </Button>
+                  <Button variant="ghost" size="sm">
+                    <ExternalLink className="w-4 h-4" />
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-8">
+            <Search className="w-12 h-12 text-gray-400 mx-auto mb-3" />
+            <p className="text-gray-500">No arbitrage opportunities found</p>
+            <p className="text-sm text-gray-400">Check back in a few seconds</p>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+// Main Dashboard Component
+export default function Dashboard() {
+  const { isAuthenticated, isLoading } = useAuth();
+  const { toast } = useToast();
+
+  useEffect(() => {
+    if (!isLoading && !isAuthenticated) {
+      toast({
+        title: "Unauthorized",
+        description: "You are logged out. Logging in again...",
+        variant: "destructive",
+      });
+      setTimeout(() => {
+        window.location.href = "/api/login";
+      }, 500);
+      return;
+    }
+  }, [isAuthenticated, isLoading, toast]);
+
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <RefreshCw className="w-8 h-8 animate-spin mx-auto mb-4" />
+          <p>Loading dashboard...</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex h-screen">
+      <Sidebar />
+      
+      <div className="flex-1 flex flex-col overflow-hidden">
+        <Header />
+        
+        <main className="flex-1 overflow-auto p-6">
+          <div className="space-y-8">
+            {/* Metrics Cards */}
+            <MetricsCards />
+            
+            {/* Charts and Quick Actions */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <StatisticsChart />
+              <QuickActions />
+            </div>
+            
+            {/* Opportunities Table */}
+            <OpportunitiesTable />
+          </div>
+        </main>
+      </div>
+    </div>
+  );
+}

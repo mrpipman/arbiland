@@ -1,0 +1,300 @@
+import type { Express } from "express";
+import { createServer, type Server } from "http";
+import { WebSocketServer, WebSocket } from "ws";
+import { storage } from "./storage";
+import { setupAuth, isAuthenticated } from "./replitAuth";
+import { insertBetSchema, insertBookmakerSchema, insertSportSchema } from "@shared/schema";
+import { z } from "zod";
+
+export async function registerRoutes(app: Express): Promise<Server> {
+  // Auth middleware
+  await setupAuth(app);
+
+  // Auth routes
+  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      res.json(user);
+    } catch (error) {
+      console.error("Error fetching user:", error);
+      res.status(500).json({ message: "Failed to fetch user" });
+    }
+  });
+
+  // Dashboard metrics
+  app.get('/api/dashboard/metrics', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const metrics = await storage.getDashboardMetrics(userId);
+      res.json(metrics);
+    } catch (error) {
+      console.error("Error fetching dashboard metrics:", error);
+      res.status(500).json({ message: "Failed to fetch metrics" });
+    }
+  });
+
+  // Live vs Pre-match Statistics
+  app.get('/api/stats/live', async (req, res) => {
+    try {
+      const stats = await storage.getStatsLive();
+      res.json({
+        ...stats,
+        lastUpdate: new Date().toISOString(),
+      });
+    } catch (error) {
+      console.error("Error fetching live stats:", error);
+      res.status(500).json({ message: "Failed to fetch live stats" });
+    }
+  });
+
+  app.get('/api/stats/prematch', async (req, res) => {
+    try {
+      const stats = await storage.getStatsPrematch();
+      res.json({
+        ...stats,
+        lastUpdate: new Date().toISOString(),
+      });
+    } catch (error) {
+      console.error("Error fetching pre-match stats:", error);
+      res.status(500).json({ message: "Failed to fetch pre-match stats" });
+    }
+  });
+
+  // Bookmakers API with virtualization support
+  app.get('/api/bookmakers', async (req, res) => {
+    try {
+      const limit = parseInt(req.query.limit as string) || 100;
+      const page = parseInt(req.query.page as string) || 1;
+      const offset = (page - 1) * limit;
+      const search = req.query.search as string;
+      const country = req.query.country as string;
+
+      const result = await storage.getBookmakers(limit, offset, search, country);
+      
+      res.json({
+        bookmakers: result.bookmakers,
+        total: result.total,
+        page,
+        limit,
+        totalPages: Math.ceil(result.total / limit),
+      });
+    } catch (error) {
+      console.error("Error fetching bookmakers:", error);
+      res.status(500).json({ message: "Failed to fetch bookmakers" });
+    }
+  });
+
+  app.post('/api/bookmakers', isAuthenticated, async (req, res) => {
+    try {
+      const validatedData = insertBookmakerSchema.parse(req.body);
+      const bookmaker = await storage.createBookmaker(validatedData);
+      res.status(201).json(bookmaker);
+    } catch (error) {
+      console.error("Error creating bookmaker:", error);
+      res.status(400).json({ message: "Failed to create bookmaker", error });
+    }
+  });
+
+  // Sports API
+  app.get('/api/sports', async (req, res) => {
+    try {
+      const sports = await storage.getSports();
+      res.json(sports);
+    } catch (error) {
+      console.error("Error fetching sports:", error);
+      res.status(500).json({ message: "Failed to fetch sports" });
+    }
+  });
+
+  app.post('/api/sports', isAuthenticated, async (req, res) => {
+    try {
+      const validatedData = insertSportSchema.parse(req.body);
+      const sport = await storage.createSport(validatedData);
+      res.status(201).json(sport);
+    } catch (error) {
+      console.error("Error creating sport:", error);
+      res.status(400).json({ message: "Failed to create sport", error });
+    }
+  });
+
+  // Live Arbitrage Opportunities
+  app.get('/api/opportunities', async (req, res) => {
+    try {
+      const limit = parseInt(req.query.limit as string) || 50;
+      const page = parseInt(req.query.page as string) || 1;
+      const offset = (page - 1) * limit;
+      const sport = req.query.sport as string;
+      const minProfit = req.query.minProfit ? parseFloat(req.query.minProfit as string) : undefined;
+
+      const result = await storage.getActiveOpportunities(limit, offset, sport, minProfit);
+      
+      res.json({
+        opportunities: result.opportunities,
+        total: result.total,
+        page,
+        limit,
+        totalPages: Math.ceil(result.total / limit),
+      });
+    } catch (error) {
+      console.error("Error fetching opportunities:", error);
+      res.status(500).json({ message: "Failed to fetch opportunities" });
+    }
+  });
+
+  // Dutch Matcher Calculator
+  app.post('/api/matcher/calculate', isAuthenticated, async (req, res) => {
+    try {
+      const { market, bankroll, commission = 0, slippage = 0, riskLevel = 1 } = req.body;
+      
+      // Dutch betting calculation algorithm
+      // This is a simplified version - in production, this would be more sophisticated
+      const mockCalculation = {
+        totalStake: bankroll,
+        expectedProfit: bankroll * 0.05 * riskLevel, // 5% base profit
+        roi: 5 * riskLevel,
+        stakes: [
+          { bookmaker: "Bet365", stake: bankroll * 0.6, odds: 2.1 },
+          { bookmaker: "Pinnacle", stake: bankroll * 0.4, odds: 1.9 },
+        ]
+      };
+
+      res.json(mockCalculation);
+    } catch (error) {
+      console.error("Error calculating Dutch matcher:", error);
+      res.status(500).json({ message: "Failed to calculate stakes" });
+    }
+  });
+
+  // ML Predictions API
+  app.post('/api/predict-probability', isAuthenticated, async (req, res) => {
+    try {
+      const { eventIds } = req.body;
+      
+      if (!Array.isArray(eventIds)) {
+        return res.status(400).json({ message: "eventIds must be an array" });
+      }
+
+      // Mock ML prediction - in production, this would call actual ML services
+      const predictions = eventIds.map(eventId => ({
+        eventId,
+        market: "match_winner",
+        selection: "home",
+        probability: Math.random() * 0.3 + 0.35, // 35-65%
+        confidence: Math.random() * 0.2 + 0.8, // 80-100%
+        isValueBet: Math.random() > 0.7,
+      }));
+
+      // Save predictions to database
+      for (const prediction of predictions) {
+        await storage.saveTrueProbability(prediction);
+      }
+
+      res.json({ predictions });
+    } catch (error) {
+      console.error("Error predicting probabilities:", error);
+      res.status(500).json({ message: "Failed to predict probabilities" });
+    }
+  });
+
+  // Bet placement
+  app.post('/api/place-bet', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user?.claims?.sub;
+      const validatedData = insertBetSchema.parse({ ...req.body, userId });
+      
+      const bet = await storage.createBet(validatedData);
+      res.status(201).json(bet);
+    } catch (error) {
+      console.error("Error placing bet:", error);
+      res.status(400).json({ message: "Failed to place bet", error });
+    }
+  });
+
+  // User bets history
+  app.get('/api/bets', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const limit = parseInt(req.query.limit as string) || 50;
+      
+      const bets = await storage.getUserBets(userId, limit);
+      res.json(bets);
+    } catch (error) {
+      console.error("Error fetching user bets:", error);
+      res.status(500).json({ message: "Failed to fetch bets" });
+    }
+  });
+
+  // Referral system
+  app.get('/api/referrals', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const referrals = await storage.getUserReferrals(userId);
+      res.json(referrals);
+    } catch (error) {
+      console.error("Error fetching referrals:", error);
+      res.status(500).json({ message: "Failed to fetch referrals" });
+    }
+  });
+
+  // Status endpoint for last update timestamps
+  app.get('/api/status/last-update', (req, res) => {
+    res.json({
+      live: new Date().toISOString(),
+      prematch: new Date(Date.now() - 30000).toISOString(), // 30 seconds ago
+      server: new Date().toISOString(),
+    });
+  });
+
+  const httpServer = createServer(app);
+
+  // WebSocket server for real-time updates
+  const wss = new WebSocketServer({ server: httpServer, path: '/ws' });
+
+  wss.on('connection', (ws: WebSocket) => {
+    console.log('WebSocket client connected');
+
+    // Send initial data
+    ws.send(JSON.stringify({
+      type: 'connected',
+      timestamp: new Date().toISOString(),
+    }));
+
+    // Send periodic updates
+    const interval = setInterval(async () => {
+      if (ws.readyState === WebSocket.OPEN) {
+        try {
+          // Send live opportunities update
+          const opportunities = await storage.getActiveOpportunities(10);
+          ws.send(JSON.stringify({
+            type: 'opportunities_update',
+            data: opportunities.opportunities,
+            timestamp: new Date().toISOString(),
+          }));
+
+          // Send live stats update
+          const liveStats = await storage.getStatsLive();
+          ws.send(JSON.stringify({
+            type: 'live_stats_update',
+            data: liveStats,
+            timestamp: new Date().toISOString(),
+          }));
+        } catch (error) {
+          console.error('Error sending WebSocket update:', error);
+        }
+      }
+    }, 5000); // Update every 5 seconds
+
+    ws.on('close', () => {
+      console.log('WebSocket client disconnected');
+      clearInterval(interval);
+    });
+
+    ws.on('error', (error) => {
+      console.error('WebSocket error:', error);
+      clearInterval(interval);
+    });
+  });
+
+  return httpServer;
+}

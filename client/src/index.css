@@ -1,0 +1,316 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(20, 14.3%, 4.1%);
+  --muted: hsl(60, 4.8%, 95.9%);
+  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(20, 14.3%, 4.1%);
+  --border: hsl(20, 5.9%, 90%);
+  --input: hsl(20, 5.9%, 90%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(60, 4.8%, 95.9%);
+  --secondary-foreground: hsl(24, 9.8%, 10%);
+  --accent: hsl(60, 4.8%, 95.9%);
+  --accent-foreground: hsl(24, 9.8%, 10%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(20, 14.3%, 4.1%);
+  --radius: 0.5rem;
+  
+  /* Success colors */
+  --success: hsl(142, 76%, 36%);
+  --success-foreground: hsl(355, 7%, 97%);
+  
+  /* Warning colors */
+  --warning: hsl(32, 95%, 44%);
+  --warning-foreground: hsl(210, 40%, 98%);
+  
+  /* Error colors */
+  --error: hsl(0, 84%, 60%);
+  --error-foreground: hsl(210, 40%, 98%);
+  
+  /* Surface colors */
+  --surface-50: hsl(0, 0%, 98%);
+  --surface-100: hsl(240, 4.8%, 95.9%);
+  --surface-200: hsl(240, 5.9%, 90%);
+  --surface-300: hsl(240, 4.9%, 83.9%);
+  
+  /* Sidebar colors */
+  --sidebar-background: hsl(0, 0%, 98%);
+  --sidebar-foreground: hsl(240, 5.3%, 26.1%);
+  --sidebar-primary: hsl(240, 5.9%, 10%);
+  --sidebar-primary-foreground: hsl(0, 0%, 98%);
+  --sidebar-accent: hsl(240, 4.8%, 95.9%);
+  --sidebar-accent-foreground: hsl(240, 5.9%, 10%);
+  --sidebar-border: hsl(240, 5.9%, 90%);
+  --sidebar-ring: hsl(240, 4.9%, 83.9%);
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  
+  /* Dark mode success colors */
+  --success: hsl(142, 71%, 45%);
+  --success-foreground: hsl(144, 61%, 20%);
+  
+  /* Dark mode warning colors */
+  --warning: hsl(32, 95%, 44%);
+  --warning-foreground: hsl(20, 14.3%, 4.1%);
+  
+  /* Dark mode error colors */
+  --error: hsl(0, 84%, 60%);
+  --error-foreground: hsl(210, 40%, 98%);
+  
+  /* Dark mode surface colors */
+  --surface-50: hsl(240, 10%, 3.9%);
+  --surface-100: hsl(240, 3.7%, 15.9%);
+  --surface-200: hsl(240, 5.9%, 20%);
+  --surface-300: hsl(240, 5%, 26.1%);
+  
+  /* Dark mode sidebar colors */
+  --sidebar-background: hsl(240, 5.9%, 10%);
+  --sidebar-foreground: hsl(240, 4.8%, 95.9%);
+  --sidebar-primary: hsl(224, 71.4%, 4.1%);
+  --sidebar-primary-foreground: hsl(210, 20%, 98%);
+  --sidebar-accent: hsl(240, 3.7%, 15.9%);
+  --sidebar-accent-foreground: hsl(240, 4.8%, 95.9%);
+  --sidebar-border: hsl(240, 3.7%, 15.9%);
+  --sidebar-ring: hsl(240, 4.9%, 83.9%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .font-mono {
+    font-family: 'Roboto Mono', monospace;
+  }
+  
+  .font-inter {
+    font-family: 'Inter', sans-serif;
+  }
+  
+  .font-roboto {
+    font-family: 'Roboto', sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  /* Custom color utilities */
+  .text-success-50 { color: hsl(142, 76%, 97%); }
+  .text-success-100 { color: hsl(142, 76%, 90%); }
+  .text-success-500 { color: var(--success); }
+  .text-success-600 { color: hsl(142, 76%, 32%); }
+  .text-success-700 { color: hsl(142, 76%, 28%); }
+  .text-success-800 { color: hsl(142, 76%, 24%); }
+  
+  .bg-success-50 { background-color: hsl(142, 76%, 97%); }
+  .bg-success-100 { background-color: hsl(142, 76%, 90%); }
+  .bg-success-500 { background-color: var(--success); }
+  .bg-success-600 { background-color: hsl(142, 76%, 32%); }
+  
+  .text-warning-50 { color: hsl(32, 95%, 97%); }
+  .text-warning-100 { color: hsl(32, 95%, 90%); }
+  .text-warning-500 { color: var(--warning); }
+  .text-warning-600 { color: hsl(32, 95%, 40%); }
+  .text-warning-700 { color: hsl(32, 95%, 36%); }
+  .text-warning-800 { color: hsl(32, 95%, 32%); }
+  
+  .bg-warning-50 { background-color: hsl(32, 95%, 97%); }
+  .bg-warning-100 { background-color: hsl(32, 95%, 90%); }
+  .bg-warning-500 { background-color: var(--warning); }
+  .bg-warning-600 { background-color: hsl(32, 95%, 40%); }
+  
+  .text-error-50 { color: hsl(0, 84%, 97%); }
+  .text-error-100 { color: hsl(0, 84%, 90%); }
+  .text-error-500 { color: var(--error); }
+  .text-error-600 { color: hsl(0, 84%, 56%); }
+  .text-error-700 { color: hsl(0, 84%, 52%); }
+  .text-error-800 { color: hsl(0, 84%, 48%); }
+  
+  .bg-error-50 { background-color: hsl(0, 84%, 97%); }
+  .bg-error-100 { background-color: hsl(0, 84%, 90%); }
+  .bg-error-500 { background-color: var(--error); }
+  .bg-error-600 { background-color: hsl(0, 84%, 56%); }
+  
+  .text-primary-50 { color: hsl(207, 90%, 97%); }
+  .text-primary-100 { color: hsl(207, 90%, 90%); }
+  .text-primary-500 { color: var(--primary); }
+  .text-primary-600 { color: hsl(207, 90%, 50%); }
+  .text-primary-700 { color: hsl(207, 90%, 46%); }
+  .text-primary-800 { color: hsl(207, 90%, 42%); }
+  
+  .bg-primary-50 { background-color: hsl(207, 90%, 97%); }
+  .bg-primary-100 { background-color: hsl(207, 90%, 90%); }
+  .bg-primary-500 { background-color: var(--primary); }
+  .bg-primary-600 { background-color: hsl(207, 90%, 50%); }
+  
+  .border-success-200 { border-color: hsl(142, 76%, 85%); }
+  .border-warning-200 { border-color: hsl(32, 95%, 85%); }
+  .border-error-200 { border-color: hsl(0, 84%, 85%); }
+  .border-primary-200 { border-color: hsl(207, 90%, 85%); }
+  
+  .border-surface-100 { border-color: var(--surface-100); }
+  .border-surface-200 { border-color: var(--surface-200); }
+  .border-surface-300 { border-color: var(--surface-300); }
+  
+  .bg-surface-50 { background-color: var(--surface-50); }
+  .bg-surface-100 { background-color: var(--surface-100); }
+  .bg-surface-200 { background-color: var(--surface-200); }
+  .bg-surface-300 { background-color: var(--surface-300); }
+}
+
+/* Animation improvements */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.3s ease-out;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Focus styles for accessibility */
+.focus-visible:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* RTL support */
+[dir="rtl"] {
+  text-align: right;
+}
+
+[dir="rtl"] .flex-row-reverse {
+  flex-direction: row-reverse;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-100);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-300);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--surface-300);
+}
+
+/* Loading states */
+.loading-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--surface-200) 0%,
+    var(--surface-100) 50%,
+    var(--surface-200) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Ensure proper rendering for performance */
+.gpu-accelerated {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --border: hsl(0, 0%, 0%);
+    --ring: hsl(0, 0%, 0%);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
