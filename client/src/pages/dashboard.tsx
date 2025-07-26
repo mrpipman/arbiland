@@ -331,7 +331,10 @@ function QuickActions() {
               <p className="text-sm text-black/70 mb-4">
                 Unlock ML predictions & advanced tools
               </p>
-              <Button className="bg-white text-yellow-600 hover:bg-gray-50 border border-white/30 shadow-sm">
+              <Button 
+                className="bg-white text-yellow-600 hover:bg-gray-50 border border-white/30 shadow-sm"
+                onClick={() => window.location.href = '/upgrade'}
+              >
                 {t('upgradeNow') || 'Upgrade Now'}
               </Button>
             </div>

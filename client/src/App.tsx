@@ -21,6 +21,7 @@ import Learning from "@/pages/learning";
 import Plans from "@/pages/plans";
 import Settings from "@/pages/settings";
 import Scanner from "@/pages/scanner";
+import Upgrade from "@/pages/upgrade";
 import ApiDocs from "@/pages/api-docs";
 import Events from "@/pages/events";
 import Checkout from "@/pages/checkout";
@@ -72,6 +73,7 @@ function Router() {
               <Route path="/community" component={Community} />
               <Route path="/learning" component={Learning} />
               <Route path="/plans" component={Plans} />
+              <Route path="/upgrade" component={Upgrade} />
               <Route path="/scanner" component={Scanner} />
               <Route path="/api-docs" component={ApiDocs} />
               <Route path="/events" component={Events} />
