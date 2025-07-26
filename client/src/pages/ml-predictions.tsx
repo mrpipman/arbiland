@@ -170,8 +170,10 @@ export default function MLPredictions() {
           </CardContent>
         </Card>
 
-        {/* Betting Type Tabs - Terza sezione */}
-        <BettingTypeTabs currentPage="hidden" />
+        {/* Betting Type Tabs - Terza sezione con spazio extra */}
+        <div className="mb-8">
+          <BettingTypeTabs currentPage="hidden" />
+        </div>
 
         <TabsContent value="predictions">
           {/* Filters */}

@@ -576,10 +576,8 @@ export default function AnalyticsPage() {
           </TabsList>
         
         <TabsContent value="overview" className="space-y-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <ROIHeatmap data={roiData} isLoading={roiLoading} />
-            <TimeSeriesChart data={timeSeriesData} isLoading={timeSeriesLoading} />
-          </div>
+          <TimeSeriesChart data={timeSeriesData} isLoading={timeSeriesLoading} />
+          <ROIHeatmap data={roiData} isLoading={roiLoading} />
         </TabsContent>
         
         <TabsContent value="performance" className="space-y-6">
