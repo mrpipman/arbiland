@@ -209,13 +209,27 @@ export default function AchievementsPage() {
           id: '2',
           title: 'Quick Draw',
           unlockedAt: '2025-01-22T14:15:00Z',
-          icon: '⚡'
+          icon: '⚡',
+          description: 'Place a bet within 30 seconds',
+          category: 'speed',
+          type: 'milestone' as const,
+          rarity: 'rare' as const,
+          points: 100,
+          requirements: ['Place bet within 30 seconds'],
+          reward: { type: 'feature' as const, value: 'Speed notifications' }
         },
         {
           id: '1',
           title: 'First Steps',
           unlockedAt: '2025-01-20T10:30:00Z',
-          icon: '🎯'
+          icon: '🎯',
+          description: 'Complete your first arbitrage calculation',
+          category: 'trading',
+          type: 'milestone' as const,
+          rarity: 'common' as const,
+          points: 50,
+          requirements: ['Complete first arbitrage calculation'],
+          reward: { type: 'xp' as const, value: '50 XP' }
         }
       ],
       categoryProgress: {
@@ -227,7 +241,7 @@ export default function AchievementsPage() {
         strategy: { unlocked: 0, total: 1 },
         performance: { unlocked: 0, total: 1 }
       }
-    } as UserAchievements)
+    })
   });
 
   const categories = [
@@ -242,10 +256,10 @@ export default function AchievementsPage() {
   ];
 
   const rarityColors = {
-    common: 'bg-gray-100 text-gray-800 border-gray-200',
-    rare: 'bg-blue-100 text-blue-800 border-blue-200',
-    epic: 'bg-purple-100 text-purple-800 border-purple-200',
-    legendary: 'bg-yellow-100 text-yellow-800 border-yellow-200'
+    common: 'bg-gray-500/20 text-gray-300 border-gray-400/20',
+    rare: 'bg-blue-500/20 text-blue-300 border-blue-400/20',
+    epic: 'bg-purple-500/20 text-purple-300 border-purple-400/20',
+    legendary: 'bg-yellow-500/20 text-yellow-300 border-yellow-400/20'
   };
 
   const filteredAchievements = achievementsData?.achievements?.filter(achievement => {
@@ -257,68 +271,70 @@ export default function AchievementsPage() {
   const lockedAchievements = filteredAchievements.filter(a => !a.unlockedAt);
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="space-y-2">
-        <h1 className="text-3xl font-bold">Achievements</h1>
-        <p className="text-gray-600">
-          Track your trading progress and unlock exclusive rewards
-        </p>
-      </div>
+    <div className="pl-6 space-y-6">
+      {/* Header - OddsJam Style with White Border */}
+      <Card className="bg-white/5 border-2 border-white rounded-xl shadow-lg backdrop-blur-sm">
+        <CardContent className="p-6">
+          <h1 className="text-3xl font-bold text-white mb-2">Achievements</h1>
+          <p className="text-white">
+            Track your trading progress and unlock exclusive rewards
+          </p>
+        </CardContent>
+      </Card>
 
-      {/* Stats Overview */}
+      {/* Stats Overview - OddsJam Style */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card>
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Unlocked</p>
-                <p className="text-2xl font-bold text-primary-600">
+                <p className="text-sm font-medium text-gray-300">Unlocked</p>
+                <p className="text-2xl font-bold text-[#00d4aa]">
                   {userStats?.unlockedCount || 0}
                 </p>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-gray-400">
                   of {achievementsData?.achievements?.length || 0} total
                 </p>
               </div>
-              <Trophy className="w-8 h-8 text-yellow-500" />
+              <Trophy className="w-8 h-8 text-yellow-400" />
             </div>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Points</p>
-                <p className="text-2xl font-bold text-success-600">
+                <p className="text-sm font-medium text-gray-300">Total Points</p>
+                <p className="text-2xl font-bold text-[#00d4aa]">
                   {userStats?.totalPoints || 0}
                 </p>
               </div>
-              <Star className="w-8 h-8 text-blue-500" />
+              <Star className="w-8 h-8 text-blue-400" />
             </div>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Current Title</p>
-                <p className="text-lg font-bold text-warning-600">
+                <p className="text-sm font-medium text-gray-300">Current Title</p>
+                <p className="text-lg font-bold text-yellow-400">
                   {userStats?.currentTitle || 'Novice'}
                 </p>
               </div>
-              <Medal className="w-8 h-8 text-orange-500" />
+              <Medal className="w-8 h-8 text-orange-400" />
             </div>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Next Title</p>
-                <p className="text-sm font-medium text-purple-600">
+                <p className="text-sm font-medium text-gray-300">Next Title</p>
+                <p className="text-sm font-medium text-purple-400">
                   {userStats?.nextTitle || 'Skilled Trader'}
                 </p>
                 <div className="mt-2">
@@ -326,77 +342,105 @@ export default function AchievementsPage() {
                     value={(userStats?.totalPoints || 0) / ((userStats?.totalPoints || 0) + (userStats?.pointsToNextTitle || 350)) * 100} 
                     className="h-2" 
                   />
-                  <p className="text-xs text-gray-500 mt-1">
+                  <p className="text-xs text-gray-400 mt-1">
                     {userStats?.pointsToNextTitle || 350} points to go
                   </p>
                 </div>
               </div>
-              <Crown className="w-8 h-8 text-purple-500" />
+              <Crown className="w-8 h-8 text-purple-400" />
             </div>
           </CardContent>
         </Card>
       </div>
 
       <Tabs defaultValue="achievements" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="achievements">All Achievements</TabsTrigger>
-          <TabsTrigger value="progress">Progress</TabsTrigger>
-          <TabsTrigger value="leaderboard">Leaderboard</TabsTrigger>
-        </TabsList>
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-6">
+            <TabsList className="grid w-full grid-cols-3 bg-white/5">
+              <TabsTrigger 
+                value="achievements" 
+                className="data-[state=active]:bg-[#00d4aa] data-[state=active]:text-white text-gray-300"
+              >
+                All Achievements
+              </TabsTrigger>
+              <TabsTrigger 
+                value="progress" 
+                className="data-[state=active]:bg-[#00d4aa] data-[state=active]:text-white text-gray-300"
+              >
+                Progress
+              </TabsTrigger>
+              <TabsTrigger 
+                value="leaderboard" 
+                className="data-[state=active]:bg-[#00d4aa] data-[state=active]:text-white text-gray-300"
+              >
+                Leaderboard
+              </TabsTrigger>
+            </TabsList>
+          </CardContent>
+        </Card>
 
         <TabsContent value="achievements" className="space-y-6">
           {/* Category Filters */}
-          <div className="flex flex-wrap gap-2">
-            {categories.map(category => (
-              <Button
-                key={category.id}
-                variant={selectedCategory === category.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setSelectedCategory(category.id)}
-                className="flex items-center gap-2"
-              >
-                <category.icon className="w-4 h-4" />
-                {category.name}
-              </Button>
-            ))}
-          </div>
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+            <CardContent className="p-6">
+              <h3 className="text-lg font-semibold text-white mb-4">Filter by Category</h3>
+              <div className="flex flex-wrap gap-2">
+                {categories.map(category => (
+                  <Button
+                    key={category.id}
+                    variant={selectedCategory === category.id ? "default" : "outline"}
+                    size="sm"
+                    onClick={() => setSelectedCategory(category.id)}
+                    className={`flex items-center gap-2 ${
+                      selectedCategory === category.id 
+                        ? 'bg-[#00d4aa] text-white hover:bg-[#00d4aa]/90' 
+                        : 'border-white/20 text-white hover:bg-white/10'
+                    }`}
+                  >
+                    <category.icon className="w-4 h-4" />
+                    {category.name}
+                  </Button>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
 
           {/* Unlocked Achievements */}
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-success-600">
+            <h3 className="text-lg font-semibold text-[#00d4aa]">
               Unlocked ({unlockedAchievements.length})
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {unlockedAchievements.map(achievement => (
-                <Card key={achievement.id} className="border-success-200 bg-success-50">
+                <Card key={achievement.id} className="bg-green-500/10 border-2 border-green-400/20 rounded-xl shadow-lg backdrop-blur-sm">
                   <CardHeader className="pb-3">
                     <div className="flex items-start justify-between">
                       <div className="flex items-center gap-3">
                         <div className="text-2xl">{achievement.icon}</div>
                         <div>
-                          <CardTitle className="text-base">{achievement.title}</CardTitle>
+                          <CardTitle className="text-base text-white">{achievement.title}</CardTitle>
                           <Badge className={`${rarityColors[achievement.rarity]} text-xs`}>
                             {achievement.rarity}
                           </Badge>
                         </div>
                       </div>
-                      <CheckCircle2 className="w-5 h-5 text-success-500" />
+                      <CheckCircle2 className="w-5 h-5 text-green-400" />
                     </div>
                   </CardHeader>
                   <CardContent className="space-y-3">
-                    <CardDescription>{achievement.description}</CardDescription>
+                    <CardDescription className="text-gray-300">{achievement.description}</CardDescription>
                     <div className="flex items-center justify-between text-sm">
-                      <span className="font-medium text-success-600">
+                      <span className="font-medium text-[#00d4aa]">
                         +{achievement.points} points
                       </span>
-                      <span className="text-gray-500">
-                        {new Date(achievement.unlockedAt!).toLocaleDateString()}
+                      <span className="text-gray-400">
+                        {achievement.unlockedAt ? new Date(achievement.unlockedAt).toLocaleDateString() : 'Unknown'}
                       </span>
                     </div>
                     {achievement.reward && (
                       <div className="flex items-center gap-2 text-sm">
-                        <Gift className="w-4 h-4 text-warning-500" />
-                        <span className="text-warning-600">{achievement.reward.value}</span>
+                        <Gift className="w-4 h-4 text-yellow-400" />
+                        <span className="text-yellow-300">{achievement.reward.value}</span>
                       </div>
                     )}
                   </CardContent>
@@ -407,24 +451,24 @@ export default function AchievementsPage() {
 
           {/* Locked Achievements */}
           <div className="space-y-4">
-            <h3 className="text-lg font-semibold text-gray-600">
+            <h3 className="text-lg font-semibold text-gray-400">
               Locked ({lockedAchievements.length})
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {lockedAchievements.map(achievement => (
-                <Card key={achievement.id} className="border-gray-200 bg-gray-50 opacity-80">
+                <Card key={achievement.id} className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm opacity-60">
                   <CardHeader className="pb-3">
                     <div className="flex items-start justify-between">
                       <div className="flex items-center gap-3">
                         <div className="text-2xl grayscale">{achievement.icon}</div>
                         <div>
-                          <CardTitle className="text-base text-gray-600">{achievement.title}</CardTitle>
+                          <CardTitle className="text-base text-gray-400">{achievement.title}</CardTitle>
                           <Badge className={`${rarityColors[achievement.rarity]} text-xs`}>
                             {achievement.rarity}
                           </Badge>
                         </div>
                       </div>
-                      <Lock className="w-5 h-5 text-gray-400" />
+                      <Lock className="w-5 h-5 text-gray-500" />
                     </div>
                   </CardHeader>
                   <CardContent className="space-y-3">
@@ -435,7 +479,7 @@ export default function AchievementsPage() {
                     {/* Progress Bar */}
                     {achievement.progress && (
                       <div className="space-y-2">
-                        <div className="flex justify-between text-sm">
+                        <div className="flex justify-between text-sm text-gray-400">
                           <span>Progress</span>
                           <span>{achievement.progress.current}/{achievement.progress.total}</span>
                         </div>
@@ -448,7 +492,7 @@ export default function AchievementsPage() {
 
                     {/* Requirements */}
                     <div className="space-y-1">
-                      <p className="text-xs font-medium text-gray-600">Requirements:</p>
+                      <p className="text-xs font-medium text-gray-400">Requirements:</p>
                       <ul className="text-xs text-gray-500 space-y-1">
                         {achievement.requirements.map((req, index) => (
                           <li key={index} className="flex items-center gap-2">
@@ -460,7 +504,7 @@ export default function AchievementsPage() {
                     </div>
 
                     <div className="flex items-center justify-between text-sm">
-                      <span className="font-medium text-gray-600">
+                      <span className="font-medium text-gray-400">
                         +{achievement.points} points
                       </span>
                       {achievement.reward && (
@@ -480,10 +524,10 @@ export default function AchievementsPage() {
         <TabsContent value="progress" className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Category Progress */}
-            <Card>
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
               <CardHeader>
-                <CardTitle>Category Progress</CardTitle>
-                <CardDescription>Your achievement progress by category</CardDescription>
+                <CardTitle className="text-white">Category Progress</CardTitle>
+                <CardDescription className="text-gray-300">Your achievement progress by category</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
@@ -493,10 +537,10 @@ export default function AchievementsPage() {
                       <div key={category} className="space-y-2">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                            {categoryInfo && <categoryInfo.icon className="w-4 h-4" />}
-                            <span className="font-medium capitalize">{category}</span>
+                            {categoryInfo && <categoryInfo.icon className="w-4 h-4 text-gray-300" />}
+                            <span className="font-medium capitalize text-white">{category}</span>
                           </div>
-                          <span className="text-sm text-gray-600">
+                          <span className="text-sm text-gray-300">
                             {progress.unlocked}/{progress.total}
                           </span>
                         </div>
@@ -509,20 +553,20 @@ export default function AchievementsPage() {
             </Card>
 
             {/* Recent Unlocks */}
-            <Card>
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
               <CardHeader>
-                <CardTitle>Recent Unlocks</CardTitle>
-                <CardDescription>Your latest achievements</CardDescription>
+                <CardTitle className="text-white">Recent Unlocks</CardTitle>
+                <CardDescription className="text-gray-300">Your latest achievements</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
                   {userStats?.recentUnlocks?.map(unlock => (
-                    <div key={unlock.id} className="flex items-center gap-4 p-4 bg-success-50 rounded-lg">
+                    <div key={unlock.id} className="flex items-center gap-4 p-4 bg-green-500/10 border border-green-400/20 rounded-lg backdrop-blur-sm">
                       <div className="text-2xl">{unlock.icon}</div>
                       <div className="flex-1">
-                        <h4 className="font-medium">{unlock.title}</h4>
-                        <p className="text-sm text-gray-600">
-                          Unlocked on {new Date(unlock.unlockedAt).toLocaleDateString()}
+                        <h4 className="font-medium text-white">{unlock.title}</h4>
+                        <p className="text-sm text-gray-300">
+                          Unlocked on {unlock.unlockedAt ? new Date(unlock.unlockedAt).toLocaleDateString() : 'Unknown'}
                         </p>
                       </div>
                     </div>
@@ -534,10 +578,10 @@ export default function AchievementsPage() {
         </TabsContent>
 
         <TabsContent value="leaderboard" className="space-y-6">
-          <Card>
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
             <CardHeader>
-              <CardTitle>Achievement Leaderboard</CardTitle>
-              <CardDescription>Top traders by achievement points</CardDescription>
+              <CardTitle className="text-white">Achievement Leaderboard</CardTitle>
+              <CardDescription className="text-gray-300">Top traders by achievement points</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
@@ -551,28 +595,28 @@ export default function AchievementsPage() {
                   <div 
                     key={user.rank} 
                     className={`flex items-center justify-between p-4 rounded-lg ${
-                      user.name === 'You' ? 'bg-primary-50 border border-primary-200' : 'bg-gray-50'
-                    }`}
+                      user.name === 'You' ? 'bg-[#00d4aa]/20 border-2 border-[#00d4aa]/50' : 'bg-white/10'
+                    } backdrop-blur-sm`}
                   >
                     <div className="flex items-center gap-4">
                       <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold ${
-                        user.rank === 1 ? 'bg-yellow-500 text-white' :
-                        user.rank === 2 ? 'bg-gray-400 text-white' :
-                        user.rank === 3 ? 'bg-orange-500 text-white' :
-                        'bg-gray-200 text-gray-700'
+                        user.rank === 1 ? 'bg-yellow-400 text-black' :
+                        user.rank === 2 ? 'bg-gray-300 text-black' :
+                        user.rank === 3 ? 'bg-orange-400 text-black' :
+                        'bg-gray-500 text-white'
                       }`}>
                         {user.rank}
                       </div>
                       <div>
-                        <p className={`font-medium ${user.name === 'You' ? 'text-primary-700' : ''}`}>
+                        <p className={`font-medium ${user.name === 'You' ? 'text-[#00d4aa]' : 'text-white'}`}>
                           {user.name}
                         </p>
-                        <p className="text-sm text-gray-600">{user.title}</p>
+                        <p className="text-sm text-gray-300">{user.title}</p>
                       </div>
                     </div>
                     <div className="text-right">
-                      <p className="font-bold">{user.points.toLocaleString()}</p>
-                      <p className="text-sm text-gray-500">points</p>
+                      <p className="font-bold text-white">{user.points.toLocaleString()}</p>
+                      <p className="text-sm text-gray-400">points</p>
                     </div>
                   </div>
                 ))}
