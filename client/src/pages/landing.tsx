@@ -59,24 +59,32 @@ export default function Landing() {
             </Button>
           </div>
 
-          {/* Stats */}
+          {/* Stats with Cards */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            <div className="text-center">
-              <div className="text-3xl font-bold text-oddsjam-accent">400+</div>
-              <div className="text-oddsjam-text-muted">Bookmakers</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-oddsjam-accent">8.7%</div>
-              <div className="text-oddsjam-text-muted">Avg Monthly ROI</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-oddsjam-accent">50+</div>
-              <div className="text-oddsjam-text-muted">Sports Covered</div>
-            </div>
-            <div className="text-center">
-              <div className="text-3xl font-bold text-oddsjam-accent">&lt; 100ms</div>
-              <div className="text-oddsjam-text-muted">Response Time</div>
-            </div>
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm p-6">
+              <div className="text-center">
+                <div className="text-3xl font-bold text-oddsjam-accent">400+</div>
+                <div className="text-white">Bookmakers</div>
+              </div>
+            </Card>
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm p-6">
+              <div className="text-center">
+                <div className="text-3xl font-bold text-oddsjam-accent">8.7%</div>
+                <div className="text-white">Avg Monthly ROI</div>
+              </div>
+            </Card>
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm p-6">
+              <div className="text-center">
+                <div className="text-3xl font-bold text-oddsjam-accent">50+</div>
+                <div className="text-white">Sports Covered</div>
+              </div>
+            </Card>
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm p-6">
+              <div className="text-center">
+                <div className="text-3xl font-bold text-oddsjam-accent">&lt; 100ms</div>
+                <div className="text-white">Response Time</div>
+              </div>
+            </Card>
           </div>
         </div>
       </section>
@@ -84,58 +92,58 @@ export default function Landing() {
       {/* Features Section */}
       <section className="max-w-7xl mx-auto px-6 py-20">
         <div className="text-center mb-16">
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">
+          <h2 className="text-3xl font-bold text-white mb-4">
             Everything You Need for Professional Arbitrage
           </h2>
-          <p className="text-xl text-gray-600">
+          <p className="text-xl text-white">
             Advanced tools and analytics to maximize your betting profits
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <Card className="p-6">
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm p-6">
             <CardContent className="p-0">
-              <div className="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mb-4">
-                <Zap className="w-6 h-6 text-primary-600" />
+              <div className="w-12 h-12 bg-primary/20 rounded-lg flex items-center justify-center mb-4 border border-white/10">
+                <Zap className="w-6 h-6 text-primary" />
               </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Real-time Opportunities</h3>
-              <p className="text-gray-600">
+              <h3 className="text-lg font-semibold text-white mb-2">Real-time Opportunities</h3>
+              <p className="text-gray-300">
                 Monitor 400+ bookmakers simultaneously with sub-second updates and automated opportunity detection.
               </p>
             </CardContent>
           </Card>
 
-          <Card className="p-6">
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm p-6">
             <CardContent className="p-0">
-              <div className="w-12 h-12 bg-success-100 rounded-lg flex items-center justify-center mb-4">
-                <BarChart3 className="w-6 h-6 text-success-600" />
+              <div className="w-12 h-12 bg-green-400/20 rounded-lg flex items-center justify-center mb-4 border border-white/10">
+                <BarChart3 className="w-6 h-6 text-green-400" />
               </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Advanced Analytics</h3>
-              <p className="text-gray-600">
+              <h3 className="text-lg font-semibold text-white mb-2">Advanced Analytics</h3>
+              <p className="text-gray-300">
                 Track performance, ROI, and betting patterns with comprehensive dashboards and reporting tools.
               </p>
             </CardContent>
           </Card>
 
-          <Card className="p-6">
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm p-6">
             <CardContent className="p-0">
-              <div className="w-12 h-12 bg-warning-100 rounded-lg flex items-center justify-center mb-4">
-                <Brain className="w-6 h-6 text-warning-600" />
+              <div className="w-12 h-12 bg-yellow-400/20 rounded-lg flex items-center justify-center mb-4 border border-white/10">
+                <Brain className="w-6 h-6 text-yellow-400" />
               </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">ML Predictions</h3>
-              <p className="text-gray-600">
+              <h3 className="text-lg font-semibold text-white mb-2">ML Predictions</h3>
+              <p className="text-gray-300">
                 Get AI-powered probability predictions and value bet classifications for better decision making.
               </p>
             </CardContent>
           </Card>
 
-          <Card className="p-6">
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm p-6">
             <CardContent className="p-0">
-              <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
-                <Shield className="w-6 h-6 text-purple-600" />
+              <div className="w-12 h-12 bg-purple-400/20 rounded-lg flex items-center justify-center mb-4 border border-white/10">
+                <Shield className="w-6 h-6 text-purple-400" />
               </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Risk Management</h3>
-              <p className="text-gray-600">
+              <h3 className="text-lg font-semibold text-white mb-2">Risk Management</h3>
+              <p className="text-gray-300">
                 Advanced bankroll management, position sizing, and risk assessment tools for safe betting.
               </p>
             </CardContent>
