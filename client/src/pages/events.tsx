@@ -341,12 +341,14 @@ export default function EventsPage() {
                       <h3 className="text-sm font-medium text-gray-400 mb-3">
                         {new Date(selectedDate.getFullYear(), selectedDate.getMonth() - 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
                       </h3>
-                      {/* Profit/Loss Tab for past months */}
-                      <div className="absolute -top-1 right-0 flex gap-1">
-                        <div className="bg-[#00d4aa]/20 text-[#00d4aa] px-2 py-1 rounded text-xs font-medium">
-                          +$2.4K
+                      {/* Profit/Loss Tab - always visible for past months */}
+                      {new Date(selectedDate.getFullYear(), selectedDate.getMonth() - 1) < new Date() && (
+                        <div className="absolute -top-1 right-0 flex gap-1">
+                          <div className="bg-[#00d4aa]/20 text-[#00d4aa] px-2 py-1 rounded text-xs font-medium">
+                            +$2.4K
+                          </div>
                         </div>
-                      </div>
+                      )}
                     </div>
                     <div className="bg-white/5 border border-white/10 rounded-lg p-3">
                       <div className="grid grid-cols-7 gap-1 text-xs">
@@ -358,24 +360,29 @@ export default function EventsPage() {
                         <div className="text-gray-400 font-medium py-1">F</div>
                         <div className="text-gray-400 font-medium py-1">S</div>
                         
-                        {/* Previous Month Days with P&L micro tabs */}
-                        <div className="relative py-1">
+                        {/* Previous Month Days with P&L micro tabs - always visible */}
+                        <div className="relative py-1 cursor-pointer hover:bg-white/10 rounded" 
+                             onClick={() => setSelectedDate(new Date(selectedDate.getFullYear(), selectedDate.getMonth() - 1, 1))}>
                           <div className="text-gray-500">1</div>
                           <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
                         </div>
-                        <div className="relative py-1">
+                        <div className="relative py-1 cursor-pointer hover:bg-white/10 rounded" 
+                             onClick={() => setSelectedDate(new Date(selectedDate.getFullYear(), selectedDate.getMonth() - 1, 2))}>
                           <div className="text-gray-500">2</div>
                           <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-red-400 rounded-full"></div>
                         </div>
-                        <div className="relative py-1">
+                        <div className="relative py-1 cursor-pointer hover:bg-white/10 rounded" 
+                             onClick={() => setSelectedDate(new Date(selectedDate.getFullYear(), selectedDate.getMonth() - 1, 3))}>
                           <div className="text-gray-500">3</div>
                           <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
                         </div>
-                        <div className="relative py-1">
+                        <div className="relative py-1 cursor-pointer hover:bg-white/10 rounded" 
+                             onClick={() => setSelectedDate(new Date(selectedDate.getFullYear(), selectedDate.getMonth() - 1, 4))}>
                           <div className="text-gray-500">4</div>
                           <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
                         </div>
-                        <div className="relative py-1">
+                        <div className="relative py-1 cursor-pointer hover:bg-white/10 rounded" 
+                             onClick={() => setSelectedDate(new Date(selectedDate.getFullYear(), selectedDate.getMonth() - 1, 5))}>
                           <div className="text-gray-500">5</div>
                           <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-red-400 rounded-full"></div>
                         </div>
@@ -498,21 +505,43 @@ export default function EventsPage() {
                         <div className="text-gray-300 font-medium py-2">F</div>
                         <div className="text-gray-300 font-medium py-2">S</div>
                         
-                        {/* July 2025 Days */}
+                        {/* Current Month Days */}
                         <div className="text-gray-500 py-2"></div>
                         <div className="text-gray-500 py-2"></div>
                         <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 1))}
-                        >1</div>
+                          className="relative text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1))}
+                        >
+                          1
+                          {/* Show P&L only for past months when they're central */}
+                          {selectedDate.getMonth() < new Date().getMonth() && (
+                            <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-[#00d4aa] text-white text-xs px-1 rounded">
+                              +$24
+                            </div>
+                          )}
+                        </div>
                         <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 2))}
-                        >2</div>
+                          className="relative text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 2))}
+                        >
+                          2
+                          {selectedDate.getMonth() < new Date().getMonth() && (
+                            <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-red-400 text-white text-xs px-1 rounded">
+                              -$15
+                            </div>
+                          )}
+                        </div>
                         <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 3))}
-                        >3</div>
+                          className="relative text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 3))}
+                        >
+                          3
+                          {selectedDate.getMonth() < new Date().getMonth() && (
+                            <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-[#00d4aa] text-white text-xs px-1 rounded">
+                              +$67
+                            </div>
+                          )}
+                        </div>
                         <div 
                           className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
                           onClick={() => setSelectedDate(new Date(2025, 6, 4))}
@@ -697,15 +726,100 @@ export default function EventsPage() {
           <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
             <CardHeader>
               <CardTitle className="text-white">
-                Events for {selectedDate.toLocaleDateString()}
+                {selectedDate.getMonth() < new Date().getMonth() ? 
+                  `Bets for ${selectedDate.toLocaleDateString()}` : 
+                  `Events for ${selectedDate.toLocaleDateString()}`
+                }
               </CardTitle>
               <CardDescription className="text-gray-300">
-                {todayEvents.length} events scheduled
+                {selectedDate.getMonth() < new Date().getMonth() ? 
+                  `${3} bets placed - Daily P&L: +$147` : 
+                  `${todayEvents.length} events scheduled`
+                }
               </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {todayEvents.length > 0 ? (
+                {selectedDate.getMonth() < new Date().getMonth() ? (
+                  // Past month - show bets with P&L
+                  [
+                    {
+                      id: '1',
+                      homeTeam: 'Manchester City',
+                      awayTeam: 'Arsenal',
+                      league: 'Premier League',
+                      sport: 'Football',
+                      betType: 'Over 2.5 Goals',
+                      stake: '$50',
+                      odds: '1.85',
+                      pnl: '+$42.50',
+                      status: 'won',
+                      bookmaker: 'Bet365'
+                    },
+                    {
+                      id: '2',
+                      homeTeam: 'Lakers',
+                      awayTeam: 'Warriors',
+                      league: 'NBA',
+                      sport: 'Basketball',
+                      betType: 'Lakers ML',
+                      stake: '$75',
+                      odds: '2.10',
+                      pnl: '+$82.50',
+                      status: 'won',
+                      bookmaker: 'DraftKings'
+                    },
+                    {
+                      id: '3',
+                      homeTeam: 'Inter',
+                      awayTeam: 'Juventus',
+                      league: 'Serie A',
+                      sport: 'Football',
+                      betType: 'Draw',
+                      stake: '$30',
+                      odds: '3.20',
+                      pnl: '-$30.00',
+                      status: 'lost',
+                      bookmaker: 'William Hill'
+                    }
+                  ].map(bet => (
+                    <div key={bet.id} className="flex items-center justify-between p-4 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20 transition-all backdrop-blur-sm">
+                      <div className="flex items-center gap-4">
+                        <div className="flex flex-col items-center">
+                          <div className="text-sm font-medium text-white">
+                            {bet.bookmaker}
+                          </div>
+                          <Badge className={`${bet.status === 'won' ? 'bg-[#00d4aa]/20 text-[#00d4aa] border-[#00d4aa]/30' : 
+                            'bg-red-400/20 text-red-400 border-red-400/30'}`}>
+                            {bet.status}
+                          </Badge>
+                        </div>
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-1">
+                            <h4 className="font-medium text-white">
+                              {bet.homeTeam} vs {bet.awayTeam}
+                            </h4>
+                            <Badge variant="outline" className="text-xs text-gray-300 border-gray-500">
+                              {bet.betType}
+                            </Badge>
+                          </div>
+                          <p className="text-sm text-gray-300">{bet.league} • {bet.sport}</p>
+                          <div className="flex items-center gap-4 text-xs text-gray-400 mt-1">
+                            <span>Stake: {bet.stake}</span>
+                            <span>Odds: {bet.odds}</span>
+                            <span className={bet.status === 'won' ? 'text-[#00d4aa]' : 'text-red-400'}>
+                              {bet.pnl}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                      <div className={`text-lg font-semibold ${bet.status === 'won' ? 'text-[#00d4aa]' : 'text-red-400'}`}>
+                        {bet.pnl}
+                      </div>
+                    </div>
+                  ))
+                ) : todayEvents.length > 0 ? (
+                  // Future/current date - show scheduled events
                   todayEvents.map(event => (
                     <div key={event.id} className="flex items-center justify-between p-4 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20 transition-all backdrop-blur-sm">
                       <div className="flex items-center gap-4">
@@ -746,7 +860,7 @@ export default function EventsPage() {
                 ) : (
                   <div className="text-center py-8 text-gray-400">
                     <CalendarIcon className="w-12 h-12 mx-auto mb-3 text-gray-500" />
-                    <p>No events scheduled for this date</p>
+                    <p>{selectedDate.getMonth() < new Date().getMonth() ? 'No bets placed on this date' : 'No events scheduled for this date'}</p>
                   </div>
                 )}
               </div>
