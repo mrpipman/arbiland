@@ -18,7 +18,9 @@ import {
   Target,
   Users,
   Star,
-  Award
+  Award,
+  Video,
+  GraduationCap
 } from 'lucide-react';
 import { apiRequest } from '@/lib/queryClient';
 import { useTranslation } from 'react-i18next';
@@ -28,7 +30,7 @@ interface LearningModule {
   title: string;
   description: string;
   category: string;
-  difficulty: 'beginner' | 'intermediate' | 'advanced';
+  difficulty: 'beginner' | 'intermediate' | 'advanced' | 'expert';
   duration: number; // minutes
   lessons: number;
   completed: boolean;
@@ -37,6 +39,21 @@ interface LearningModule {
   enrolledUsers: number;
   prerequisites?: string[];
   skills: string[];
+  hasVideo?: boolean;
+  isCertification?: boolean;
+  videoSources?: Array<{
+    title: string;
+    duration: string;
+    thumbnail: string;
+    completed: boolean;
+  }>;
+  examDetails?: {
+    questions: number;
+    passingScore: number;
+    attempts: number;
+    timeLimit: number;
+    certificateTemplate: string;
+  };
 }
 
 interface UserProgress {
@@ -99,6 +116,74 @@ export default function LearningHub() {
           title: 'ML-Powered Predictions',
           description: 'Understand how machine learning models predict true probabilities and enhance arbitrage detection.',
           category: 'technology',
+          difficulty: 'intermediate' as const,
+          duration: 75,
+          lessons: 10,
+          completed: false,
+          progress: 0,
+          rating: 4.7,
+          enrolledUsers: 612,
+          prerequisites: ['Arbitrage Fundamentals'],
+          skills: ['Machine Learning', 'Statistical Analysis', 'Prediction Models']
+        },
+        {
+          id: '4',
+          title: 'Video Masterclass: Live Trading',
+          description: 'Watch professional traders execute live arbitrage opportunities in real-time.',
+          category: 'advanced',
+          difficulty: 'advanced' as const,
+          duration: 120,
+          lessons: 6,
+          completed: false,
+          progress: 0,
+          rating: 4.9,
+          enrolledUsers: 423,
+          prerequisites: ['Kelly Criterion', 'ML-Powered Predictions'],
+          skills: ['Live Trading', 'Quick Decision Making', 'Market Analysis'],
+          hasVideo: true,
+          videoSources: [
+            {
+              title: 'Session 1: Morning Market Analysis',
+              duration: '18:32',
+              thumbnail: '/videos/session1-thumb.jpg',
+              completed: false
+            },
+            {
+              title: 'Session 2: Execution Under Pressure',
+              duration: '22:15',
+              thumbnail: '/videos/session2-thumb.jpg',
+              completed: false
+            }
+          ]
+        },
+        {
+          id: '5',
+          title: 'Certification Exam: Pro Arbitrage Trader',
+          description: 'Comprehensive exam covering all aspects of professional arbitrage trading. Earn your certification.',
+          category: 'certification',
+          difficulty: 'expert' as const,
+          duration: 90,
+          lessons: 1,
+          completed: false,
+          progress: 0,
+          rating: 4.8,
+          enrolledUsers: 156,
+          prerequisites: ['Advanced Kelly Criterion', 'Video Masterclass: Live Trading'],
+          skills: ['Professional Trading', 'Risk Management', 'Advanced Analytics'],
+          isCertification: true,
+          examDetails: {
+            questions: 75,
+            passingScore: 85,
+            attempts: 3,
+            timeLimit: 90,
+            certificateTemplate: 'pro-trader-cert.pdf'
+          }
+        },
+        {
+          id: '6',
+          title: 'Case Studies: Million Dollar Opportunities',
+          description: 'Analyze real case studies of major arbitrage opportunities and learn from professional trading decisions.',
+          category: 'strategy',
           difficulty: 'intermediate' as const,
           duration: 75,
           lessons: 10,

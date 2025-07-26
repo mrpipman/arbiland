@@ -45,6 +45,9 @@ export function GlobalSidebar() {
     { name: 'Geo Compliance', href: '/admin/geo-compliance', icon: Globe, premium: true },
     { name: 'Support Panel', href: '/admin/support', icon: Bell, premium: true },
     { name: '--- TOOLS ---', href: '#', icon: null, divider: true },
+    { name: 'Notifications', href: '/notifications-center', icon: Bell, badge: '3' },
+    { name: 'Risk Management', href: '/risk-management', icon: Settings, premium: true },
+    { name: '--- TOOLS ---', href: '#', icon: null, divider: true },
     { name: 'API Docs', href: '/api-docs', icon: Settings },
     { name: t('settings'), href: '/settings', icon: Settings },
   ];

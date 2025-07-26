@@ -11,8 +11,33 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Globe, Shield, AlertTriangle, Plus, Edit, Trash2 } from "lucide-react";
+import { Globe, Shield, AlertTriangle, Plus, Edit, Trash2, Map, Users, Activity } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+
+interface GeoRestriction {
+  id: string;
+  countryCode: string;
+  countryName: string;
+  isBlocked: boolean;
+  restrictionLevel: 'none' | 'partial' | 'full';
+  allowedFeatures: string[];
+  blockedFeatures: string[];
+  complianceNotes: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+interface AccessLog {
+  id: string;
+  countryCode: string;
+  countryName: string;
+  ipAddress: string;
+  userId?: string;
+  action: 'allowed' | 'blocked' | 'bypassed';
+  reason: string;
+  timestamp: string;
+  userAgent: string;
+}
 
 export default function GeoCompliancePage() {
   const { toast } = useToast();
@@ -28,24 +53,102 @@ export default function GeoCompliancePage() {
 
   const { data: restrictions, isLoading } = useQuery({
     queryKey: ['/api/admin/geo-restrictions'],
+    queryFn: () => ([
+      {
+        id: '1',
+        countryCode: 'US',
+        countryName: 'United States',
+        isBlocked: true,
+        restrictionLevel: 'full',
+        allowedFeatures: [],
+        blockedFeatures: ['betting', 'payments', 'analytics'],
+        complianceNotes: 'PASPA restrictions - full compliance required',
+        createdAt: '2025-01-15T10:00:00Z',
+        updatedAt: '2025-01-26T08:30:00Z'
+      },
+      {
+        id: '2',
+        countryCode: 'FR',
+        countryName: 'France',
+        isBlocked: false,
+        restrictionLevel: 'partial',
+        allowedFeatures: ['analytics', 'education'],
+        blockedFeatures: ['live-betting', 'crypto-payments'],
+        complianceNotes: 'ARJEL compliance - restricted betting types',
+        createdAt: '2025-01-18T14:20:00Z',
+        updatedAt: '2025-01-25T16:45:00Z'
+      },
+      {
+        id: '3',
+        countryCode: 'BE',
+        countryName: 'Belgium',
+        isBlocked: true,
+        restrictionLevel: 'full',
+        allowedFeatures: [],
+        blockedFeatures: ['all'],
+        complianceNotes: 'Belgian Gaming Act - no gambling services',
+        createdAt: '2025-01-20T09:15:00Z',
+        updatedAt: '2025-01-24T11:30:00Z'
+      }
+    ] as GeoRestriction[])
   });
 
-  const { data: ipWhitelist } = useQuery({
-    queryKey: ['/api/admin/ip-whitelist'],
+  const { data: accessLogs } = useQuery({
+    queryKey: ['/api/admin/geo-access-logs'],
+    queryFn: () => ([
+      {
+        id: '1',
+        countryCode: 'US',
+        countryName: 'United States',
+        ipAddress: '203.45.67.89',
+        userId: 'user_123',
+        action: 'blocked',
+        reason: 'Country blocked - PASPA compliance',
+        timestamp: '2025-01-26T07:30:15Z',
+        userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+      },
+      {
+        id: '2',
+        countryCode: 'FR',
+        countryName: 'France',
+        ipAddress: '192.168.1.100',
+        userId: 'user_456',
+        action: 'allowed',
+        reason: 'Partial access granted - analytics only',
+        timestamp: '2025-01-26T07:25:30Z',
+        userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36'
+      },
+      {
+        id: '3',
+        countryCode: 'GB',
+        countryName: 'United Kingdom',
+        ipAddress: '81.45.123.67',
+        userId: 'user_789',
+        action: 'allowed',
+        reason: 'Full access - compliant jurisdiction',
+        timestamp: '2025-01-26T07:20:45Z',
+        userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15'
+      }
+    ] as AccessLog[])
   });
 
-  const { data: complianceStats } = useQuery({
-    queryKey: ['/api/admin/compliance-stats'],
+  const { data: geoStats } = useQuery({
+    queryKey: ['/api/admin/geo-stats'],
+    queryFn: () => ({
+      totalCountries: 195,
+      blockedCountries: 23,
+      partiallyRestricted: 8,
+      todayBlocked: 147,
+      todayAllowed: 2341,
+      complianceScore: 94.2
+    })
   });
 
-  const addRestrictionMutation = useMutation({
-    mutationFn: (data: any) => apiRequest("POST", "/api/admin/geo-restrictions", data),
+  const createRestrictionMutation = useMutation({
+    mutationFn: (data: any) => apiRequest('/api/admin/geo-restrictions', { method: 'POST', body: data }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/admin/geo-restrictions'] });
-      toast({
-        title: "Success",
-        description: "Geo restriction added successfully",
-      });
+      toast({ title: 'Restriction created successfully' });
       setNewRestrictionForm({
         countryCode: "",
         isBlocked: false,
@@ -54,226 +157,129 @@ export default function GeoCompliancePage() {
         blockedFeatures: [],
         complianceNotes: ""
       });
-    },
-  });
-
-  const updateRestrictionMutation = useMutation({
-    mutationFn: ({ id, data }: { id: number; data: any }) => 
-      apiRequest("PUT", `/api/admin/geo-restrictions/${id}`, data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['/api/admin/geo-restrictions'] });
-      toast({
-        title: "Success",
-        description: "Geo restriction updated successfully",
-      });
-    },
-  });
-
-  const addIpWhitelistMutation = useMutation({
-    mutationFn: (data: any) => apiRequest("POST", "/api/admin/ip-whitelist", data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['/api/admin/ip-whitelist'] });
-      toast({
-        title: "Success",
-        description: "IP address added to whitelist",
-      });
-    },
+    }
   });
 
   const availableFeatures = [
-    "betting", "deposits", "withdrawals", "live_streaming", 
-    "api_access", "premium_features", "customer_support"
+    'betting', 'live-betting', 'analytics', 'payments', 'crypto-payments', 
+    'education', 'affiliate', 'api-access', 'mobile-app'
   ];
 
-  const countryOptions = [
-    { code: "US", name: "United States" },
-    { code: "GB", name: "United Kingdom" },
-    { code: "FR", name: "France" },
-    { code: "DE", name: "Germany" },
-    { code: "IT", name: "Italy" },
-    { code: "ES", name: "Spain" },
-    { code: "AU", name: "Australia" },
-    { code: "CA", name: "Canada" },
-    { code: "JP", name: "Japan" },
-    { code: "CN", name: "China" },
+  const countries = [
+    { code: 'US', name: 'United States' },
+    { code: 'GB', name: 'United Kingdom' },
+    { code: 'DE', name: 'Germany' },
+    { code: 'FR', name: 'France' },
+    { code: 'ES', name: 'Spain' },
+    { code: 'IT', name: 'Italy' },
+    { code: 'BE', name: 'Belgium' },
+    { code: 'NL', name: 'Netherlands' },
+    { code: 'SE', name: 'Sweden' },
+    { code: 'AU', name: 'Australia' }
   ];
 
-  const stats = complianceStats || {
-    totalCountries: 0,
-    blockedCountries: 0,
-    restrictedCountries: 0,
-    whitelistedIPs: 0,
-    recentBlocks: 0
+  const getRestrictionColor = (level: string) => {
+    switch (level) {
+      case 'none': return 'bg-green-100 text-green-800';
+      case 'partial': return 'bg-yellow-100 text-yellow-800';
+      case 'full': return 'bg-red-100 text-red-800';
+      default: return 'bg-gray-100 text-gray-800';
+    }
   };
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center min-h-screen">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-      </div>
-    );
-  }
+  const getActionColor = (action: string) => {
+    switch (action) {
+      case 'allowed': return 'bg-green-100 text-green-800';
+      case 'blocked': return 'bg-red-100 text-red-800';
+      case 'bypassed': return 'bg-orange-100 text-orange-800';
+      default: return 'bg-gray-100 text-gray-800';
+    }
+  };
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
-      <div className="flex items-center justify-between">
+    <div className="space-y-6">
+      <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold flex items-center gap-2">
-            <Globe className="h-8 w-8" />
-            Geo-Compliance Management
-          </h1>
-          <p className="text-muted-foreground">
-            Manage geographic restrictions and compliance requirements
+          <h1 className="text-3xl font-bold">Geo-Compliance Management</h1>
+          <p className="text-gray-600">
+            Manage geographical restrictions and ensure regulatory compliance
           </p>
         </div>
-        <Badge variant="secondary" className="text-lg px-4 py-2">
-          <Shield className="h-4 w-4 mr-2" />
-          WAF Protected
-        </Badge>
       </div>
 
-      {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+      {/* Statistics Overview */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Countries</CardTitle>
-            <Globe className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stats.totalCountries}</div>
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-gray-600">Compliance Score</p>
+                <p className="text-2xl font-bold text-green-600">
+                  {geoStats?.complianceScore}%
+                </p>
+              </div>
+              <Shield className="w-8 h-8 text-green-500" />
+            </div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Blocked</CardTitle>
-            <AlertTriangle className="h-4 w-4 text-red-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-red-600">{stats.blockedCountries}</div>
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-gray-600">Blocked Countries</p>
+                <p className="text-2xl font-bold text-red-600">
+                  {geoStats?.blockedCountries}
+                </p>
+              </div>
+              <Globe className="w-8 h-8 text-red-500" />
+            </div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Restricted</CardTitle>
-            <AlertTriangle className="h-4 w-4 text-yellow-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-yellow-600">{stats.restrictedCountries}</div>
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-gray-600">Today Blocked</p>
+                <p className="text-2xl font-bold text-orange-600">
+                  {geoStats?.todayBlocked}
+                </p>
+              </div>
+              <AlertTriangle className="w-8 h-8 text-orange-500" />
+            </div>
           </CardContent>
         </Card>
 
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Whitelisted IPs</CardTitle>
-            <Shield className="h-4 w-4 text-green-500" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-green-600">{stats.whitelistedIPs}</div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Recent Blocks</CardTitle>
-            <AlertTriangle className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stats.recentBlocks}</div>
-            <p className="text-xs text-muted-foreground">Last 24h</p>
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-gray-600">Today Allowed</p>
+                <p className="text-2xl font-bold text-blue-600">
+                  {geoStats?.todayAllowed}
+                </p>
+              </div>
+              <Users className="w-8 h-8 text-blue-500" />
+            </div>
           </CardContent>
         </Card>
       </div>
 
       <Tabs defaultValue="restrictions" className="space-y-6">
-        <TabsList>
+        <TabsList className="grid w-full grid-cols-3">
           <TabsTrigger value="restrictions">Country Restrictions</TabsTrigger>
-          <TabsTrigger value="whitelist">IP Whitelist</TabsTrigger>
-          <TabsTrigger value="waf">WAF Settings</TabsTrigger>
-          <TabsTrigger value="logs">Access Logs</TabsTrigger>
+          <TabsTrigger value="access-logs">Access Logs</TabsTrigger>
+          <TabsTrigger value="create">Add Restriction</TabsTrigger>
         </TabsList>
 
         <TabsContent value="restrictions" className="space-y-6">
-          {/* Add New Restriction */}
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Plus className="h-5 w-5" />
-                Add Country Restriction
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <div>
-                  <Label htmlFor="country">Country</Label>
-                  <Select 
-                    value={newRestrictionForm.countryCode} 
-                    onValueChange={(value) => setNewRestrictionForm(prev => ({ ...prev, countryCode: value }))}
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select country" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {countryOptions.map(country => (
-                        <SelectItem key={country.code} value={country.code}>
-                          {country.name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <div>
-                  <Label htmlFor="restriction-level">Restriction Level</Label>
-                  <Select 
-                    value={newRestrictionForm.restrictionLevel} 
-                    onValueChange={(value) => setNewRestrictionForm(prev => ({ ...prev, restrictionLevel: value }))}
-                  >
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="none">None</SelectItem>
-                      <SelectItem value="limited">Limited</SelectItem>
-                      <SelectItem value="blocked">Blocked</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <div className="flex items-center space-x-2">
-                  <Switch 
-                    id="blocked"
-                    checked={newRestrictionForm.isBlocked}
-                    onCheckedChange={(checked) => setNewRestrictionForm(prev => ({ ...prev, isBlocked: checked }))}
-                  />
-                  <Label htmlFor="blocked">Completely Blocked</Label>
-                </div>
-              </div>
-
-              <div>
-                <Label htmlFor="compliance-notes">Compliance Notes</Label>
-                <Textarea 
-                  id="compliance-notes"
-                  placeholder="Legal requirements, regulations, etc."
-                  value={newRestrictionForm.complianceNotes}
-                  onChange={(e) => setNewRestrictionForm(prev => ({ ...prev, complianceNotes: e.target.value }))}
-                />
-              </div>
-
-              <Button 
-                onClick={() => addRestrictionMutation.mutate(newRestrictionForm)}
-                disabled={!newRestrictionForm.countryCode || addRestrictionMutation.isPending}
-              >
-                Add Restriction
-              </Button>
-            </CardContent>
-          </Card>
-
-          {/* Existing Restrictions */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Current Restrictions</CardTitle>
+              <CardTitle>Active Geo-Restrictions</CardTitle>
+              <CardDescription>
+                Current geographical restrictions and compliance rules
+              </CardDescription>
             </CardHeader>
             <CardContent>
               <Table>
@@ -282,200 +288,227 @@ export default function GeoCompliancePage() {
                     <TableHead>Country</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead>Restriction Level</TableHead>
+                    <TableHead>Blocked Features</TableHead>
                     <TableHead>Notes</TableHead>
                     <TableHead>Actions</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {restrictions?.map((restriction: any) => (
+                  {restrictions?.map((restriction) => (
                     <TableRow key={restriction.id}>
-                      <TableCell className="font-medium">{restriction.countryCode}</TableCell>
+                      <TableCell className="font-medium">
+                        <div className="flex items-center gap-2">
+                          <span className="text-2xl">{restriction.countryCode === 'US' ? '🇺🇸' : restriction.countryCode === 'FR' ? '🇫🇷' : '🇧🇪'}</span>
+                          {restriction.countryName}
+                        </div>
+                      </TableCell>
                       <TableCell>
-                        <Badge variant={restriction.isBlocked ? 'destructive' : 'default'}>
-                          {restriction.isBlocked ? 'Blocked' : 'Active'}
+                        <Badge variant={restriction.isBlocked ? "destructive" : "secondary"}>
+                          {restriction.isBlocked ? "Blocked" : "Allowed"}
                         </Badge>
                       </TableCell>
                       <TableCell>
-                        <Badge variant={
-                          restriction.restrictionLevel === 'blocked' ? 'destructive' :
-                          restriction.restrictionLevel === 'limited' ? 'secondary' : 'outline'
-                        }>
+                        <Badge className={getRestrictionColor(restriction.restrictionLevel)}>
                           {restriction.restrictionLevel}
                         </Badge>
                       </TableCell>
+                      <TableCell>
+                        <div className="flex flex-wrap gap-1">
+                          {restriction.blockedFeatures.slice(0, 2).map((feature) => (
+                            <Badge key={feature} variant="outline" className="text-xs">
+                              {feature}
+                            </Badge>
+                          ))}
+                          {restriction.blockedFeatures.length > 2 && (
+                            <Badge variant="outline" className="text-xs">
+                              +{restriction.blockedFeatures.length - 2}
+                            </Badge>
+                          )}
+                        </div>
+                      </TableCell>
                       <TableCell className="max-w-xs truncate">
-                        {restriction.complianceNotes || 'N/A'}
+                        {restriction.complianceNotes}
                       </TableCell>
                       <TableCell>
-                        <div className="flex gap-2">
-                          <Button size="sm" variant="outline">
-                            <Edit className="h-4 w-4" />
+                        <div className="flex items-center gap-2">
+                          <Button variant="ghost" size="sm">
+                            <Edit className="w-4 h-4" />
                           </Button>
-                          <Button size="sm" variant="destructive">
-                            <Trash2 className="h-4 w-4" />
+                          <Button variant="ghost" size="sm">
+                            <Trash2 className="w-4 h-4" />
                           </Button>
                         </div>
                       </TableCell>
                     </TableRow>
-                  )) || (
-                    <TableRow>
-                      <TableCell colSpan={5} className="text-center text-muted-foreground">
-                        No restrictions configured
-                      </TableCell>
-                    </TableRow>
-                  )}
+                  ))}
                 </TableBody>
               </Table>
             </CardContent>
           </Card>
         </TabsContent>
 
-        <TabsContent value="whitelist" className="space-y-6">
+        <TabsContent value="access-logs" className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>IP Whitelist Management</CardTitle>
+              <CardTitle>Real-time Access Logs</CardTitle>
               <CardDescription>
-                Manage whitelisted IP addresses that bypass geo restrictions
+                Monitor access attempts and geo-blocking actions
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <div className="flex gap-4 mb-6">
-                <Input 
-                  placeholder="IP Address (e.g., 192.168.1.1)" 
-                  className="flex-1"
-                />
-                <Input 
-                  placeholder="Description (optional)" 
-                  className="flex-1"
-                />
-                <Button 
-                  onClick={() => addIpWhitelistMutation.mutate({
-                    ipAddress: "192.168.1.1",
-                    description: "Test IP"
-                  })}
-                >
-                  Add IP
-                </Button>
-              </div>
-
               <Table>
                 <TableHeader>
                   <TableRow>
+                    <TableHead>Timestamp</TableHead>
+                    <TableHead>Country</TableHead>
                     <TableHead>IP Address</TableHead>
-                    <TableHead>Description</TableHead>
-                    <TableHead>Added</TableHead>
-                    <TableHead>Expires</TableHead>
-                    <TableHead>Actions</TableHead>
+                    <TableHead>User</TableHead>
+                    <TableHead>Action</TableHead>
+                    <TableHead>Reason</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {ipWhitelist?.map((ip: any) => (
-                    <TableRow key={ip.id}>
-                      <TableCell className="font-mono">{ip.ipAddress}</TableCell>
-                      <TableCell>{ip.description || 'N/A'}</TableCell>
-                      <TableCell>{new Date(ip.createdAt).toLocaleDateString()}</TableCell>
-                      <TableCell>
-                        {ip.expiresAt ? new Date(ip.expiresAt).toLocaleDateString() : 'Never'}
+                  {accessLogs?.map((log) => (
+                    <TableRow key={log.id}>
+                      <TableCell className="font-mono text-sm">
+                        {new Date(log.timestamp).toLocaleString()}
                       </TableCell>
                       <TableCell>
-                        <Button size="sm" variant="destructive">
-                          Remove
-                        </Button>
+                        <div className="flex items-center gap-2">
+                          <span className="text-lg">{log.countryCode === 'US' ? '🇺🇸' : log.countryCode === 'FR' ? '🇫🇷' : '🇬🇧'}</span>
+                          {log.countryName}
+                        </div>
+                      </TableCell>
+                      <TableCell className="font-mono">
+                        {log.ipAddress}
+                      </TableCell>
+                      <TableCell>
+                        {log.userId ? (
+                          <Badge variant="outline">{log.userId}</Badge>
+                        ) : (
+                          <span className="text-gray-400">Anonymous</span>
+                        )}
+                      </TableCell>
+                      <TableCell>
+                        <Badge className={getActionColor(log.action)}>
+                          {log.action}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="max-w-xs truncate">
+                        {log.reason}
                       </TableCell>
                     </TableRow>
-                  )) || (
-                    <TableRow>
-                      <TableCell colSpan={5} className="text-center text-muted-foreground">
-                        No whitelisted IPs
-                      </TableCell>
-                    </TableRow>
-                  )}
+                  ))}
                 </TableBody>
               </Table>
             </CardContent>
           </Card>
         </TabsContent>
 
-        <TabsContent value="waf" className="space-y-6">
+        <TabsContent value="create" className="space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle>Web Application Firewall Settings</CardTitle>
+              <CardTitle>Add New Geo-Restriction</CardTitle>
               <CardDescription>
-                Configure WAF rules for bet placement and sensitive endpoints
+                Create geographical restrictions for compliance
               </CardDescription>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="space-y-4">
-                  <h3 className="font-semibold">Rate Limiting</h3>
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <Label>Bet Placement Rate Limit</Label>
-                      <Badge variant="outline">50/15min</Badge>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <Label>API Requests Rate Limit</Label>
-                      <Badge variant="outline">1000/hour</Badge>
-                    </div>
-                  </div>
+                <div className="space-y-2">
+                  <Label htmlFor="country">Country</Label>
+                  <Select
+                    value={newRestrictionForm.countryCode}
+                    onValueChange={(value) => setNewRestrictionForm(prev => ({ ...prev, countryCode: value }))}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select country" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {countries.map((country) => (
+                        <SelectItem key={country.code} value={country.code}>
+                          {country.name} ({country.code})
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
 
-                <div className="space-y-4">
-                  <h3 className="font-semibold">Security Rules</h3>
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between">
-                      <Label>SQL Injection Protection</Label>
-                      <Badge variant="default">Active</Badge>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <Label>XSS Protection</Label>
-                      <Badge variant="default">Active</Badge>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <Label>DDoS Protection</Label>
-                      <Badge variant="default">Active</Badge>
-                    </div>
-                  </div>
+                <div className="space-y-2">
+                  <Label htmlFor="restrictionLevel">Restriction Level</Label>
+                  <Select
+                    value={newRestrictionForm.restrictionLevel}
+                    onValueChange={(value) => setNewRestrictionForm(prev => ({ ...prev, restrictionLevel: value }))}
+                  >
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="none">None - Full Access</SelectItem>
+                      <SelectItem value="partial">Partial - Limited Features</SelectItem>
+                      <SelectItem value="full">Full - Complete Block</SelectItem>
+                    </SelectContent>
+                  </Select>
                 </div>
               </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
 
-        <TabsContent value="logs" className="space-y-6">
-          <Card>
-            <CardHeader>
-              <CardTitle>Access Logs</CardTitle>
-              <CardDescription>
-                Recent geo-compliance and access control events
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                <div className="flex items-center justify-between p-3 border rounded">
-                  <div>
-                    <div className="font-medium">Access Blocked - China (CN)</div>
-                    <div className="text-sm text-muted-foreground">IP: 124.56.78.90 attempted to access /api/place_bet</div>
-                  </div>
-                  <Badge variant="destructive">Blocked</Badge>
-                </div>
-                
-                <div className="flex items-center justify-between p-3 border rounded">
-                  <div>
-                    <div className="font-medium">Whitelist Access - Admin IP</div>
-                    <div className="text-sm text-muted-foreground">IP: 192.168.1.100 bypassed geo restriction</div>
-                  </div>
-                  <Badge variant="default">Allowed</Badge>
-                </div>
+              <div className="flex items-center space-x-2">
+                <Switch
+                  id="isBlocked"
+                  checked={newRestrictionForm.isBlocked}
+                  onCheckedChange={(checked) => setNewRestrictionForm(prev => ({ ...prev, isBlocked: checked }))}
+                />
+                <Label htmlFor="isBlocked">Block this country completely</Label>
+              </div>
 
-                <div className="flex items-center justify-between p-3 border rounded">
-                  <div>
-                    <div className="font-medium">Rate Limit Exceeded - US</div>
-                    <div className="text-sm text-muted-foreground">IP: 74.125.224.72 exceeded bet placement limits</div>
-                  </div>
-                  <Badge variant="secondary">Limited</Badge>
+              <div className="space-y-2">
+                <Label>Blocked Features</Label>
+                <div className="grid grid-cols-3 gap-2">
+                  {availableFeatures.map((feature) => (
+                    <div key={feature} className="flex items-center space-x-2">
+                      <input
+                        type="checkbox"
+                        id={feature}
+                        checked={newRestrictionForm.blockedFeatures.includes(feature)}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setNewRestrictionForm(prev => ({
+                              ...prev,
+                              blockedFeatures: [...prev.blockedFeatures, feature]
+                            }));
+                          } else {
+                            setNewRestrictionForm(prev => ({
+                              ...prev,
+                              blockedFeatures: prev.blockedFeatures.filter(f => f !== feature)
+                            }));
+                          }
+                        }}
+                      />
+                      <Label htmlFor={feature} className="text-sm">
+                        {feature.replace('-', ' ')}
+                      </Label>
+                    </div>
+                  ))}
                 </div>
               </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="complianceNotes">Compliance Notes</Label>
+                <Textarea
+                  id="complianceNotes"
+                  placeholder="Legal requirements, regulatory notes..."
+                  value={newRestrictionForm.complianceNotes}
+                  onChange={(e) => setNewRestrictionForm(prev => ({ ...prev, complianceNotes: e.target.value }))}
+                />
+              </div>
+
+              <Button 
+                onClick={() => createRestrictionMutation.mutate(newRestrictionForm)}
+                disabled={createRestrictionMutation.isPending}
+                className="w-full"
+              >
+                Create Geo-Restriction
+              </Button>
             </CardContent>
           </Card>
         </TabsContent>
