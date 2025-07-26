@@ -149,25 +149,25 @@ export default function Landing() {
             </CardContent>
           </Card>
 
-          <Card className="p-6">
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm p-6">
             <CardContent className="p-0">
-              <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
-                <Globe className="w-6 h-6 text-blue-600" />
+              <div className="w-12 h-12 bg-blue-400/20 rounded-lg flex items-center justify-center mb-4 border border-white/10">
+                <Globe className="w-6 h-6 text-blue-400" />
               </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Global Coverage</h3>
-              <p className="text-gray-600">
+              <h3 className="text-lg font-semibold text-white mb-2">Global Coverage</h3>
+              <p className="text-gray-300">
                 Support for multiple regions, currencies, and languages with 24/7 market monitoring.
               </p>
             </CardContent>
           </Card>
 
-          <Card className="p-6">
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm p-6">
             <CardContent className="p-0">
-              <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
-                <TrendingUp className="w-6 h-6 text-red-600" />
+              <div className="w-12 h-12 bg-red-400/20 rounded-lg flex items-center justify-center mb-4 border border-white/10">
+                <TrendingUp className="w-6 h-6 text-red-400" />
               </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Dutch Matching</h3>
-              <p className="text-gray-600">
+              <h3 className="text-lg font-semibold text-white mb-2">Dutch Matching</h3>
+              <p className="text-gray-300">
                 Sophisticated Dutch betting calculator with commission handling and optimal stake distribution.
               </p>
             </CardContent>
