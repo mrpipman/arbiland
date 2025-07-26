@@ -273,31 +273,47 @@ export default function Upgrade() {
               Frequently Asked Questions
             </CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div>
-                <h4 className="font-semibold text-white mb-2">How does the free trial work?</h4>
-                <p className="text-gray-300 text-sm">
-                  All plans include a 7-day free trial with full access to features. Cancel anytime before the trial ends.
-                </p>
+              <div className="space-y-4">
+                <div>
+                  <h3 className="text-lg font-semibold text-white mb-2">What is the 7-day free trial?</h3>
+                  <p className="text-gray-300">
+                    All plans include a 7-day free trial with full access to premium features. No credit card required to start.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-white mb-2">Can I change my plan anytime?</h3>
+                  <p className="text-gray-300">
+                    Yes, you can upgrade or downgrade your plan at any time. Changes take effect immediately with prorated billing.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-white mb-2">What payment methods do you accept?</h3>
+                  <p className="text-gray-300">
+                    We accept all major credit cards, PayPal, and bank transfers for annual subscriptions.
+                  </p>
+                </div>
               </div>
-              <div>
-                <h4 className="font-semibold text-white mb-2">Can I change plans later?</h4>
-                <p className="text-gray-300 text-sm">
-                  Yes, you can upgrade or downgrade your plan at any time. Changes take effect immediately.
-                </p>
-              </div>
-              <div>
-                <h4 className="font-semibold text-white mb-2">What payment methods do you accept?</h4>
-                <p className="text-gray-300 text-sm">
-                  We accept all major credit cards, PayPal, and bank transfers for annual plans.
-                </p>
-              </div>
-              <div>
-                <h4 className="font-semibold text-white mb-2">Is there a money-back guarantee?</h4>
-                <p className="text-gray-300 text-sm">
-                  Yes, we offer a 30-day money-back guarantee on all plans, no questions asked.
-                </p>
+              <div className="space-y-4">
+                <div>
+                  <h3 className="text-lg font-semibold text-white mb-2">How accurate are the arbitrage opportunities?</h3>
+                  <p className="text-gray-300">
+                    Our system monitors 400+ bookmakers in real-time with 99.9% accuracy. All opportunities are verified before being displayed.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-white mb-2">Do you offer refunds?</h3>
+                  <p className="text-gray-300">
+                    We offer a 30-day money-back guarantee for all paid plans. If you're not satisfied, contact support for a full refund.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-white mb-2">What kind of support do you provide?</h3>
+                  <p className="text-gray-300">
+                    Basics gets email support, Standard gets priority email + phone, Premium gets dedicated account manager with 24/7 support.
+                  </p>
+                </div>
               </div>
             </div>
           </CardContent>
