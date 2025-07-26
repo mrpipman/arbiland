@@ -70,9 +70,9 @@ function Sidebar() {
   ];
 
   return (
-    <aside className="w-64 bg-oddsjam-secondary shadow-oddsjam-lg border-r border-oddsjam-surface flex flex-col">
+    <aside className="w-64 bg-oddsjam-secondary shadow-oddsjam border-r border-oddsjam-surface flex flex-col shrink-0 h-screen sticky top-0">
       {/* Logo */}
-      <div className="p-6 border-b border-oddsjam-surface">
+      <div className="p-6 border-b border-oddsjam-surface shrink-0">
         <div className="flex items-center space-x-3">
           <div className="w-10 h-10 bg-oddsjam-accent rounded-xl flex items-center justify-center shadow-oddsjam">
             <TrendingUp className="text-white w-6 h-6" />
@@ -85,7 +85,7 @@ function Sidebar() {
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 py-4">
+      <nav className="flex-1 py-4 overflow-y-auto">
         <div className="px-4 space-y-1">
           {navigation.map((item) => {
             if (item.divider) {
@@ -126,7 +126,7 @@ function Sidebar() {
       </nav>
 
       {/* User Profile */}
-      <div className="p-4 border-t border-oddsjam-surface">
+      <div className="p-4 border-t border-oddsjam-surface shrink-0">
         <div className="flex items-center space-x-3">
           <img 
             src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" 
@@ -272,25 +272,40 @@ function MetricsCards() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       {metricsData.map((metric, index) => (
-        <Card key={index}>
+        <Card key={index} className="oddsjam-card">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">{metric.title}</p>
-                <p className={`text-2xl font-bold font-mono text-${metric.color}-600`}>
+                <p className="text-sm font-medium text-oddsjam-text-secondary">{metric.title}</p>
+                <p className={`text-2xl font-bold font-mono ${
+                  metric.color === 'success' ? 'text-oddsjam-success' :
+                  metric.color === 'primary' ? 'text-oddsjam-accent' :
+                  metric.color === 'warning' ? 'text-oddsjam-warning' :
+                  'text-oddsjam-text-primary'
+                }`}>
                   {metric.value}
                 </p>
                 {metric.change && (
                   <p className={`text-xs mt-1 ${
-                    metric.trend === 'up' ? 'text-success-600' : 'text-gray-500'
+                    metric.trend === 'up' ? 'text-oddsjam-success' : 'text-oddsjam-text-muted'
                   }`}>
                     {metric.trend === 'up' && <TrendingUp className="inline w-3 h-3 mr-1" />}
                     {metric.change}
                   </p>
                 )}
               </div>
-              <div className={`w-12 h-12 bg-${metric.color}-100 rounded-lg flex items-center justify-center`}>
-                <metric.icon className={`text-${metric.color}-600 w-6 h-6`} />
+              <div className={`w-12 h-12 rounded-xl flex items-center justify-center shadow-oddsjam ${
+                metric.color === 'success' ? 'bg-oddsjam-success/10' :
+                metric.color === 'primary' ? 'bg-oddsjam-accent/10' :
+                metric.color === 'warning' ? 'bg-oddsjam-warning/10' :
+                'bg-oddsjam-surface'
+              }`}>
+                <metric.icon className={`w-6 h-6 ${
+                  metric.color === 'success' ? 'text-oddsjam-success' :
+                  metric.color === 'primary' ? 'text-oddsjam-accent' :
+                  metric.color === 'warning' ? 'text-oddsjam-warning' :
+                  'text-oddsjam-text-primary'
+                }`} />
               </div>
             </div>
           </CardContent>
@@ -319,10 +334,10 @@ function StatisticsChart() {
   });
 
   return (
-    <Card className="lg:col-span-2">
+    <Card className="lg:col-span-2 oddsjam-card">
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle>Live vs Pre-match Performance</CardTitle>
+          <CardTitle className="text-oddsjam-text-primary">Live vs Pre-match Performance</CardTitle>
           <div className="flex items-center space-x-4 text-sm">
             <div className="flex items-center">
               <div className="w-3 h-3 bg-primary-500 rounded-full mr-2"></div>
@@ -343,32 +358,32 @@ function StatisticsChart() {
       </CardHeader>
       <CardContent>
         {/* Chart Placeholder - In real implementation, use Chart.js */}
-        <div className="h-64 bg-gradient-to-br from-primary-50 to-success-50 rounded-lg flex items-center justify-center relative overflow-hidden">
+        <div className="h-64 bg-gradient-to-br from-oddsjam-accent/10 to-oddsjam-success/10 rounded-xl flex items-center justify-center relative overflow-hidden shadow-oddsjam">
           <div className="absolute inset-0 opacity-20">
             <svg className="w-full h-full" viewBox="0 0 400 200">
-              <path d="M0,150 Q100,120 200,100 T400,80" stroke="#1976D2" strokeWidth="3" fill="none"/>
-              <path d="M0,160 Q100,140 200,130 T400,110" stroke="#388E3C" strokeWidth="3" fill="none"/>
+              <path d="M0,150 Q100,120 200,100 T400,80" stroke="rgb(16, 185, 129)" strokeWidth="3" fill="none"/>
+              <path d="M0,160 Q100,140 200,130 T400,110" stroke="rgb(245, 158, 11)" strokeWidth="3" fill="none"/>
             </svg>
           </div>
           <div className="text-center">
-            <BarChart3 className="w-12 h-12 text-gray-400 mb-3 mx-auto" />
-            <p className="text-gray-600 font-medium">Real-time performance data</p>
-            <p className="text-sm text-gray-500">Chart updates every 5 seconds</p>
+            <BarChart3 className="w-12 h-12 text-oddsjam-text-muted mb-3 mx-auto" />
+            <p className="text-oddsjam-text-primary font-medium">Real-time performance data</p>
+            <p className="text-sm text-oddsjam-text-secondary">Chart updates every 5 seconds</p>
           </div>
         </div>
 
         <div className="grid grid-cols-2 gap-4 mt-6">
           <div className="text-center">
-            <p className="text-2xl font-bold text-primary-600 font-mono">
+            <p className="text-2xl font-bold text-oddsjam-accent font-mono">
               {formatCurrency(liveStats?.total_profit || 0)}
             </p>
-            <p className="text-sm text-gray-600">Live Profit (24h)</p>
+            <p className="text-sm text-oddsjam-text-secondary">Live Profit (24h)</p>
           </div>
           <div className="text-center">
-            <p className="text-2xl font-bold text-success-600 font-mono">
+            <p className="text-2xl font-bold text-oddsjam-warning font-mono">
               {formatCurrency(prematchStats?.total_profit || 0)}
             </p>
-            <p className="text-sm text-gray-600">Pre-match Profit (24h)</p>
+            <p className="text-sm text-oddsjam-text-secondary">Pre-match Profit (24h)</p>
           </div>
         </div>
       </CardContent>
@@ -390,34 +405,34 @@ function QuickActions() {
   return (
     <div className="space-y-6">
       {/* Premium Feature Card */}
-      <Card className="bg-gradient-to-br from-warning-500 to-warning-600 text-white">
+      <Card className="bg-gradient-to-br from-oddsjam-warning to-oddsjam-warning/80 text-black shadow-oddsjam">
         <CardContent className="p-6">
           <div className="flex items-center justify-between">
             <div>
               <h4 className="font-inter font-semibold mb-2">{t('premiumFeatures')}</h4>
-              <p className="text-sm text-warning-100 mb-4">
+              <p className="text-sm text-black/70 mb-4">
                 Unlock ML predictions & advanced tools
               </p>
-              <Button className="bg-white text-warning-600 hover:bg-warning-50">
+              <Button className="bg-white text-oddsjam-warning hover:bg-gray-50 border-0 shadow-oddsjam">
                 {t('upgradeNow')}
               </Button>
             </div>
-            <Crown className="w-12 h-12 text-warning-200" />
+            <Crown className="w-12 h-12 text-black/60" />
           </div>
         </CardContent>
       </Card>
 
       {/* Quick Dutch Matcher */}
-      <Card>
+      <Card className="oddsjam-card">
         <CardHeader>
-          <CardTitle className="flex items-center">
+          <CardTitle className="flex items-center text-oddsjam-text-primary">
             <Calculator className="w-5 h-5 mr-2" />
             Quick Dutch Matcher
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-oddsjam-text-secondary mb-1">
               Bankroll
             </label>
             <Input
@@ -425,14 +440,15 @@ function QuickActions() {
               value={bankroll}
               onChange={(e) => setBankroll(e.target.value)}
               placeholder="1000"
+              className="oddsjam-input"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-oddsjam-text-secondary mb-1">
               Market
             </label>
             <Select value={market} onValueChange={setMarket}>
-              <SelectTrigger>
+              <SelectTrigger className="oddsjam-input">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -442,7 +458,7 @@ function QuickActions() {
               </SelectContent>
             </Select>
           </div>
-          <Button className="w-full" onClick={handleCalculate}>
+          <Button className="oddsjam-button w-full" onClick={handleCalculate}>
             Calculate Stakes
           </Button>
         </CardContent>
@@ -481,16 +497,16 @@ function OpportunitiesTable() {
   }
 
   return (
-    <Card>
+    <Card className="oddsjam-card">
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle className="flex items-center">
-            <Search className="w-5 h-5 mr-2 text-warning-500" />
+          <CardTitle className="flex items-center text-oddsjam-text-primary">
+            <Search className="w-5 h-5 mr-2 text-oddsjam-accent" />
             Live Arbitrage Opportunities
           </CardTitle>
           <div className="flex items-center space-x-3">
             <Select defaultValue="all_sports">
-              <SelectTrigger className="w-32">
+              <SelectTrigger className="w-32 oddsjam-input">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -501,7 +517,7 @@ function OpportunitiesTable() {
               </SelectContent>
             </Select>
             <Select defaultValue="1">
-              <SelectTrigger className="w-32">
+              <SelectTrigger className="w-32 oddsjam-input">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -510,8 +526,8 @@ function OpportunitiesTable() {
                 <SelectItem value="3">Min 3% Profit</SelectItem>
               </SelectContent>
             </Select>
-            <div className="flex items-center space-x-2 text-sm text-gray-500">
-              <div className="w-2 h-2 bg-success-500 rounded-full animate-pulse"></div>
+            <div className="flex items-center space-x-2 text-sm text-oddsjam-text-muted">
+              <div className="w-2 h-2 bg-oddsjam-success rounded-full animate-pulse"></div>
               <span>Auto-refresh: 5s</span>
             </div>
           </div>
@@ -521,10 +537,10 @@ function OpportunitiesTable() {
         {(opportunities as any)?.opportunities?.length > 0 ? (
           <div className="space-y-4">
             {(opportunities as any).opportunities.slice(0, 5).map((opp: any, index: number) => (
-              <div key={index} className="flex items-center justify-between p-4 border rounded-lg hover:bg-surface-50">
+              <div key={index} className="flex items-center justify-between p-4 border border-oddsjam-surface rounded-xl hover:bg-oddsjam-surface/50 transition-colors">
                 <div className="flex items-center space-x-4">
-                  <div className="w-8 h-8 bg-surface-200 rounded-full flex items-center justify-center">
-                    <TrendingUp className="w-4 h-4 text-gray-600" />
+                  <div className="w-8 h-8 bg-oddsjam-accent/10 rounded-xl flex items-center justify-center">
+                    <TrendingUp className="w-4 h-4 text-oddsjam-accent" />
                   </div>
                   <div>
                     <div className="font-medium text-gray-900">
