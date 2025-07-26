@@ -1,0 +1,24 @@
+# Core gRPC and protobuf dependencies
+grpcio==1.60.0
+grpcio-tools==1.60.0
+protobuf==4.25.1
+
+# FastAPI for REST API endpoints
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+
+# Machine Learning dependencies
+tensorflow==2.15.0
+numpy==1.24.3
+scikit-learn==1.3.2
+
+# Additional utilities
+python-multipart==0.0.6
+pydantic==2.5.0
+
+# Logging and monitoring
+structlog==23.2.0
+
+# Development and testing (optional)
+pytest==7.4.3
+pytest-asyncio==0.21.1

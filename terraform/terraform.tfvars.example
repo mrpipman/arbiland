@@ -1,0 +1,72 @@
+# Example Terraform variables file for TaskFlow WAF
+# Copy this file to terraform.tfvars and fill in your values
+
+# Cloudflare Configuration
+cloudflare_api_token = "your_cloudflare_api_token_here"
+zone_id             = "your_32_character_zone_id_here"
+domain_name         = "taskflow.app"
+environment         = "production"
+
+# Geographic Restrictions
+allowed_countries = [
+  "IT", # Italy
+  "GB", # United Kingdom
+  "IE", # Ireland
+  "MT", # Malta
+  "ES", # Spain
+  "FR", # France
+  "DE", # Germany
+  "NL", # Netherlands
+  "BE", # Belgium
+  "AT", # Austria
+  "CH", # Switzerland
+  "SE", # Sweden
+  "DK", # Denmark
+  "NO", # Norway
+  "FI"  # Finland
+]
+
+blocked_countries = [
+  "US", # United States
+  "CN", # China
+  "RU", # Russia
+  "IN", # India
+  "TR", # Turkey
+  "BR", # Brazil
+  "MX", # Mexico
+  "ID", # Indonesia
+  "PH", # Philippines
+  "TH", # Thailand
+  "VN", # Vietnam
+  "MY", # Malaysia
+  "SG", # Singapore
+  "HK", # Hong Kong
+  "TW", # Taiwan
+  "KR", # South Korea
+  "JP", # Japan
+  "AU", # Australia
+  "NZ", # New Zealand
+  "CA", # Canada
+  "ZA"  # South Africa
+]
+
+# Rate Limiting Configuration
+rate_limits = {
+  betting_api = {
+    requests_per_period = 10   # 10 requests per minute for betting
+    period_seconds     = 60
+    mitigation_timeout = 300   # 5 minute timeout after limit exceeded
+  }
+  general_api = {
+    requests_per_period = 100  # 100 requests per minute for general API
+    period_seconds     = 60
+    mitigation_timeout = 60    # 1 minute timeout after limit exceeded
+  }
+}
+
+# Security Thresholds
+bot_score_threshold    = 30  # Block if bot score < 30
+threat_score_threshold = 10  # Block if threat score > 10
+
+# Logging
+enable_waf_logging = true

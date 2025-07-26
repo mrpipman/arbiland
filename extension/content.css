@@ -1,0 +1,256 @@
+/* BetFlow Extension Content Script Styles */
+
+.betflow-extension-overlay {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 999999;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  font-size: 14px;
+  max-width: 300px;
+  transition: all 0.3s ease;
+}
+
+.betflow-extension-overlay.minimized {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.betflow-extension-overlay.minimized .betflow-content {
+  display: none;
+}
+
+.betflow-extension-overlay.minimized .betflow-icon {
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.betflow-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 12px 16px;
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.betflow-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.betflow-close {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+}
+
+.betflow-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.betflow-content {
+  padding: 16px;
+}
+
+.betflow-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px;
+  background: #f8fafc;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.betflow-status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.betflow-status-indicator.connected {
+  background: #10b981;
+}
+
+.betflow-status-indicator.disconnected {
+  background: #ef4444;
+}
+
+.betflow-market-info {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.betflow-market-info h4 {
+  margin: 0 0 8px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.betflow-market-info p {
+  margin: 4px 0;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.betflow-odds {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.betflow-odds-item {
+  background: #10b981;
+  color: white;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.betflow-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.betflow-btn {
+  flex: 1;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.betflow-btn:hover {
+  background: #2563eb;
+}
+
+.betflow-btn.secondary {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.betflow-btn.secondary:hover {
+  background: #e2e8f0;
+}
+
+.betflow-notification {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  z-index: 999998;
+  background: #10b981;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  max-width: 300px;
+  animation: betflowSlideIn 0.3s ease;
+}
+
+.betflow-notification.error {
+  background: #ef4444;
+}
+
+.betflow-notification.warning {
+  background: #f59e0b;
+}
+
+@keyframes betflowSlideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.betflow-pulse {
+  animation: betflowPulse 2s infinite;
+}
+
+@keyframes betflowPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Hide BetFlow overlay on print */
+@media print {
+  .betflow-extension-overlay,
+  .betflow-notification {
+    display: none !important;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .betflow-extension-overlay {
+    top: 10px;
+    right: 10px;
+    max-width: 280px;
+  }
+  
+  .betflow-notification {
+    top: 70px;
+    right: 10px;
+    max-width: 280px;
+  }
+}
+
+/* Ensure overlay doesn't interfere with site functionality */
+.betflow-extension-overlay * {
+  box-sizing: border-box;
+}
+
+.betflow-extension-overlay a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.betflow-extension-overlay button:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}

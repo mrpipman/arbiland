@@ -1,0 +1,81 @@
+Nuovi moduli learning:
+
+1. Gestione della Frequenza (Human‑Like Burst Control)
+
+Implementa un middleware avanzato `cooldown` in `server/middleware/cooldown.ts` che:
+1. Recupera da Redis `lastBatch:{userId}` e calcola il ritardo base di 5 min.  
+2. Aggiunge un jitter random tra –1 e +5 min per rompere pattern (es. `delay = 300_000 + (Math.random()*300_000 - 60_000)`).  
+3. Se `now < lastBatch + delay`, restituisce 429 con `Retry-After`.  
+4. Prima di ogni batch, invia un evento Analytic “CooldownTriggered” con motivo e delay effettivo.  
+5. Copri il comportamento con unit test che simulano jitter e confermano il rispetto del range.
+  
+2. Diversificazione dei Mercati (Weighted Round‑Robin)
+
+In `server/services/betRouter.ts`, crea `getNextBookmaker(userId)` che:
+1. Mantiene in Redis una coda di bookmaker con “peso” calcolato su performance storiche (ROI, tempo di pagamento).  
+2. Ogni scommessa sceglie il bookmaker successivo con la più bassa “utilizzazione recente” + peso elevato.  
+3. Espone un hook `client/src/hooks/useBookmakerPicker.ts` per il componente `PlaceBetButton`.  
+4. Aggiungi test per verificare che le distribuzioni seguano il peso configurato.  
+
+3. Volume di Scommesse (Dynamic Day‑Cap Management)
+
+In `server/middleware/dailyLimit.ts` estendi:
+1. Leggi da Redis `betsCount` e `avgBetSize` per utente.  
+2. Calcola dinamicamente il limite giornaliero come `min(50, max(20, floor(1000 / avgBetSize)))`.  
+3. Quando restano < 10 bets, invia alert “Approaching cap” al client.  
+4. Implementa small‑loss “soft‑stop”: dopo il limite, blocca i batch e suggerisci pause (senza error 429, ma con messaggio UI).  
+5. Testa con scenari di avgBetSize variabile.
+  
+4. Metodi di Pagamento (Smart Rotation with Thresholds)
+
+In `client/src/components/PaymentMethods.tsx` e `server/routes/payment.ts`:
+1. Definisci preferenze utente con soglie (`maxAmtPerMethod`, `maxFreqPerMethod`).  
+2. Prima di ogni deposito, scegli il metodo con `min(usage / maxFreqPerMethod)` e `min(totalAmt / maxAmtPerMethod)`.  
+3. Se un metodo rimane sotto soglia, suggerisci proattivamente al client l’alternativa via toast.  
+4. Logga `PaymentMethodChosen` con ragioni (threshold, bilanciamento).  
+5. Test d’integrazione simulando diversi importi e frequenze. 
+ 
+5. Pattern Temporali “Umani” (Circadian‑Aware Scheduling)
+
+In `server/services/sessionSimulator.ts`:
+1. Mappa l’orario UTC dell’utente su fusi orari—rispetta alba/tramonto e business hours locali.  
+2. Genera sessioni di sure‑bets in blocchi da 4–8 bet seguiti da pause 15–45 min, varianza ±10 %.  
+3. Espone via `GET /api/user-schedule` un JSON con slot e motivazioni (es. “lunch break”).  
+4. Nel client, integra heatmap e suggerisci orari alternativi se l’utente supera pattern diurno.  
+5. Aggiungi test su data di nascita/geo per verificare fusi orari.  
+
+6. Profilo Perdite (Adaptive Loss Injection)
+
+In `server/middleware/lossProfile.ts`:
+1. Calcola ROI medio rolling su 100 bet.  
+2. Se ROI > 80 %, inserisci small loss programmatiche (–0.2–0.5 % del bankroll) su mercati correlati a bassa liquidità, con probabilità 20 %.  
+3. Logga evento “LossInjected” con dati di mercato e timestamp.  
+4. Blocca l’iniezione in modalità “dry‑run” se utente ha impostato “No Loss Injection” nelle preferenze.  
+5. Test unitari con scenari ROI vari.  
+
+7. Automazione vs Supervisione (Semi‑Automated Checkpoints)
+
+In `server/middleware/supervision.ts`:
+1. Conta le azioni automatiche (`autoBetCount`) per sessione.  
+2. Se `autoBetCount % 25 === 0`, blocca la prossima scommessa finché l’utente non conferma via UI (modal).  
+3. Invia push “Confirm your next bet” via OneSignal se inattivo > 5 min.  
+4. Logga “UserConfirmed” o “AutoPaused” per analytics.  
+5. Crea test e2e per flusso conferma. 
+ 
+8. IP & Device Fidelity (Soft‑MFA on Change)
+
+In `server/middleware/deviceCheck.ts`:
+1. Hasha `user-agent` + `ip` e confronta col record in DB.  
+2. Se differente, invia OTP via email/SMS (`POST /api/auth/otp`) e blocca endpoint finché non validato.  
+3. Permetti fino a 3 device nuovi al mese prima di richiedere KYC aggiuntivo.  
+4. Logga eventi “NewDeviceDetected” e “DeviceVerified”.  
+5. Aggiungi test per simulare cambio UA/IP.
+  
+9. Compliance & TOS Awareness (Smart Consent & Reminders)
+
+In `client/src/components/TOSReminder.tsx` e `server/middleware/consent.ts`:
+1. Al primo accesso giornaliero, mostra estratti TOS personalizzati basati su bookmaker selezionati.
+2. Richiedi conferma “Ho letto e compreso” con checkbox, salva `UserConsent` con versione TOS e timestamp.
+3. Se TOS cambia (versione > saved), forza nuovo consenso.
+4. Notifica via email/WhatsApp la prossima scadenza del consenso.
+5. Test in `tests/middleware/consent.spec.ts` e `tests/components/TOSReminder.spec.ts`.

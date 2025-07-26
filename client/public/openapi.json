@@ -1,0 +1,629 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "BetFlow API",
+    "version": "1.0.0",
+    "description": "API completa per la piattaforma di arbitraggio sportivo BetFlow con ML predictions, background sync e tracking completo",
+    "contact": {
+      "name": "BetFlow Support",
+      "url": "https://betflow.app/support"
+    }
+  },
+  "servers": [
+    {
+      "url": "/api",
+      "description": "BetFlow Production API"
+    }
+  ],
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-KEY",
+        "description": "API key per autenticazione - Richiedi la tua chiave nel dashboard utente"
+      }
+    },
+    "schemas": {
+      "SureBet": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "sport": { "type": "string", "example": "football" },
+          "league": { "type": "string", "example": "Premier League" },
+          "event": { "type": "string", "example": "Manchester United vs Liverpool" },
+          "profit_margin": { "type": "number", "format": "float", "example": 3.25 },
+          "start_time": { "type": "string", "format": "date-time" },
+          "legs": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/SureBetLeg" }
+          }
+        }
+      },
+      "SureBetLeg": {
+        "type": "object",
+        "properties": {
+          "bookmaker": { "type": "string", "example": "bet365" },
+          "selection": { "type": "string", "example": "Manchester United Win" },
+          "odds": { "type": "number", "format": "float", "example": 2.5 },
+          "stake": { "type": "number", "format": "float", "example": 100.00 }
+        }
+      },
+      "Notification": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "title": { "type": "string", "example": "New SureBet Found" },
+          "message": { "type": "string", "example": "Manchester United vs Liverpool - 3.25% profit" },
+          "type": { "type": "string", "enum": ["surebet", "value_bet", "system"] },
+          "read": { "type": "boolean", "example": false },
+          "created_at": { "type": "string", "format": "date-time" }
+        }
+      },
+      "MLPrediction": {
+        "type": "object",
+        "properties": {
+          "prediction_id": { "type": "string", "example": "pred_123456" },
+          "true_probability": {
+            "type": "object",
+            "properties": {
+              "home_win": { "type": "number", "format": "float", "example": 0.45 },
+              "draw": { "type": "number", "format": "float", "example": 0.25 },
+              "away_win": { "type": "number", "format": "float", "example": 0.30 }
+            }
+          },
+          "value_classification": {
+            "type": "object",
+            "properties": {
+              "is_value_bet": { "type": "boolean", "example": true },
+              "confidence": { "type": "number", "format": "float", "example": 0.87 },
+              "expected_value": { "type": "number", "format": "float", "example": 5.2 }
+            }
+          },
+          "anomaly_score": { "type": "number", "format": "float", "example": 0.15 }
+        }
+      },
+      "BetPlacement": {
+        "type": "object",
+        "properties": {
+          "bookmaker": { "type": "string", "example": "bet365" },
+          "market": { "type": "string", "example": "Manchester United vs Liverpool" },
+          "selection": { "type": "string", "example": "Manchester United Win" },
+          "odds": { "type": "number", "format": "float", "example": 2.5 },
+          "stake": { "type": "number", "format": "float", "example": 100.00 },
+          "test": { "type": "boolean", "example": false }
+        },
+        "required": ["bookmaker", "market", "selection", "odds", "stake"]
+      },
+      "DutchStakes": {
+        "type": "object",
+        "properties": {
+          "bankroll": { "type": "number", "format": "float", "example": 1000.00 },
+          "markets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "bookmaker": { "type": "string", "example": "bet365" },
+                "selection": { "type": "string", "example": "Manchester United Win" },
+                "odds": { "type": "number", "format": "float", "example": 2.8 }
+              }
+            }
+          },
+          "commission": { "type": "number", "format": "float", "example": 0.01 },
+          "slippage": { "type": "number", "format": "float", "example": 0.005 }
+        },
+        "required": ["bankroll", "markets"]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": { "type": "string" },
+          "message": { "type": "string" },
+          "details": { "type": "string" }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/get_surebets": {
+      "get": {
+        "summary": "Ottieni SureBets disponibili",
+        "description": "Recupera tutte le opportunità di arbitraggio attualmente disponibili con filtering avanzato",
+        "tags": ["SureBets"],
+        "parameters": [
+          {
+            "name": "sport",
+            "in": "query",
+            "description": "Filtra per sport specifico",
+            "schema": { "type": "string", "example": "football" }
+          },
+          {
+            "name": "min_profit",
+            "in": "query",
+            "description": "Margine di profitto minimo (%)",
+            "schema": { "type": "number", "format": "float", "example": 2.0 }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Numero massimo di risultati",
+            "schema": { "type": "integer", "default": 50, "maximum": 100 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "SureBets recuperati con successo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "surebets": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/SureBet" }
+                    },
+                    "total": { "type": "integer", "example": 15 },
+                    "cache_status": { "type": "string", "example": "HIT-REGION" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/get_notifications": {
+      "get": {
+        "summary": "Ottieni notifiche utente",
+        "description": "Recupera tutte le notifiche per l'utente autenticato",
+        "tags": ["Notifications"],
+        "security": [{ "ApiKeyAuth": [] }],
+        "parameters": [
+          {
+            "name": "unread_only",
+            "in": "query",
+            "description": "Mostra solo notifiche non lette",
+            "schema": { "type": "boolean", "default": false }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Notifiche recuperate con successo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "notifications": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/Notification" }
+                    },
+                    "unread_count": { "type": "integer", "example": 3 }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Non autorizzato - API key mancante o invalida",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/place_bet": {
+      "post": {
+        "summary": "Piazza una scommessa",
+        "description": "Piazza una scommessa su un bookmaker specifico con supporto per background sync offline",
+        "tags": ["Betting"],
+        "security": [{ "ApiKeyAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/BetPlacement" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Scommessa piazzata con successo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "bet_id": { "type": "string", "example": "bet_789012" },
+                    "status": { "type": "string", "example": "placed" },
+                    "confirmation": { "type": "string" }
+                  }
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Scommessa accodata per background sync (offline)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": false },
+                    "offline": { "type": "boolean", "example": true },
+                    "message": { "type": "string", "example": "Request queued for background sync" },
+                    "queued_at": { "type": "string", "format": "date-time" },
+                    "queue_size": { "type": "integer", "example": 3 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mark-read": {
+      "post": {
+        "summary": "Marca notifica come letta",
+        "description": "Marca una specifica notifica come letta con supporto background sync",
+        "tags": ["Notifications"],
+        "security": [{ "ApiKeyAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "notificationId": { "type": "string", "example": "notif_123456" },
+                  "test": { "type": "boolean", "example": false }
+                },
+                "required": ["notificationId"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Notifica marcata come letta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "message": { "type": "string", "example": "Notification marked as read" }
+                  }
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Azione accodata per background sync (offline)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": false },
+                    "offline": { "type": "boolean", "example": true },
+                    "message": { "type": "string", "example": "Request queued for background sync" },
+                    "queue_size": { "type": "integer", "example": 2 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/predict-probability": {
+      "post": {
+        "summary": "Predizioni ML per True Probability",
+        "description": "Genera predizioni di probabilità reali usando modelli LSTM, MLP e Isolation Forest",
+        "tags": ["Machine Learning"],
+        "security": [{ "ApiKeyAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "match": {
+                    "type": "object",
+                    "properties": {
+                      "home_team": { "type": "string", "example": "Manchester United" },
+                      "away_team": { "type": "string", "example": "Liverpool" },
+                      "league": { "type": "string", "example": "Premier League" }
+                    }
+                  },
+                  "features": {
+                    "type": "object",
+                    "properties": {
+                      "home_recent_form": { "type": "number", "format": "float", "example": 0.8 },
+                      "away_recent_form": { "type": "number", "format": "float", "example": 0.75 },
+                      "head_to_head": { "type": "number", "format": "float", "example": 0.6 },
+                      "market_liquidity": { "type": "number", "format": "float", "example": 0.9 },
+                      "odds_movement": { "type": "number", "format": "float", "example": 0.15 }
+                    }
+                  }
+                },
+                "required": ["match", "features"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Predizioni generate con successo",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/MLPrediction" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/matcher/calculate": {
+      "post": {
+        "summary": "Calcola stakes Dutch Matching",
+        "description": "Calcola le stakes ottimali per arbitraggio usando algoritmi avanzati",
+        "tags": ["Dutch Matching"],
+        "security": [{ "ApiKeyAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/DutchStakes" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Stakes calcolate con successo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "stakes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "bookmaker": { "type": "string", "example": "bet365" },
+                          "stake": { "type": "number", "format": "float", "example": 357.14 },
+                          "potential_return": { "type": "number", "format": "float", "example": 1000.00 }
+                        }
+                      }
+                    },
+                    "total_stake": { "type": "number", "format": "float", "example": 937.86 },
+                    "profit": { "type": "number", "format": "float", "example": 62.14 },
+                    "profit_margin": { "type": "number", "format": "float", "example": 6.62 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/track-betslip-navigation": {
+      "post": {
+        "summary": "Traccia navigazione betslip",
+        "description": "Registra navigazioni verso betslip per tracking Chrome Extension",
+        "tags": ["Extension Tracking"],
+        "security": [{ "ApiKeyAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "bookmaker": { "type": "string", "example": "bet365" },
+                  "sourceUrl": { "type": "string", "example": "https://sports.bet365.com/en/football" },
+                  "betslipUrl": { "type": "string", "example": "https://sports.bet365.com/en/betslip" },
+                  "navigationTime": { "type": "integer", "example": 1642678900000 },
+                  "test": { "type": "boolean", "example": false }
+                },
+                "required": ["bookmaker", "sourceUrl", "betslipUrl", "navigationTime"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Navigazione tracciata con successo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "tracking_id": { "type": "string", "example": "track_789012" },
+                    "message": { "type": "string", "example": "Navigation tracked successfully" }
+                  }
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Tracking accodato per background sync (offline)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": false },
+                    "offline": { "type": "boolean", "example": true },
+                    "message": { "type": "string", "example": "Request queued for background sync" },
+                    "queue_size": { "type": "integer", "example": 1 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/betslip-navigation-stats": {
+      "get": {
+        "summary": "Statistiche navigazione betslip",
+        "description": "Recupera statistiche aggregate delle navigazioni verso betslip",
+        "tags": ["Extension Tracking"],
+        "responses": {
+          "200": {
+            "description": "Statistiche recuperate con successo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "stats": {
+                      "type": "object",
+                      "properties": {
+                        "total_navigations": { "type": "integer", "example": 1247 },
+                        "today_navigations": { "type": "integer", "example": 23 },
+                        "top_bookmakers": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "bookmaker": { "type": "string", "example": "bet365" },
+                              "count": { "type": "integer", "example": 456 }
+                            }
+                          }
+                        },
+                        "avg_daily_navigations": { "type": "number", "format": "float", "example": 41.5 }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/cache-shard-status": {
+      "get": {
+        "summary": "Status cache geografico",
+        "description": "Monitoraggio real-time delle performance del cache sharding geografico",
+        "tags": ["System Monitoring"],
+        "responses": {
+          "200": {
+            "description": "Status cache recuperato con successo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "cache_status": {
+                      "type": "object",
+                      "properties": {
+                        "region_hits": { "type": "integer", "example": 1250 },
+                        "continent_hits": { "type": "integer", "example": 340 },
+                        "global_hits": { "type": "integer", "example": 120 },
+                        "cache_misses": { "type": "integer", "example": 45 },
+                        "hit_ratio": { "type": "number", "format": "float", "example": 0.974 },
+                        "avg_response_time": { "type": "number", "format": "float", "example": 12.5 }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/ml-service/health": {
+      "get": {
+        "summary": "Health check ML services",
+        "description": "Verifica lo stato di salute dei microservizi di machine learning",
+        "tags": ["System Monitoring"],
+        "responses": {
+          "200": {
+            "description": "Health check completato",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean", "example": true },
+                    "services": {
+                      "type": "object",
+                      "properties": {
+                        "grpc_server": { "type": "string", "example": "healthy" },
+                        "true_probability_model": { "type": "string", "example": "healthy" },
+                        "value_bet_model": { "type": "string", "example": "healthy" },
+                        "anomaly_detector": { "type": "string", "example": "healthy" },
+                        "circuit_breaker": { "type": "string", "example": "closed" }
+                      }
+                    },
+                    "performance": {
+                      "type": "object",
+                      "properties": {
+                        "avg_prediction_time": { "type": "number", "format": "float", "example": 45.2 },
+                        "cache_hit_ratio": { "type": "number", "format": "float", "example": 0.89 },
+                        "total_predictions": { "type": "integer", "example": 15420 }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "SureBets",
+      "description": "Gestione opportunità di arbitraggio sportivo"
+    },
+    {
+      "name": "Notifications",
+      "description": "Sistema notifiche omnicanale"
+    },
+    {
+      "name": "Betting",
+      "description": "Piazzamento scommesse con background sync"
+    },
+    {
+      "name": "Machine Learning",
+      "description": "Predizioni ML e analisi avanzate"
+    },
+    {
+      "name": "Dutch Matching",
+      "description": "Calcolo stakes ottimali per arbitraggio"
+    },
+    {
+      "name": "Extension Tracking",
+      "description": "Tracking navigazioni Chrome Extension"
+    },
+    {
+      "name": "System Monitoring",
+      "description": "Monitoraggio sistema e performance"
+    }
+  ]
+}

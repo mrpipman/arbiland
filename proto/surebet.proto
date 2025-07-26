@@ -1,0 +1,179 @@
+syntax = "proto3";
+
+package surebet;
+
+// SureBet service for arbitrage betting opportunities
+service SureBetService {
+  // Get current SureBet opportunities with filtering
+  rpc GetSureBets(GetSureBetsRequest) returns (GetSureBetsResponse);
+  
+  // Calculate optimal stakes for a specific SureBet
+  rpc CalculateStakes(CalculateStakesRequest) returns (CalculateStakesResponse);
+  
+  // Stream real-time SureBet updates
+  rpc StreamSureBets(StreamSureBetsRequest) returns (stream SureBetUpdate);
+  
+  // Get SureBet by ID
+  rpc GetSureBetById(GetSureBetByIdRequest) returns (GetSureBetByIdResponse);
+  
+  // Health check for service monitoring
+  rpc HealthCheck(HealthCheckRequest) returns (HealthCheckResponse);
+}
+
+// Request message for getting SureBets
+message GetSureBetsRequest {
+  string sport = 1;           // Filter by sport (optional)
+  string league = 2;          // Filter by league (optional)
+  double min_profit = 3;      // Minimum profit percentage
+  int32 limit = 4;           // Number of results to return
+  int32 offset = 5;          // Pagination offset
+  bool active_only = 6;      // Only return active SureBets
+}
+
+// Response message for SureBets list
+message GetSureBetsResponse {
+  repeated SureBet surebets = 1;
+  int32 total_count = 2;
+  bool has_more = 3;
+  string next_cursor = 4;
+}
+
+// Request for stake calculation
+message CalculateStakesRequest {
+  string surebet_id = 1;
+  double bankroll = 2;
+  StakeMethod method = 3;
+  double kelly_fraction = 4;  // For Kelly Criterion (optional)
+}
+
+// Stake calculation methods
+enum StakeMethod {
+  EQUAL_STAKES = 0;
+  DUTCH_BETTING = 1;
+  KELLY_CRITERION = 2;
+}
+
+// Response with calculated stakes
+message CalculateStakesResponse {
+  repeated StakeAllocation stakes = 1;
+  double total_stake = 2;
+  double expected_profit = 3;
+  double profit_margin = 4;
+  RiskMetrics risk = 5;
+}
+
+// Individual stake allocation
+message StakeAllocation {
+  string bookmaker = 1;
+  string market = 2;
+  string selection = 3;
+  double odds = 4;
+  double stake = 5;
+  double potential_return = 6;
+  double profit_if_wins = 7;
+}
+
+// Risk assessment metrics
+message RiskMetrics {
+  double max_loss = 1;
+  double volatility = 2;
+  double kelly_percentage = 3;
+  string risk_level = 4;  // LOW, MEDIUM, HIGH
+}
+
+// Request for streaming SureBets
+message StreamSureBetsRequest {
+  string sport = 1;
+  double min_profit = 2;
+  repeated string bookmakers = 3;
+}
+
+// Streaming update message
+message SureBetUpdate {
+  UpdateType type = 1;
+  SureBet surebet = 2;
+  int64 timestamp = 3;
+}
+
+enum UpdateType {
+  CREATED = 0;
+  UPDATED = 1;
+  EXPIRED = 2;
+  ODDS_CHANGED = 3;
+}
+
+// Main SureBet message
+message SureBet {
+  string id = 1;
+  string sport = 2;
+  string league = 3;
+  string event_name = 4;
+  int64 start_time = 5;        // Unix timestamp
+  double profit_margin = 6;
+  repeated SureBetLeg legs = 7;
+  bool is_active = 8;
+  int64 created_at = 9;
+  int64 expires_at = 10;
+  string status = 11;          // ACTIVE, EXPIRED, INVALID
+  MarketMetadata metadata = 12;
+}
+
+// Individual leg of a SureBet
+message SureBetLeg {
+  string id = 1;
+  string bookmaker = 2;
+  string bookmaker_id = 3;
+  string market = 4;
+  string market_id = 5;
+  string selection = 6;
+  double odds = 7;
+  double implied_probability = 8;
+  double recommended_stake = 9;
+  bool is_available = 10;
+  int64 last_updated = 11;
+}
+
+// Additional market information
+message MarketMetadata {
+  string home_team = 1;
+  string away_team = 2;
+  repeated string participants = 3;
+  string venue = 4;
+  string competition = 5;
+  map<string, string> additional_info = 6;
+}
+
+// Request for specific SureBet
+message GetSureBetByIdRequest {
+  string id = 1;
+}
+
+// Response for specific SureBet
+message GetSureBetByIdResponse {
+  SureBet surebet = 1;
+  bool found = 2;
+}
+
+// Health check messages
+message HealthCheckRequest {
+  string service = 1;
+}
+
+message HealthCheckResponse {
+  HealthStatus status = 1;
+  string message = 2;
+  int64 timestamp = 3;
+  repeated ServiceDependency dependencies = 4;
+}
+
+enum HealthStatus {
+  SERVING = 0;
+  NOT_SERVING = 1;
+  DEGRADED = 2;
+}
+
+message ServiceDependency {
+  string name = 1;
+  HealthStatus status = 2;
+  int32 response_time_ms = 3;
+}

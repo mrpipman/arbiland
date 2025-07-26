@@ -1,0 +1,114 @@
+I modelli
+
+True‑Probability Predictor: un LSTM (o Transformer leggero) che, preso in input una sequenza storica di quote e risultati, restituisce la probabilità reale di vittoria.
+
+Value‑Bet Classifier: un modello di classificazione (es. un piccolo MLP) che valuta, date probabilità implicite e reali, se un certo sure‑bet è “+EV” (Expected Value) secondo un threshold configurabile.
+
+Anomaly Detector: un auto‑encoder o Isolation Forest che monitora gli output del True‑Probability e segnala deviazioni anomale (es. su mercati poco liquidi).
+
+Servizio ML con gRPC
+
+Definisci il proto (proto/predict.proto):
+
+proto
+Copia
+Modifica
+syntax = "proto3";
+package ml;
+
+service Predictor {
+  rpc PredictTrueProbability (PredictRequest) returns (PredictResponse);
+  rpc ClassifyValueBet      (PredictRequest) returns (ClassifyResponse);
+}
+
+message PredictRequest {
+  repeated OddsHistory odds_history = 1;
+}
+message OddsHistory {
+  string bookmaker = 1;
+  float odd       = 2;
+  int64 timestamp = 3;
+}
+message PredictResponse {
+  repeated float probabilities = 1; // one per event
+}
+message ClassifyResponse {
+  repeated bool is_value_bet = 1;
+}
+Implementa il server (ad es. in Python + FastAPI + grpcio):
+
+python
+Copia
+Modifica
+import grpc
+from concurrent import futures
+import ml_pb2, ml_pb2_grpc
+from your_ml_library import TrueProbModel, ValueBetModel
+
+class PredictorServicer(ml_pb2_grpc.PredictorServicer):
+    def __init__(self):
+        self.tp_model = TrueProbModel.load("models/true_prob.pt")
+        self.vb_model = ValueBetModel.load("models/value_bet.pt")
+
+    def PredictTrueProbability(self, request, context):
+        histories = [[(h.bookmaker, h.odd, h.timestamp) for h in request.odds_history]]
+        probs = self.tp_model.predict(histories)
+        return ml_pb2.PredictResponse(probabilities=probs)
+
+    def ClassifyValueBet(self, request, context):
+        histories = [[(h.bookmaker, h.odd, h.timestamp) for h in request.odds_history]]
+        flags = self.vb_model.classify(histories)
+        return ml_pb2.ClassifyResponse(is_value_bet=flags)
+
+server = grpc.server(futures.ThreadPoolExecutor(max_workers=4))
+ml_pb2_grpc.add_PredictorServicer_to_server(PredictorServicer(), server)
+server.add_insecure_port("[::]:50051")
+server.start()
+server.wait_for_termination()
+Client gRPC nel tuo backend
+In server/ml-client.ts (TypeScript):
+
+ts
+Copia
+Modifica
+import * as grpc from '@grpc/grpc-js';
+import { PredictorClient } from './proto/ml_grpc_pb';
+import { PredictRequest, OddsHistory } from './proto/ml_pb';
+
+const client = new PredictorClient(
+  process.env.ML_GRPC_HOST!,
+  grpc.credentials.createInsecure(),
+  { 'grpc.keepalive_time_ms': 120000 }
+);
+
+export function predictTrueProbability(history: Array<{bookmaker:string, odd:number, timestamp:number}>) {
+  const req = new PredictRequest();
+  history.forEach(h => {
+    const oh = new OddsHistory();
+    oh.setBookmaker(h.bookmaker);
+    oh.setOdd(h.odd);
+    oh.setTimestamp(h.timestamp);
+    req.addOddsHistory(oh);
+  });
+  return new Promise<number[]>((resolve, reject) => {
+    client.predictTrueProbability(req, (err, res) => {
+      if (err) reject(err);
+      else resolve(res.getProbabilitiesList());
+    });
+  });
+}
+Fallback e resilienza
+
+Timeout: imposta un timeout breve (es. 200 ms). Se scatta, passa al model di backup più leggero (es. un semplice regressore lineare).
+
+Circuit Breaker: usa opossum (o simile) per aprire il circuito dopo N errori e attendere un back‑off prima di ritentare.
+
+Cache: memorizza in Redis le ultime predizioni per un dato evento (predict:{eventId}) con TTL di 1 minuto, così eviti chiamate ripetute.
+
+Test & Deployment
+
+Unit Test: mock del client gRPC in tests/ml-client.spec.ts.
+
+Integration Test: end‑to‑end test che avvia un’istanza d’embargo del server ML e verifica le chiamate reali.
+
+Container: dockerizza il servizio ML con CPU/GPU flags (se serve accelerazione) e orchestralo via Kubernetes o Docker Compose.

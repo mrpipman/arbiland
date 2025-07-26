@@ -1,0 +1,25 @@
+syntax = "proto3";
+package ml;
+
+service Predictor {
+  rpc PredictTrueProbability (PredictRequest) returns (PredictResponse);
+  rpc ClassifyValueBet      (PredictRequest) returns (ClassifyResponse);
+}
+
+message PredictRequest {
+  repeated OddsHistory odds_history = 1;
+}
+
+message OddsHistory {
+  string bookmaker = 1;
+  float odd       = 2;
+  int64 timestamp = 3;
+}
+
+message PredictResponse {
+  repeated float probabilities = 1; // one per event
+}
+
+message ClassifyResponse {
+  repeated bool is_value_bet = 1;
+}

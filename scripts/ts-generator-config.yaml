@@ -1,0 +1,10 @@
+npmName: "@arbiboard/sdk"
+npmVersion: "1.0.0"
+description: "Official TypeScript SDK for ArbiBoard API"
+homepage: "https://arbiboard.app"
+repository: "https://github.com/arbiboard/sdk-typescript"
+license: "MIT"
+supportsES6: true
+typescriptThreePlus: true
+withInterfaces: true
+modelPropertyNaming: "camelCase"

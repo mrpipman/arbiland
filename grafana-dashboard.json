@@ -1,0 +1,523 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "Rate Limiting Dashboard - TaskFlow PWA",
+    "tags": ["rate-limiting", "taskflow", "monitoring"],
+    "style": "dark",
+    "timezone": "browser",
+    "editable": true,
+    "graphTooltip": 1,
+    "time": {
+      "from": "now-1h",
+      "to": "now"
+    },
+    "timepicker": {
+      "refresh_intervals": ["5s", "10s", "30s", "1m", "5m", "15m", "30m", "1h", "2h", "1d"],
+      "time_options": ["5m", "15m", "1h", "6h", "12h", "24h", "2d", "7d", "30d"]
+    },
+    "refresh": "30s",
+    "schemaVersion": 30,
+    "version": 1,
+    "panels": [
+      {
+        "id": 1,
+        "title": "Total Requests by Endpoint",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "rate(rate_limit_requests_total[5m])",
+            "legendFormat": "{{endpoint}} ({{algorithm}})",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "palette-classic"
+            },
+            "unit": "reqps",
+            "decimals": 2
+          }
+        },
+        "options": {
+          "reduceOptions": {
+            "values": false,
+            "calcs": ["lastNotNull"],
+            "fields": ""
+          },
+          "orientation": "auto",
+          "textMode": "auto",
+          "colorMode": "value",
+          "graphMode": "area",
+          "justifyMode": "auto"
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "id": 2,
+        "title": "Rate Limit Violations (429 Errors)",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "rate(rate_limit_requests_denied_total[5m])",
+            "legendFormat": "{{endpoint}} Denied",
+            "refId": "B"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds",
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {"color": "green", "value": null},
+                  {"color": "yellow", "value": 0.1},
+                  {"color": "red", "value": 1}
+                ]
+              }
+            },
+            "unit": "reqps",
+            "decimals": 3
+          }
+        },
+        "options": {
+          "reduceOptions": {
+            "values": false,
+            "calcs": ["lastNotNull"],
+            "fields": ""
+          },
+          "orientation": "auto",
+          "textMode": "auto",
+          "colorMode": "background",
+          "graphMode": "area",
+          "justifyMode": "auto"
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 0
+        }
+      },
+      {
+        "id": 3,
+        "title": "Traffic Volume Over Time",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(rate_limit_requests_total[1m])",
+            "legendFormat": "{{endpoint}} - {{algorithm}}",
+            "refId": "A"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "Requests per second",
+            "min": 0
+          },
+          {
+            "show": false
+          }
+        ],
+        "xAxis": {
+          "show": true
+        },
+        "gridPos": {
+          "h": 9,
+          "w": 24,
+          "x": 0,
+          "y": 8
+        },
+        "legend": {
+          "show": true,
+          "values": true,
+          "avg": true,
+          "current": true,
+          "max": true,
+          "min": false,
+          "total": false
+        },
+        "fill": 1,
+        "linewidth": 2,
+        "pointradius": 2,
+        "bars": false,
+        "lines": true,
+        "points": false,
+        "stack": false,
+        "percentage": false,
+        "nullPointMode": "null as zero"
+      },
+      {
+        "id": 4,
+        "title": "Current Window Counts",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate_limit_current_window_count",
+            "legendFormat": "{{endpoint}} Current Count",
+            "refId": "A"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "Current count in window",
+            "min": 0
+          },
+          {
+            "show": false
+          }
+        ],
+        "xAxis": {
+          "show": true
+        },
+        "gridPos": {
+          "h": 9,
+          "w": 12,
+          "x": 0,
+          "y": 17
+        },
+        "legend": {
+          "show": true,
+          "values": true,
+          "current": true
+        },
+        "fill": 0,
+        "linewidth": 2,
+        "bars": false,
+        "lines": true,
+        "points": true,
+        "stack": false,
+        "steppedLine": false
+      },
+      {
+        "id": 5,
+        "title": "Token Bucket Usage",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate(rate_limit_bucket_tokens_used_total[5m])",
+            "legendFormat": "{{endpoint}} Burst Usage",
+            "refId": "A"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "Tokens per second",
+            "min": 0
+          },
+          {
+            "show": false
+          }
+        ],
+        "xAxis": {
+          "show": true
+        },
+        "gridPos": {
+          "h": 9,
+          "w": 12,
+          "x": 12,
+          "y": 17
+        },
+        "legend": {
+          "show": true,
+          "values": true,
+          "current": true
+        },
+        "fill": 1,
+        "linewidth": 2,
+        "bars": false,
+        "lines": true,
+        "points": false,
+        "stack": true
+      },
+      {
+        "id": 6,
+        "title": "CPU Usage and Load Factor",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "rate_limit_cpu_usage_percent",
+            "legendFormat": "CPU Usage %",
+            "refId": "A"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "CPU Usage %",
+            "min": 0,
+            "max": 100
+          },
+          {
+            "show": false
+          }
+        ],
+        "xAxis": {
+          "show": true
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 0,
+          "y": 26
+        },
+        "legend": {
+          "show": true,
+          "values": true,
+          "current": true,
+          "max": true,
+          "avg": true
+        },
+        "fill": 1,
+        "linewidth": 2,
+        "bars": false,
+        "lines": true,
+        "points": false,
+        "thresholds": [
+          {
+            "value": 30,
+            "colorMode": "critical",
+            "op": "gt",
+            "fill": true,
+            "line": true,
+            "yaxis": "left"
+          },
+          {
+            "value": 70,
+            "colorMode": "critical",
+            "op": "gt",
+            "fill": true,
+            "line": true,
+            "yaxis": "left"
+          }
+        ]
+      },
+      {
+        "id": 7,
+        "title": "Redis Connection Status",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "rate_limit_redis_connected",
+            "legendFormat": "Redis Connected",
+            "refId": "A"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "color": {
+              "mode": "thresholds",
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {"color": "red", "value": null},
+                  {"color": "green", "value": 1}
+                ]
+              }
+            },
+            "mappings": [
+              {
+                "options": {
+                  "0": {"text": "Disconnected"},
+                  "1": {"text": "Connected"}
+                },
+                "type": "value"
+              }
+            ],
+            "unit": "none"
+          }
+        },
+        "options": {
+          "reduceOptions": {
+            "values": false,
+            "calcs": ["lastNotNull"],
+            "fields": ""
+          },
+          "orientation": "auto",
+          "textMode": "auto",
+          "colorMode": "background",
+          "graphMode": "none",
+          "justifyMode": "auto"
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 12,
+          "x": 12,
+          "y": 26
+        }
+      },
+      {
+        "id": 8,
+        "title": "Success Rate by Endpoint",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "(\n  rate(rate_limit_requests_total[5m]) - rate(rate_limit_requests_denied_total[5m])\n) / rate(rate_limit_requests_total[5m]) * 100",
+            "legendFormat": "{{endpoint}} Success Rate",
+            "refId": "A"
+          }
+        ],
+        "yAxes": [
+          {
+            "label": "Success Rate %",
+            "min": 0,
+            "max": 100
+          },
+          {
+            "show": false
+          }
+        ],
+        "xAxis": {
+          "show": true
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 24,
+          "x": 0,
+          "y": 34
+        },
+        "legend": {
+          "show": true,
+          "values": true,
+          "current": true,
+          "avg": true,
+          "min": true
+        },
+        "fill": 1,
+        "linewidth": 2,
+        "bars": false,
+        "lines": true,
+        "points": false,
+        "thresholds": [
+          {
+            "value": 95,
+            "colorMode": "critical",
+            "op": "lt",
+            "fill": true,
+            "line": true,
+            "yaxis": "left"
+          }
+        ]
+      },
+      {
+        "id": 9,
+        "title": "Rate Limit Alerts Summary",
+        "type": "table",
+        "targets": [
+          {
+            "expr": "rate_limit_requests_denied_total",
+            "legendFormat": "",
+            "refId": "A",
+            "format": "table"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "custom": {
+              "align": "auto",
+              "displayMode": "auto"
+            }
+          },
+          "overrides": [
+            {
+              "matcher": {
+                "id": "byName",
+                "options": "Value"
+              },
+              "properties": [
+                {
+                  "id": "displayName",
+                  "value": "Total Denied"
+                },
+                {
+                  "id": "color",
+                  "value": {
+                    "mode": "thresholds",
+                    "thresholds": {
+                      "mode": "absolute",
+                      "steps": [
+                        {"color": "green", "value": null},
+                        {"color": "yellow", "value": 10},
+                        {"color": "red", "value": 100}
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "options": {
+          "showHeader": true
+        },
+        "gridPos": {
+          "h": 8,
+          "w": 24,
+          "x": 0,
+          "y": 42
+        }
+      }
+    ],
+    "annotations": {
+      "list": [
+        {
+          "name": "High CPU Threshold",
+          "datasource": "prometheus",
+          "enable": true,
+          "expr": "rate_limit_cpu_usage_percent > 70",
+          "iconColor": "red",
+          "titleFormat": "High CPU Usage Alert",
+          "textFormat": "CPU usage exceeded 70% - Rate limits reduced"
+        },
+        {
+          "name": "Rate Limit Violations",
+          "datasource": "prometheus", 
+          "enable": true,
+          "expr": "increase(rate_limit_requests_denied_total[1m]) > 0",
+          "iconColor": "yellow",
+          "titleFormat": "Rate Limit Triggered",
+          "textFormat": "{{endpoint}} endpoint rate limited"
+        }
+      ]
+    },
+    "templating": {
+      "list": [
+        {
+          "name": "endpoint",
+          "type": "query",
+          "query": "label_values(rate_limit_requests_total, endpoint)",
+          "refresh": 1,
+          "includeAll": true,
+          "allValue": null,
+          "multi": true,
+          "options": [],
+          "current": {
+            "selected": true,
+            "text": "All",
+            "value": "$__all"
+          }
+        },
+        {
+          "name": "algorithm",
+          "type": "query", 
+          "query": "label_values(rate_limit_requests_total, algorithm)",
+          "refresh": 1,
+          "includeAll": true,
+          "allValue": null,
+          "multi": true,
+          "options": [],
+          "current": {
+            "selected": true,
+            "text": "All",
+            "value": "$__all"
+          }
+        }
+      ]
+    }
+  }
+}

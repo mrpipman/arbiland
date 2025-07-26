@@ -1,0 +1,285 @@
+syntax = "proto3";
+
+package notification;
+
+// Omnichannel notification service
+service NotificationService {
+  // Send notification through specified channels
+  rpc SendNotification(SendNotificationRequest) returns (SendNotificationResponse);
+  
+  // Send bulk notifications
+  rpc SendBulkNotifications(SendBulkNotificationsRequest) returns (SendBulkNotificationsResponse);
+  
+  // Get user notification preferences
+  rpc GetUserPreferences(GetUserPreferencesRequest) returns (GetUserPreferencesResponse);
+  
+  // Update user notification preferences
+  rpc UpdatePreferences(UpdatePreferencesRequest) returns (UpdatePreferencesResponse);
+  
+  // Get notification delivery history
+  rpc GetNotificationHistory(GetHistoryRequest) returns (GetHistoryResponse);
+  
+  // Get notification analytics
+  rpc GetAnalytics(GetAnalyticsRequest) returns (GetAnalyticsResponse);
+  
+  // Test notification delivery
+  rpc TestNotification(TestNotificationRequest) returns (TestNotificationResponse);
+  
+  // Health check
+  rpc HealthCheck(HealthCheckRequest) returns (HealthCheckResponse);
+}
+
+// Main notification request
+message SendNotificationRequest {
+  int32 user_id = 1;
+  string type = 2;                    // SUREBET, SYSTEM, PROMOTIONAL, etc.
+  string title = 3;
+  string message = 4;
+  repeated NotificationChannel channels = 5;
+  NotificationPriority priority = 6;
+  map<string, string> metadata = 7;
+  bool respect_quiet_hours = 8;
+  int64 scheduled_time = 9;          // Unix timestamp (optional)
+  string template_id = 10;           // Template for rich notifications
+}
+
+// Notification channels
+enum NotificationChannel {
+  EMAIL = 0;
+  SMS = 1;
+  PUSH = 2;
+  TELEGRAM = 3;
+  WHATSAPP = 4;
+  IN_APP = 5;
+}
+
+// Notification priority levels
+enum NotificationPriority {
+  LOW = 0;
+  NORMAL = 1;
+  HIGH = 2;
+  URGENT = 3;
+  EMERGENCY = 4;
+}
+
+// Response for notification sending
+message SendNotificationResponse {
+  string notification_id = 1;
+  bool success = 2;
+  string message = 3;
+  repeated ChannelResult channel_results = 4;
+  int64 timestamp = 5;
+}
+
+// Result for each channel
+message ChannelResult {
+  NotificationChannel channel = 1;
+  bool success = 2;
+  string message = 3;
+  string external_id = 4;  // ID from external service (SendGrid, Twilio, etc.)
+  int32 response_time_ms = 5;
+}
+
+// Bulk notification request
+message SendBulkNotificationsRequest {
+  repeated SendNotificationRequest notifications = 1;
+  bool fail_fast = 2;  // Stop on first failure
+  int32 batch_size = 3;
+}
+
+// Bulk notification response
+message SendBulkNotificationsResponse {
+  int32 total_sent = 1;
+  int32 total_failed = 2;
+  repeated SendNotificationResponse results = 3;
+  repeated string failed_notification_ids = 4;
+}
+
+// User preferences request
+message GetUserPreferencesRequest {
+  int32 user_id = 1;
+}
+
+// User preferences response
+message GetUserPreferencesResponse {
+  NotificationPreferences preferences = 1;
+  bool found = 2;
+}
+
+// Notification preferences structure
+message NotificationPreferences {
+  int32 user_id = 1;
+  repeated ChannelPreference channel_preferences = 2;
+  double min_profit_threshold = 3;
+  QuietHours quiet_hours = 4;
+  repeated string muted_sports = 5;
+  repeated string muted_bookmakers = 6;
+  bool digest_enabled = 7;
+  DigestFrequency digest_frequency = 8;
+  string timezone = 9;
+  bool smart_filtering_enabled = 10;
+}
+
+// Channel-specific preferences
+message ChannelPreference {
+  NotificationChannel channel = 1;
+  bool enabled = 2;
+  repeated string notification_types = 3;  // Which types to receive on this channel
+  map<string, string> channel_settings = 4;  // Channel-specific settings
+}
+
+// Quiet hours configuration
+message QuietHours {
+  bool enabled = 1;
+  string start_time = 2;  // HH:MM format
+  string end_time = 3;    // HH:MM format
+  repeated string emergency_contacts = 4;  // Can override quiet hours
+}
+
+enum DigestFrequency {
+  HOURLY = 0;
+  DAILY = 1;
+  WEEKLY = 2;
+  DISABLED = 3;
+}
+
+// Update preferences request
+message UpdatePreferencesRequest {
+  NotificationPreferences preferences = 1;
+}
+
+// Update preferences response
+message UpdatePreferencesResponse {
+  bool success = 1;
+  string message = 2;
+  NotificationPreferences updated_preferences = 3;
+}
+
+// Notification history request
+message GetHistoryRequest {
+  int32 user_id = 1;
+  int32 limit = 2;
+  int32 offset = 3;
+  repeated NotificationChannel channels = 4;
+  string type = 5;
+  int64 start_time = 6;
+  int64 end_time = 7;
+}
+
+// Notification history response
+message GetHistoryResponse {
+  repeated NotificationHistoryItem items = 1;
+  int32 total_count = 2;
+  bool has_more = 3;
+}
+
+// Individual notification history item
+message NotificationHistoryItem {
+  string id = 1;
+  int32 user_id = 2;
+  string type = 3;
+  string title = 4;
+  string message = 5;
+  repeated NotificationChannel channels = 6;
+  NotificationPriority priority = 7;
+  DeliveryStatus status = 8;
+  int64 created_at = 9;
+  int64 sent_at = 10;
+  int64 delivered_at = 11;
+  int64 read_at = 12;
+  repeated ChannelResult delivery_results = 13;
+}
+
+enum DeliveryStatus {
+  PENDING = 0;
+  SENT = 1;
+  DELIVERED = 2;
+  READ = 3;
+  FAILED = 4;
+  EXPIRED = 5;
+}
+
+// Analytics request
+message GetAnalyticsRequest {
+  int32 user_id = 1;  // Optional, for user-specific analytics
+  int64 start_time = 2;
+  int64 end_time = 3;
+  repeated NotificationChannel channels = 4;
+  string group_by = 5;  // day, hour, channel, type
+}
+
+// Analytics response
+message GetAnalyticsResponse {
+  NotificationAnalytics analytics = 1;
+}
+
+// Analytics data structure
+message NotificationAnalytics {
+  int32 total_sent = 1;
+  int32 total_delivered = 2;
+  int32 total_read = 3;
+  int32 total_failed = 4;
+  double delivery_rate = 5;
+  double read_rate = 6;
+  double average_delivery_time_ms = 7;
+  repeated ChannelAnalytics channel_analytics = 8;
+  repeated TimeSeriesPoint time_series = 9;
+}
+
+// Per-channel analytics
+message ChannelAnalytics {
+  NotificationChannel channel = 1;
+  int32 sent = 2;
+  int32 delivered = 3;
+  int32 failed = 4;
+  double delivery_rate = 5;
+  double average_response_time_ms = 6;
+}
+
+// Time series data point
+message TimeSeriesPoint {
+  int64 timestamp = 1;
+  int32 sent = 2;
+  int32 delivered = 3;
+  int32 read = 4;
+  int32 failed = 5;
+}
+
+// Test notification request
+message TestNotificationRequest {
+  int32 user_id = 1;
+  NotificationChannel channel = 2;
+  string test_message = 3;
+}
+
+// Test notification response
+message TestNotificationResponse {
+  bool success = 1;
+  string message = 2;
+  ChannelResult result = 3;
+}
+
+// Health check messages
+message HealthCheckRequest {
+  string service = 1;
+}
+
+message HealthCheckResponse {
+  HealthStatus status = 1;
+  string message = 2;
+  int64 timestamp = 3;
+  repeated ServiceDependency dependencies = 4;
+}
+
+enum HealthStatus {
+  SERVING = 0;
+  NOT_SERVING = 1;
+  DEGRADED = 2;
+}
+
+message ServiceDependency {
+  string name = 1;
+  HealthStatus status = 2;
+  int32 response_time_ms = 3;
+  string version = 4;
+}

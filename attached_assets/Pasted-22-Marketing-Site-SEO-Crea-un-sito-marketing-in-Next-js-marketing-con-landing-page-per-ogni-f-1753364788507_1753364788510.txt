@@ -1,0 +1,26 @@
+22. Marketing Site & SEO
+“Crea un sito marketing in Next.js (/marketing) con landing page per ogni feature (scanner, dashboard, mobile app, community). Usa MDX per contenuti SEO‑optimized, schema.org markup e sitemap.xml automatica.”
+
+23. Blog & Content Workflow
+“Integra MDX‑Blog in /blog con frontmatter (title, date, tags), generazione automatica di OG/Twitter images via Vercel OG Image, e immagazzina post in Git; pipeline GitHub Action che ricompila il marketing site al push.”
+
+24. Funnel Email Drip & CRM
+“Configura in /utils/emailDrip.ts un workflow SendGrid che invia una sequenza di 5 email post‑signup (welcome, tutorial, upsell Pro, case study, referral push), condizionato alle azioni utente tracciate in Mixpanel.”
+
+25. Affiliate & Review Portals
+“Genera /affiliate page con link tracciati, widget di comparazione tariffe; integra Rich Snippets per recensioni utenti ed esponi /api/reviews per importare feedback da Trustpilot/Google Reviews.”
+
+26. PPC & Analytics Tracking
+“Inserisci global site tag (gtag.js) per Google Ads/Analytics e Facebook Pixel in _document.tsx. Crea pageview tracking e conversion event su signup/login/checkout.”
+
+27. Developer Docs & SDK Samples
+“Pubblica un sito /developers con guide step‑by‑step, snippet per JS/Python/Ruby, e un playground CodeSandbox integrato; mantieni versioning SDK e changelog automatico via GitHub Releases.”
+
+28. Webinars & Community Events
+“Aggiungi pagina /events che integra Calendly/API per registrazione a webinar mensili; crea webhook che popola EventRegistration in DB e invia reminder automatizzati.”
+
+29. App Store Listing & PWA Banners
+“Configura meta‑tags Apple iOS e Android per ‘Add to Home Screen’ in PWA, genera file manifest.webmanifest con più dimensioni, e crea prompt banner personalizzato per utenti mobile che spinge all’installazione.”
+
+30. Partnerships & API Marketplace
+“Estendi /api-marketplace aggiungendo un form per partner esterni che richiedono accesso ai feed via API, generano clientId e clientSecret, e stabiliscono piani di revenue‑share codificati in PartnerPlan in DB.”

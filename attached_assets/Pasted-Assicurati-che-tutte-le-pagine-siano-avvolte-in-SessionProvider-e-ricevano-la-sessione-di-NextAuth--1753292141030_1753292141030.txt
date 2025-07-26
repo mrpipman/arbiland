@@ -1,0 +1,73 @@
+Assicurati che tutte le pagine siano avvolte in SessionProvider e ricevano la sessione di NextAuth.
+
+Creare una pagina protetta /dashboard che esegue il redirect su /auth/login se non sei autenticato.
+
+Redirigere automaticamente l’utente su /dashboard subito dopo il login.
+
+Update Next.js app as follows:
+
+1. Wrap the app in SessionProvider:
+– In `pages/_app.tsx`, import and wrap:
+```ts
+import { SessionProvider } from 'next-auth/react';
+
+export default function App({ Component, pageProps: { session, ...pageProps } }) {
+  return (
+    <SessionProvider session={session}>
+      <Component {...pageProps} />
+    </SessionProvider>
+  );
+}
+Create a protected Dashboard page:
+– Add a new file pages/dashboard.tsx with:
+
+
+import { GetServerSideProps } from 'next';
+import { getSession, useSession } from 'next-auth/react';
+import { useRouter } from 'next/router';
+
+export default function Dashboard() {
+  const { data: session } = useSession();
+  const router = useRouter();
+  if (!session) return null; // will redirect on server side
+  return (
+    <div className="p-4">
+      <h1 className="text-2xl font-bold">Welcome, {session.user?.email}</h1>
+      {/* Your dashboard content here */}
+    </div>
+  );
+}
+
+export const getServerSideProps: GetServerSideProps = async (ctx) => {
+  const session = await getSession(ctx);
+  if (!session) {
+    return {
+      redirect: {
+        destination: '/auth/login',
+        permanent: false,
+      },
+    };
+  }
+  return { props: { session } };
+};
+Redirect after login:
+– In pages/api/auth/[...nextauth].ts, inside callbacks.redirect, after successful sign-in, force redirect to /dashboard:
+
+
+callbacks: {
+  async redirect({ url, baseUrl }) {
+    // after sign-in, ignore provided url and go to /dashboard
+    if (url === '/api/auth/signin' || url === '/auth/login') {
+      return `${baseUrl}/dashboard`;
+    }
+    const safeUrl = typeof url === 'string' ? url : String(url);
+    return safeUrl.startsWith(baseUrl) ? safeUrl : baseUrl;
+  },
+}
+Now:
+
+The entire app knows about the session.
+
+Unauthenticated users get redirected to login.
+
+After login, users land on /dashboard instead of a blank page.

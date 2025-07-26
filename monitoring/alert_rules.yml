@@ -1,0 +1,137 @@
+groups:
+  - name: taskflow.rules
+    rules:
+      # High error rate alert
+      - alert: TaskFlowHighErrorRate
+        expr: (rate(http_requests_total{job="taskflow",status=~"5.."}[5m]) / rate(http_requests_total{job="taskflow"}[5m])) * 100 > 5
+        for: 5m
+        labels:
+          severity: critical
+          team: devops
+        annotations:
+          summary: "TaskFlow high error rate detected"
+          description: "Error rate is {{ $value }}% for the last 5 minutes"
+          runbook_url: "https://wiki.taskflow.com/runbooks/high-error-rate"
+
+      # High response time alert
+      - alert: TaskFlowHighResponseTime
+        expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket{job="taskflow"}[5m])) > 2
+        for: 5m
+        labels:
+          severity: warning
+          team: devops
+        annotations:
+          summary: "TaskFlow high response time"
+          description: "95th percentile response time is {{ $value }}s"
+
+      # High rate limit rejections
+      - alert: TaskFlowHighRateLimitRejections
+        expr: rate(requests_denied_total{job="taskflow"}[5m]) > 10
+        for: 2m
+        labels:
+          severity: warning
+          team: devops
+        annotations:
+          summary: "High rate limit rejections"
+          description: "{{ $value }} requests/sec are being rate limited"
+
+      # Database connection issues
+      - alert: TaskFlowDatabaseDown
+        expr: up{job="postgres-exporter"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          team: devops
+        annotations:
+          summary: "TaskFlow database is down"
+          description: "PostgreSQL database is unreachable"
+
+      # Redis connection issues
+      - alert: TaskFlowRedisDown
+        expr: up{job="redis-exporter"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          team: devops
+        annotations:
+          summary: "TaskFlow Redis is down"
+          description: "Redis cache is unreachable"
+
+      # High CPU usage
+      - alert: TaskFlowHighCPUUsage
+        expr: rate(process_cpu_seconds_total{job="taskflow"}[5m]) * 100 > 80
+        for: 10m
+        labels:
+          severity: warning
+          team: devops
+        annotations:
+          summary: "TaskFlow high CPU usage"
+          description: "CPU usage is {{ $value }}%"
+
+      # High memory usage
+      - alert: TaskFlowHighMemoryUsage
+        expr: (process_resident_memory_bytes{job="taskflow"} / 1024 / 1024) > 800
+        for: 10m
+        labels:
+          severity: warning
+          team: devops
+        annotations:
+          summary: "TaskFlow high memory usage"
+          description: "Memory usage is {{ $value }}MB"
+
+      # SureBet scanner issues
+      - alert: TaskFlowSureBetScannerDown
+        expr: time() - surebet_scanner_last_scan_timestamp{job="taskflow"} > 300
+        for: 5m
+        labels:
+          severity: critical
+          team: devops
+        annotations:
+          summary: "SureBet scanner not working"
+          description: "No SureBet scans in the last 5 minutes"
+
+      # Notification delivery issues
+      - alert: TaskFlowNotificationFailures
+        expr: rate(notification_delivery_failures_total{job="taskflow"}[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+          team: devops
+        annotations:
+          summary: "High notification delivery failures"
+          description: "{{ $value }} notifications/sec are failing"
+
+      # Stripe payment failures
+      - alert: TaskFlowPaymentFailures
+        expr: rate(stripe_payment_failures_total{job="taskflow"}[5m]) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+          team: finance
+        annotations:
+          summary: "High payment failure rate"
+          description: "{{ $value }} payments/sec are failing"
+
+  - name: infrastructure.rules
+    rules:
+      # Disk space alerts
+      - alert: DiskSpaceLow
+        expr: (node_filesystem_avail_bytes / node_filesystem_size_bytes) * 100 < 20
+        for: 5m
+        labels:
+          severity: warning
+          team: devops
+        annotations:
+          summary: "Disk space low"
+          description: "Disk {{ $labels.mountpoint }} has less than 20% free space"
+
+      # System load alerts
+      - alert: SystemLoadHigh
+        expr: node_load1 > 4
+        for: 5m
+        labels:
+          severity: warning
+          team: devops
+        annotations:
+          summary: "System load high"
+          description: "1-minute load average is {{ $value }}"

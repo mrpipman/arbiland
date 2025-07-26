@@ -1,0 +1,7 @@
+packageName: "arbiboard_api"
+packageVersion: "1.0.0"
+description: "Official Python SDK for ArbiBoard API"
+authorName: "ArbiBoard Team"
+authorEmail: "support@arbiboard.app"
+license: "MIT"
+generateSourceCodeOnly: false

@@ -1,0 +1,55 @@
+{
+  "timestamp": "2025-07-24T11:35:26.975Z",
+  "config": {
+    "apiKey": "test-api-key-12345",
+    "baseUrl": "http://localhost:5000/api",
+    "timeout": 5000
+  },
+  "results": [
+    {
+      "name": "GET /get_surebets",
+      "success": false,
+      "duration": 108,
+      "error": "Invalid response format for surebets"
+    },
+    {
+      "name": "GET /get_notifications",
+      "success": false,
+      "duration": 55,
+      "error": "Network error: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+    },
+    {
+      "name": "POST /place_bet",
+      "success": false,
+      "duration": 14,
+      "error": "Network error: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+    },
+    {
+      "name": "POST /predict-probability",
+      "success": false,
+      "duration": 712,
+      "error": "Network error: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+    },
+    {
+      "name": "POST /matcher/calculate",
+      "success": false,
+      "duration": 197,
+      "error": "Network error: Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"
+    },
+    {
+      "name": "API Key Validation",
+      "success": true,
+      "duration": 202,
+      "data": {
+        "validated": true
+      }
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "passed": 1,
+    "failed": 5,
+    "successRate": "16.7%",
+    "totalDuration": 1288
+  }
+}

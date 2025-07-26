@@ -1,0 +1,72 @@
+Refresh pattern dedicati
+
+“Configura due cronjob nel file server/scheduler.ts: uno a 5 s per feed live (fetchLiveOdds), uno a 30 s per pre‑match (fetchPrematchOdds). Esponi i timestamp ultimi aggiornamenti in /api/status/last-update e mostra un badge ‘Live: xx s ago’ e ‘Pre: yy s ago’ in header.”
+
+Dutch Matcher UI avanzata
+
+“Crea client/src/pages/matcher.tsx con un form a step: selezione mercati, input bankroll, opzione costi transazione/slippage, slider rischio. Chiama POST /api/matcher/calculate e mostra in tabella stakes consigliati per bookmaker, profit e ROI, con evidenza dei middles.”
+
+Parametri avanzati Matcher
+
+“Estendi server/predictive-delivery-optimizer.ts: includi nei calcoli commissioni bookmaker, slippage e limiti di puntata. Inserisci test unitari in tests/matcher.spec.ts per validare output su scenari sample (commissione 1%, slippage 0.5%).”
+
+On‑demand ML inference
+
+“Implementa endpoint POST /api/predict-probability in server/ml-service.ts che accetta eventIds: string[], chiama il micro‑servizio LSTM via gRPC (proto/predict.proto), riceve probabilities: number[] e aggiorna tabella TrueProbability in DB. Aggiungi test d’integrazione in Playwright.”
+
+ETL & Analytics Notebooks
+
+“Crea job nightly in scripts/etl.sh che estrae dati da BetResult e SureBet, carica in BigQuery (uso CLI bq), e aggiungi cartella analytics/notebooks/ con notebook Jupyter che mostra ROI per sport e heatmap.”
+
+Direct Betslip Navigation
+
+“In extension/content-script.ts, intercetta il click su ‘Place Bet’, calcola url = bookmaker.betUrlTemplate.replace('{selection}', leg.selectionId), e usa window.open(url, '_blank'). Assicura che l’utente sia autenticato o mostri modal di login.”
+
+Background Sync Mobile
+
+“Configura Workbox in client/src/sw.js per usare workbox-background-sync: definisci queue ‘actionsQueue’ che registra tutte le fetch verso /api/place_bet e /api/mark-read fatte offline, e replay automatico al reconnect.”
+
+SDK Client Generation
+
+“Usa openapi.json in monitoring/openapi.json e swagger-codegen per generare pacchetto npm @arbiboard/sdk (TS) e pip install arbiboard-sdk (Python). Aggiungi script npm run generate-sdk e verifica con un piccolo snippet d’esempio in scripts/sdk-test.ts.”
+
+Docs Playground Live
+
+“Integra Swagger UI in client/src/pages/docs.tsx caricando openapi.json: mostra editor interattivo, supporta auth API Key X-API-KEY, e genera curl/snippet JS dinamici.”
+
+In‑App Paywall & Upsell
+
+“Crea componente Paywall.tsx che avvolge le sezioni Pro (es. tab ‘Live’) e mostra UpgradeModal se !user.hasPro. In client/src/hooks/usePaidAccess.ts esponi usePaidAccess(plan: string). Aggiungi test in tests/paywall.spec.ts.”
+
+Referral Dashboard
+
+“Implementa /pages/admin/partner-stats.tsx con TanStack Table che legge /api/partner-stats, mostra inviti totali, bonus ERC‑20 guadagnati, transazioni mint, e link REFERRAL_URL copiabile.”
+
+Multi‑Lingua
+
+“Configura react-i18next in client/src/i18n.ts, crea file locales/{en,it,es,fr,de,pt,zh,ar}/common.json con traduzioni chiave, wrap <App> in I18nextProvider, e aggiungi switcher lingua persistente in header.”
+
+A11y & Reduced‑Motion
+
+“Aggiungi aria-label, role e tabIndex a bottoni e form. Usa const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches per disabilitare animazioni Framer Motion quando vero.”
+
+WAF & Geo‑Block
+
+“In server/middleware/geoBlock.ts, usa header x-forwarded-for per derivare IP, chiama servizio GeoIP e se paese non in ALLOWED_COUNTRIES -> res.status(403). Aggiungi configurazione Terraform/Cloudflare con WAF custom su /api/place_bet.”
+
+Audit Logs & Data Retention
+
+“Crea AuditLog in shared/schema.ts con id, userId, action, timestamp. In ogni handler sensibile (/api/place_bet, /api/auth, /api/mint) inserisci await db.insertAudit(...). Aggiungi job mensile in scripts/cleanup.sh per rimuovere record più vecchi di 90 giorni.”
+
+E2E + Load Testing
+
+“Genera suite Playwright in tests/e2e.spec.ts che simula signup, login, fetch sure‑bets, place‑bet e mint token. Crea script k6 load-test.js per simulare 10 000 rps su /api/get_surebets, monitorando 95th percentile latency < 200 ms.”
+
+Runbook & DR
+
+“Scrivi scripts/go_live.sh che esegue npm run build, migrazioni DB, warm cache Cloudflare, healthcheck /healthz e invia notifica Slack. Crea scripts/restore_db.sh che ripristina il backup Postgres da S3 e testa connessione.”
+
+Continuous Innovation
+
+“Configura workflow GitHub Action weekly-gpt.yml: ogni lunedì alle 9 UTC esegue job che invia a GPT‑4 il prompt ‘Suggest 3 new high‑impact features for ArbiBoard given current roadmap’, crea issue nel repo con titolo e descrizione suggeriti.”
+

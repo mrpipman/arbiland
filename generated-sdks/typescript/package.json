@@ -1,0 +1,46 @@
+{
+  "name": "@arbiboard/sdk",
+  "version": "1.0.0",
+  "description": "Official TypeScript SDK for ArbiBoard API - Sports arbitrage betting platform",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "jest",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "arbiboard",
+    "sports",
+    "betting",
+    "arbitrage",
+    "surebet",
+    "ml",
+    "api",
+    "sdk",
+    "typescript"
+  ],
+  "author": "ArbiBoard Team <support@arbiboard.app>",
+  "license": "MIT",
+  "homepage": "https://arbiboard.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/arbiboard/sdk-typescript.git"
+  },
+  "bugs": {
+    "url": "https://github.com/arbiboard/sdk-typescript/issues"
+  },
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "jest": "^29.0.0",
+    "@types/jest": "^29.0.0"
+  },
+  "files": [
+    "dist/**/*",
+    "README.md"
+  ]
+}

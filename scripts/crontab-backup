@@ -1,0 +1,11 @@
+# TaskFlow Automated Backup Crontab
+# Install with: crontab scripts/crontab-backup
+
+# Daily database backup at 2 AM
+0 2 * * * /app/scripts/backup_system.sh backup >> /var/log/taskflow-backup.log 2>&1
+
+# Weekly disaster recovery test on Sundays at 3 AM
+0 3 * * 0 /app/scripts/backup_system.sh dr-test >> /var/log/taskflow-dr-test.log 2>&1
+
+# Monthly full system backup on 1st of month at 1 AM
+0 1 1 * * /app/scripts/backup_system.sh backup >> /var/log/taskflow-monthly-backup.log 2>&1
