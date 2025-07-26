@@ -238,18 +238,19 @@ export default function NotificationsCenterPage() {
       <div className="max-w-6xl mx-auto space-y-8">
         <div className="flex justify-between items-center">
           <div>
-          <div className="flex items-center gap-3">
-            <Badge variant="secondary" className="text-sm bg-white/10 text-white border-white/20">
-              {unreadCount} unread
-            </Badge>
-            <Button 
-              variant="outline" 
-              onClick={() => markAllAsReadMutation.mutate()}
-              disabled={markAllAsReadMutation.isPending || unreadCount === 0}
-              className="bg-white/10 border-white/20 text-white hover:bg-white/20"
-            >
-              Mark All Read
-            </Button>
+            <div className="flex items-center gap-3">
+              <Badge variant="secondary" className="text-sm bg-white/10 text-white border-white/20">
+                {unreadCount} unread
+              </Badge>
+              <Button 
+                variant="outline" 
+                onClick={() => markAllAsReadMutation.mutate()}
+                disabled={markAllAsReadMutation.isPending || unreadCount === 0}
+                className="bg-white/10 border-white/20 text-white hover:bg-white/20"
+              >
+                Mark All Read
+              </Button>
+            </div>
           </div>
         </div>
 
@@ -619,6 +620,7 @@ export default function NotificationsCenterPage() {
           </div>
         </TabsContent>
       </Tabs>
+      </div>
     </div>
   );
 }

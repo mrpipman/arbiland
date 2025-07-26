@@ -641,6 +641,7 @@ export default function RiskManagementPage() {
           </div>
         </TabsContent>
       </Tabs>
+      </div>
     </div>
   );
 }
