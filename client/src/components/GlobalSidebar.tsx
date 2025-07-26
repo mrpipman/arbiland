@@ -52,16 +52,16 @@ export function GlobalSidebar() {
   return (
     <>
       {/* Fixed Sidebar - OddsJam Style */}
-      <aside className="fixed left-0 top-0 h-full w-64 border-r flex flex-col z-40 bg-card border-border">
+      <aside className="fixed left-0 top-0 h-full w-64 border-r flex flex-col z-40 bg-[#0B193D] border-white/10">
         {/* Logo */}
-        <div className="p-6 border-b border-border shrink-0">
+        <div className="p-6 border-b border-white/10 shrink-0">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-lg">
-              <TrendingUp className="text-primary-foreground w-6 h-6" />
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center">
+              <img src="/logo-arbiboard.svg" alt="ArbiBoard" className="w-10 h-10" />
             </div>
             <div>
-              <h1 className="text-xl font-inter font-bold text-foreground">ArbiBoard</h1>
-              <p className="text-sm text-muted-foreground">Professional</p>
+              <h1 className="text-xl font-inter font-bold text-white">ArbiBoard</h1>
+              <p className="text-sm text-gray-300">Beat the Odds</p>
             </div>
           </div>
         </div>

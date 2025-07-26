@@ -1,0 +1,13 @@
+<svg width="40" height="40" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="95" fill="#00d4aa" stroke="none"/>
+  
+  <!-- Main "a" shape in white -->
+  <path d="M60 60 Q60 45 75 45 L125 45 Q170 45 170 90 Q170 105 155 105 L145 105 Q140 105 140 100 Q140 95 145 95 L155 95 Q160 95 160 90 Q160 55 125 55 L75 55 Q70 55 70 60 L70 140 Q70 145 75 145 L85 145 Q90 145 90 150 Q90 155 85 155 L75 155 Q60 155 60 140 Z" fill="white"/>
+  
+  <!-- Arrow cursor part -->
+  <path d="M120 70 L160 70 Q170 70 175 75 Q180 80 175 85 L170 90 L160 100 L150 90 L155 85 L120 85 Z" fill="white"/>
+  
+  <!-- Inner "a" dot -->
+  <circle cx="85" cy="120" r="8" fill="white"/>
+</svg>
