@@ -745,31 +745,28 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: '#0B193D' }}>
-      <Header />
-
-      <main className="p-6">
-        <div className="max-w-7xl mx-auto space-y-6">
-          {/* Page Header Card */}
-          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-            <CardContent className="p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h1 className="text-3xl font-bold text-white">Strategic Command Center</h1>
-                  <p className="text-gray-300 text-sm mt-1">Executive overview • Portfolio analytics • Strategic planning</p>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Button className="bg-gray-700 text-white border border-white/20 hover:bg-gray-600">
-                    <Search className="w-4 h-4 mr-2" />
-                    Filters
-                  </Button>
-                  <Button className="bg-primary text-white border border-primary hover:bg-primary/90">
-                    Play
-                  </Button>
-                </div>
+    <div className="min-h-screen bg-[#0B193D] p-6">
+      <div className="max-w-7xl mx-auto space-y-6">
+        {/* Page Header Card */}
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h1 className="text-3xl font-bold text-white">Strategic Command Center</h1>
+                <p className="text-gray-300 text-sm mt-1">Executive overview • Portfolio analytics • Strategic planning</p>
               </div>
-            </CardContent>
-          </Card>
+              <div className="flex items-center gap-3">
+                <Button className="bg-gray-700 text-white border border-white/20 hover:bg-gray-600">
+                  <Search className="w-4 h-4 mr-2" />
+                  Filters
+                </Button>
+                <Button className="bg-primary text-white border border-primary hover:bg-primary/90">
+                  Play
+                </Button>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
           {/* Metrics Cards */}
           <MetricsCards />
@@ -792,7 +789,6 @@ export default function Dashboard() {
             </div>
           </div>
         </div>
-      </main>
     </div>
   );
 }

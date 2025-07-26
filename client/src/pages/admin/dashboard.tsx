@@ -45,87 +45,93 @@ export default function AdminDashboard() {
   });
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <div>
-          <h1 className="text-3xl font-bold">Admin Dashboard</h1>
-          <p className="text-gray-600">
-            Comprehensive platform management and monitoring
-          </p>
-        </div>
+    <div className="min-h-screen bg-[#0B193D] p-6">
+      <div className="max-w-6xl mx-auto space-y-8">
+        {/* Page Header Card */}
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h1 className="text-3xl font-bold text-white">Admin Dashboard</h1>
+                <p className="text-gray-300 text-sm mt-1">
+                  Comprehensive platform management and monitoring
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Overview Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium text-gray-300">Total Users</p>
+                  <p className="text-2xl font-bold text-white">{stats?.totalUsers}</p>
+                </div>
+                <Users className="w-8 h-8 text-blue-400" />
+              </div>
+              <div className="mt-2">
+                <span className="text-xs text-green-400">+12% from last month</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium text-gray-300">Active Bookmakers</p>
+                  <p className="text-2xl font-bold text-white">{stats?.activeBookmakers}</p>
+                </div>
+                <Globe className="w-8 h-8 text-green-400" />
+              </div>
+              <div className="mt-2">
+                <span className="text-xs text-gray-400">of {stats?.totalBookmakers} total</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium text-gray-300">Live Opportunities</p>
+                  <p className="text-2xl font-bold text-white">{stats?.totalOpportunities}</p>
+                </div>
+                <TrendingUp className="w-8 h-8 text-orange-400" />
+              </div>
+              <div className="mt-2">
+                <span className="text-xs text-green-400">+8% profit margin</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium text-gray-300">Monthly Revenue</p>
+                  <p className="text-2xl font-bold text-white">€{stats?.monthlyRevenue?.toLocaleString()}</p>
+                </div>
+                <DollarSign className="w-8 h-8 text-purple-400" />
+              </div>
+              <div className="mt-2">
+                <span className="text-xs text-green-400">+23% from last month</span>
+              </div>
+            </CardContent>
+          </Card>
       </div>
 
-      {/* Overview Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600">Total Users</p>
-                <p className="text-2xl font-bold">{stats?.totalUsers}</p>
-              </div>
-              <Users className="w-8 h-8 text-blue-500" />
-            </div>
-            <div className="mt-2">
-              <span className="text-xs text-green-600">+12% from last month</span>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600">Active Bookmakers</p>
-                <p className="text-2xl font-bold">{stats?.activeBookmakers}</p>
-              </div>
-              <Globe className="w-8 h-8 text-green-500" />
-            </div>
-            <div className="mt-2">
-              <span className="text-xs text-gray-500">of {stats?.totalBookmakers} total</span>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600">Live Opportunities</p>
-                <p className="text-2xl font-bold">{stats?.totalOpportunities}</p>
-              </div>
-              <TrendingUp className="w-8 h-8 text-orange-500" />
-            </div>
-            <div className="mt-2">
-              <span className="text-xs text-green-600">+8% profit margin</span>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600">Monthly Revenue</p>
-                <p className="text-2xl font-bold">€{stats?.monthlyRevenue?.toLocaleString()}</p>
-              </div>
-              <DollarSign className="w-8 h-8 text-purple-500" />
-            </div>
-            <div className="mt-2">
-              <span className="text-xs text-green-600">+23% from last month</span>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      <Tabs defaultValue="overview" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-5">
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="users">Users</TabsTrigger>
-          <TabsTrigger value="bookmakers">Bookmakers</TabsTrigger>
-          <TabsTrigger value="system">System</TabsTrigger>
-          <TabsTrigger value="settings">Settings</TabsTrigger>
-        </TabsList>
+        <Tabs defaultValue="overview" className="space-y-6">
+          <TabsList className="bg-white/10 border-white/20 grid w-full grid-cols-5">
+            <TabsTrigger value="overview" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Overview</TabsTrigger>
+            <TabsTrigger value="users" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Users</TabsTrigger>
+            <TabsTrigger value="bookmakers" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Bookmakers</TabsTrigger>
+            <TabsTrigger value="system" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">System</TabsTrigger>
+            <TabsTrigger value="settings" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Settings</TabsTrigger>
+          </TabsList>
 
         <TabsContent value="overview" className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -336,6 +342,7 @@ export default function AdminDashboard() {
           </Card>
         </TabsContent>
       </Tabs>
+      </div>
     </div>
   );
 }
