@@ -185,19 +185,19 @@ export default function EventsPage() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'live': return 'bg-red-100 text-red-800';
-      case 'upcoming': return 'bg-blue-100 text-blue-800';
-      case 'finished': return 'bg-gray-100 text-gray-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'live': return 'bg-red-400/20 text-red-400 border-red-400/30';
+      case 'upcoming': return 'bg-blue-400/20 text-blue-400 border-blue-400/30';
+      case 'finished': return 'bg-gray-400/20 text-gray-400 border-gray-400/30';
+      default: return 'bg-gray-400/20 text-gray-400 border-gray-400/30';
     }
   };
 
   const getImpactColor = (impact: string) => {
     switch (impact) {
-      case 'high': return 'bg-red-100 text-red-800';
-      case 'medium': return 'bg-yellow-100 text-yellow-800';
-      case 'low': return 'bg-green-100 text-green-800';
-      default: return 'bg-gray-100 text-gray-800';
+      case 'high': return 'bg-red-400/20 text-red-400 border-red-400/30';
+      case 'medium': return 'bg-yellow-400/20 text-yellow-400 border-yellow-400/30';
+      case 'low': return 'bg-green-400/20 text-green-400 border-green-400/30';
+      default: return 'bg-gray-400/20 text-gray-400 border-gray-400/30';
     }
   };
 
@@ -219,23 +219,26 @@ export default function EventsPage() {
   const upcomingEvents = eventsData?.events?.filter(event => event.status === 'upcoming') || [];
 
   return (
-    <div className="space-y-6">
-      {/* Header */}
-      <div className="space-y-2">
-        <h1 className="text-3xl font-bold">Events Calendar</h1>
-        <p className="text-gray-600">
-          Track important sporting events and market updates that affect arbitrage opportunities
-        </p>
-      </div>
+    <div className="pl-6 pt-6 space-y-6">
+      {/* Header - OddsJam Style with White Border */}
+      <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+        <CardContent className="p-6">
+          <h1 className="text-3xl font-bold text-white mb-2">Events Calendar</h1>
+          <p className="text-gray-300">
+            Track important sporting events and market updates that affect arbitrage opportunities
+          </p>
+        </CardContent>
+      </Card>
 
-      {/* Quick Stats */}
+      {/* Quick Stats - OddsJam Style */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card>
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Live Events</p>
-                <p className="text-2xl font-bold text-red-600">{liveEvents.length}</p>
+                <p className="text-sm font-medium text-white">Live Events</p>
+                <p className="text-2xl font-bold text-[#00d4aa]">{liveEvents.length}</p>
+                <p className="text-xs text-gray-300">active now</p>
               </div>
               <div className="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center">
                 <div className="w-4 h-4 bg-white rounded-full animate-pulse" />
@@ -244,76 +247,79 @@ export default function EventsPage() {
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Today's Events</p>
-                <p className="text-2xl font-bold text-blue-600">{todayEvents.length}</p>
+                <p className="text-sm font-medium text-white">Today's Events</p>
+                <p className="text-2xl font-bold text-[#00d4aa]">{todayEvents.length}</p>
+                <p className="text-xs text-gray-300">scheduled</p>
               </div>
-              <CalendarIcon className="w-8 h-8 text-blue-500" />
+              <CalendarIcon className="w-8 h-8 text-blue-400" />
             </div>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Upcoming</p>
-                <p className="text-2xl font-bold text-green-600">{upcomingEvents.length}</p>
+                <p className="text-sm font-medium text-white">Upcoming</p>
+                <p className="text-2xl font-bold text-[#00d4aa]">{upcomingEvents.length}</p>
+                <p className="text-xs text-gray-300">next 24h</p>
               </div>
-              <Clock className="w-8 h-8 text-green-500" />
+              <Clock className="w-8 h-8 text-green-400" />
             </div>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">High Value</p>
-                <p className="text-2xl font-bold text-purple-600">
+                <p className="text-sm font-medium text-white">High Value</p>
+                <p className="text-2xl font-bold text-[#00d4aa]">
                   {eventsData?.events?.filter(e => e.isHighValue).length || 0}
                 </p>
+                <p className="text-xs text-gray-300">premium</p>
               </div>
-              <Star className="w-8 h-8 text-purple-500" />
+              <Star className="w-8 h-8 text-purple-400" />
             </div>
           </CardContent>
         </Card>
       </div>
 
       <Tabs defaultValue="calendar" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="calendar">Calendar View</TabsTrigger>
-          <TabsTrigger value="list">Event List</TabsTrigger>
-          <TabsTrigger value="market">Market Events</TabsTrigger>
+        <TabsList className="grid w-full grid-cols-3 bg-white/10 p-1 rounded-lg backdrop-blur-sm">
+          <TabsTrigger value="calendar" className="text-gray-300 data-[state=active]:bg-[#00d4aa] data-[state=active]:text-white">Calendar View</TabsTrigger>
+          <TabsTrigger value="list" className="text-gray-300 data-[state=active]:bg-[#00d4aa] data-[state=active]:text-white">Event List</TabsTrigger>
+          <TabsTrigger value="market" className="text-gray-300 data-[state=active]:bg-[#00d4aa] data-[state=active]:text-white">Market Events</TabsTrigger>
         </TabsList>
 
         <TabsContent value="calendar" className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-            {/* Calendar */}
-            <Card className="lg:col-span-1">
+            {/* Calendar - OddsJam Style */}
+            <Card className="lg:col-span-1 bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
               <CardHeader>
-                <CardTitle>Select Date</CardTitle>
+                <CardTitle className="text-white">Select Date</CardTitle>
               </CardHeader>
               <CardContent>
                 <Calendar
                   mode="single"
                   selected={selectedDate}
                   onSelect={(date) => date && setSelectedDate(date)}
-                  className="rounded-md border"
+                  className="rounded-md border border-white/20 bg-white/5 text-white"
                 />
               </CardContent>
             </Card>
 
-            {/* Events for Selected Date */}
-            <Card className="lg:col-span-3">
+            {/* Events for Selected Date - OddsJam Style */}
+            <Card className="lg:col-span-3 bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
               <CardHeader>
-                <CardTitle>
+                <CardTitle className="text-white">
                   Events for {selectedDate.toLocaleDateString()}
                 </CardTitle>
-                <CardDescription>
+                <CardDescription className="text-gray-300">
                   {todayEvents.length} events scheduled
                 </CardDescription>
               </CardHeader>
@@ -321,43 +327,45 @@ export default function EventsPage() {
                 <div className="space-y-4">
                   {todayEvents.length > 0 ? (
                     todayEvents.map(event => (
-                      <div key={event.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50">
+                      <div key={event.id} className="flex items-center justify-between p-4 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20 transition-all backdrop-blur-sm">
                         <div className="flex items-center gap-4">
                           <div className="flex flex-col items-center">
-                            <div className="text-sm font-medium">
+                            <div className="text-sm font-medium text-white">
                               {new Date(event.startTime).toLocaleTimeString([], { 
                                 hour: '2-digit', 
                                 minute: '2-digit' 
                               })}
                             </div>
-                            <Badge className={getStatusColor(event.status)}>
+                            <Badge className={`${event.status === 'live' ? 'bg-red-400/20 text-red-400 border-red-400/30' : 
+                              event.status === 'upcoming' ? 'bg-blue-400/20 text-blue-400 border-blue-400/30' : 
+                              'bg-gray-400/20 text-gray-400 border-gray-400/30'}`}>
                               {event.status}
                             </Badge>
                           </div>
                           <div className="flex-1">
                             <div className="flex items-center gap-2 mb-1">
-                              <h4 className="font-medium">
+                              <h4 className="font-medium text-white">
                                 {event.homeTeam} vs {event.awayTeam}
                               </h4>
-                              {event.isHighValue && <Star className="w-4 h-4 text-yellow-500" />}
-                              {event.isPopular && <Trophy className="w-4 h-4 text-orange-500" />}
+                              {event.isHighValue && <Star className="w-4 h-4 text-yellow-400" />}
+                              {event.isPopular && <Trophy className="w-4 h-4 text-orange-400" />}
                             </div>
-                            <p className="text-sm text-gray-600">{event.league} • {event.sport}</p>
-                            <div className="flex items-center gap-4 text-xs text-gray-500 mt-1">
+                            <p className="text-sm text-gray-300">{event.league} • {event.sport}</p>
+                            <div className="flex items-center gap-4 text-xs text-gray-400 mt-1">
                               <span>{event.opportunities} opportunities</span>
                               <span>Max profit: {event.maxProfit}%</span>
                               <span>{event.bookmakers} bookmakers</span>
                             </div>
                           </div>
                         </div>
-                        <Button size="sm" variant="outline">
+                        <Button size="sm" className="bg-[#00d4aa] hover:bg-[#00d4aa]/80 text-white border-none">
                           View Opportunities
                         </Button>
                       </div>
                     ))
                   ) : (
-                    <div className="text-center py-8 text-gray-500">
-                      <CalendarIcon className="w-12 h-12 mx-auto mb-3 text-gray-400" />
+                    <div className="text-center py-8 text-gray-400">
+                      <CalendarIcon className="w-12 h-12 mx-auto mb-3 text-gray-500" />
                       <p>No events scheduled for this date</p>
                     </div>
                   )}
@@ -368,11 +376,11 @@ export default function EventsPage() {
         </TabsContent>
 
         <TabsContent value="list" className="space-y-6">
-          {/* Live Events */}
+          {/* Live Events - OddsJam Style */}
           {liveEvents.length > 0 && (
-            <Card>
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
+                <CardTitle className="flex items-center gap-2 text-white">
                   <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse" />
                   Live Events ({liveEvents.length})
                 </CardTitle>
@@ -380,31 +388,31 @@ export default function EventsPage() {
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {liveEvents.map(event => (
-                    <Card key={event.id} className="border-red-200 bg-red-50">
+                    <Card key={event.id} className="bg-red-500/10 border border-red-400/30 rounded-xl backdrop-blur-sm">
                       <CardContent className="p-4">
                         <div className="space-y-3">
                           <div className="flex items-center justify-between">
-                            <Badge className="bg-red-100 text-red-800">LIVE</Badge>
+                            <Badge className="bg-red-400/20 text-red-400 border-red-400/30">LIVE</Badge>
                             <div className="flex items-center gap-1">
-                              {event.isHighValue && <Star className="w-4 h-4 text-yellow-500" />}
-                              {event.isPopular && <Trophy className="w-4 h-4 text-orange-500" />}
+                              {event.isHighValue && <Star className="w-4 h-4 text-yellow-400" />}
+                              {event.isPopular && <Trophy className="w-4 h-4 text-orange-400" />}
                             </div>
                           </div>
                           <div>
-                            <h4 className="font-medium">{event.homeTeam} vs {event.awayTeam}</h4>
-                            <p className="text-sm text-gray-600">{event.league}</p>
+                            <h4 className="font-medium text-white">{event.homeTeam} vs {event.awayTeam}</h4>
+                            <p className="text-sm text-gray-300">{event.league}</p>
                           </div>
                           <div className="grid grid-cols-2 gap-4 text-sm">
                             <div>
-                              <span className="text-gray-500">Opportunities: </span>
-                              <span className="font-medium">{event.opportunities}</span>
+                              <span className="text-gray-400">Opportunities: </span>
+                              <span className="font-medium text-white">{event.opportunities}</span>
                             </div>
                             <div>
-                              <span className="text-gray-500">Max Profit: </span>
-                              <span className="font-medium text-green-600">{event.maxProfit}%</span>
+                              <span className="text-gray-400">Max Profit: </span>
+                              <span className="font-medium text-[#00d4aa]">{event.maxProfit}%</span>
                             </div>
                           </div>
-                          <Button size="sm" className="w-full">
+                          <Button size="sm" className="w-full bg-[#00d4aa] hover:bg-[#00d4aa]/80 text-white">
                             View Live Opportunities
                           </Button>
                         </div>
@@ -416,21 +424,21 @@ export default function EventsPage() {
             </Card>
           )}
 
-          {/* Upcoming Events */}
-          <Card>
+          {/* Upcoming Events - OddsJam Style */}
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
             <CardHeader>
-              <CardTitle>Upcoming Events ({upcomingEvents.length})</CardTitle>
+              <CardTitle className="text-white">Upcoming Events ({upcomingEvents.length})</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
                 {upcomingEvents.map(event => (
-                  <div key={event.id} className="flex items-center justify-between p-4 border rounded-lg">
+                  <div key={event.id} className="flex items-center justify-between p-4 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20 transition-all backdrop-blur-sm">
                     <div className="flex items-center gap-4">
                       <div className="text-center min-w-0">
-                        <div className="text-sm font-medium">
+                        <div className="text-sm font-medium text-white">
                           {new Date(event.startTime).toLocaleDateString()}
                         </div>
-                        <div className="text-xs text-gray-500">
+                        <div className="text-xs text-gray-400">
                           {new Date(event.startTime).toLocaleTimeString([], { 
                             hour: '2-digit', 
                             minute: '2-digit' 
@@ -439,23 +447,23 @@ export default function EventsPage() {
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-1">
-                          <h4 className="font-medium">{event.homeTeam} vs {event.awayTeam}</h4>
-                          {event.isHighValue && <Star className="w-4 h-4 text-yellow-500" />}
-                          {event.isPopular && <Trophy className="w-4 h-4 text-orange-500" />}
+                          <h4 className="font-medium text-white">{event.homeTeam} vs {event.awayTeam}</h4>
+                          {event.isHighValue && <Star className="w-4 h-4 text-yellow-400" />}
+                          {event.isPopular && <Trophy className="w-4 h-4 text-orange-400" />}
                         </div>
-                        <p className="text-sm text-gray-600 mb-2">{event.league} • {event.sport}</p>
-                        <div className="flex items-center gap-4 text-xs text-gray-500">
+                        <p className="text-sm text-gray-300 mb-2">{event.league} • {event.sport}</p>
+                        <div className="flex items-center gap-4 text-xs text-gray-400">
                           <span>{event.opportunities} opportunities expected</span>
                           <span>{event.bookmakers} bookmakers</span>
                         </div>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Button size="sm" variant="outline">
+                      <Button size="sm" className="bg-white/10 text-gray-300 border-white/20 hover:bg-white/20">
                         <Bell className="w-4 h-4 mr-1" />
                         Set Alert
                       </Button>
-                      <Button size="sm">
+                      <Button size="sm" className="bg-[#00d4aa] hover:bg-[#00d4aa]/80 text-white">
                         View Details
                       </Button>
                     </div>
@@ -467,33 +475,43 @@ export default function EventsPage() {
         </TabsContent>
 
         <TabsContent value="market" className="space-y-6">
-          <Card>
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
             <CardHeader>
-              <CardTitle>Market Events & Updates</CardTitle>
-              <CardDescription>
+              <CardTitle className="text-white">Market Events & Updates</CardTitle>
+              <CardDescription className="text-gray-300">
                 Important updates that may affect arbitrage opportunities
               </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
                 {marketEvents?.events?.map(event => (
-                  <div key={event.id} className="flex items-start gap-4 p-4 border rounded-lg">
+                  <div key={event.id} className="flex items-start gap-4 p-4 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20 transition-all backdrop-blur-sm">
                     <div className={`p-2 rounded-lg ${
-                      event.impact === 'high' ? 'bg-red-100' :
-                      event.impact === 'medium' ? 'bg-yellow-100' :
-                      'bg-green-100'
+                      event.impact === 'high' ? 'bg-red-400/20 border border-red-400/30' :
+                      event.impact === 'medium' ? 'bg-yellow-400/20 border border-yellow-400/30' :
+                      'bg-green-400/20 border border-green-400/30'
                     }`}>
-                      {getEventTypeIcon(event.type)}
+                      <div className={
+                        event.impact === 'high' ? 'text-red-400' :
+                        event.impact === 'medium' ? 'text-yellow-400' :
+                        'text-green-400'
+                      }>
+                        {getEventTypeIcon(event.type)}
+                      </div>
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-2">
-                        <h4 className="font-medium">{event.title}</h4>
-                        <Badge className={getImpactColor(event.impact)}>
+                        <h4 className="font-medium text-white">{event.title}</h4>
+                        <Badge className={`${
+                          event.impact === 'high' ? 'bg-red-400/20 text-red-400 border-red-400/30' :
+                          event.impact === 'medium' ? 'bg-yellow-400/20 text-yellow-400 border-yellow-400/30' :
+                          'bg-green-400/20 text-green-400 border-green-400/30'
+                        }`}>
                           {event.impact} impact
                         </Badge>
                       </div>
-                      <p className="text-sm text-gray-600 mb-3">{event.description}</p>
-                      <div className="flex items-center justify-between text-xs text-gray-500">
+                      <p className="text-sm text-gray-300 mb-3">{event.description}</p>
+                      <div className="flex items-center justify-between text-xs text-gray-400">
                         <div className="flex items-center gap-4">
                           <span>
                             Start: {new Date(event.startTime).toLocaleString()}
