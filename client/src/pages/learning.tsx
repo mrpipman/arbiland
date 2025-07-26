@@ -244,23 +244,29 @@ export default function Learning() {
   }
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="text-center space-y-4"
-      >
-        <h1 className="text-4xl font-bold flex items-center justify-center gap-3">
-          <Brain className="w-10 h-10 text-blue-500" />
-          Learning Hub
-        </h1>
-        <p className="text-lg text-muted-foreground">
-          Master sports arbitrage betting through gamified learning modules
-        </p>
-      </motion.div>
+    <div className="min-h-screen bg-[#0B193D] p-6">
+      <div className="max-w-7xl mx-auto space-y-6">
+        {/* Page Header Card */}
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-6">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="text-center space-y-4"
+            >
+              <h1 className="text-3xl font-bold flex items-center justify-center gap-3 text-white">
+                <Brain className="w-8 h-8 text-[#00d4aa]" />
+                Learning Hub
+              </h1>
+              <p className="text-gray-300 text-sm">
+                Master sports arbitrage betting through gamified learning modules
+              </p>
+            </motion.div>
+          </CardContent>
+        </Card>
 
-      {/* User Stats Dashboard */}
-      {stats && (
+        {/* User Stats Dashboard */}
+        {stats && (
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -597,6 +603,7 @@ export default function Learning() {
           )}
         </DialogContent>
       </Dialog>
+      </div>
     </div>
   );
 }

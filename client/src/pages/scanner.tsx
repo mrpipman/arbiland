@@ -167,28 +167,32 @@ export default function ScannerPage() {
   };
 
   return (
-    <div className="min-h-screen bg-oddsjam-primary">
-      <div className="oddsjam-container p-6 space-y-6">
-        {/* Header */}
-        <div className="flex items-center justify-between">
-          <div>
-            <h1 className="text-3xl font-bold text-oddsjam-text-primary">SureBet Scanner</h1>
-            <p className="text-oddsjam-text-secondary">Real-time arbitrage opportunities with Dutch betting calculations</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <div className={`w-3 h-3 rounded-full ${isConnected ? 'bg-green-500' : 'bg-red-500'}`} />
-          <span className="text-sm text-muted-foreground">
-            {isConnected ? 'Connected' : 'Disconnected'}
-          </span>
-        </div>
-      </div>
+    <div className="min-h-screen bg-[#0B193D] p-6">
+      <div className="max-w-7xl mx-auto space-y-6">
+        {/* Page Header Card */}
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h1 className="text-3xl font-bold text-white">SureBet Scanner</h1>
+                <p className="text-gray-300 text-sm mt-1">Real-time arbitrage opportunities with Dutch betting calculations</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className={`w-3 h-3 rounded-full ${isConnected ? 'bg-green-500' : 'bg-red-500'}`} />
+                <span className="text-sm text-gray-300">
+                  {isConnected ? 'Connected' : 'Disconnected'}
+                </span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
-      <Tabs defaultValue="surebets" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="surebets">SureBets</TabsTrigger>
-          <TabsTrigger value="calculator">Stakes Calculator</TabsTrigger>
-          <TabsTrigger value="realtime">Real-time Feed</TabsTrigger>
-        </TabsList>
+        <Tabs defaultValue="surebets" className="space-y-6">
+          <TabsList className="bg-white/10 border-white/20 grid w-full grid-cols-3">
+            <TabsTrigger value="surebets" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">SureBets</TabsTrigger>
+            <TabsTrigger value="calculator" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Stakes Calculator</TabsTrigger>
+            <TabsTrigger value="realtime" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Real-time Feed</TabsTrigger>
+          </TabsList>
 
         {/* SureBets Tab */}
         <TabsContent value="surebets" className="space-y-4">

@@ -89,34 +89,38 @@ function AnalyticsHeader({ dateRange, onDateRangeChange }: {
   const { t } = useTranslation();
 
   return (
-    <div className="flex justify-between items-center mb-8">
-      <div>
-        <h1 className="text-3xl font-bold text-oddsjam-text-primary mb-2">Analytics Dashboard</h1>
-        <p className="text-oddsjam-text-secondary">
-          Comprehensive analysis of arbitrage opportunities and performance metrics
-        </p>
-      </div>
-      
-      <div className="flex space-x-4">
-        <Select value={dateRange} onValueChange={onDateRangeChange}>
-          <SelectTrigger className="w-48">
-            <Calendar className="w-4 h-4 mr-2" />
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="7d">Last 7 days</SelectItem>
-            <SelectItem value="30d">Last 30 days</SelectItem>
-            <SelectItem value="90d">Last 90 days</SelectItem>
-            <SelectItem value="1y">Last year</SelectItem>
-          </SelectContent>
-        </Select>
-        
-        <Button variant="outline">
-          <Download className="w-4 h-4 mr-2" />
-          Export Report
-        </Button>
-      </div>
-    </div>
+    <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+      <CardContent className="p-6">
+        <div className="flex justify-between items-center">
+          <div>
+            <h1 className="text-3xl font-bold text-white mb-2">Analytics Dashboard</h1>
+            <p className="text-gray-300 text-sm">
+              Comprehensive analysis of arbitrage opportunities and performance metrics
+            </p>
+          </div>
+          
+          <div className="flex space-x-4">
+            <Select value={dateRange} onValueChange={onDateRangeChange}>
+              <SelectTrigger className="w-48 bg-white/10 border-white/20 text-white">
+                <Calendar className="w-4 h-4 mr-2" />
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="7d">Last 7 days</SelectItem>
+                <SelectItem value="30d">Last 30 days</SelectItem>
+                <SelectItem value="90d">Last 90 days</SelectItem>
+                <SelectItem value="1y">Last year</SelectItem>
+              </SelectContent>
+            </Select>
+            
+            <Button variant="outline" className="bg-white/10 border-white/20 text-white hover:bg-white/20">
+              <Download className="w-4 h-4 mr-2" />
+              Export Report
+            </Button>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
   );
 }
 
@@ -394,7 +398,6 @@ function SportPerformanceChart({ data, isLoading }: {
                 fill="#00d4aa"
                 dataKey="opportunities"
                 label={({ sport, opportunities }: { sport: string; opportunities: number }) => `${sport}: ${opportunities}`}
-                labelStyle={{ fill: '#ffffff', fontSize: '12px', fontWeight: 'bold' }}
               >
                 {data?.map((entry, index) => (
                   <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
@@ -558,18 +561,18 @@ export default function AnalyticsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-oddsjam-primary">
-      <div className="p-6 max-w-7xl mx-auto space-y-8">
+    <div className="min-h-screen bg-[#0B193D] p-6">
+      <div className="max-w-7xl mx-auto space-y-8">
         <AnalyticsHeader dateRange={dateRange} onDateRangeChange={setDateRange} />
         
         <MetricsOverview metrics={metrics} isLoading={metricsLoading} />
         
         <Tabs defaultValue="overview" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-4 bg-oddsjam-surface">
-            <TabsTrigger value="overview" className="data-[state=active]:bg-oddsjam-accent data-[state=active]:text-white">Overview</TabsTrigger>
-            <TabsTrigger value="performance" className="data-[state=active]:bg-oddsjam-accent data-[state=active]:text-white">Performance</TabsTrigger>
-            <TabsTrigger value="sports" className="data-[state=active]:bg-oddsjam-accent data-[state=active]:text-white">Sports Analysis</TabsTrigger>
-            <TabsTrigger value="geographic" className="data-[state=active]:bg-oddsjam-accent data-[state=active]:text-white">Geographic</TabsTrigger>
+          <TabsList className="bg-white/10 border-white/20 grid w-full grid-cols-4">
+            <TabsTrigger value="overview" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Overview</TabsTrigger>
+            <TabsTrigger value="performance" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Performance</TabsTrigger>
+            <TabsTrigger value="sports" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Sports Analysis</TabsTrigger>
+            <TabsTrigger value="geographic" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Geographic</TabsTrigger>
           </TabsList>
         
         <TabsContent value="overview" className="space-y-6">
@@ -591,7 +594,7 @@ export default function AnalyticsPage() {
         <TabsContent value="geographic" className="space-y-6">
           <GeographicAnalysis data={geoData} isLoading={geoLoading} />
         </TabsContent>
-      </Tabs>
+        </Tabs>
       </div>
     </div>
   );
