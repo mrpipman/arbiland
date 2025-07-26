@@ -353,7 +353,25 @@ function QuickActions() {
 
 // Live Arbitrage Opportunities Component (New OddsJam Style)
 function LiveArbitrageOpportunities() {
-  // Sample data based on OddsJam structure
+  const [totalStake, setTotalStake] = useState(100);
+  const [expandedOpp, setExpandedOpp] = useState<string | null>(null);
+
+  // Calculate optimal stakes for arbitrage
+  const calculateStakes = (odds: string[], totalAmount: number) => {
+    const decimalOdds = odds.map(odd => {
+      const num = parseFloat(odd.replace('+', ''));
+      return num > 0 ? (num / 100) + 1 : (100 / Math.abs(num)) + 1;
+    });
+    
+    const totalInverseOdds = decimalOdds.reduce((sum, odd) => sum + (1 / odd), 0);
+    
+    return decimalOdds.map(odd => {
+      const stake = totalAmount / (odd * totalInverseOdds);
+      return Math.round(stake * 100) / 100;
+    });
+  };
+
+  // Sample data with enhanced information
   const sampleOpportunities = [
     {
       id: '1',
@@ -362,7 +380,8 @@ function LiveArbitrageOpportunities() {
       market: 'Run Line',
       books: ['PrizePicks', 'BetMGM'],
       odds: ['+122', '-119'],
-      profit: '$1.03'
+      profit: '$1.03',
+      selections: ['Cubs +1.5', 'Mets -1.5']
     },
     {
       id: '2',
@@ -371,7 +390,8 @@ function LiveArbitrageOpportunities() {
       market: '1st Inning Total',
       books: ['FanDuel', 'DraftKings'],
       odds: ['+100', '-118'],
-      profit: '$0.58'
+      profit: '$0.58',
+      selections: ['Over 0.5', 'Under 0.5']
     }
   ];
 
@@ -384,6 +404,18 @@ function LiveArbitrageOpportunities() {
             Arbitrage Opportunities
           </CardTitle>
           <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-gray-400">Total Stake:</span>
+              <input
+                type="number"
+                value={totalStake}
+                onChange={(e) => setTotalStake(Number(e.target.value))}
+                className="w-20 px-2 py-1 bg-gray-700 border border-gray-600 rounded text-white text-sm"
+                min="10"
+                max="10000"
+              />
+              <span className="text-sm text-gray-400">€</span>
+            </div>
             <Select defaultValue="all_sports">
               <SelectTrigger className="w-32 bg-gray-700 border-gray-600 text-white">
                 <SelectValue />
@@ -415,40 +447,106 @@ function LiveArbitrageOpportunities() {
       <CardContent className="p-0">
         {sampleOpportunities.length > 0 ? (
           <div className="space-y-0">
-            {sampleOpportunities.map((opp, index) => (
-              <div key={opp.id} className="flex items-center justify-between p-4 border-b border-gray-600 last:border-b-0 hover:bg-gray-700/30 transition-colors">
-                {/* Percentage Badge */}
-                <div className="flex items-center gap-4">
-                  <div className="px-3 py-1 bg-green-900/30 text-green-400 border border-green-700 rounded font-bold text-sm">
-                    {opp.percent}
-                  </div>
-                  <div>
-                    <p className="font-semibold text-white">{opp.event}</p>
-                    <p className="text-sm text-gray-400">{opp.market}</p>
-                  </div>
-                </div>
-
-                {/* Bookmakers and Odds */}
-                <div className="flex items-center gap-4">
-                  <div className="flex gap-2">
-                    {opp.books.map((book, i) => (
-                      <div key={i} className="flex items-center gap-1">
-                        <span className="bg-blue-600 text-white px-2 py-1 rounded text-xs font-medium">
-                          {book}
-                        </span>
-                        <span className="text-white font-mono text-sm">{opp.odds[i]}</span>
+            {sampleOpportunities.map((opp, index) => {
+              const stakes = calculateStakes(opp.odds, totalStake);
+              const isExpanded = expandedOpp === opp.id;
+              const expectedProfit = parseFloat(opp.percent.replace('%', '')) * totalStake / 100;
+              
+              return (
+                <div key={opp.id} className="border-b border-gray-600 last:border-b-0">
+                  <div className="flex items-center justify-between p-4 hover:bg-gray-700/30 transition-colors">
+                    {/* Percentage Badge */}
+                    <div className="flex items-center gap-4">
+                      <div className="px-3 py-1 bg-green-900/30 text-green-400 border border-green-700 rounded font-bold text-sm">
+                        {opp.percent}
                       </div>
-                    ))}
+                      <div>
+                        <p className="font-semibold text-white">{opp.event}</p>
+                        <p className="text-sm text-gray-400">{opp.market}</p>
+                      </div>
+                    </div>
+
+                    {/* Bookmakers and Odds */}
+                    <div className="flex items-center gap-4">
+                      <div className="flex gap-2">
+                        {opp.books.map((book, i) => (
+                          <div key={i} className="flex items-center gap-1">
+                            <span className="bg-blue-600 text-white px-2 py-1 rounded text-xs font-medium">
+                              {book}
+                            </span>
+                            <span className="text-white font-mono text-sm">{opp.odds[i]}</span>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="text-right">
+                        <p className="text-white font-bold">+€{expectedProfit.toFixed(2)}</p>
+                        <div className="flex gap-2 mt-1">
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="text-gray-300 border-gray-600 hover:bg-gray-700"
+                            onClick={() => setExpandedOpp(isExpanded ? null : opp.id)}
+                          >
+                            Calculator
+                          </Button>
+                          <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
+                            BET
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                  <div className="text-right">
-                    <p className="text-white font-bold">{opp.profit}</p>
-                    <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90 mt-1">
-                      BET
-                    </Button>
-                  </div>
+
+                  {/* Expanded Stake Calculator */}
+                  {isExpanded && (
+                    <div className="bg-gray-800/50 p-4 border-t border-gray-600">
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-3">
+                          <h4 className="text-white font-medium flex items-center">
+                            <Calculator className="w-4 h-4 mr-2 text-primary" />
+                            Stake Calculator
+                          </h4>
+                          <div className="space-y-2">
+                            {opp.books.map((book, i) => (
+                              <div key={i} className="flex items-center justify-between bg-gray-700 p-3 rounded">
+                                <div>
+                                  <span className="text-white font-medium">{book}</span>
+                                  <p className="text-sm text-gray-400">{opp.selections[i]}</p>
+                                </div>
+                                <div className="text-right">
+                                  <p className="text-white font-mono text-lg">€{stakes[i]}</p>
+                                  <p className="text-xs text-gray-400">{opp.odds[i]}</p>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                        <div className="space-y-3">
+                          <h4 className="text-white font-medium">Profit Summary</h4>
+                          <div className="bg-green-900/20 border border-green-700 p-3 rounded">
+                            <div className="flex justify-between items-center mb-2">
+                              <span className="text-gray-400">Total Stake:</span>
+                              <span className="text-white font-mono">€{totalStake}</span>
+                            </div>
+                            <div className="flex justify-between items-center mb-2">
+                              <span className="text-gray-400">Expected Profit:</span>
+                              <span className="text-green-400 font-mono">€{expectedProfit.toFixed(2)}</span>
+                            </div>
+                            <div className="flex justify-between items-center text-lg font-bold border-t border-green-700 pt-2">
+                              <span className="text-white">Total Return:</span>
+                              <span className="text-green-400 font-mono">€{(totalStake + expectedProfit).toFixed(2)}</span>
+                            </div>
+                          </div>
+                          <Button className="w-full bg-primary text-primary-foreground hover:bg-primary/90">
+                            Place All Bets
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         ) : (
           <div className="text-center py-12">
