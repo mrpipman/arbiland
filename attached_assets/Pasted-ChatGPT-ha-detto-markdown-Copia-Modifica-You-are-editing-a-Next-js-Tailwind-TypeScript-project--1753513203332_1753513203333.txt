@@ -1,0 +1,165 @@
+ChatGPT ha detto:
+markdown
+Copia
+Modifica
+You are editing a Next.js + Tailwind + TypeScript project that already has a “bet executor” service skeleton. Your task is to build out a fully‑automated Bet Executor module, verify it works end‑to‑end, and integrate the following advanced features—without touching any existing business logic or UI components beyond the executor and middleware layers.
+
+---
+
+## 1. Core Bet Executor  
+- **Manage Multiple Bookmaker Accounts**  
+  - Read user credentials and settings from secure config or encrypted database.  
+  - Plug‑in providers for Bet365, Pinnacle, William Hill (configurable).  
+  - Implement `executeBet(accountId, marketId, stake, odds, side)` with:  
+    - Provider lookup by `accountId`  
+    - Market validation & odds check  
+    - Bet placement via provider API/website  
+    - Retry logic (3×, exponential backoff) via `requestWithRetry()`  
+- **Concurrency & Throttling**  
+  - Parallelize across accounts, limit to `N` concurrent requests per provider.  
+  - Queue incoming bets and drain respecting sessions and rate‑limits.  
+- **Error Handling & Logging**  
+  - Structured logs on auth failures, rate‑limits, market closed (include context).  
+  - Expose `getExecutionStatus()` summarizing success/failures per account.  
+- **Tests**  
+  - Unit tests mocking each provider: login, session refresh, bet placement, retry.
+
+---
+
+## 2. Advanced Middleware & Services  
+### server/middleware/cooldown.ts  
+Implement an advanced cooldown middleware that:  
+1. Reads `lastBatch:{userId}` from Redis and sets a base delay of 5 min.  
+2. Adds a random jitter between –1 and +5 min:  
+   ```js
+   const delay = 300_000 + (Math.random() * 300_000 - 60_000);
+If now < lastBatch + delay, returns HTTP 429 with Retry-After.
+
+Before each batch, emits an analytics event CooldownTriggered with reason & actual delay.
+
+Include unit tests simulating jitter to confirm delay stays within [4 min, 10 min].
+
+server/services/betRouter.ts
+Create getNextBookmaker(userId) that:
+
+Maintains in Redis a weighted queue of bookmakers (weight from historical ROI & payout speed).
+
+For each bet, picks the provider with lowest recent utilization + highest weight.
+
+Expose a client hook client/src/hooks/useBookmakerPicker.ts for PlaceBetButton.
+
+Add tests verifying selection distribution matches configured weights.
+
+server/middleware/dailyLimit.ts
+Extend daily-limit middleware to:
+
+Read from Redis per-user betsCount and avgBetSize.
+
+Compute dynamic daily cap:
+
+ts
+Copia
+Modifica
+const cap = Math.min(50, Math.max(20, Math.floor(1000 / avgBetSize)));
+When remaining bets < 10, send “Approaching cap” alert to client.
+
+After cap reached, apply “soft‑stop”: block further batches with a UI message (no 429).
+
+Unit tests for various avgBetSize scenarios.
+
+client/src/components/PaymentMethods.tsx & server/routes/payment.ts
+Define user preferences: maxAmtPerMethod, maxFreqPerMethod.
+
+Before each deposit, pick method minimizing (usage / maxFreqPerMethod) & (totalAmt / maxAmtPerMethod).
+
+If a method remains under‑utilized, proactively suggest alternative via toast.
+
+Log PaymentMethodChosen with rationale.
+
+Integration tests simulating different amounts & frequencies.
+
+server/services/sessionSimulator.ts
+Implement circadian‑aware scheduling:
+
+Map user UTC to local sunrise/sunset & business hours.
+
+Generate “sure‑bets” sessions in blocks of 4–8 bets followed by 15–45 min breaks (±10 % variance).
+
+Expose GET /api/user-schedule returning slots & reasons (e.g. “lunch break”).
+
+Client integration: heatmap UI & alternative slot suggestions if user overuses.
+
+Tests for timezone mapping from birthdate/geo.
+
+server/middleware/lossProfile.ts
+Add adaptive loss injection:
+
+Calculate 100‑bet rolling average ROI.
+
+If ROI > 80 %, inject small programmed losses (0.2 – 0.5 % bankroll) on low‑liquidity markets, 20 % chance.
+
+Log LossInjected with market data & timestamp.
+
+Honor user preference “No Loss Injection” (dry‑run).
+
+Unit tests for ROI‑driven scenarios.
+
+server/middleware/supervision.ts
+Semi‑automated checkpoints:
+
+Count autoBetCount per session.
+
+Every 25 auto‑bets, block next bet until user confirmation via UI modal.
+
+If user inactive > 5 min, send push “Confirm your next bet” via OneSignal.
+
+Log UserConfirmed or AutoPaused.
+
+End‑to‑end tests for confirmation flow.
+
+server/middleware/deviceCheck.ts
+Soft‑MFA on new device:
+
+Hash user-agent + IP and compare to DB record.
+
+On mismatch, send OTP via email/SMS (POST /api/auth/otp) and block endpoints until validated.
+
+Allow up to 3 new devices/month before KYC.
+
+Log NewDeviceDetected & DeviceVerified.
+
+Tests simulating UA/IP changes.
+
+client/src/components/TOSReminder.tsx & server/middleware/consent.ts
+Smart consent & reminders:
+
+On first daily access, show personalized TOS extracts based on chosen bookmakers.
+
+Require “Ho letto e compreso” checkbox, save UserConsent with version & timestamp.
+
+On TOS version change, force new consent.
+
+Notify via email/WhatsApp before consent expiry.
+
+Tests in tests/middleware/consent.spec.ts & tests/components/TOSReminder.spec.ts.
+
+3. Verification & Reporting
+Automate tests: add npm run test:executor running all unit/integration/e2e tests above.
+
+Health endpoint: GET /api/executor-health returning service & middleware status.
+
+Documentation: update README.md with:
+
+New middleware & service usage
+
+Env vars (Redis, OneSignal, SMTP, OTP, analytics keys)
+
+How to run tests & interpret health checks.
+
+At completion, list:
+
+All new/modified files (paths)
+
+NPM installs (e.g. redis, ioredis, speakeasy, p-queue, one-signal-node, dotenv-safe)
+
+Test commands and coverage summary.
