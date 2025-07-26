@@ -9,7 +9,8 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
-import { formatCurrency, formatPercentage, formatRelativeTime } from '@/utils/format';
+import { formatCurrency, formatPercentage, formatDate } from '@/utils/format';
+import { QuickAnalytics } from '@/components/AnalyticsWidget';
 import { useTranslation } from 'react-i18next';
 import { 
   TrendingUp, 
@@ -146,7 +147,7 @@ function Header() {
               <SelectItem value="es">🇪🇸 Español</SelectItem>
               <SelectItem value="fr">🇫🇷 Français</SelectItem>
               <SelectItem value="it">🇮🇹 Italiano</SelectItem>
-              <SelectItem value="pt">🇧🇷 Português</SelectItem>
+              <SelectItem value="pt">🇧🇷 Portugês</SelectItem>
               <SelectItem value="zh">🇨🇳 中文</SelectItem>
               <SelectItem value="ar">🇸🇦 العربية</SelectItem>
             </SelectContent>
@@ -574,21 +575,21 @@ export default function Dashboard() {
   return (
     <div className="flex h-screen">
       <Sidebar />
-      
+
       <div className="flex-1 flex flex-col overflow-hidden">
         <Header />
-        
+
         <main className="flex-1 overflow-auto p-6">
           <div className="space-y-8">
             {/* Metrics Cards */}
             <MetricsCards />
-            
+
             {/* Charts and Quick Actions */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               <StatisticsChart />
               <QuickActions />
             </div>
-            
+
             {/* Opportunities Table */}
             <OpportunitiesTable />
           </div>

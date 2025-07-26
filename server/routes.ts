@@ -7,8 +7,9 @@ import { insertBetSchema, insertBookmakerSchema, insertSportSchema } from "@shar
 import { z } from "zod";
 import { CacheManager, generateCacheKey } from "./cache";
 import { PredictiveDeliveryOptimizer } from "./predictive-delivery-optimizer";
-import { surebetsRouter } from './routes/surebets';
-import { betExecutorRoutes } from './routes/betExecutor';
+import surebetsRouter from './routes/surebets';
+import betExecutorRouter from './routes/betExecutor';
+import analyticsRouter from './routes/analytics';
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
@@ -328,11 +329,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
   });
 
-  // Mount surebets routes
-  app.use('/api', surebetsRouter);
-
-  // Mount bet executor routes
-  app.use('/api', betExecutorRoutes);
+  // Surebets routes
+  app.use('/api/surebets', surebetsRouter);
+  app.use('/api/bet-executor', betExecutorRouter);
+  app.use('/api/analytics', analyticsRouter);
+  // Quick analytics routes
+  import analyticsQuickRouter from './routes/analytics-quick';
+  app.use('/api/analytics/quick', analyticsQuickRouter);
 
   return httpServer;
 }
