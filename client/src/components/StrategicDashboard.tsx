@@ -157,16 +157,31 @@ export function StrategicInsights() {
                     </div>
                     <div>
                       <h4 className="font-semibold text-white">{insight.title}</h4>
-                      <p className="text-gray-300 text-sm">{insight.description}</p>
+                      <p className="text-white text-sm">{insight.description}</p>
                     </div>
                   </div>
-                  <Badge variant="outline" className="border-gray-400 text-gray-400">
-                    {insight.confidence}% conf.
+                  <Badge variant="outline" className="border-gray-400 text-white bg-gray-700/50 flex items-center justify-center">
+                    <span className="text-white">{insight.confidence}% conf.</span>
                   </Badge>
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-oddsjam-accent text-sm font-medium">{insight.action}</span>
-                  <Button size="sm" variant="outline" className="border-white/20 text-white hover:bg-white/10">
+                  <Button 
+                    size="sm" 
+                    variant="outline" 
+                    className="border-white/20 text-white hover:bg-white/10"
+                    onClick={() => {
+                      console.log(`Applied action: ${insight.action} for ${insight.title}`);
+                      // Implementa la logica specifica per ogni insight
+                      if (insight.type === 'opportunity') {
+                        window.location.href = '/matcher?sport=tennis';
+                      } else if (insight.type === 'risk') {
+                        window.location.href = '/analytics?view=portfolio';
+                      } else {
+                        window.location.href = '/opportunities?filter=live';
+                      }
+                    }}
+                  >
                     Apply
                   </Button>
                 </div>

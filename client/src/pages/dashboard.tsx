@@ -716,18 +716,8 @@ function BettingTypeTabs() {
 
   const handleTabClick = (tab: string) => {
     setActiveTab(tab);
-    switch (tab) {
-      case 'live':
-        setLocation('/opportunities');
-        break;
-      case 'hidden':
-        setLocation('/predictions');
-        break;
-      case 'prematch':
-      default:
-        // Stay on dashboard for pre-match
-        break;
-    }
+    // Mantiene i tab sempre visibili - non cambia route
+    // Ma può filtrare il contenuto in base al tab selezionato
   };
 
   return (
@@ -833,6 +823,9 @@ export default function Dashboard() {
           {/* Betting Type Tabs Card */}
           <BettingTypeTabs />
 
+          {/* Arbitrage Opportunities - subito dopo i tab */}
+          <LiveArbitrageOpportunities />
+
           {/* Strategic Portfolio Overview */}
           <PortfolioIntelligence />
 
@@ -844,9 +837,6 @@ export default function Dashboard() {
               <StatisticsChart />
             </div>
           </div>
-
-          {/* Premium Arbitrage Preview */}
-          <LiveArbitrageOpportunities />
         </div>
       </main>
     </div>
