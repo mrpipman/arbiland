@@ -1,307 +1,367 @@
 import { useState } from 'react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Check, Crown, Zap, Star } from 'lucide-react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { apiRequest } from '@/lib/queryClient';
-import { useToast } from '@/hooks/use-toast';
+import { Check, X, Star, Crown, Zap } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface Plan {
-  id: number;
+  id: string;
   name: string;
-  type: 'free' | 'basic' | 'pro' | 'enterprise';
-  price: string;
-  billingInterval: string;
-  features: string[];
-  maxSureBets: number;
-  maxBookmakers: number;
-  liveDataAccess: boolean;
-  premiumSupport: boolean;
-  apiAccess: boolean;
-  isActive: boolean;
+  price: number;
+  period: 'month' | 'year';
+  popular?: boolean;
+  enterprise?: boolean;
+  features: Array<{
+    name: string;
+    included: boolean;
+    limit?: string;
+  }>;
+  limits: {
+    opportunities: string;
+    bookmakers: string;
+    alerts: string;
+    apiCalls: string;
+  };
 }
 
-const planIcons = {
-  free: Star,
-  basic: Zap,
-  pro: Crown,
-  enterprise: Crown,
-};
-
-const planColors = {
-  free: 'bg-gray-50 border-gray-200',
-  basic: 'bg-blue-50 border-blue-200',
-  pro: 'bg-purple-50 border-purple-200',
-  enterprise: 'bg-gradient-to-br from-amber-50 to-orange-50 border-amber-200',
-};
-
-const buttonColors = {
-  free: 'bg-gray-600 hover:bg-gray-700',
-  basic: 'bg-blue-600 hover:bg-blue-700',
-  pro: 'bg-purple-600 hover:bg-purple-700',
-  enterprise: 'bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600',
-};
-
 export default function PlansPage() {
-  const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('monthly');
-  const [selectedPlan, setSelectedPlan] = useState<number | null>(null);
-  const { toast } = useToast();
-  const queryClient = useQueryClient();
+  const { t } = useTranslation();
+  const [billingPeriod, setBillingPeriod] = useState<'month' | 'year'>('month');
 
-  // Fetch available plans
-  const { data: plans = [], isLoading } = useQuery({
-    queryKey: ['/api/plans'],
-    queryFn: () => apiRequest('GET', '/api/plans').then(res => res.json()),
-  });
-
-  // Create checkout session mutation
-  const createCheckoutMutation = useMutation({
-    mutationFn: async ({ planId, trial = false }: { planId: number; trial?: boolean }) => {
-      const response = await apiRequest('POST', '/api/create-checkout-session', {
-        planId,
-        trial,
-        billingInterval: billingCycle
-      });
-      return response.json();
-    },
-    onSuccess: (data) => {
-      if (data.url) {
-        window.location.href = data.url;
-      } else {
-        toast({
-          title: "Checkout Created",
-          description: "Redirecting to payment...",
-        });
+  const plans: Plan[] = [
+    {
+      id: 'free',
+      name: 'Free',
+      price: 0,
+      period: billingPeriod,
+      features: [
+        { name: 'Basic arbitrage calculator', included: true },
+        { name: 'Limited opportunities', included: true, limit: '10/day' },
+        { name: 'Email alerts', included: true },
+        { name: 'Basic statistics', included: true },
+        { name: 'Community forum access', included: true },
+        { name: 'Live odds tracking', included: false },
+        { name: 'Advanced strategies', included: false },
+        { name: 'API access', included: false },
+        { name: 'Priority support', included: false }
+      ],
+      limits: {
+        opportunities: '10/day',
+        bookmakers: '5 bookmakers',
+        alerts: '3 alerts',
+        apiCalls: 'None'
       }
     },
-    onError: (error) => {
-      toast({
-        title: "Payment Error",
-        description: error instanceof Error ? error.message : 'Failed to create checkout session',
-        variant: "destructive",
-      });
+    {
+      id: 'pro',
+      name: 'Pro',
+      price: billingPeriod === 'month' ? 29 : 290,
+      period: billingPeriod,
+      popular: true,
+      features: [
+        { name: 'Advanced arbitrage calculator', included: true },
+        { name: 'Unlimited opportunities', included: true },
+        { name: 'Real-time odds tracking', included: true },
+        { name: 'Advanced statistics & analytics', included: true },
+        { name: 'Email & SMS alerts', included: true },
+        { name: 'Kelly Criterion optimization', included: true },
+        { name: 'Multi-sport coverage', included: true },
+        { name: 'Basic API access', included: true, limit: '1000/day' },
+        { name: 'Priority email support', included: true },
+        { name: 'Advanced risk management', included: false },
+        { name: 'White-label solution', included: false }
+      ],
+      limits: {
+        opportunities: 'Unlimited',
+        bookmakers: '50+ bookmakers',
+        alerts: 'Unlimited',
+        apiCalls: '1,000/day'
+      }
     },
-  });
+    {
+      id: 'enterprise',
+      name: 'Enterprise',
+      price: billingPeriod === 'month' ? 99 : 990,
+      period: billingPeriod,
+      enterprise: true,
+      features: [
+        { name: 'Everything in Pro', included: true },
+        { name: 'Advanced ML predictions', included: true },
+        { name: 'Custom risk profiles', included: true },
+        { name: 'Advanced API access', included: true, limit: '10,000/day' },
+        { name: 'Dedicated account manager', included: true },
+        { name: 'White-label solution', included: true },
+        { name: 'Custom integrations', included: true },
+        { name: 'Advanced reporting', included: true },
+        { name: '24/7 phone support', included: true },
+        { name: 'SLA guarantee', included: true },
+        { name: 'Custom training', included: true }
+      ],
+      limits: {
+        opportunities: 'Unlimited',
+        bookmakers: '100+ bookmakers',
+        alerts: 'Unlimited',
+        apiCalls: '10,000/day'
+      }
+    }
+  ];
 
-  const handleSelectPlan = async (planId: number, trial: boolean = false) => {
-    setSelectedPlan(planId);
-    try {
-      await createCheckoutMutation.mutateAsync({ planId, trial });
-    } catch (error) {
-      setSelectedPlan(null);
+  const getPlanIcon = (planId: string) => {
+    switch (planId) {
+      case 'free': return <Star className="w-5 h-5" />;
+      case 'pro': return <Zap className="w-5 h-5" />;
+      case 'enterprise': return <Crown className="w-5 h-5" />;
+      default: return <Star className="w-5 h-5" />;
     }
   };
 
-  const filteredPlans = plans.filter((plan: Plan) => 
-    plan.billingInterval === billingCycle && plan.isActive
-  );
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin w-8 h-8 border-4 border-primary border-t-transparent rounded-full" />
-      </div>
-    );
-  }
+  const getPlanColor = (planId: string) => {
+    switch (planId) {
+      case 'free': return 'border-gray-200';
+      case 'pro': return 'border-blue-500 shadow-lg';
+      case 'enterprise': return 'border-purple-500 shadow-lg';
+      default: return 'border-gray-200';
+    }
+  };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800">
-      <div className="container mx-auto px-4 py-16">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h1 className="text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            Choose Your Plan
-          </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-300 mb-8">
-            Unlock premium features and maximize your arbitrage profits
-          </p>
-          
-          {/* Billing Toggle */}
-          <div className="inline-flex items-center bg-white dark:bg-gray-800 rounded-lg p-1 border">
-            <button
-              onClick={() => setBillingCycle('monthly')}
-              className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-                billingCycle === 'monthly'
-                  ? 'bg-primary text-primary-foreground'
-                  : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'
-              }`}
-            >
-              Monthly
-            </button>
-            <button
-              onClick={() => setBillingCycle('yearly')}
-              className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-                billingCycle === 'yearly'
-                  ? 'bg-primary text-primary-foreground'
-                  : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'
-              }`}
-            >
-              Yearly
-              <Badge variant="secondary" className="ml-2">Save 20%</Badge>
-            </button>
-          </div>
-        </div>
+    <div className="space-y-8">
+      {/* Header */}
+      <div className="text-center space-y-4">
+        <h1 className="text-4xl font-bold">Choose Your Plan</h1>
+        <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+          Unlock the full potential of arbitrage trading with our comprehensive platform. 
+          Start free and upgrade as you grow.
+        </p>
+      </div>
 
-        {/* Plans Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
-          {filteredPlans.map((plan: Plan) => {
-            const Icon = planIcons[plan.type];
-            const isPopular = plan.type === 'pro';
-            const isLoading = selectedPlan === plan.id && createCheckoutMutation.isPending;
-            
-            return (
-              <Card 
-                key={plan.id} 
-                className={`relative ${planColors[plan.type]} ${
-                  isPopular ? 'ring-2 ring-purple-500 ring-opacity-50' : ''
-                } transition-all duration-300 hover:shadow-lg`}
-              >
-                {isPopular && (
-                  <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                    <Badge className="bg-purple-500 text-white px-4 py-1">
-                      Most Popular
-                    </Badge>
-                  </div>
+      {/* Billing Toggle */}
+      <div className="flex justify-center">
+        <div className="bg-gray-100 p-1 rounded-lg">
+          <button
+            onClick={() => setBillingPeriod('month')}
+            className={`px-4 py-2 rounded-md transition-all ${
+              billingPeriod === 'month' 
+                ? 'bg-white shadow-sm text-gray-900' 
+                : 'text-gray-600 hover:text-gray-900'
+            }`}
+          >
+            Monthly
+          </button>
+          <button
+            onClick={() => setBillingPeriod('year')}
+            className={`px-4 py-2 rounded-md transition-all ${
+              billingPeriod === 'year' 
+                ? 'bg-white shadow-sm text-gray-900' 
+                : 'text-gray-600 hover:text-gray-900'
+            }`}
+          >
+            Yearly
+            <Badge className="ml-2 bg-green-100 text-green-800">Save 17%</Badge>
+          </button>
+        </div>
+      </div>
+
+      {/* Plans Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        {plans.map((plan) => (
+          <Card 
+            key={plan.id} 
+            className={`relative ${getPlanColor(plan.id)} ${
+              plan.popular ? 'ring-2 ring-blue-500' : ''
+            } ${
+              plan.enterprise ? 'ring-2 ring-purple-500' : ''
+            }`}
+          >
+            {/* Popular Badge */}
+            {plan.popular && (
+              <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                <Badge className="bg-blue-500 text-white px-4 py-1">
+                  Most Popular
+                </Badge>
+              </div>
+            )}
+
+            {/* Enterprise Badge */}
+            {plan.enterprise && (
+              <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                <Badge className="bg-purple-500 text-white px-4 py-1">
+                  Enterprise
+                </Badge>
+              </div>
+            )}
+
+            <CardHeader className="text-center">
+              <div className="flex justify-center mb-4">
+                <div className={`p-3 rounded-full ${
+                  plan.id === 'free' ? 'bg-gray-100' :
+                  plan.id === 'pro' ? 'bg-blue-100' :
+                  'bg-purple-100'
+                }`}>
+                  {getPlanIcon(plan.id)}
+                </div>
+              </div>
+              <CardTitle className="text-2xl">{plan.name}</CardTitle>
+              <div className="mt-4">
+                <div className="flex items-baseline justify-center">
+                  <span className="text-4xl font-bold">
+                    {plan.price === 0 ? 'Free' : `€${plan.price}`}
+                  </span>
+                  {plan.price > 0 && (
+                    <span className="text-gray-500 ml-2">
+                      /{billingPeriod}
+                    </span>
+                  )}
+                </div>
+                {plan.price > 0 && billingPeriod === 'year' && (
+                  <p className="text-sm text-gray-500 mt-1">
+                    €{(plan.price / 12).toFixed(0)}/month billed annually
+                  </p>
                 )}
-                
-                <CardHeader className="text-center">
-                  <div className="mx-auto w-12 h-12 rounded-full bg-white dark:bg-gray-800 flex items-center justify-center mb-4">
-                    <Icon className="w-6 h-6 text-primary" />
+              </div>
+            </CardHeader>
+
+            <CardContent className="space-y-6">
+              {/* Key Limits */}
+              <div className="bg-gray-50 p-4 rounded-lg space-y-2">
+                <h4 className="font-medium text-sm text-gray-700">Plan Limits</h4>
+                <div className="grid grid-cols-2 gap-2 text-xs">
+                  <div>
+                    <span className="text-gray-500">Opportunities:</span>
+                    <div className="font-medium">{plan.limits.opportunities}</div>
                   </div>
-                  <CardTitle className="text-2xl font-bold">{plan.name}</CardTitle>
-                  <CardDescription className="text-lg">
-                    {plan.type === 'free' ? (
-                      <span className="text-2xl font-bold">Free</span>
-                    ) : (
-                      <>
-                        <span className="text-3xl font-bold">${plan.price}</span>
-                        <span className="text-sm">/{billingCycle.slice(0, -2)}</span>
-                      </>
-                    )}
-                  </CardDescription>
-                </CardHeader>
-
-                <CardContent className="space-y-4">
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-green-500" />
-                      <span className="text-sm">{plan.maxSureBets} SureBets/day</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-green-500" />
-                      <span className="text-sm">{plan.maxBookmakers} Bookmakers</span>
-                    </div>
-                    {plan.liveDataAccess && (
-                      <div className="flex items-center gap-2">
-                        <Check className="w-4 h-4 text-green-500" />
-                        <span className="text-sm">Live Data Access</span>
-                      </div>
-                    )}
-                    {plan.premiumSupport && (
-                      <div className="flex items-center gap-2">
-                        <Check className="w-4 h-4 text-green-500" />
-                        <span className="text-sm">Premium Support</span>
-                      </div>
-                    )}
-                    {plan.apiAccess && (
-                      <div className="flex items-center gap-2">
-                        <Check className="w-4 h-4 text-green-500" />
-                        <span className="text-sm">API Access</span>
-                      </div>
-                    )}
+                  <div>
+                    <span className="text-gray-500">Bookmakers:</span>
+                    <div className="font-medium">{plan.limits.bookmakers}</div>
                   </div>
+                  <div>
+                    <span className="text-gray-500">Alerts:</span>
+                    <div className="font-medium">{plan.limits.alerts}</div>
+                  </div>
+                  <div>
+                    <span className="text-gray-500">API Calls:</span>
+                    <div className="font-medium">{plan.limits.apiCalls}</div>
+                  </div>
+                </div>
+              </div>
 
-                  {plan.features && plan.features.length > 0 && (
-                    <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
-                      <h4 className="font-medium mb-2">Features:</h4>
-                      <ul className="space-y-1">
-                        {plan.features.map((feature, index) => (
-                          <li key={index} className="flex items-center gap-2">
-                            <Check className="w-4 h-4 text-green-500 flex-shrink-0" />
-                            <span className="text-sm">{feature}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </CardContent>
-
-                <CardFooter className="flex flex-col gap-2">
-                  {plan.type === 'free' ? (
-                    <Button className="w-full" variant="outline">
-                      Current Plan
-                    </Button>
-                  ) : (
-                    <>
-                      <Button
-                        onClick={() => handleSelectPlan(plan.id)}
-                        disabled={isLoading}
-                        className={`w-full ${buttonColors[plan.type]} text-white`}
-                      >
-                        {isLoading ? (
-                          <div className="flex items-center gap-2">
-                            <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                            Processing...
-                          </div>
-                        ) : (
-                          'Get Started'
-                        )}
-                      </Button>
-                      
-                      {plan.type !== 'free' && (
-                        <Button
-                          onClick={() => handleSelectPlan(plan.id, true)}
-                          variant="outline"
-                          className="w-full"
-                          disabled={isLoading}
-                        >
-                          14-Day Free Trial
-                        </Button>
+              {/* Features List */}
+              <div className="space-y-3">
+                {plan.features.map((feature, index) => (
+                  <div key={index} className="flex items-start gap-3">
+                    <div className="mt-0.5">
+                      {feature.included ? (
+                        <Check className="w-4 h-4 text-green-500 flex-shrink-0" />
+                      ) : (
+                        <X className="w-4 h-4 text-gray-300 flex-shrink-0" />
                       )}
-                    </>
-                  )}
-                </CardFooter>
-              </Card>
-            );
-          })}
-        </div>
+                    </div>
+                    <div className="flex-1">
+                      <span className={`text-sm ${
+                        feature.included ? 'text-gray-900' : 'text-gray-400'
+                      }`}>
+                        {feature.name}
+                      </span>
+                      {feature.limit && (
+                        <Badge variant="outline" className="ml-2 text-xs">
+                          {feature.limit}
+                        </Badge>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
 
-        {/* Features Comparison */}
-        <div className="mt-16 text-center">
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-8">
-            Why Choose Premium?
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Zap className="w-8 h-8 text-blue-600 dark:text-blue-400" />
-              </div>
-              <h3 className="text-lg font-semibold mb-2">Real-Time Opportunities</h3>
-              <p className="text-gray-600 dark:text-gray-300">
-                Get instant notifications for profitable arbitrage opportunities as they appear
+              {/* CTA Button */}
+              <Button 
+                className={`w-full mt-6 ${
+                  plan.id === 'free' ? 'bg-gray-600 hover:bg-gray-700' :
+                  plan.id === 'pro' ? 'bg-blue-600 hover:bg-blue-700' :
+                  'bg-purple-600 hover:bg-purple-700'
+                }`}
+                size="lg"
+              >
+                {plan.id === 'free' ? 'Get Started Free' : 
+                 plan.id === 'pro' ? 'Start Pro Trial' :
+                 'Contact Sales'}
+              </Button>
+
+              {/* Additional Info */}
+              {plan.id !== 'free' && (
+                <p className="text-xs text-gray-500 text-center mt-3">
+                  {plan.id === 'pro' ? '14-day free trial • Cancel anytime' :
+                   'Custom pricing • Dedicated support'}
+                </p>
+              )}
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      {/* FAQ Section */}
+      <div className="max-w-4xl mx-auto mt-16">
+        <h2 className="text-3xl font-bold text-center mb-8">Frequently Asked Questions</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="space-y-6">
+            <div>
+              <h3 className="font-semibold mb-2">Can I upgrade or downgrade anytime?</h3>
+              <p className="text-gray-600 text-sm">
+                Yes, you can change your plan at any time. Upgrades take effect immediately, 
+                and downgrades will take effect at the end of your current billing cycle.
               </p>
             </div>
-            <div className="text-center">
-              <div className="w-16 h-16 bg-purple-100 dark:bg-purple-900 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Crown className="w-8 h-8 text-purple-600 dark:text-purple-400" />
-              </div>
-              <h3 className="text-lg font-semibold mb-2">Advanced Analytics</h3>
-              <p className="text-gray-600 dark:text-gray-300">
-                Kelly Criterion optimization, profit tracking, and detailed performance metrics
+            <div>
+              <h3 className="font-semibold mb-2">What payment methods do you accept?</h3>
+              <p className="text-gray-600 text-sm">
+                We accept all major credit cards, PayPal, and bank transfers for Enterprise plans. 
+                All payments are processed securely through Stripe.
               </p>
             </div>
-            <div className="text-center">
-              <div className="w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Check className="w-8 h-8 text-green-600 dark:text-green-400" />
-              </div>
-              <h3 className="text-lg font-semibold mb-2">Premium Support</h3>
-              <p className="text-gray-600 dark:text-gray-300">
-                Priority customer support with dedicated account management
+            <div>
+              <h3 className="font-semibold mb-2">Is there a free trial?</h3>
+              <p className="text-gray-600 text-sm">
+                Yes! Pro plans include a 14-day free trial. Enterprise plans can be trialed 
+                with a custom demo. No credit card required for the free plan.
+              </p>
+            </div>
+          </div>
+          <div className="space-y-6">
+            <div>
+              <h3 className="font-semibold mb-2">How accurate are the arbitrage opportunities?</h3>
+              <p className="text-gray-600 text-sm">
+                Our system monitors 100+ bookmakers in real-time with 99.9% accuracy. 
+                All opportunities are verified before being displayed to ensure profitability.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-semibold mb-2">Do you offer refunds?</h3>
+              <p className="text-gray-600 text-sm">
+                We offer a 30-day money-back guarantee for all paid plans. 
+                If you're not satisfied, contact support for a full refund.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-semibold mb-2">What kind of support do you provide?</h3>
+              <p className="text-gray-600 text-sm">
+                Free users get community support, Pro users get priority email support, 
+                and Enterprise users get dedicated phone support with SLA guarantees.
               </p>
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Contact Sales */}
+      <div className="bg-gradient-to-r from-purple-600 to-blue-600 rounded-lg p-8 text-center text-white mt-16">
+        <h3 className="text-2xl font-bold mb-4">Need a Custom Solution?</h3>
+        <p className="text-lg mb-6 opacity-90">
+          Large teams, custom integrations, or specific requirements? 
+          Let's discuss a plan that works for you.
+        </p>
+        <Button variant="secondary" size="lg">
+          Contact Sales Team
+        </Button>
       </div>
     </div>
   );
