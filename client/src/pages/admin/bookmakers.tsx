@@ -419,7 +419,7 @@ export default function BookmakersAdmin() {
                 <SelectValue placeholder="Filter by country" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">All Countries</SelectItem>
+                <SelectItem value="all">All Countries</SelectItem>
                 <SelectItem value="UK">United Kingdom</SelectItem>
                 <SelectItem value="US">United States</SelectItem>
                 <SelectItem value="AU">Australia</SelectItem>

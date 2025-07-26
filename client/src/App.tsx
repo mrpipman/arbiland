@@ -11,6 +11,8 @@ import Bookmakers from "@/pages/admin/bookmakers";
 import Matcher from "@/pages/matcher";
 import Affiliate from "@/pages/affiliate";
 import Docs from "@/pages/docs";
+import Analytics from "@/pages/analytics";
+import TradingDashboard from "@/pages/trading-dashboard";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import "./i18n";
@@ -36,6 +38,11 @@ function Router() {
           <Route path="/matcher" component={Matcher} />
           <Route path="/affiliate" component={Affiliate} />
           <Route path="/docs" component={Docs} />
+          <Route path="/analytics" component={Analytics} />
+          <Route path="/opportunities" component={TradingDashboard} />
+          <Route path="/predictions" component={TradingDashboard} />
+          <Route path="/trading" component={TradingDashboard} />
+          <Route path="/settings" component={Dashboard} />
         </>
       )}
       <Route component={NotFound} />
