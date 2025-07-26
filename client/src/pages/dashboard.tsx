@@ -55,13 +55,13 @@ function Header() {
   };
 
   return (
-    <header className="bg-card shadow-lg border-b border-border px-6 py-4">
+    <header className="bg-[#0B193D] shadow-lg border-b border-white/10 px-6 py-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-4">
-          <h2 className="text-2xl font-inter font-bold text-foreground">{t('dashboard')}</h2>
-          <div className="flex items-center space-x-2 text-sm text-foreground">
+          <h2 className="text-2xl font-inter font-bold text-white">{t('dashboard')}</h2>
+          <div className="flex items-center space-x-2 text-sm text-gray-300">
             <div className="flex items-center">
-              <div className="w-2 h-2 bg-primary rounded-full mr-2 animate-pulse"></div>
+              <div className="w-2 h-2 bg-[#00d4aa] rounded-full mr-2 animate-pulse"></div>
               Live Data
             </div>
             <span>•</span>
@@ -132,11 +132,11 @@ function MetricsCards() {
     return (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         {[...Array(4)].map((_, i) => (
-          <Card key={i} className="animate-pulse">
+          <Card key={i} className="animate-pulse bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
             <CardContent className="p-6">
-              <div className="h-4 bg-gray-200 rounded w-1/2 mb-2"></div>
-              <div className="h-8 bg-gray-200 rounded w-3/4 mb-2"></div>
-              <div className="h-3 bg-gray-200 rounded w-1/2"></div>
+              <div className="h-4 bg-white/20 rounded w-1/2 mb-2"></div>
+              <div className="h-8 bg-white/20 rounded w-3/4 mb-2"></div>
+              <div className="h-3 bg-white/20 rounded w-1/2"></div>
             </CardContent>
           </Card>
         ))}
@@ -735,10 +735,10 @@ export default function Dashboard() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen bg-[#0B193D] flex items-center justify-center">
         <div className="text-center">
-          <RefreshCw className="w-8 h-8 animate-spin mx-auto mb-4" />
-          <p>Loading dashboard...</p>
+          <RefreshCw className="w-8 h-8 animate-spin mx-auto mb-4 text-white" />
+          <p className="text-white">Loading dashboard...</p>
         </div>
       </div>
     );

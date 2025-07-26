@@ -130,24 +130,24 @@ export default function AdminDashboard() {
         <TabsContent value="overview" className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* System Health */}
-            <Card>
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
               <CardHeader>
-                <CardTitle>System Health</CardTitle>
-                <CardDescription>Platform performance metrics</CardDescription>
+                <CardTitle className="text-white">System Health</CardTitle>
+                <CardDescription className="text-gray-300">Platform performance metrics</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
                   <div className="flex justify-between mb-2">
-                    <span className="text-sm">Overall Health</span>
-                    <span className="text-sm font-medium">{stats?.systemHealth}%</span>
+                    <span className="text-sm text-gray-300">Overall Health</span>
+                    <span className="text-sm font-medium text-white">{stats?.systemHealth}%</span>
                   </div>
                   <Progress value={stats?.systemHealth} className="h-2" />
                 </div>
                 
                 <div>
                   <div className="flex justify-between mb-2">
-                    <span className="text-sm">API Response Time</span>
-                    <span className="text-sm font-medium">{stats?.averageResponseTime}ms</span>
+                    <span className="text-sm text-gray-300">API Response Time</span>
+                    <span className="text-sm font-medium text-white">{stats?.averageResponseTime}ms</span>
                   </div>
                   <Progress value={85} className="h-2" />
                 </div>
@@ -155,25 +155,25 @@ export default function AdminDashboard() {
                 <div className="pt-4 space-y-2">
                   <div className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-green-500" />
-                    <span className="text-sm">Database: Operational</span>
+                    <span className="text-sm text-gray-300">Database: Operational</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 text-green-500" />
-                    <span className="text-sm">Redis Cache: Operational</span>
+                    <span className="text-sm text-gray-300">Redis Cache: Operational</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4 text-yellow-500" />
-                    <span className="text-sm">External APIs: 2 slow responses</span>
+                    <span className="text-sm text-gray-300">External APIs: 2 slow responses</span>
                   </div>
                 </div>
               </CardContent>
             </Card>
 
             {/* Recent Activity */}
-            <Card>
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
               <CardHeader>
-                <CardTitle>Recent Activity</CardTitle>
-                <CardDescription>Latest platform events</CardDescription>
+                <CardTitle className="text-white">Recent Activity</CardTitle>
+                <CardDescription className="text-gray-300">Latest platform events</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-3">
@@ -181,8 +181,8 @@ export default function AdminDashboard() {
                     <div key={activity.id} className="flex items-start space-x-3">
                       <Activity className="w-4 h-4 mt-1 text-gray-400" />
                       <div className="flex-1 space-y-1">
-                        <p className="text-sm font-medium">{activity.action}</p>
-                        <div className="flex items-center space-x-2 text-xs text-gray-500">
+                        <p className="text-sm font-medium text-white">{activity.action}</p>
+                        <div className="flex items-center space-x-2 text-xs text-gray-400">
                           <span>{activity.user}</span>
                           <span>•</span>
                           <span>{activity.time}</span>
@@ -191,7 +191,7 @@ export default function AdminDashboard() {
                     </div>
                   ))}
                 </div>
-                <Button variant="outline" className="w-full mt-4">
+                <Button variant="outline" className="w-full mt-4 bg-white/10 border-white/20 text-white hover:bg-white/20">
                   View All Activity
                 </Button>
               </CardContent>
@@ -200,29 +200,29 @@ export default function AdminDashboard() {
         </TabsContent>
 
         <TabsContent value="users" className="space-y-6">
-          <Card>
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
             <CardHeader>
-              <CardTitle>User Management</CardTitle>
-              <CardDescription>Manage platform users and permissions</CardDescription>
+              <CardTitle className="text-white">User Management</CardTitle>
+              <CardDescription className="text-gray-300">Manage platform users and permissions</CardDescription>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-blue-600">{stats?.totalUsers}</div>
-                  <div className="text-sm text-gray-600">Total Users</div>
+                  <div className="text-2xl font-bold text-blue-400">{stats?.totalUsers}</div>
+                  <div className="text-sm text-gray-300">Total Users</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-green-600">{stats?.activeUsers}</div>
-                  <div className="text-sm text-gray-600">Active Users</div>
+                  <div className="text-2xl font-bold text-green-400">{stats?.activeUsers}</div>
+                  <div className="text-sm text-gray-300">Active Users</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-orange-600">145</div>
-                  <div className="text-sm text-gray-600">New This Month</div>
+                  <div className="text-2xl font-bold text-orange-400">145</div>
+                  <div className="text-sm text-gray-300">New This Month</div>
                 </div>
               </div>
               <div className="flex gap-2">
-                <Button>View User List</Button>
-                <Button variant="outline">Export Data</Button>
+                <Button className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/80">View User List</Button>
+                <Button variant="outline" className="bg-white/10 border-white/20 text-white hover:bg-white/20">Export Data</Button>
               </div>
             </CardContent>
           </Card>
