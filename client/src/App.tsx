@@ -50,7 +50,7 @@ function Router() {
       {/* Global Sidebar - Only show when authenticated */}
       {!isLoading && isAuthenticated && <GlobalSidebar />}
       
-      <div className={`${!isLoading && isAuthenticated ? 'ml-64' : ''} min-h-screen bg-background`}>
+      <div className={`${!isLoading && isAuthenticated ? 'ml-64' : ''} min-h-screen`} style={{ backgroundColor: '#0B193D' }}>
         <Switch>
           {isLoading || !isAuthenticated ? (
             <Route path="/" component={Landing} />
@@ -65,6 +65,7 @@ function Router() {
               <Route path="/opportunities" component={TradingDashboard} />
               <Route path="/predictions" component={TradingDashboard} />
               <Route path="/trading" component={TradingDashboard} />
+              <Route path="/trading-dashboard" component={TradingDashboard} />
               <Route path="/settings" component={Settings} />
               <Route path="/achievements" component={Achievements} />
               <Route path="/community" component={Community} />
