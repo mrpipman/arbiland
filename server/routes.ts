@@ -7,7 +7,8 @@ import { insertBetSchema, insertBookmakerSchema, insertSportSchema } from "@shar
 import { z } from "zod";
 import { CacheManager, generateCacheKey } from "./cache";
 import { PredictiveDeliveryOptimizer } from "./predictive-delivery-optimizer";
-import surebetsRouter from "./routes/surebets";
+import { surebetsRouter } from './routes/surebets';
+import { betExecutorRoutes } from './routes/betExecutor';
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
@@ -44,7 +45,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/matcher/calculate', isAuthenticated, async (req, res) => {
     try {
       const { selections, bankroll, commission = 0.01, slippage = 0.005, riskLevel = 'balanced' } = req.body;
-      
+
       if (!selections || !Array.isArray(selections) || selections.length < 2) {
         return res.status(400).json({ error: 'At least 2 selections required' });
       }
@@ -103,7 +104,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const country = req.query.country as string;
 
       const result = await storage.getBookmakers(limit, offset, search, country);
-      
+
       res.json({
         bookmakers: result.bookmakers,
         total: result.total,
@@ -160,7 +161,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const minProfit = req.query.minProfit ? parseFloat(req.query.minProfit as string) : undefined;
 
       const result = await storage.getActiveOpportunities(limit, offset, sport, minProfit);
-      
+
       res.json({
         opportunities: result.opportunities,
         total: result.total,
@@ -178,7 +179,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/matcher/calculate', isAuthenticated, async (req, res) => {
     try {
       const { market, bankroll, commission = 0, slippage = 0, riskLevel = 1 } = req.body;
-      
+
       // Dutch betting calculation algorithm
       // This is a simplified version - in production, this would be more sophisticated
       const mockCalculation = {
@@ -202,7 +203,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post('/api/predict-probability', isAuthenticated, async (req, res) => {
     try {
       const { eventIds } = req.body;
-      
+
       if (!Array.isArray(eventIds)) {
         return res.status(400).json({ message: "eventIds must be an array" });
       }
@@ -234,7 +235,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userId = req.user?.claims?.sub;
       const validatedData = insertBetSchema.parse({ ...req.body, userId });
-      
+
       const bet = await storage.createBet(validatedData);
       res.status(201).json(bet);
     } catch (error) {
@@ -248,7 +249,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userId = req.user.claims.sub;
       const limit = parseInt(req.query.limit as string) || 50;
-      
+
       const bets = await storage.getUserBets(userId, limit);
       res.json(bets);
     } catch (error) {
@@ -327,6 +328,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       clearInterval(interval);
     });
   });
+
+  // Mount surebets routes
+  app.use('/api', surebetsRouter);
+
+  // Mount bet executor routes
+  app.use('/api', betExecutorRoutes);
 
   return httpServer;
 }
