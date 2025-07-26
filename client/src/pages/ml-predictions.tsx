@@ -115,9 +115,6 @@ export default function MLPredictions() {
   return (
     <div className="min-h-screen bg-oddsjam-navy p-6">
       <div className="max-w-7xl mx-auto space-y-6">
-        {/* Betting Type Tabs */}
-        <BettingTypeTabs currentPage="hidden" />
-
         {/* Header Card */}
         <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
         <CardHeader>
@@ -144,7 +141,7 @@ export default function MLPredictions() {
       </Card>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
-        {/* Tabs Navigation */}
+        {/* Tabs Navigation - Seconda sezione */}
         <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm mb-6">
           <CardContent className="p-6">
             <TabsList className="grid w-full grid-cols-4 bg-white/5">
@@ -167,6 +164,9 @@ export default function MLPredictions() {
             </TabsList>
           </CardContent>
         </Card>
+
+        {/* Betting Type Tabs - Terza sezione */}
+        <BettingTypeTabs currentPage="hidden" />
 
         <TabsContent value="predictions">
           {/* Filters */}

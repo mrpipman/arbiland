@@ -120,9 +120,6 @@ export default function LiveOpportunities() {
   return (
     <div className="min-h-screen bg-oddsjam-navy p-6">
       <div className="max-w-7xl mx-auto space-y-6">
-        {/* Betting Type Tabs */}
-        <BettingTypeTabs currentPage="live" />
-
         {/* Header Card */}
         <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
         <CardHeader>
@@ -183,6 +180,9 @@ export default function LiveOpportunities() {
           </div>
         </CardContent>
       </Card>
+
+        {/* Betting Type Tabs - Terza sezione */}
+        <BettingTypeTabs currentPage="live" />
 
         {/* Live Opportunities Grid */}
         <div className="grid grid-cols-1 gap-4">
