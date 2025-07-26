@@ -236,19 +236,19 @@ function ROIHeatmap({ data, isLoading }: {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Top Performers List */}
           <div>
-            <h4 className="font-semibold mb-4">🏆 Top Performers</h4>
+            <h4 className="font-semibold text-white mb-4">🏆 Top Performers</h4>
             <div className="space-y-3">
               {data?.slice(0, 10).map((item, index) => (
-                <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                <div key={index} className="flex items-center justify-between p-3 bg-white/5 border border-white/10 rounded-lg backdrop-blur-sm">
                   <div>
-                    <p className="font-medium text-sm">{item.sport}</p>
-                    <p className="text-xs text-gray-600">{item.bookmaker}</p>
+                    <p className="font-medium text-sm text-white">{item.sport}</p>
+                    <p className="text-xs text-white/70">{item.bookmaker}</p>
                   </div>
                   <div className="text-right">
-                    <Badge variant={item.roi > 5 ? 'default' : 'secondary'}>
+                    <Badge variant={item.roi > 5 ? 'default' : 'secondary'} className="bg-oddsjam-accent text-white">
                       {item.roi.toFixed(2)}%
                     </Badge>
-                    <p className="text-xs text-gray-600 mt-1">
+                    <p className="text-xs text-white/70 mt-1">
                       {item.opportunities} ops
                     </p>
                   </div>
@@ -259,14 +259,14 @@ function ROIHeatmap({ data, isLoading }: {
 
           {/* Visual Heatmap */}
           <div>
-            <h4 className="font-semibold mb-4">📊 Visual Heatmap</h4>
+            <h4 className="font-semibold text-white mb-4">📊 Visual Heatmap</h4>
             <div className="grid grid-cols-5 gap-2">
               {heatmapData.map((cell) => (
                 <div
                   key={cell.id}
                   className="aspect-square rounded flex items-center justify-center text-xs font-medium text-white"
                   style={{
-                    backgroundColor: cell.roi > 5 ? '#22C55E' : 
+                    backgroundColor: cell.roi > 5 ? '#00d4aa' : 
                                    cell.roi > 3 ? '#EAB308' : 
                                    cell.roi > 1 ? '#F97316' : '#EF4444'
                   }}
@@ -276,13 +276,13 @@ function ROIHeatmap({ data, isLoading }: {
                 </div>
               ))}
             </div>
-            <div className="flex items-center justify-between text-xs text-gray-600 mt-2">
+            <div className="flex items-center justify-between text-xs text-white/70 mt-2">
               <span>Low ROI</span>
               <div className="flex space-x-1">
                 <div className="w-4 h-4 bg-red-500 rounded"></div>
                 <div className="w-4 h-4 bg-orange-500 rounded"></div>
                 <div className="w-4 h-4 bg-yellow-500 rounded"></div>
-                <div className="w-4 h-4 bg-green-500 rounded"></div>
+                <div className="w-4 h-4 bg-oddsjam-accent rounded"></div>
               </div>
               <span>High ROI</span>
             </div>
@@ -321,17 +321,24 @@ function TimeSeriesChart({ data, isLoading }: {
       <CardContent>
         <ResponsiveContainer width="100%" height={300}>
           <LineChart data={data}>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="date" />
-            <YAxis yAxisId="left" />
-            <YAxis yAxisId="right" orientation="right" />
-            <Tooltip />
-            <Legend />
+            <CartesianGrid strokeDasharray="3 3" stroke="#ffffff20" />
+            <XAxis dataKey="date" tick={{ fill: '#ffffff' }} />
+            <YAxis yAxisId="left" tick={{ fill: '#ffffff' }} />
+            <YAxis yAxisId="right" orientation="right" tick={{ fill: '#ffffff' }} />
+            <Tooltip 
+              contentStyle={{ 
+                backgroundColor: '#0B193D', 
+                border: '1px solid #ffffff20',
+                borderRadius: '8px',
+                color: '#ffffff'
+              }} 
+            />
+            <Legend wrapperStyle={{ color: '#ffffff' }} />
             <Line 
               yAxisId="left"
               type="monotone" 
               dataKey="roi" 
-              stroke="#8884d8" 
+              stroke="#00d4aa" 
               strokeWidth={2}
               name="ROI (%)"
             />
@@ -384,32 +391,40 @@ function SportPerformanceChart({ data, isLoading }: {
                 cx="50%"
                 cy="50%"
                 outerRadius={80}
-                fill="#8884d8"
+                fill="#00d4aa"
                 dataKey="opportunities"
                 label={({ sport, opportunities }) => `${sport}: ${opportunities}`}
+                labelStyle={{ fill: '#ffffff', fontSize: '12px', fontWeight: 'bold' }}
               >
                 {data?.map((entry, index) => (
                   <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                 ))}
               </Pie>
-              <Tooltip />
+              <Tooltip 
+                contentStyle={{ 
+                  backgroundColor: '#0B193D', 
+                  border: '1px solid #ffffff20',
+                  borderRadius: '8px',
+                  color: '#ffffff'
+                }} 
+              />
             </RechartsPieChart>
           </ResponsiveContainer>
 
           <div className="space-y-3">
-            <h4 className="font-semibold">Sport Breakdown</h4>
+            <h4 className="font-semibold text-white">Sport Breakdown</h4>
             {data?.map((sport, index) => (
-              <div key={sport.sport} className="flex items-center justify-between p-2 bg-gray-50 rounded">
+              <div key={sport.sport} className="flex items-center justify-between p-2 bg-white/5 border border-white/10 rounded backdrop-blur-sm">
                 <div className="flex items-center">
                   <div 
                     className="w-3 h-3 rounded-full mr-3"
                     style={{ backgroundColor: COLORS[index % COLORS.length] }}
                   ></div>
-                  <span className="font-medium">{sport.sport}</span>
+                  <span className="font-medium text-white">{sport.sport}</span>
                 </div>
                 <div className="text-right">
-                  <p className="text-sm font-semibold">{sport.roi.toFixed(2)}% ROI</p>
-                  <p className="text-xs text-gray-600">{sport.opportunities} opportunities</p>
+                  <p className="text-sm font-semibold text-white">{sport.roi.toFixed(2)}% ROI</p>
+                  <p className="text-xs text-white/70">{sport.opportunities} opportunities</p>
                 </div>
               </div>
             ))}
@@ -449,24 +464,31 @@ function GeographicAnalysis({ data, isLoading }: {
         <div className="space-y-4">
           <ResponsiveContainer width="100%" height={200}>
             <BarChart data={data?.slice(0, 10)}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="country" />
-              <YAxis />
-              <Tooltip />
-              <Bar dataKey="avgROI" fill="#8884d8" name="Average ROI (%)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="#ffffff20" />
+              <XAxis dataKey="country" tick={{ fill: '#ffffff', fontSize: 12 }} />
+              <YAxis tick={{ fill: '#ffffff' }} />
+              <Tooltip 
+                contentStyle={{ 
+                  backgroundColor: '#0B193D', 
+                  border: '1px solid #ffffff20',
+                  borderRadius: '8px',
+                  color: '#ffffff'
+                }} 
+              />
+              <Bar dataKey="avgROI" fill="#00d4aa" name="Average ROI (%)" />
             </BarChart>
           </ResponsiveContainer>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {data?.slice(0, 8).map((country, index) => (
-              <div key={country.country} className="flex items-center justify-between p-3 border rounded-lg">
+              <div key={country.country} className="flex items-center justify-between p-3 bg-white/5 border border-white/10 rounded-lg backdrop-blur-sm">
                 <div>
-                  <p className="font-medium">{country.country}</p>
-                  <p className="text-sm text-gray-600">{country.userCount} users</p>
+                  <p className="font-medium text-white">{country.country}</p>
+                  <p className="text-sm text-white/70">{country.userCount} users</p>
                 </div>
                 <div className="text-right">
-                  <p className="font-semibold text-green-600">{country.avgROI.toFixed(2)}%</p>
-                  <p className="text-xs text-gray-600">${country.totalProfit.toLocaleString()}</p>
+                  <p className="font-semibold text-oddsjam-accent">{country.avgROI.toFixed(2)}%</p>
+                  <p className="text-xs text-white/70">€{country.totalProfit.toLocaleString()}</p>
                 </div>
               </div>
             ))}
