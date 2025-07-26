@@ -303,13 +303,37 @@ export default function EventsPage() {
               <CardHeader>
                 <CardTitle className="text-white">Select Date</CardTitle>
               </CardHeader>
-              <CardContent>
-                <Calendar
-                  mode="single"
-                  selected={selectedDate}
-                  onSelect={(date) => date && setSelectedDate(date)}
-                  className="rounded-md border border-white/20 bg-white/5 text-white"
-                />
+              <CardContent className="overflow-hidden">
+                <div className="max-w-full">
+                  <Calendar
+                    mode="single"
+                    selected={selectedDate}
+                    onSelect={(date) => date && setSelectedDate(date)}
+                    className="rounded-md border border-white/20 bg-white/5 text-white w-full max-w-none"
+                    classNames={{
+                      months: "flex flex-col space-y-4 w-full",
+                      month: "space-y-4 w-full",
+                      caption: "flex justify-center pt-1 relative items-center text-white",
+                      caption_label: "text-sm font-medium text-white",
+                      nav: "space-x-1 flex items-center",
+                      nav_button: "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100 text-white",
+                      nav_button_previous: "absolute left-1",
+                      nav_button_next: "absolute right-1",
+                      table: "w-full border-collapse space-y-1",
+                      head_row: "flex w-full",
+                      head_cell: "text-gray-400 rounded-md w-8 font-normal text-[0.8rem] flex-1 text-center",
+                      row: "flex w-full mt-2",
+                      cell: "text-center text-sm p-0 relative flex-1 [&:has([aria-selected])]:bg-[#00d4aa] first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
+                      day: "h-8 w-8 p-0 font-normal text-white hover:bg-white/20 rounded-md mx-auto flex items-center justify-center",
+                      day_selected: "bg-[#00d4aa] text-white hover:bg-[#00d4aa] hover:text-white focus:bg-[#00d4aa] focus:text-white",
+                      day_today: "bg-white/20 text-white",
+                      day_outside: "text-gray-500 opacity-50",
+                      day_disabled: "text-gray-500 opacity-50",
+                      day_range_middle: "aria-selected:bg-white/20 aria-selected:text-white",
+                      day_hidden: "invisible",
+                    }}
+                  />
+                </div>
               </CardContent>
             </Card>
 
