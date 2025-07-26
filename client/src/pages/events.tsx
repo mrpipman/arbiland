@@ -313,7 +313,7 @@ export default function EventsPage() {
                   className="absolute left-0 top-1/2 -translate-y-1/2 z-10 text-white hover:bg-white/20 h-8 w-8 p-0"
                   onClick={() => {
                     const newDate = new Date(selectedDate);
-                    newDate.setMonth(newDate.getMonth() - 3);
+                    newDate.setMonth(newDate.getMonth() - 1);
                     setSelectedDate(newDate);
                   }}
                 >
@@ -326,7 +326,7 @@ export default function EventsPage() {
                   className="absolute right-0 top-1/2 -translate-y-1/2 z-10 text-white hover:bg-white/20 h-8 w-8 p-0"
                   onClick={() => {
                     const newDate = new Date(selectedDate);
-                    newDate.setMonth(newDate.getMonth() + 3);
+                    newDate.setMonth(newDate.getMonth() + 1);
                     setSelectedDate(newDate);
                   }}
                 >
@@ -335,10 +335,12 @@ export default function EventsPage() {
 
                 {/* Three Month Calendar Layout */}
                 <div className="grid grid-cols-3 gap-6 px-12">
-                  {/* Previous Month (June 2025) */}
+                  {/* Previous Month */}
                   <div className="text-center">
                     <div className="relative">
-                      <h3 className="text-sm font-medium text-gray-400 mb-3">June 2025</h3>
+                      <h3 className="text-sm font-medium text-gray-400 mb-3">
+                        {new Date(selectedDate.getFullYear(), selectedDate.getMonth() - 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+                      </h3>
                       {/* Profit/Loss Tab for past months */}
                       <div className="absolute -top-1 right-0 flex gap-1">
                         <div className="bg-[#00d4aa]/20 text-[#00d4aa] px-2 py-1 rounded text-xs font-medium">
@@ -356,44 +358,136 @@ export default function EventsPage() {
                         <div className="text-gray-400 font-medium py-1">F</div>
                         <div className="text-gray-400 font-medium py-1">S</div>
                         
-                        {/* June 2025 Days */}
-                        <div className="text-gray-500 py-1">1</div>
-                        <div className="text-gray-500 py-1">2</div>
-                        <div className="text-gray-500 py-1">3</div>
-                        <div className="text-gray-500 py-1">4</div>
-                        <div className="text-gray-500 py-1">5</div>
-                        <div className="text-gray-500 py-1">6</div>
-                        <div className="text-gray-500 py-1">7</div>
-                        <div className="text-gray-500 py-1">8</div>
-                        <div className="text-gray-500 py-1">9</div>
-                        <div className="text-gray-500 py-1">10</div>
-                        <div className="text-gray-500 py-1">11</div>
-                        <div className="text-gray-500 py-1">12</div>
-                        <div className="text-gray-500 py-1">13</div>
-                        <div className="text-gray-500 py-1">14</div>
-                        <div className="text-gray-500 py-1">15</div>
-                        <div className="text-gray-500 py-1">16</div>
-                        <div className="text-gray-500 py-1">17</div>
-                        <div className="text-gray-500 py-1">18</div>
-                        <div className="text-gray-500 py-1">19</div>
-                        <div className="text-gray-500 py-1">20</div>
-                        <div className="text-gray-500 py-1">21</div>
-                        <div className="text-gray-500 py-1">22</div>
-                        <div className="text-gray-500 py-1">23</div>
-                        <div className="text-gray-500 py-1">24</div>
-                        <div className="text-gray-500 py-1">25</div>
-                        <div className="text-gray-500 py-1">26</div>
-                        <div className="text-gray-500 py-1">27</div>
-                        <div className="text-gray-500 py-1">28</div>
-                        <div className="text-gray-500 py-1">29</div>
-                        <div className="text-gray-500 py-1">30</div>
+                        {/* Previous Month Days with P&L micro tabs */}
+                        <div className="relative py-1">
+                          <div className="text-gray-500">1</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">2</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-red-400 rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">3</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">4</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">5</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-red-400 rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">6</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">7</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">8</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-red-400 rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">9</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">10</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">11</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-red-400 rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">12</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">13</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">14</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-red-400 rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">15</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">16</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">17</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-red-400 rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">18</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">19</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">20</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-red-400 rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">21</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">22</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">23</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-red-400 rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">24</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">25</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">26</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-red-400 rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">27</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">28</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">29</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-red-400 rounded-full"></div>
+                        </div>
+                        <div className="relative py-1">
+                          <div className="text-gray-500">30</div>
+                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
+                        </div>
                       </div>
                     </div>
                   </div>
 
-                  {/* Current Month (July 2025) - Main Calendar */}
+                  {/* Current Month - Main Calendar */}
                   <div className="text-center">
-                    <h3 className="text-lg font-semibold text-white mb-3">July 2025</h3>
+                    <h3 className="text-lg font-semibold text-white mb-3">
+                      {selectedDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+                    </h3>
                     <div className="bg-white/10 border border-white/20 rounded-lg p-4">
                       <div className="grid grid-cols-7 gap-1 text-sm">
                         <div className="text-gray-300 font-medium py-2">S</div>
@@ -539,9 +633,11 @@ export default function EventsPage() {
                     </div>
                   </div>
 
-                  {/* Next Month (August 2025) */}
+                  {/* Next Month */}
                   <div className="text-center">
-                    <h3 className="text-sm font-medium text-gray-400 mb-3">August 2025</h3>
+                    <h3 className="text-sm font-medium text-gray-400 mb-3">
+                      {new Date(selectedDate.getFullYear(), selectedDate.getMonth() + 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+                    </h3>
                     <div className="bg-white/5 border border-white/10 rounded-lg p-3">
                       <div className="grid grid-cols-7 gap-1 text-xs">
                         <div className="text-gray-400 font-medium py-1">S</div>
