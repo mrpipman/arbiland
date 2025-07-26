@@ -11,6 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { formatCurrency, formatPercentage, formatDate } from '@/utils/format';
 import { useLocation } from 'wouter';
+import { PortfolioIntelligence, StrategicInsights, QuickAccessDashboard } from '@/components/StrategicDashboard';
 
 // Simple formatRelativeTime function
 const formatRelativeTime = (timestamp: string) => {
@@ -807,8 +808,8 @@ export default function Dashboard() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <h1 className="text-3xl font-bold text-white">Arbitrage Bets</h1>
-                  <p className="text-gray-300 text-sm mt-1">Risk-free betting opportunities with guaranteed profit</p>
+                  <h1 className="text-3xl font-bold text-white">Strategic Command Center</h1>
+                  <p className="text-gray-300 text-sm mt-1">Executive overview • Portfolio analytics • Strategic planning</p>
                 </div>
                 <div className="flex items-center gap-3">
                   <Button className="bg-gray-700 text-white border border-white/20 hover:bg-gray-600">
@@ -829,16 +830,20 @@ export default function Dashboard() {
           {/* Betting Type Tabs Card */}
           <BettingTypeTabs />
 
-          {/* Live Arbitrage Opportunities */}
-          <LiveArbitrageOpportunities />
+          {/* Strategic Portfolio Overview */}
+          <PortfolioIntelligence />
 
-          {/* Charts and Quick Actions */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="lg:col-span-2">
+          {/* Strategic Content Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <StrategicInsights />
+            <div className="space-y-6">
+              <QuickAccessDashboard />
               <StatisticsChart />
             </div>
-            <QuickActions />
           </div>
+
+          {/* Premium Arbitrage Preview */}
+          <LiveArbitrageOpportunities />
         </div>
       </main>
     </div>

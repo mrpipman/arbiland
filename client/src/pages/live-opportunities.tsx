@@ -47,32 +47,58 @@ export default function LiveOpportunities() {
     refetchInterval: autoRefresh ? 2000 : false, // 2 second refresh
   });
 
-  // Mock data for demo
+  // Enhanced mock data for Speed Trading Floor
   const mockOpportunities: LiveOpportunity[] = [
     {
       id: '1',
-      sport: 'Football',
-      event: 'Manchester City vs Arsenal',
-      market: 'Match Winner',
-      profitMargin: 4.2,
-      timeToExpiry: 180, // 3 minutes
+      sport: 'Tennis',
+      event: 'Djokovic vs Alcaraz - Set 2',
+      market: 'Next Game Winner',
+      profitMargin: 6.8,
+      timeToExpiry: 23, // 23 seconds - EXTREMELY URGENT!
       confidence: 'high',
       stakes: [
-        { bookmaker: 'Bet365', odds: 2.10, stake: 476 },
-        { bookmaker: 'Pinnacle', odds: 4.50, stake: 222 }
+        { bookmaker: 'Bet365', odds: 1.87, stake: 534 },
+        { bookmaker: 'Pinnacle', odds: 2.15, stake: 465 }
       ]
     },
     {
       id: '2', 
       sport: 'Basketball',
-      event: 'Lakers vs Warriors',
-      market: 'Over/Under 220.5',
-      profitMargin: 2.8,
-      timeToExpiry: 45, // 45 seconds - URGENT!
+      event: 'Lakers vs Warriors - Q3',
+      market: 'Next Basket',
+      profitMargin: 4.1,
+      timeToExpiry: 58, // 58 seconds - URGENT!
+      confidence: 'high',
+      stakes: [
+        { bookmaker: 'FanDuel', odds: 1.92, stake: 521 },
+        { bookmaker: 'DraftKings', odds: 2.08, stake: 481 }
+      ]
+    },
+    {
+      id: '3', 
+      sport: 'Football',
+      event: 'Man City vs Liverpool - Live',
+      market: 'Next Goal 10 mins',
+      profitMargin: 5.3,
+      timeToExpiry: 142, // 2m 22s
       confidence: 'medium',
       stakes: [
-        { bookmaker: 'FanDuel', odds: 1.90, stake: 526 },
-        { bookmaker: 'DraftKings', odds: 2.05, stake: 488 }
+        { bookmaker: 'William Hill', odds: 2.25, stake: 444 },
+        { bookmaker: 'Betfair', odds: 1.83, stake: 546 }
+      ]
+    },
+    {
+      id: '4', 
+      sport: 'Ice Hockey',
+      event: 'Rangers vs Bruins - P2',
+      market: 'Next Power Play',
+      profitMargin: 3.7,
+      timeToExpiry: 89, // 1m 29s
+      confidence: 'medium',
+      stakes: [
+        { bookmaker: 'Betway', odds: 2.40, stake: 417 },
+        { bookmaker: '888Sport', odds: 1.75, stake: 571 }
       ]
     }
   ];
@@ -99,8 +125,8 @@ export default function LiveOpportunities() {
             <div className="flex items-center space-x-3">
               <Zap className="w-8 h-8 text-oddsjam-accent" />
               <div>
-                <CardTitle className="text-2xl font-bold text-white">Live Opportunities</CardTitle>
-                <p className="text-gray-300">Real-time trading floor • Updated {lastUpdate.toLocaleTimeString()}</p>
+                <CardTitle className="text-2xl font-bold text-white">Speed Trading Floor</CardTitle>
+                <p className="text-gray-300">High-frequency arbitrage • Millisecond execution • Updated {lastUpdate.toLocaleTimeString()}</p>
               </div>
             </div>
             <div className="flex items-center space-x-4">
@@ -131,9 +157,10 @@ export default function LiveOpportunities() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="all">All Opportunities</SelectItem>
+                <SelectItem value="critical">🚨 Critical (&lt;30sec)</SelectItem>
                 <SelectItem value="urgent">⚡ Urgent (&lt;1min)</SelectItem>
-                <SelectItem value="hot">🔥 Hot (&lt;5min)</SelectItem>
-                <SelectItem value="high-profit">💰 High Profit (&gt;3%)</SelectItem>
+                <SelectItem value="hot">🔥 Hot (&lt;2min)</SelectItem>
+                <SelectItem value="high-profit">💰 High Profit (&gt;5%)</SelectItem>
               </SelectContent>
             </Select>
             
@@ -256,20 +283,20 @@ export default function LiveOpportunities() {
         <CardContent>
           <div className="grid grid-cols-4 gap-6">
             <div className="text-center">
-              <div className="text-2xl font-bold text-oddsjam-accent">47</div>
-              <div className="text-gray-300">Opportunities Seen</div>
+              <div className="text-2xl font-bold text-red-400">137</div>
+              <div className="text-gray-300">Live Opportunities</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-green-400">12</div>
-              <div className="text-gray-300">Executed Today</div>
+              <div className="text-2xl font-bold text-green-400">89</div>
+              <div className="text-gray-300">Speed Executions</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-yellow-400">8.2s</div>
-              <div className="text-gray-300">Avg Execution Time</div>
+              <div className="text-2xl font-bold text-yellow-400">1.7s</div>
+              <div className="text-gray-300">Fastest Execution</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-blue-400">€2,847</div>
-              <div className="text-gray-300">Session P&L</div>
+              <div className="text-2xl font-bold text-blue-400">€4,128</div>
+              <div className="text-gray-300">Today's Speed P&L</div>
             </div>
           </div>
         </CardContent>

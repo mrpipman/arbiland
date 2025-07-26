@@ -49,7 +49,7 @@ export default function MLPredictions() {
   const [minEV, setMinEV] = useState('');
   const [minConfidence, setMinConfidence] = useState('70');
 
-  // Mock data for ML predictions
+  // Enhanced ML predictions data for Intelligence Center
   const mockPredictions: Prediction[] = [
     {
       id: '1',
@@ -120,8 +120,8 @@ export default function MLPredictions() {
             <div className="flex items-center space-x-3">
               <Brain className="w-8 h-8 text-oddsjam-accent" />
               <div>
-                <CardTitle className="text-2xl font-bold text-white">ML Predictions</CardTitle>
-                <p className="text-gray-300">AI-powered value betting intelligence center</p>
+                <CardTitle className="text-2xl font-bold text-white">Intelligence Center</CardTitle>
+                <p className="text-gray-300">AI-powered predictions • Advanced analytics • Research laboratory</p>
               </div>
             </div>
             <div className="flex items-center space-x-2">
