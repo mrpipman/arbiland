@@ -186,28 +186,47 @@ function MetricsCards() {
   ];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-      {metricsData.map((metric, index) => (
-        <Card key={index} className="oddsjam-card border-0 shadow-lg">
-          <CardContent className="p-4">
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <p className="text-sm font-medium text-gray-400">{metric.title}</p>
-                <div className={`px-2 py-1 rounded text-xs font-medium ${
-                  metric.badgeColor === 'green' ? 'bg-green-900/30 text-green-400' :
-                  metric.badgeColor === 'orange' ? 'bg-orange-900/30 text-orange-400' :
-                  'bg-gray-700 text-gray-300'
-                }`}>
-                  {metric.badge}
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {metricsData.map((metric, index) => {
+        const IconComponent = metric.icon;
+        return (
+          <Card key={index} className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm hover:bg-white/10 transition-colors">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between mb-4">
+                <div className={`w-12 h-12 ${
+                  metric.color === 'primary' ? 'bg-primary/10' :
+                  metric.color === 'success' ? 'bg-green-400/10' :
+                  metric.color === 'warning' ? 'bg-yellow-400/10' :
+                  'bg-gray-400/10'
+                } rounded-xl flex items-center justify-center border border-white/10`}>
+                  <IconComponent className={`w-6 h-6 ${
+                    metric.color === 'primary' ? 'text-primary' :
+                    metric.color === 'success' ? 'text-green-400' :
+                    metric.color === 'warning' ? 'text-yellow-400' :
+                    'text-gray-400'
+                  }`} />
                 </div>
+                <Badge className={`${
+                  metric.badgeColor === 'green' ? 'bg-green-500' :
+                  metric.badgeColor === 'orange' ? 'bg-orange-500' :
+                  'bg-gray-500'
+                } text-white text-xs px-2 py-1 border border-white/20`}>
+                  {metric.badge}
+                </Badge>
               </div>
-              <p className="text-2xl font-bold text-white font-mono">
-                {metric.value}
-              </p>
-            </div>
-          </CardContent>
-        </Card>
-      ))}
+              <div className="space-y-1">
+                <p className="text-gray-300 text-sm font-medium">{metric.title}</p>
+                <p className="text-2xl font-bold text-white font-mono">
+                  {metric.value}
+                </p>
+                <p className={`text-sm ${metric.trend === 'up' ? 'text-green-400' : 'text-red-400'}`}>
+                  {metric.change} from yesterday
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+        );
+      })}
     </div>
   );
 }
@@ -231,22 +250,22 @@ function StatisticsChart() {
   });
 
   return (
-    <Card className="lg:col-span-2 oddsjam-card">
-      <CardHeader>
+    <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+      <CardHeader className="border-b border-white/10">
         <div className="flex items-center justify-between">
-          <CardTitle className="text-oddsjam-text-primary">Live vs Pre-match Performance</CardTitle>
+          <CardTitle className="text-white font-semibold">Live vs Pre-match Performance</CardTitle>
           <div className="flex items-center space-x-4 text-sm">
             <div className="flex items-center">
-              <div className="w-3 h-3 bg-primary-500 rounded-full mr-2"></div>
-              <span className="text-gray-600">Live</span>
-              <span className="text-xs text-gray-500 ml-2">
+              <div className="w-3 h-3 bg-primary rounded-full mr-2"></div>
+              <span className="text-gray-300">Live</span>
+              <span className="text-xs text-gray-400 ml-2">
                 {liveStats?.lastUpdate ? formatRelativeTime(liveStats.lastUpdate) : 'Loading...'}
               </span>
             </div>
             <div className="flex items-center">
-              <div className="w-3 h-3 bg-success-500 rounded-full mr-2"></div>
-              <span className="text-gray-600">Pre-match</span>
-              <span className="text-xs text-gray-500 ml-2">
+              <div className="w-3 h-3 bg-green-400 rounded-full mr-2"></div>
+              <span className="text-gray-300">Pre-match</span>
+              <span className="text-xs text-gray-400 ml-2">
                 {prematchStats?.lastUpdate ? formatRelativeTime(prematchStats.lastUpdate) : 'Loading...'}
               </span>
             </div>
@@ -302,16 +321,16 @@ function QuickActions() {
   return (
     <div className="space-y-6">
       {/* Premium Feature Card */}
-      <Card className="bg-gradient-to-br from-oddsjam-warning to-oddsjam-warning/80 text-black shadow-oddsjam">
+      <Card className="bg-gradient-to-br from-yellow-500 to-yellow-600 text-black shadow-lg border border-white/20 rounded-xl backdrop-blur-sm">
         <CardContent className="p-6">
           <div className="flex items-center justify-between">
             <div>
-              <h4 className="font-inter font-semibold mb-2">{t('premiumFeatures')}</h4>
+              <h4 className="font-semibold mb-2">{t('premiumFeatures') || 'Premium Features'}</h4>
               <p className="text-sm text-black/70 mb-4">
                 Unlock ML predictions & advanced tools
               </p>
-              <Button className="bg-white text-oddsjam-warning hover:bg-gray-50 border-0 shadow-oddsjam">
-                {t('upgradeNow')}
+              <Button className="bg-white text-yellow-600 hover:bg-gray-50 border border-white/30 shadow-sm">
+                {t('upgradeNow') || 'Upgrade Now'}
               </Button>
             </div>
             <Crown className="w-12 h-12 text-black/60" />
@@ -320,16 +339,16 @@ function QuickActions() {
       </Card>
 
       {/* Quick Dutch Matcher */}
-      <Card className="oddsjam-card">
-        <CardHeader>
-          <CardTitle className="flex items-center text-oddsjam-text-primary">
-            <Calculator className="w-5 h-5 mr-2" />
+      <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+        <CardHeader className="border-b border-white/10">
+          <CardTitle className="flex items-center text-white font-semibold">
+            <Calculator className="w-5 h-5 mr-3 text-primary" />
             Quick Dutch Matcher
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-oddsjam-text-secondary mb-1">
+            <label className="block text-sm font-medium text-gray-300 mb-2">
               Bankroll
             </label>
             <Input
@@ -337,15 +356,15 @@ function QuickActions() {
               value={bankroll}
               onChange={(e) => setBankroll(e.target.value)}
               placeholder="1000"
-              className="oddsjam-input"
+              className="bg-white/10 border-white/20 text-white placeholder:text-gray-400 backdrop-blur-sm"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-oddsjam-text-secondary mb-1">
+            <label className="block text-sm font-medium text-gray-300 mb-2">
               Market
             </label>
             <Select value={market} onValueChange={setMarket}>
-              <SelectTrigger className="oddsjam-input">
+              <SelectTrigger className="bg-white/10 border-white/20 text-white backdrop-blur-sm">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -355,7 +374,7 @@ function QuickActions() {
               </SelectContent>
             </Select>
           </div>
-          <Button className="oddsjam-button w-full" onClick={handleCalculate}>
+          <Button className="bg-primary text-white hover:bg-primary/90 w-full border border-primary" onClick={handleCalculate}>
             Calculate Stakes
           </Button>
         </CardContent>
@@ -409,27 +428,28 @@ function LiveArbitrageOpportunities() {
   ];
 
   return (
-    <div className="bg-gray-800/50 rounded-xl border border-gray-700/30">
-      <div className="border-b border-gray-700/30 p-4">
+    <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+      <CardHeader className="border-b border-white/10">
         <div className="flex items-center justify-between">
-          <h2 className="flex items-center text-white text-xl font-semibold">
+          <CardTitle className="flex items-center text-white text-xl font-semibold">
+            <Search className="w-5 h-5 mr-3 text-primary" />
             Arbitrage Opportunities
-          </h2>
+          </CardTitle>
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2">
-              <span className="text-sm text-gray-400">Total Stake:</span>
+              <span className="text-sm text-gray-300">Total Stake:</span>
               <input
                 type="number"
                 value={totalStake}
                 onChange={(e) => setTotalStake(Number(e.target.value))}
-                className="w-20 px-2 py-1 bg-gray-700 border border-gray-600 rounded text-white text-sm"
+                className="w-20 px-2 py-1 bg-white/10 border border-white/20 rounded text-white text-sm backdrop-blur-sm"
                 min="10"
                 max="10000"
               />
-              <span className="text-sm text-gray-400">€</span>
+              <span className="text-sm text-gray-300">€</span>
             </div>
             <Select defaultValue="all_sports">
-              <SelectTrigger className="w-32 bg-gray-700 border-gray-600 text-white">
+              <SelectTrigger className="w-32 bg-white/10 border-white/20 text-white backdrop-blur-sm">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -440,7 +460,7 @@ function LiveArbitrageOpportunities() {
               </SelectContent>
             </Select>
             <Select defaultValue="1">
-              <SelectTrigger className="w-32 bg-gray-700 border-gray-600 text-white">
+              <SelectTrigger className="w-32 bg-white/10 border-white/20 text-white backdrop-blur-sm">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -449,14 +469,14 @@ function LiveArbitrageOpportunities() {
                 <SelectItem value="3">Min 3%</SelectItem>
               </SelectContent>
             </Select>
-            <div className="flex items-center gap-2 text-sm text-gray-400">
+            <div className="flex items-center gap-2 text-sm text-gray-300">
               <div className="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
               <span>Auto-refresh: 5s</span>
             </div>
           </div>
         </div>
-      </div>
-      <div className="p-0">
+      </CardHeader>
+      <CardContent className="p-0">
         {sampleOpportunities.length > 0 ? (
           <div className="space-y-0">
             {sampleOpportunities.map((opp, index) => {
@@ -567,8 +587,8 @@ function LiveArbitrageOpportunities() {
             <p className="text-sm text-gray-500">Check back in a few seconds</p>
           </div>
         )}
-      </div>
-    </div>
+      </CardContent>
+    </Card>
   );
 }
 
@@ -720,44 +740,52 @@ export default function Dashboard() {
 
       <main className="p-6">
         <div className="max-w-7xl mx-auto space-y-6">
-          {/* Page Header - stile OddsJam pulito */}
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <h1 className="text-3xl font-bold text-white">Arbitrage Bets</h1>
-              <p className="text-gray-400 text-sm mt-1">Risk-free betting opportunities with guaranteed profit</p>
-            </div>
-            <div className="flex items-center gap-3">
-              <Button className="bg-gray-700 text-white border-0 hover:bg-gray-600">
-                <Search className="w-4 h-4 mr-2" />
-                Filters
-              </Button>
-              <Button className="bg-primary text-white border-0 hover:bg-primary/90">
-                Play
-              </Button>
-            </div>
-          </div>
+          {/* Page Header Card */}
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h1 className="text-3xl font-bold text-white">Arbitrage Bets</h1>
+                  <p className="text-gray-300 text-sm mt-1">Risk-free betting opportunities with guaranteed profit</p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Button className="bg-gray-700 text-white border border-white/20 hover:bg-gray-600">
+                    <Search className="w-4 h-4 mr-2" />
+                    Filters
+                  </Button>
+                  <Button className="bg-primary text-white border border-primary hover:bg-primary/90">
+                    Play
+                  </Button>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
 
           {/* Metrics Cards */}
           <MetricsCards />
 
-          {/* Betting Type Tabs - stile OddsJam */}
-          <div className="flex items-center gap-1 mb-6">
-            <button className="px-4 py-2 text-sm bg-primary text-white rounded-lg font-medium">
-              Pre-match
-            </button>
-            <button className="px-4 py-2 text-sm text-gray-400 hover:text-white hover:bg-gray-700 rounded-lg">
-              Live (in-play)
-            </button>
-            <button className="px-4 py-2 text-sm text-gray-400 hover:text-white hover:bg-gray-700 rounded-lg">
-              Hidden Bets
-            </button>
-          </div>
+          {/* Betting Type Tabs Card */}
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+            <CardContent className="p-0">
+              <div className="flex items-center gap-0">
+                <button className="px-6 py-4 text-sm bg-primary text-white rounded-tl-xl font-medium border-r border-white/10 flex-1 text-center">
+                  Pre-match
+                </button>
+                <button className="px-6 py-4 text-sm text-gray-300 hover:text-white hover:bg-white/5 font-medium border-r border-white/10 flex-1 text-center">
+                  Live (in-play)
+                </button>
+                <button className="px-6 py-4 text-sm text-gray-300 hover:text-white hover:bg-white/5 font-medium rounded-tr-xl flex-1 text-center">
+                  Hidden Bets
+                </button>
+              </div>
+            </CardContent>
+          </Card>
 
           {/* Live Arbitrage Opportunities */}
           <LiveArbitrageOpportunities />
 
           {/* Charts and Quick Actions */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <div className="lg:col-span-2">
               <StatisticsChart />
             </div>
