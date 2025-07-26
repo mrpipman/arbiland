@@ -38,8 +38,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Enhanced surebet routes with caching
-  app.use(surebetsRouter);
+  // Enhanced surebet routes with caching (removed duplicate)
 
   // Dutch Matcher with advanced parameters
   app.post('/api/matcher/calculate', isAuthenticated, async (req, res) => {
@@ -63,7 +62,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(result);
     } catch (error) {
       console.error('Dutch matcher calculation error:', error);
-      res.status(500).json({ error: 'Calculation failed', message: error.message });
+      res.status(500).json({ error: 'Calculation failed', message: error instanceof Error ? error.message : 'Unknown error' });
     }
   });
 

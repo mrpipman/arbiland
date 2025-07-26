@@ -47,7 +47,7 @@ router.get('/api/get_surebets', isAuthenticated, async (req: any, res) => {
 
       // Transform data for response
       cachedData = {
-        opportunities: opportunities.map(opp => ({
+        opportunities: opportunities.map((opp: any) => ({
           id: opp.id,
           sport: opp.sport,
           event: opp.eventName,
@@ -87,7 +87,7 @@ router.get('/api/get_surebets', isAuthenticated, async (req: any, res) => {
     console.error('Error fetching surebets:', error);
     res.status(500).json({ 
       error: 'Failed to fetch arbitrage opportunities',
-      message: error.message,
+      message: error instanceof Error ? error.message : 'Unknown error',
       timestamp: new Date().toISOString(),
     });
   }
@@ -160,7 +160,7 @@ router.get('/api/get_surebets/stream', isAuthenticated, async (req: any, res) =>
     console.log(`SSE connection closed for user ${userId}`);
   });
 
-  req.on('error', (error) => {
+  req.on('error', (error: Error) => {
     clearInterval(updateInterval);
     console.error('SSE connection error:', error);
   });
@@ -225,10 +225,10 @@ router.get('/api/get_surebets/:id', isAuthenticated, async (req, res) => {
     console.error('Error fetching surebet details:', error);
     res.status(500).json({ 
       error: 'Failed to fetch opportunity details',
-      message: error.message,
+      message: error instanceof Error ? error.message : 'Unknown error',
       timestamp: new Date().toISOString(),
     });
   }
 });
 
-export default router;
+export { router as surebetsRouter };

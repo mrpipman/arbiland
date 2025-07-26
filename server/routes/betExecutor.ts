@@ -36,7 +36,7 @@ router.use('/bet/*', async (req, res, next) => {
 router.post('/bet/execute', async (req, res) => {
   try {
     const { eventId, market, selection, odds, stake, bookmakerId } = req.body;
-    const userId = req.user?.id;
+    const userId = (req as any).user?.id || (req as any).user?.claims?.sub;
     
     if (!userId) {
       return res.status(401).json({ error: 'Unauthorized' });
@@ -54,14 +54,14 @@ router.post('/bet/execute', async (req, res) => {
     
     res.json(result);
   } catch (error) {
-    res.status(500).json({ error: 'Bet execution failed', details: error.message });
+    res.status(500).json({ error: 'Bet execution failed', details: error instanceof Error ? error.message : 'Unknown error' });
   }
 });
 
 // Get next recommended bookmaker
 router.get('/bet-router/next', async (req, res) => {
   try {
-    const userId = req.user?.id;
+    const userId = (req as any).user?.id || (req as any).user?.claims?.sub;
     if (!userId) {
       return res.status(401).json({ error: 'Unauthorized' });
     }
@@ -76,7 +76,7 @@ router.get('/bet-router/next', async (req, res) => {
 // Get bookmaker options with scoring
 router.get('/bet-router/options', async (req, res) => {
   try {
-    const userId = req.user?.id;
+    const userId = (req as any).user?.id || (req as any).user?.claims?.sub;
     if (!userId) {
       return res.status(401).json({ error: 'Unauthorized' });
     }
@@ -92,7 +92,7 @@ router.get('/bet-router/options', async (req, res) => {
 // Get user schedule
 router.get('/user-schedule', async (req, res) => {
   try {
-    const userId = req.user?.id;
+    const userId = (req as any).user?.id || (req as any).user?.claims?.sub;
     const timezone = req.query.timezone as string || 'UTC';
     
     if (!userId) {
@@ -109,7 +109,7 @@ router.get('/user-schedule', async (req, res) => {
 // Confirm user action (for supervision)
 router.post('/supervision/confirm', async (req, res) => {
   try {
-    const userId = req.user?.id;
+    const userId = (req as any).user?.id || (req as any).user?.claims?.sub;
     if (!userId) {
       return res.status(401).json({ error: 'Unauthorized' });
     }
@@ -124,7 +124,7 @@ router.post('/supervision/confirm', async (req, res) => {
 // Pause auto trading
 router.post('/supervision/pause', async (req, res) => {
   try {
-    const userId = req.user?.id;
+    const userId = (req as any).user?.id || (req as any).user?.claims?.sub;
     if (!userId) {
       return res.status(401).json({ error: 'Unauthorized' });
     }
@@ -140,7 +140,7 @@ router.post('/supervision/pause', async (req, res) => {
 router.post('/auth/verify-device', async (req, res) => {
   try {
     const { otp, deviceFingerprint } = req.body;
-    const userId = req.user?.id;
+    const userId = (req as any).user?.id || (req as any).user?.claims?.sub;
     
     if (!userId) {
       return res.status(401).json({ error: 'Unauthorized' });
@@ -156,7 +156,7 @@ router.post('/auth/verify-device', async (req, res) => {
 // Get betting status
 router.get('/status', async (req, res) => {
   try {
-    const userId = req.user?.id;
+    const userId = (req as any).user?.id || (req as any).user?.claims?.sub;
     if (!userId) {
       return res.status(401).json({ error: 'Unauthorized' });
     }

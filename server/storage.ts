@@ -52,6 +52,8 @@ export interface IStorage {
 
   // Opportunities operations
   getActiveOpportunities(limit?: number, offset?: number, sport?: string, minProfit?: number): Promise<{ opportunities: any[]; total: number }>;
+  getOpportunities(params: any): Promise<any[]>;
+  getOpportunity(id: string): Promise<any>;
   createOpportunity(opportunity: any): Promise<Opportunity>;
 
   // Bets operations
@@ -240,6 +242,58 @@ export class DatabaseStorage implements IStorage {
       opportunities: opportunityResults.rows as any[],
       total: (totalResults.rows[0] as any).total,
     };
+  }
+
+  async getOpportunities(params: any): Promise<any[]> {
+    let query = db.select().from(opportunities);
+    const conditions = [];
+    
+    if (params.sport) {
+      conditions.push(sql`EXISTS (
+        SELECT 1 FROM events e 
+        JOIN sports s ON e.sport_id = s.id 
+        WHERE e.id = opportunities.event_id AND s.name = ${params.sport}
+      )`);
+    }
+    
+    if (params.country) {
+      conditions.push(sql`country = ${params.country}`);
+    }
+    
+    if (params.minROI) {
+      conditions.push(sql`roi >= ${params.minROI}`);
+    }
+    
+    if (params.maxROI) {
+      conditions.push(sql`roi <= ${params.maxROI}`);
+    }
+    
+    if (params.isLive !== undefined) {
+      conditions.push(sql`EXISTS (
+        SELECT 1 FROM events e 
+        WHERE e.id = opportunities.event_id AND e.is_live = ${params.isLive}
+      )`);
+    }
+    
+    if (conditions.length > 0) {
+      query = query.where(and(...conditions));
+    }
+    
+    if (params.limit) {
+      query = query.limit(params.limit);
+    }
+    
+    if (params.offset) {
+      query = query.offset(params.offset);
+    }
+    
+    const results = await query.orderBy(desc(opportunities.createdAt));
+    return results as any[];
+  }
+
+  async getOpportunity(id: string): Promise<any> {
+    const [opportunity] = await db.select().from(opportunities).where(eq(opportunities.id, id));
+    return opportunity || {};
   }
 
   async createOpportunity(opportunity: any): Promise<Opportunity> {
