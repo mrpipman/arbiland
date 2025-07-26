@@ -91,8 +91,8 @@ function AnalyticsHeader({ dateRange, onDateRangeChange }: {
   return (
     <div className="flex justify-between items-center mb-8">
       <div>
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">Analytics Dashboard</h1>
-        <p className="text-gray-600">
+        <h1 className="text-3xl font-bold text-oddsjam-text-primary mb-2">Analytics Dashboard</h1>
+        <p className="text-oddsjam-text-secondary">
           Comprehensive analysis of arbitrage opportunities and performance metrics
         </p>
       </div>
@@ -128,10 +128,10 @@ function MetricsOverview({ metrics, isLoading }: {
     return (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         {[...Array(4)].map((_, i) => (
-          <Card key={i} className="animate-pulse">
+          <Card key={i} className="oddsjam-card animate-pulse">
             <CardContent className="p-6">
-              <div className="h-4 bg-gray-200 rounded w-1/2 mb-2"></div>
-              <div className="h-8 bg-gray-200 rounded w-3/4"></div>
+              <div className="h-4 bg-oddsjam-surface rounded w-1/2 mb-2"></div>
+              <div className="h-8 bg-oddsjam-surface rounded w-3/4"></div>
             </CardContent>
           </Card>
         ))}
@@ -169,14 +169,26 @@ function MetricsOverview({ metrics, isLoading }: {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
       {metricCards.map((metric, index) => (
-        <Card key={index}>
+        <Card key={index} className="oddsjam-card">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600 mb-1">{metric.title}</p>
-                <p className="text-2xl font-bold text-gray-900">{metric.value}</p>
+                <p className="text-sm font-medium text-oddsjam-text-secondary mb-1">{metric.title}</p>
+                <p className="text-2xl font-bold text-oddsjam-text-primary">{metric.value}</p>
               </div>
-              <metric.icon className={`w-8 h-8 ${metric.color}`} />
+              <div className={`w-12 h-12 rounded-xl flex items-center justify-center shadow-oddsjam ${
+                metric.color === 'text-blue-600' ? 'bg-oddsjam-accent/10' :
+                metric.color === 'text-green-600' ? 'bg-oddsjam-success/10' :
+                metric.color === 'text-emerald-600' ? 'bg-oddsjam-success/10' :
+                'bg-oddsjam-warning/10'
+              }`}>
+                <metric.icon className={`w-6 h-6 ${
+                  metric.color === 'text-blue-600' ? 'text-oddsjam-accent' :
+                  metric.color === 'text-green-600' ? 'text-oddsjam-success' :
+                  metric.color === 'text-emerald-600' ? 'text-oddsjam-success' :
+                  'text-oddsjam-warning'
+                }`} />
+              </div>
             </div>
           </CardContent>
         </Card>
@@ -533,18 +545,19 @@ export default function AnalyticsPage() {
   }
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-8">
-      <AnalyticsHeader dateRange={dateRange} onDateRangeChange={setDateRange} />
-      
-      <MetricsOverview metrics={metrics} isLoading={metricsLoading} />
-      
-      <Tabs defaultValue="overview" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="performance">Performance</TabsTrigger>
-          <TabsTrigger value="sports">Sports Analysis</TabsTrigger>
-          <TabsTrigger value="geographic">Geographic</TabsTrigger>
-        </TabsList>
+    <div className="min-h-screen bg-oddsjam-primary">
+      <div className="p-6 max-w-7xl mx-auto space-y-8">
+        <AnalyticsHeader dateRange={dateRange} onDateRangeChange={setDateRange} />
+        
+        <MetricsOverview metrics={metrics} isLoading={metricsLoading} />
+        
+        <Tabs defaultValue="overview" className="space-y-6">
+          <TabsList className="grid w-full grid-cols-4 bg-oddsjam-surface">
+            <TabsTrigger value="overview" className="data-[state=active]:bg-oddsjam-accent data-[state=active]:text-white">Overview</TabsTrigger>
+            <TabsTrigger value="performance" className="data-[state=active]:bg-oddsjam-accent data-[state=active]:text-white">Performance</TabsTrigger>
+            <TabsTrigger value="sports" className="data-[state=active]:bg-oddsjam-accent data-[state=active]:text-white">Sports Analysis</TabsTrigger>
+            <TabsTrigger value="geographic" className="data-[state=active]:bg-oddsjam-accent data-[state=active]:text-white">Geographic</TabsTrigger>
+          </TabsList>
         
         <TabsContent value="overview" className="space-y-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -566,6 +579,7 @@ export default function AnalyticsPage() {
           <GeographicAnalysis data={geoData} isLoading={geoLoading} />
         </TabsContent>
       </Tabs>
+      </div>
     </div>
   );
 }

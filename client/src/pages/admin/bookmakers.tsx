@@ -66,10 +66,10 @@ function BookmakerRow({ index, style, data }: BookmakerRowProps) {
   };
 
   return (
-    <div style={style} className="px-6 border-b border-surface-200">
-      <div className="flex items-center justify-between py-4 hover:bg-surface-50">
+    <div style={style} className="px-6 border-b border-oddsjam-border">
+      <div className="flex items-center justify-between py-4 hover:bg-oddsjam-surface/50 transition-colors">
         <div className="flex items-center space-x-4 flex-1">
-          <div className="w-10 h-10 bg-surface-200 rounded-lg flex items-center justify-center">
+          <div className="w-10 h-10 bg-oddsjam-surface rounded-xl flex items-center justify-center shadow-oddsjam">
             {bookmaker.logoUrl ? (
               <img
                 src={bookmaker.logoUrl}
@@ -380,14 +380,15 @@ export default function BookmakersAdmin() {
   }
 
   return (
-    <div className="p-6 max-w-7xl mx-auto">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900">{t('bookmakers')} Management</h1>
-          <p className="text-gray-600">
-            Manage {data?.total || 0} bookmakers with virtualized performance
-          </p>
-        </div>
+    <div className="min-h-screen bg-oddsjam-primary">
+      <div className="p-6 max-w-7xl mx-auto">
+        <div className="flex items-center justify-between mb-6">
+          <div>
+            <h1 className="text-2xl font-bold text-oddsjam-text-primary">{t('bookmakers')} Management</h1>
+            <p className="text-oddsjam-text-secondary">
+              Manage {data?.total || 0} bookmakers with virtualized performance
+            </p>
+          </div>
         
         <div className="flex items-center space-x-3">
           <Button variant="outline" onClick={handleRefresh}>
@@ -399,7 +400,7 @@ export default function BookmakersAdmin() {
       </div>
 
       {/* Filters */}
-      <Card className="mb-6">
+      <Card className="oddsjam-card mb-6">
         <CardContent className="p-4">
           <div className="flex items-center space-x-4">
             <div className="flex-1">
@@ -439,11 +440,11 @@ export default function BookmakersAdmin() {
       </Card>
 
       {/* Virtualized Bookmakers List */}
-      <Card>
+      <Card className="oddsjam-card">
         <CardHeader>
-          <CardTitle className="flex items-center justify-between">
+          <CardTitle className="flex items-center justify-between text-oddsjam-text-primary">
             <span>Bookmakers List</span>
-            <Badge variant="secondary">
+            <Badge className="bg-oddsjam-surface text-oddsjam-text-muted">
               Render time: {isLoading ? 'Loading...' : '< 100ms'}
             </Badge>
           </CardTitle>
@@ -465,21 +466,21 @@ export default function BookmakersAdmin() {
           ) : filteredBookmakers.length > 0 ? (
             <>
               {/* Table Header */}
-              <div className="px-6 py-3 border-b border-surface-200 bg-surface-50">
+              <div className="px-6 py-3 border-b border-oddsjam-border bg-oddsjam-surface/30">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center space-x-4 flex-1">
                     <div className="w-10"></div>
                     <div className="flex-1">
-                      <span className="text-xs font-medium text-gray-500 uppercase tracking-wider">
+                      <span className="text-xs font-medium text-oddsjam-text-muted uppercase tracking-wider">
                         Bookmaker
                       </span>
                     </div>
                   </div>
                   <div className="flex items-center space-x-4">
-                    <span className="text-xs font-medium text-gray-500 uppercase tracking-wider w-20">
+                    <span className="text-xs font-medium text-oddsjam-text-muted uppercase tracking-wider w-20">
                       Status
                     </span>
-                    <span className="text-xs font-medium text-gray-500 uppercase tracking-wider w-24">
+                    <span className="text-xs font-medium text-oddsjam-text-muted uppercase tracking-wider w-24">
                       Actions
                     </span>
                   </div>
@@ -541,6 +542,7 @@ export default function BookmakersAdmin() {
           )}
         </CardContent>
       </Card>
+      </div>
     </div>
   );
 }

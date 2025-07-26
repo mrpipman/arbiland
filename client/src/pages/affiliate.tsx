@@ -74,17 +74,27 @@ function ReferralStats({ data }: { data: any }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       {stats.map((stat, index) => (
-        <Card key={index}>
+        <Card key={index} className="oddsjam-card">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">{stat.title}</p>
-                <p className={`text-2xl font-bold text-${stat.color}-600 font-mono`}>
+                <p className="text-sm font-medium text-oddsjam-text-secondary">{stat.title}</p>
+                <p className="text-2xl font-bold text-oddsjam-text-primary font-mono">
                   {stat.value}
                 </p>
               </div>
-              <div className={`w-12 h-12 bg-${stat.color}-100 rounded-lg flex items-center justify-center`}>
-                <stat.icon className={`text-${stat.color}-600 w-6 h-6`} />
+              <div className={`w-12 h-12 rounded-xl flex items-center justify-center shadow-oddsjam ${
+                stat.color === 'primary' ? 'bg-oddsjam-accent/10' :
+                stat.color === 'success' ? 'bg-oddsjam-success/10' :
+                stat.color === 'warning' ? 'bg-oddsjam-warning/10' :
+                'bg-oddsjam-accent/10'
+              }`}>
+                <stat.icon className={`w-6 h-6 ${
+                  stat.color === 'primary' ? 'text-oddsjam-accent' :
+                  stat.color === 'success' ? 'text-oddsjam-success' :
+                  stat.color === 'warning' ? 'text-oddsjam-warning' :
+                  'text-oddsjam-accent'
+                }`} />
               </div>
             </div>
           </CardContent>
@@ -423,14 +433,15 @@ export default function AffiliateDashboard() {
   const userReferralCode = user?.id?.slice(-8).toUpperCase() || 'USER1234';
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-8">
-      {/* Header */}
-      <div>
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">Affiliate Dashboard</h1>
-        <p className="text-gray-600">
-          Earn commission by referring new users to ArbiBoard. Get 20% for Basics, 15% for Standard, 10% for Premium plans.
-        </p>
-      </div>
+    <div className="min-h-screen bg-oddsjam-primary">
+      <div className="p-6 max-w-7xl mx-auto space-y-8">
+        {/* Header */}
+        <div>
+          <h1 className="text-3xl font-bold text-oddsjam-text-primary mb-2">Affiliate Dashboard</h1>
+          <p className="text-oddsjam-text-secondary">
+            Earn commission by referring new users to ArbiBoard. Get 20% for Basics, 15% for Standard, 10% for Premium plans.
+          </p>
+        </div>
 
       {/* Stats Overview */}
       <ReferralStats data={stats} />
@@ -451,9 +462,9 @@ export default function AffiliateDashboard() {
       <ReferralTable data={referrals || []} />
 
       {/* Commission Structure */}
-      <Card>
+      <Card className="oddsjam-card">
         <CardHeader>
-          <CardTitle>Commission Structure</CardTitle>
+          <CardTitle className="text-oddsjam-text-primary">Commission Structure</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -515,6 +526,7 @@ export default function AffiliateDashboard() {
           </div>
         </CardContent>
       </Card>
+      </div>
     </div>
   );
 }

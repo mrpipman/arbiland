@@ -193,9 +193,9 @@ export default function ScannerPage() {
         {/* SureBets Tab */}
         <TabsContent value="surebets" className="space-y-4">
           {/* Filters */}
-          <Card>
+          <Card className="oddsjam-card">
             <CardHeader>
-              <CardTitle className="text-lg">Filters</CardTitle>
+              <CardTitle className="text-lg text-oddsjam-text-primary">Filters</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -251,23 +251,23 @@ export default function ScannerPage() {
               </Alert>
             ) : (
               sureBets.map((sureBet: SureBet) => (
-                <Card key={sureBet.id} className="hover:shadow-md transition-shadow">
+                <Card key={sureBet.id} className="oddsjam-card hover:shadow-oddsjam transition-all">
                   <CardHeader>
                     <div className="flex items-center justify-between">
                       <div>
-                        <CardTitle className="text-lg">{sureBet.eventName}</CardTitle>
-                        <CardDescription>
+                        <CardTitle className="text-lg text-oddsjam-text-primary">{sureBet.eventName}</CardTitle>
+                        <CardDescription className="text-oddsjam-text-secondary">
                           {sureBet.sport} • {sureBet.league} • {sureBet.provider}
                         </CardDescription>
                       </div>
                       <div className="flex items-center gap-2">
                         {sureBet.isLive && (
-                          <Badge variant="destructive" className="animate-pulse">
+                          <Badge className="animate-pulse bg-red-500 text-white">
                             <Activity className="h-3 w-3 mr-1" />
                             LIVE
                           </Badge>
                         )}
-                        <Badge variant="secondary">
+                        <Badge className="bg-oddsjam-success text-white">
                           <TrendingUp className="h-3 w-3 mr-1" />
                           {parseFloat(sureBet.profitMargin).toFixed(2)}% profit
                         </Badge>
@@ -317,10 +317,10 @@ export default function ScannerPage() {
         <TabsContent value="calculator" className="space-y-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Configuration */}
-            <Card>
+            <Card className="oddsjam-card">
               <CardHeader>
-                <CardTitle>Calculation Settings</CardTitle>
-                <CardDescription>Configure your bankroll and calculation method</CardDescription>
+                <CardTitle className="text-oddsjam-text-primary">Calculation Settings</CardTitle>
+                <CardDescription className="text-oddsjam-text-secondary">Configure your bankroll and calculation method</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div>
@@ -369,10 +369,10 @@ export default function ScannerPage() {
             </Card>
 
             {/* Results */}
-            <Card>
+            <Card className="oddsjam-card">
               <CardHeader>
-                <CardTitle>Calculation Results</CardTitle>
-                <CardDescription>
+                <CardTitle className="text-oddsjam-text-primary">Calculation Results</CardTitle>
+                <CardDescription className="text-oddsjam-text-secondary">
                   {selectedSureBet ? selectedSureBet.eventName : 'Select a SureBet to calculate stakes'}
                 </CardDescription>
               </CardHeader>
