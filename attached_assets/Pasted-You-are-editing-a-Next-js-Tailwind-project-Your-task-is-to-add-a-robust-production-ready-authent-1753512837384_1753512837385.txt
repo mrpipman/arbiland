@@ -1,0 +1,58 @@
+You are editing a Next.js + Tailwind project. Your task is to add a robust, production‑ready authentication system with multiple signup/sign‑in “tabs” or flows, following current best practices—and without touching any existing business logic or core components beyond the auth UI.
+
+1. **Dependencies & Setup**  
+   - `npm install next-auth @next-auth/prisma-adapter bcryptjs @sendgrid/mail`  
+   - `npm install @prisma/client` (if not already installed)  
+   - Add `.env.local` entries for `NEXTAUTH_URL`, `NEXTAUTH_SECRET`, OAuth credentials, SendGrid (for email), etc.
+
+2. **Data Models (Prisma)**  
+   - In `prisma/schema.prisma`, define models:  
+     - `User`, `Account`, `Session`, `VerificationToken`, `MagicLink`  
+     - Fields for 2FA (e.g. `twoFactorEnabled`, `twoFactorSecret`)  
+   - `npx prisma migrate dev --name auth_setup`
+
+3. **NextAuth Configuration**  
+   - `pages/api/auth/[...nextauth].js`:  
+     - Import `NextAuth`, Prisma adapter, providers:  
+       - **OAuth**: `GoogleProvider`, `GitHubProvider`, `FacebookProvider`  
+       - **Email/Password**: `CredentialsProvider` with bcrypt checks  
+       - **Magic Link / Passwordless**: `EmailProvider` or custom MagicLink flow  
+     - Configure `callbacks`: enrich JWT/session, handle email verification, 2FA challenge  
+     - Set custom `pages: { signIn, signOut, error, verifyRequest, newUser }`
+
+4. **Auth UI with Tabs**  
+   Create `pages/auth/signin.js` (or `/auth/index.js`) rendering a **tabbed interface** with:  
+   - **Sign In (Email/Password)**  
+   - **Sign Up (Registration)**  
+   - **Magic Link / Passwordless**  
+   - **Social Login** (buttons for Google, GitHub, Facebook, etc.)  
+   - **Forgot Password** (link to reset flow)  
+   - **Two‑Factor Authentication** (if enabled, prompt TOTP code)  
+   - **Guest / Anonymous Access** (optional “Continue as guest” flow)
+
+   Implement tabs with Tailwind–styled `<button>`‑controlled panels. Only the active panel’s form is visible.
+
+5. **Forms & Flows**  
+   - **Sign Up**: collects name, email, password, optional invite/referral code  
+   - **Sign In**: email + password, “Remember me” checkbox  
+   - **Magic Link**: enter email → send single‑use link via SendGrid → auto‑login  
+   - **Social**: `signIn('google')`, etc., full OAuth popup flows  
+   - **Forgot Password**: enter email → send reset link → new password form  
+   - **2FA**: after primary login, if `twoFactorEnabled`, show TOTP input and verify via `speakeasy` or similar
+
+6. **Secure Pages & Middleware**  
+   - Use `getServerSideProps` / `getSession()` or Next.js Middleware to protect routes  
+   - Enforce 2FA on sensitive pages  
+
+7. **Styling & Accessibility**  
+   - Use Tailwind to style inputs, buttons, tabs—ensure focus states and ARIA roles for tabs  
+   - Responsive layout with proper spacing, matching your design system  
+
+8. **Testing & Docs**  
+   - Write unit/integration tests for each flow  
+   - Document newly added routes: `/auth/signin`, `/auth/signup`, `/auth/magic`, `/auth/reset`
+
+**At the end**, Ghostwriter should output:  
+- The list of **new files** and components created/modified  
+- The **commands** run (`npm install…`, `prisma migrate`)  
+- A **summary of the tab structure** (names & routes) and env vars added  
