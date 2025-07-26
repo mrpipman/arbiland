@@ -20,6 +20,7 @@ import {
   Award,
   AlertCircle
 } from 'lucide-react';
+import { BettingTypeTabs } from '@/components/BettingTypeTabs';
 
 interface Prediction {
   id: string;
@@ -113,8 +114,12 @@ export default function MLPredictions() {
 
   return (
     <div className="min-h-screen bg-oddsjam-navy p-6">
-      {/* Header Card */}
-      <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm mb-6">
+      <div className="max-w-7xl mx-auto space-y-6">
+        {/* Betting Type Tabs */}
+        <BettingTypeTabs currentPage="hidden" />
+
+        {/* Header Card */}
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
         <CardHeader>
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
@@ -363,6 +368,7 @@ export default function MLPredictions() {
           </Card>
         </TabsContent>
       </Tabs>
+      </div>
     </div>
   );
 }

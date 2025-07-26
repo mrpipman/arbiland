@@ -19,6 +19,7 @@ import {
   Calculator,
   AlertTriangle
 } from 'lucide-react';
+import { BettingTypeTabs } from '@/components/BettingTypeTabs';
 
 interface LiveOpportunity {
   id: string;
@@ -118,8 +119,12 @@ export default function LiveOpportunities() {
 
   return (
     <div className="min-h-screen bg-oddsjam-navy p-6">
-      {/* Header Card */}
-      <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm mb-6">
+      <div className="max-w-7xl mx-auto space-y-6">
+        {/* Betting Type Tabs */}
+        <BettingTypeTabs currentPage="live" />
+
+        {/* Header Card */}
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
         <CardHeader>
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
@@ -147,8 +152,8 @@ export default function LiveOpportunities() {
         </CardHeader>
       </Card>
 
-      {/* Quick Filters */}
-      <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm mb-6">
+        {/* Quick Filters */}
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
         <CardContent className="p-6">
           <div className="flex items-center space-x-4">
             <Select value={filter} onValueChange={setFilter}>
@@ -179,8 +184,8 @@ export default function LiveOpportunities() {
         </CardContent>
       </Card>
 
-      {/* Live Opportunities Grid */}
-      <div className="grid grid-cols-1 gap-4">
+        {/* Live Opportunities Grid */}
+        <div className="grid grid-cols-1 gap-4">
         {mockOpportunities.map((opportunity) => (
           <Card key={opportunity.id} className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm hover:bg-white/10 transition-all">
             <CardContent className="p-6">
@@ -273,34 +278,35 @@ export default function LiveOpportunities() {
             </CardContent>
           </Card>
         ))}
-      </div>
+        </div>
 
-      {/* Quick Stats */}
-      <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm mt-6">
-        <CardHeader>
-          <CardTitle className="text-white">Trading Session Stats</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-4 gap-6">
-            <div className="text-center">
-              <div className="text-2xl font-bold text-red-400">137</div>
-              <div className="text-gray-300">Live Opportunities</div>
+        {/* Quick Stats */}
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardHeader>
+            <CardTitle className="text-white">Trading Session Stats</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-4 gap-6">
+              <div className="text-center">
+                <div className="text-2xl font-bold text-red-400">137</div>
+                <div className="text-gray-300">Live Opportunities</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-green-400">89</div>
+                <div className="text-gray-300">Speed Executions</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-yellow-400">1.7s</div>
+                <div className="text-gray-300">Fastest Execution</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl font-bold text-blue-400">€4,128</div>
+                <div className="text-gray-300">Today's Speed P&L</div>
+              </div>
             </div>
-            <div className="text-center">
-              <div className="text-2xl font-bold text-green-400">89</div>
-              <div className="text-gray-300">Speed Executions</div>
-            </div>
-            <div className="text-center">
-              <div className="text-2xl font-bold text-yellow-400">1.7s</div>
-              <div className="text-gray-300">Fastest Execution</div>
-            </div>
-            <div className="text-center">
-              <div className="text-2xl font-bold text-blue-400">€4,128</div>
-              <div className="text-gray-300">Today's Speed P&L</div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }
