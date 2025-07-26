@@ -10,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { formatCurrency, formatPercentage, formatDate } from '@/utils/format';
+import { useLocation } from 'wouter';
 
 // Simple formatRelativeTime function
 const formatRelativeTime = (timestamp: string) => {
@@ -704,6 +705,67 @@ function OpportunitiesTable() {
   );
 }
 
+// Betting Type Tabs Component
+function BettingTypeTabs() {
+  const [, setLocation] = useLocation();
+  const [activeTab, setActiveTab] = useState('prematch');
+
+  const handleTabClick = (tab: string) => {
+    setActiveTab(tab);
+    switch (tab) {
+      case 'live':
+        setLocation('/opportunities');
+        break;
+      case 'hidden':
+        setLocation('/predictions');
+        break;
+      case 'prematch':
+      default:
+        // Stay on dashboard for pre-match
+        break;
+    }
+  };
+
+  return (
+    <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+      <CardContent className="p-0">
+        <div className="flex items-center gap-0">
+          <button 
+            className={`px-6 py-4 text-sm font-medium border-r border-white/10 flex-1 text-center rounded-tl-xl transition-colors ${
+              activeTab === 'prematch' 
+                ? 'bg-primary text-white' 
+                : 'text-gray-300 hover:text-white hover:bg-white/5'
+            }`}
+            onClick={() => handleTabClick('prematch')}
+          >
+            Pre-match
+          </button>
+          <button 
+            className={`px-6 py-4 text-sm font-medium border-r border-white/10 flex-1 text-center transition-colors ${
+              activeTab === 'live' 
+                ? 'bg-primary text-white' 
+                : 'text-gray-300 hover:text-white hover:bg-white/5'
+            }`}
+            onClick={() => handleTabClick('live')}
+          >
+            Live (in-play)
+          </button>
+          <button 
+            className={`px-6 py-4 text-sm font-medium flex-1 text-center rounded-tr-xl transition-colors ${
+              activeTab === 'hidden' 
+                ? 'bg-primary text-white' 
+                : 'text-gray-300 hover:text-white hover:bg-white/5'
+            }`}
+            onClick={() => handleTabClick('hidden')}
+          >
+            Hidden Bets
+          </button>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
 // Main Dashboard Component
 export default function Dashboard() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -765,21 +827,7 @@ export default function Dashboard() {
           <MetricsCards />
 
           {/* Betting Type Tabs Card */}
-          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-            <CardContent className="p-0">
-              <div className="flex items-center gap-0">
-                <button className="px-6 py-4 text-sm bg-primary text-white rounded-tl-xl font-medium border-r border-white/10 flex-1 text-center">
-                  Pre-match
-                </button>
-                <button className="px-6 py-4 text-sm text-gray-300 hover:text-white hover:bg-white/5 font-medium border-r border-white/10 flex-1 text-center">
-                  Live (in-play)
-                </button>
-                <button className="px-6 py-4 text-sm text-gray-300 hover:text-white hover:bg-white/5 font-medium rounded-tr-xl flex-1 text-center">
-                  Hidden Bets
-                </button>
-              </div>
-            </CardContent>
-          </Card>
+          <BettingTypeTabs />
 
           {/* Live Arbitrage Opportunities */}
           <LiveArbitrageOpportunities />
