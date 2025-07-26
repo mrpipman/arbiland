@@ -297,105 +297,103 @@ export default function EventsPage() {
         </TabsList>
 
         <TabsContent value="calendar" className="space-y-6">
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-            {/* Calendar - OddsJam Style */}
-            <Card className="lg:col-span-1 bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-              <CardHeader>
-                <CardTitle className="text-white">Select Date</CardTitle>
-              </CardHeader>
-              <CardContent className="p-4">
-                <div className="w-full max-w-[280px] mx-auto overflow-hidden">
-                  <Calendar
-                    mode="single"
-                    selected={selectedDate}
-                    onSelect={(date) => date && setSelectedDate(date)}
-                    className="rounded-md border border-white/20 bg-white/5 text-white scale-90 origin-top-left"
-                    classNames={{
-                      months: "flex flex-col space-y-2 w-full",
-                      month: "space-y-2 w-full",
-                      caption: "flex justify-center pt-1 relative items-center text-white mb-2",
-                      caption_label: "text-sm font-medium text-white",
-                      nav: "space-x-1 flex items-center",
-                      nav_button: "h-6 w-6 bg-transparent p-0 opacity-50 hover:opacity-100 text-white",
-                      nav_button_previous: "absolute left-1",
-                      nav_button_next: "absolute right-1",
-                      table: "w-full border-collapse",
-                      head_row: "flex w-full mb-1",
-                      head_cell: "text-gray-400 rounded-md font-normal text-xs flex-1 text-center min-w-[32px] max-w-[32px]",
-                      row: "flex w-full mb-1",
-                      cell: "text-center text-xs p-0 relative flex-1 min-w-[32px] max-w-[32px] [&:has([aria-selected])]:bg-[#00d4aa] focus-within:relative focus-within:z-20",
-                      day: "h-7 w-7 p-0 font-normal text-white hover:bg-white/20 rounded-md mx-auto flex items-center justify-center text-xs",
-                      day_selected: "bg-[#00d4aa] text-white hover:bg-[#00d4aa] hover:text-white focus:bg-[#00d4aa] focus:text-white",
-                      day_today: "bg-white/20 text-white",
-                      day_outside: "text-gray-500 opacity-50",
-                      day_disabled: "text-gray-500 opacity-50",
-                      day_hidden: "invisible",
-                    }}
-                  />
-                </div>
-              </CardContent>
-            </Card>
+          {/* Calendar - OddsJam Style (sopra) */}
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+            <CardHeader>
+              <CardTitle className="text-white">Select Date</CardTitle>
+            </CardHeader>
+            <CardContent className="p-4">
+              <div className="flex justify-center">
+                <Calendar
+                  mode="single"
+                  selected={selectedDate}
+                  onSelect={(date) => date && setSelectedDate(date)}
+                  className="rounded-md border border-white/20 bg-white/5 text-white"
+                  classNames={{
+                    months: "flex flex-col space-y-4",
+                    month: "space-y-4",
+                    caption: "flex justify-center pt-1 relative items-center text-white",
+                    caption_label: "text-sm font-medium text-white",
+                    nav: "space-x-1 flex items-center",
+                    nav_button: "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100 text-white",
+                    nav_button_previous: "absolute left-1",
+                    nav_button_next: "absolute right-1",
+                    table: "w-full border-collapse space-y-1",
+                    head_row: "flex",
+                    head_cell: "text-gray-400 rounded-md w-9 font-normal text-[0.8rem] text-center",
+                    row: "flex w-full mt-2",
+                    cell: "text-center text-sm p-0 relative [&:has([aria-selected])]:bg-[#00d4aa] first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
+                    day: "h-9 w-9 p-0 font-normal text-white hover:bg-white/20 rounded-md flex items-center justify-center",
+                    day_selected: "bg-[#00d4aa] text-white hover:bg-[#00d4aa] hover:text-white focus:bg-[#00d4aa] focus:text-white",
+                    day_today: "bg-white/20 text-white",
+                    day_outside: "text-gray-500 opacity-50",
+                    day_disabled: "text-gray-500 opacity-50",
+                    day_hidden: "invisible",
+                  }}
+                />
+              </div>
+            </CardContent>
+          </Card>
 
-            {/* Events for Selected Date - OddsJam Style */}
-            <Card className="lg:col-span-3 bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-              <CardHeader>
-                <CardTitle className="text-white">
-                  Events for {selectedDate.toLocaleDateString()}
-                </CardTitle>
-                <CardDescription className="text-gray-300">
-                  {todayEvents.length} events scheduled
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  {todayEvents.length > 0 ? (
-                    todayEvents.map(event => (
-                      <div key={event.id} className="flex items-center justify-between p-4 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20 transition-all backdrop-blur-sm">
-                        <div className="flex items-center gap-4">
-                          <div className="flex flex-col items-center">
-                            <div className="text-sm font-medium text-white">
-                              {new Date(event.startTime).toLocaleTimeString([], { 
-                                hour: '2-digit', 
-                                minute: '2-digit' 
-                              })}
-                            </div>
-                            <Badge className={`${event.status === 'live' ? 'bg-red-400/20 text-red-400 border-red-400/30' : 
-                              event.status === 'upcoming' ? 'bg-blue-400/20 text-blue-400 border-blue-400/30' : 
-                              'bg-gray-400/20 text-gray-400 border-gray-400/30'}`}>
-                              {event.status}
-                            </Badge>
+          {/* Events for Selected Date - OddsJam Style (sotto) */}
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+            <CardHeader>
+              <CardTitle className="text-white">
+                Events for {selectedDate.toLocaleDateString()}
+              </CardTitle>
+              <CardDescription className="text-gray-300">
+                {todayEvents.length} events scheduled
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                {todayEvents.length > 0 ? (
+                  todayEvents.map(event => (
+                    <div key={event.id} className="flex items-center justify-between p-4 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20 transition-all backdrop-blur-sm">
+                      <div className="flex items-center gap-4">
+                        <div className="flex flex-col items-center">
+                          <div className="text-sm font-medium text-white">
+                            {new Date(event.startTime).toLocaleTimeString([], { 
+                              hour: '2-digit', 
+                              minute: '2-digit' 
+                            })}
                           </div>
-                          <div className="flex-1">
-                            <div className="flex items-center gap-2 mb-1">
-                              <h4 className="font-medium text-white">
-                                {event.homeTeam} vs {event.awayTeam}
-                              </h4>
-                              {event.isHighValue && <Star className="w-4 h-4 text-yellow-400" />}
-                              {event.isPopular && <Trophy className="w-4 h-4 text-orange-400" />}
-                            </div>
-                            <p className="text-sm text-gray-300">{event.league} • {event.sport}</p>
-                            <div className="flex items-center gap-4 text-xs text-gray-400 mt-1">
-                              <span>{event.opportunities} opportunities</span>
-                              <span>Max profit: {event.maxProfit}%</span>
-                              <span>{event.bookmakers} bookmakers</span>
-                            </div>
+                          <Badge className={`${event.status === 'live' ? 'bg-red-400/20 text-red-400 border-red-400/30' : 
+                            event.status === 'upcoming' ? 'bg-blue-400/20 text-blue-400 border-blue-400/30' : 
+                            'bg-gray-400/20 text-gray-400 border-gray-400/30'}`}>
+                            {event.status}
+                          </Badge>
+                        </div>
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-1">
+                            <h4 className="font-medium text-white">
+                              {event.homeTeam} vs {event.awayTeam}
+                            </h4>
+                            {event.isHighValue && <Star className="w-4 h-4 text-yellow-400" />}
+                            {event.isPopular && <Trophy className="w-4 h-4 text-orange-400" />}
+                          </div>
+                          <p className="text-sm text-gray-300">{event.league} • {event.sport}</p>
+                          <div className="flex items-center gap-4 text-xs text-gray-400 mt-1">
+                            <span>{event.opportunities} opportunities</span>
+                            <span>Max profit: {event.maxProfit}%</span>
+                            <span>{event.bookmakers} bookmakers</span>
                           </div>
                         </div>
-                        <Button size="sm" className="bg-[#00d4aa] hover:bg-[#00d4aa]/80 text-white border-none">
-                          View Opportunities
-                        </Button>
                       </div>
-                    ))
-                  ) : (
-                    <div className="text-center py-8 text-gray-400">
-                      <CalendarIcon className="w-12 h-12 mx-auto mb-3 text-gray-500" />
-                      <p>No events scheduled for this date</p>
+                      <Button size="sm" className="bg-[#00d4aa] hover:bg-[#00d4aa]/80 text-white border-none">
+                        View Opportunities
+                      </Button>
                     </div>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+                  ))
+                ) : (
+                  <div className="text-center py-8 text-gray-400">
+                    <CalendarIcon className="w-12 h-12 mx-auto mb-3 text-gray-500" />
+                    <p>No events scheduled for this date</p>
+                  </div>
+                )}
+              </div>
+            </CardContent>
+          </Card>
         </TabsContent>
 
         <TabsContent value="list" className="space-y-6">
