@@ -47,7 +47,8 @@ export function GlobalSidebar() {
     { name: '--- TOOLS ---', href: '#tools', icon: null, divider: true },
     { name: 'Notifications', href: '/notifications-center', icon: Bell, badge: '3' },
     { name: 'Risk Management', href: '/risk-management', icon: BarChart3, premium: true },
-    { name: '--- TOOLS ---', href: '#', icon: null, divider: true },
+    { name: '--- SYSTEM ---', href: '#system', icon: null, divider: true },
+    { name: 'OddsJam Preview', href: '/oddsjam-preview', icon: TrendingUp, badge: 'PREVIEW' },
     { name: 'API Docs', href: '/api-docs', icon: Settings },
     { name: t('settings'), href: '/settings', icon: Settings },
   ];
