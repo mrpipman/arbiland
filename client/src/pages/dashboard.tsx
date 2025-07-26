@@ -409,13 +409,12 @@ function LiveArbitrageOpportunities() {
   ];
 
   return (
-    <Card className="oddsjam-surface border-0 rounded-lg overflow-hidden">
-      <CardHeader className="border-b border-gray-600">
+    <div className="bg-gray-800/50 rounded-xl border border-gray-700/30">
+      <div className="border-b border-gray-700/30 p-4">
         <div className="flex items-center justify-between">
-          <CardTitle className="flex items-center text-white text-lg">
-            <Search className="w-5 h-5 mr-2 text-primary" />
+          <h2 className="flex items-center text-white text-xl font-semibold">
             Arbitrage Opportunities
-          </CardTitle>
+          </h2>
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2">
               <span className="text-sm text-gray-400">Total Stake:</span>
@@ -456,8 +455,8 @@ function LiveArbitrageOpportunities() {
             </div>
           </div>
         </div>
-      </CardHeader>
-      <CardContent className="p-0">
+      </div>
+      <div className="p-0">
         {sampleOpportunities.length > 0 ? (
           <div className="space-y-0">
             {sampleOpportunities.map((opp, index) => {
@@ -568,8 +567,8 @@ function LiveArbitrageOpportunities() {
             <p className="text-sm text-gray-500">Check back in a few seconds</p>
           </div>
         )}
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }
 
@@ -720,38 +719,45 @@ export default function Dashboard() {
       <Header />
 
       <main className="p-6">
-        <div className="max-w-7xl mx-auto space-y-8">
-          {/* Page Title */}
-          <div className="text-center mb-8">
-            <h1 className="text-4xl font-bold text-white mb-2">Arbitrage Bets</h1>
-            <p className="text-gray-300">Risk-free betting opportunities with guaranteed profit</p>
+        <div className="max-w-7xl mx-auto space-y-6">
+          {/* Page Header - stile OddsJam pulito */}
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <h1 className="text-3xl font-bold text-white">Arbitrage Bets</h1>
+              <p className="text-gray-400 text-sm mt-1">Risk-free betting opportunities with guaranteed profit</p>
+            </div>
+            <div className="flex items-center gap-3">
+              <Button className="bg-gray-700 text-white border-0 hover:bg-gray-600">
+                <Search className="w-4 h-4 mr-2" />
+                Filters
+              </Button>
+              <Button className="bg-primary text-white border-0 hover:bg-primary/90">
+                Play
+              </Button>
+            </div>
           </div>
 
           {/* Metrics Cards */}
           <MetricsCards />
 
-          {/* Betting Type Tabs */}
-          <Card className="bg-gray-800 border-gray-600 rounded-xl overflow-hidden">
-            <CardContent className="p-0">
-              <div className="flex items-center gap-0 bg-gray-800">
-                <button className="px-6 py-3 text-sm bg-primary text-white rounded-tl-xl font-medium border-r border-gray-600">
-                  Pre-match
-                </button>
-                <button className="px-6 py-3 text-sm text-gray-300 hover:bg-gray-700 font-medium border-r border-gray-600">
-                  Live (in-play)
-                </button>
-                <button className="px-6 py-3 text-sm text-gray-300 hover:bg-gray-700 font-medium">
-                  Hidden Bets
-                </button>
-              </div>
-            </CardContent>
-          </Card>
+          {/* Betting Type Tabs - stile OddsJam */}
+          <div className="flex items-center gap-1 mb-6">
+            <button className="px-4 py-2 text-sm bg-primary text-white rounded-lg font-medium">
+              Pre-match
+            </button>
+            <button className="px-4 py-2 text-sm text-gray-400 hover:text-white hover:bg-gray-700 rounded-lg">
+              Live (in-play)
+            </button>
+            <button className="px-4 py-2 text-sm text-gray-400 hover:text-white hover:bg-gray-700 rounded-lg">
+              Hidden Bets
+            </button>
+          </div>
 
           {/* Live Arbitrage Opportunities */}
           <LiveArbitrageOpportunities />
 
           {/* Charts and Quick Actions */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-8">
             <div className="lg:col-span-2">
               <StatisticsChart />
             </div>
