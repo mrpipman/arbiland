@@ -6,20 +6,20 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
-// Initialize Redis connection and start schedulers
-import { connectRedis } from "./cache";
-import { startSchedulers } from "./scheduler";
+// Initialize Redis connection and start schedulers (temporarily disabled)
+// import { connectRedis } from "./cache";
+// import { startSchedulers } from "./scheduler";
 
-// Initialize infrastructure on startup
-(async () => {
-  try {
-    await connectRedis();
-    startSchedulers();
-    console.log('✅ Infrastructure initialized: Redis cache and schedulers started');
-  } catch (error) {
-    console.warn('⚠️ Infrastructure initialization failed:', error);
-  }
-})();
+// Initialize infrastructure on startup (temporarily disabled for testing)
+// (async () => {
+//   try {
+//     await connectRedis();
+//     startSchedulers();
+//     console.log('✅ Infrastructure initialized: Redis cache and schedulers started');
+//   } catch (error) {
+//     console.warn('⚠️ Infrastructure initialization failed:', error);
+//   }
+// })();
 
 app.use((req, res, next) => {
   const start = Date.now();

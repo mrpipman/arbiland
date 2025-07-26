@@ -13,6 +13,20 @@ import Affiliate from "@/pages/affiliate";
 import Docs from "@/pages/docs";
 import Analytics from "@/pages/analytics";
 import TradingDashboard from "@/pages/trading-dashboard";
+import Achievements from "@/pages/achievements";
+import Community from "@/pages/community";
+import Learning from "@/pages/learning";
+import Plans from "@/pages/plans";
+import Settings from "@/pages/settings";
+import Scanner from "@/pages/scanner";
+import ApiDocs from "@/pages/api-docs";
+import Events from "@/pages/events";
+import Checkout from "@/pages/checkout";
+import KYC from "@/pages/kyc";
+import AdminDashboard from "@/pages/admin/dashboard";
+import AdminSupport from "@/pages/admin/support";
+import AbTesting from "@/pages/admin/ab-testing";
+import GeoCompliance from "@/pages/admin/geo-compliance";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import "./i18n";
@@ -42,7 +56,20 @@ function Router() {
           <Route path="/opportunities" component={TradingDashboard} />
           <Route path="/predictions" component={TradingDashboard} />
           <Route path="/trading" component={TradingDashboard} />
-          <Route path="/settings" component={Dashboard} />
+          <Route path="/settings" component={Settings} />
+          <Route path="/achievements" component={Achievements} />
+          <Route path="/community" component={Community} />
+          <Route path="/learning" component={Learning} />
+          <Route path="/plans" component={Plans} />
+          <Route path="/scanner" component={Scanner} />
+          <Route path="/api-docs" component={ApiDocs} />
+          <Route path="/events" component={Events} />
+          <Route path="/checkout" component={Checkout} />
+          <Route path="/kyc" component={KYC} />
+          <Route path="/admin/dashboard" component={AdminDashboard} />
+          <Route path="/admin/support" component={AdminSupport} />
+          <Route path="/admin/ab-testing" component={AbTesting} />
+          <Route path="/admin/geo-compliance" component={GeoCompliance} />
         </>
       )}
       <Route component={NotFound} />

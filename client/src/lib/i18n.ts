@@ -11,6 +11,17 @@ import ptCommon from '../locales/pt/common.json';
 import zhCommon from '../locales/zh/common.json';
 import arCommon from '../locales/ar/common.json';
 
+export const SUPPORTED_LANGUAGES = [
+  { code: 'en', name: 'English', flag: '🇺🇸' },
+  { code: 'it', name: 'Italiano', flag: '🇮🇹' },
+  { code: 'es', name: 'Español', flag: '🇪🇸' },
+  { code: 'fr', name: 'Français', flag: '🇫🇷' },
+  { code: 'de', name: 'Deutsch', flag: '🇩🇪' },
+  { code: 'pt', name: 'Português', flag: '🇧🇷' },
+  { code: 'zh', name: '中文', flag: '🇨🇳' },
+  { code: 'ar', name: 'العربية', flag: '🇸🇦' },
+];
+
 const resources = {
   en: { common: enCommon },
   it: { common: itCommon },

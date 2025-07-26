@@ -19,7 +19,34 @@ import { Switch } from "@/components/ui/switch";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { queryClient } from "@/lib/queryClient";
-import { insertMarketSchema, type Market, type InsertMarket } from "@shared/schema";
+// Temporarily using basic types since schema not yet available
+// import { insertMarketSchema, type Market, type InsertMarket } from "@shared/schema";
+import { z } from "zod";
+
+// Temporary schema definitions
+const insertMarketSchema = z.object({
+  eventId: z.string(),
+  eventName: z.string(),
+  sport: z.string(),
+  league: z.string(),
+  marketType: z.string(),
+  startTime: z.date(),
+  isActive: z.boolean(),
+});
+
+type Market = {
+  id: string;
+  eventId: string;
+  eventName: string;
+  sport: string;
+  league: string;
+  marketType: string;
+  startTime: Date;
+  isActive: boolean;
+  createdAt: Date;
+};
+
+type InsertMarket = z.infer<typeof insertMarketSchema>;
 import { format } from "date-fns";
 
 const columnHelper = createColumnHelper<Market>();

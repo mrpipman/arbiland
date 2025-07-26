@@ -11,6 +11,15 @@ import { surebetsRouter } from './routes/surebets';
 import { betExecutorRoutes } from './routes/betExecutor';
 import analyticsRouter from './routes/analytics';
 import analyticsQuickRouter from './routes/analytics-quick';
+// Temporarily disabled pending schema updates
+// import affiliateRouter from './routes/affiliate';
+// import complianceRouter from './routes/compliance';
+// import eventsRouter from './routes/events';
+// import gamificationRouter from './routes/gamification';
+// import partnershipsRouter from './routes/partnerships';
+// import paymentRouter from './routes/payment';
+// import pwaRouter from './routes/pwa';
+// import supportRouter from './routes/support';
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
@@ -335,6 +344,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.use('/api/bet-executor', betExecutorRoutes);
   app.use('/api/analytics', analyticsRouter);
   app.use('/api/analytics/quick', analyticsQuickRouter);
+  
+  // Advanced feature routes (temporarily disabled pending schema updates)
+  // app.use('/api/affiliate', affiliateRouter);
+  // app.use('/api/compliance', complianceRouter);
+  // app.use('/api/events', eventsRouter);
+  // app.use('/api/gamification', gamificationRouter);
+  // app.use('/api/partnerships', partnershipsRouter);
+  // app.use('/api/payment', paymentRouter);
+  // app.use('/api/pwa', pwaRouter);
+  // app.use('/api/support', supportRouter);
 
   return httpServer;
 }

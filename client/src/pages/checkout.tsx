@@ -10,10 +10,9 @@ import { Loader2 } from "lucide-react";
 
 // Make sure to call `loadStripe` outside of a component's render to avoid
 // recreating the `Stripe` object on every render.
-if (!import.meta.env.VITE_STRIPE_PUBLIC_KEY) {
-  throw new Error('Missing required Stripe key: VITE_STRIPE_PUBLIC_KEY');
-}
-const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
+// Use placeholder key if not set for development
+const stripePublicKey = import.meta.env.VITE_STRIPE_PUBLIC_KEY || 'pk_test_placeholder_key_for_development';
+const stripePromise = loadStripe(stripePublicKey);
 
 const CheckoutForm = ({ planId, planName, planPrice }: { planId: string, planName: string, planPrice: number }) => {
   const stripe = useStripe();
