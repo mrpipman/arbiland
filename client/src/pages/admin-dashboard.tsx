@@ -146,7 +146,7 @@ export default function AdminDashboard() {
       <div className="max-w-6xl mx-auto mb-8">
         <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
           <CardContent className="p-8 text-center">
-            <Shield className="w-12 h-12 text-[#00d4aa] mx-auto mb-4" />
+            <BarChart3 className="w-12 h-12 text-[#00d4aa] mx-auto mb-4" />
             <h1 className="text-4xl font-bold text-white mb-4">Admin Dashboard</h1>
             <p className="text-xl text-gray-300 max-w-2xl mx-auto">
               Monitor system health, users, and business metrics with comprehensive admin controls.
@@ -487,6 +487,7 @@ export default function AdminDashboard() {
           </div>
         </TabsContent>
       </Tabs>
+      </div>
     </div>
   );
 }

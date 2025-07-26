@@ -145,7 +145,7 @@ export default function GeoCompliancePage() {
   });
 
   const createRestrictionMutation = useMutation({
-    mutationFn: (data: any) => apiRequest('/api/admin/geo-restrictions', { method: 'POST', body: data }),
+    mutationFn: (data: any) => apiRequest('/api/admin/geo-restrictions', 'POST', data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/admin/geo-restrictions'] });
       toast({ title: 'Restriction created successfully' });

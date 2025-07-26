@@ -32,6 +32,7 @@ import AbTesting from "@/pages/admin/ab-testing";
 import GeoCompliance from "@/pages/admin/geo-compliance";
 import NotificationsCenter from "@/pages/notifications-center";
 import RiskManagement from "@/pages/risk-management";
+import CompetitiveIntelligence from "@/pages/competitive-intelligence";
 
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -85,6 +86,7 @@ function Router() {
               <Route path="/admin/geo-compliance" component={GeoCompliance} />
               <Route path="/notifications-center" component={NotificationsCenter} />
               <Route path="/risk-management" component={RiskManagement} />
+              <Route path="/competitive-intelligence" component={CompetitiveIntelligence} />
 
             </>
           )}

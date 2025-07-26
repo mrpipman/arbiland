@@ -259,80 +259,82 @@ export default function ABTestingPage() {
   });
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold">A/B Testing Dashboard</h1>
-          <p className="text-muted-foreground mt-2">
-            Manage experiments and analyze user behavior patterns
-          </p>
-        </div>
-        <Button className="flex items-center gap-2">
-          <FlaskConical className="h-4 w-4" />
-          Create New Test
-        </Button>
+    <div className="min-h-screen bg-[#0B193D] p-6">
+      {/* Header */}
+      <div className="max-w-6xl mx-auto mb-8">
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-8 text-center">
+            <FlaskConical className="w-12 h-12 text-[#00d4aa] mx-auto mb-4" />
+            <h1 className="text-4xl font-bold text-white mb-4">A/B Testing & Feature Flags</h1>
+            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+              Optimize user experience through controlled experiments and feature rollouts.
+            </p>
+          </CardContent>
+        </Card>
       </div>
 
-      <Tabs defaultValue="overview" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="tests">Active Tests</TabsTrigger>
-          <TabsTrigger value="flags">Feature Flags</TabsTrigger>
-          <TabsTrigger value="create">Create Test</TabsTrigger>
-        </TabsList>
+      <div className="max-w-6xl mx-auto space-y-8">
+
+        <Tabs defaultValue="overview" className="space-y-6">
+          <TabsList className="grid w-full grid-cols-4 bg-white/10 border-white/20">
+            <TabsTrigger value="overview" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Overview</TabsTrigger>
+            <TabsTrigger value="tests" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Active Tests</TabsTrigger>
+            <TabsTrigger value="flags" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Feature Flags</TabsTrigger>
+            <TabsTrigger value="create" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Create Test</TabsTrigger>
+          </TabsList>
 
         <TabsContent value="overview" className="space-y-6">
           {/* Summary Cards */}
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            <Card>
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Active Tests</CardTitle>
-                <FlaskConical className="h-4 w-4 text-muted-foreground" />
+                <CardTitle className="text-sm font-medium text-white">Active Tests</CardTitle>
+                <FlaskConical className="h-4 w-4 text-[#00d4aa]" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">
+                <div className="text-2xl font-bold text-white">
                   {mockABTests.filter(t => t.status === 'running').length}
                 </div>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs text-gray-300">
                   +2 from last month
                 </p>
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Total Users</CardTitle>
-                <Users className="h-4 w-4 text-muted-foreground" />
+                <CardTitle className="text-sm font-medium text-white">Total Users</CardTitle>
+                <Users className="h-4 w-4 text-[#00d4aa]" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">13,433</div>
-                <p className="text-xs text-muted-foreground">
+                <div className="text-2xl font-bold text-white">13,433</div>
+                <p className="text-xs text-gray-300">
                   Across all experiments
                 </p>
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Avg Improvement</CardTitle>
-                <TrendingUp className="h-4 w-4 text-muted-foreground" />
+                <CardTitle className="text-sm font-medium text-white">Avg Improvement</CardTitle>
+                <TrendingUp className="h-4 w-4 text-[#00d4aa]" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">+16.0%</div>
-                <p className="text-xs text-muted-foreground">
+                <div className="text-2xl font-bold text-white">+16.0%</div>
+                <p className="text-xs text-gray-300">
                   Significant tests only
                 </p>
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Win Rate</CardTitle>
-                <Target className="h-4 w-4 text-muted-foreground" />
+                <CardTitle className="text-sm font-medium text-white">Win Rate</CardTitle>
+                <Target className="h-4 w-4 text-[#00d4aa]" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">33%</div>
-                <p className="text-xs text-muted-foreground">
+                <div className="text-2xl font-bold text-white">33%</div>
+                <p className="text-xs text-gray-300">
                   Tests with significant results
                 </p>
               </CardContent>
@@ -340,10 +342,10 @@ export default function ABTestingPage() {
           </div>
 
           {/* Recent Tests */}
-          <Card>
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
             <CardHeader>
-              <CardTitle>Recent Test Results</CardTitle>
-              <CardDescription>
+              <CardTitle className="text-white">Recent Test Results</CardTitle>
+              <CardDescription className="text-gray-300">
                 Latest experiments and their performance metrics
               </CardDescription>
             </CardHeader>
@@ -496,7 +498,7 @@ export default function ABTestingPage() {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {featureFlags?.flags && Object.entries(featureFlags.flags).map(([flagName, isEnabled]) => (
+                {featureFlags && Object.entries(featureFlags).map(([flagName, isEnabled]) => (
                   <div key={flagName} className="flex items-center justify-between">
                     <div>
                       <p className="font-medium">{flagName.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase())}</p>
@@ -698,7 +700,8 @@ export default function ABTestingPage() {
             </CardContent>
           </Card>
         </TabsContent>
-      </Tabs>
+        </Tabs>
+      </div>
     </div>
   );
 }

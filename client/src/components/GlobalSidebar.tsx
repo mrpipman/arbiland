@@ -12,7 +12,8 @@ import {
   Globe,
   Clock,
   Bell,
-  Settings
+  Settings,
+  Target
 } from 'lucide-react';
 
 export function GlobalSidebar() {
@@ -43,7 +44,7 @@ export function GlobalSidebar() {
     { name: 'Notifications', href: '/notifications-center', icon: Bell, badge: '3' },
     { name: 'Risk Management', href: '/risk-management', icon: BarChart3, premium: true },
     { name: '--- SYSTEM ---', href: '#system', icon: null, divider: true },
-    { name: 'OddsJam Preview', href: '/oddsjam-preview', icon: TrendingUp, badge: 'PREVIEW' },
+    { name: 'Competitive Intelligence', href: '/competitive-intelligence', icon: Target, badge: 'INTEL' },
     { name: 'API Docs', href: '/api-docs', icon: Settings },
     { name: t('settings'), href: '/settings', icon: Settings },
   ];

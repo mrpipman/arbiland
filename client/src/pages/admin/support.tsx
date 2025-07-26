@@ -211,99 +211,107 @@ export default function SupportDashboard() {
   };
 
   return (
-    <div className="p-6 max-w-7xl mx-auto space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">Support Dashboard</h1>
-          <p className="text-gray-600 dark:text-gray-400 mt-1">
-            Manage customer support tickets and conversations
-          </p>
-        </div>
-        <div className="flex items-center gap-4">
-          <Badge variant="outline" className="flex items-center gap-1">
-            <Users className="w-4 h-4" />
-            {onlineAgents} Agents Online
-          </Badge>
-          <Button 
-            variant="outline" 
-            size="sm"
-            onClick={() => queryClient.invalidateQueries()}
-          >
-            <RefreshCw className="w-4 h-4 mr-2" />
-            Refresh
-          </Button>
-        </div>
-      </div>
-
-      {/* Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card>
-          <CardContent className="p-4">
-            <div className="flex items-center gap-2">
-              <AlertCircle className="w-5 h-5 text-red-500" />
-              <div>
-                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Open Tickets</p>
-                <p className="text-2xl font-bold text-gray-900 dark:text-white">
-                  {tickets.filter(t => t.status === 'open').length}
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-        
-        <Card>
-          <CardContent className="p-4">
-            <div className="flex items-center gap-2">
-              <Clock className="w-5 h-5 text-yellow-500" />
-              <div>
-                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Pending</p>
-                <p className="text-2xl font-bold text-gray-900 dark:text-white">
-                  {tickets.filter(t => t.status === 'pending').length}
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-        
-        <Card>
-          <CardContent className="p-4">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 text-green-500" />
-              <div>
-                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Resolved Today</p>
-                <p className="text-2xl font-bold text-gray-900 dark:text-white">
-                  {tickets.filter(t => t.status === 'resolved' && 
-                    t.resolvedAt && 
-                    new Date(t.resolvedAt).toDateString() === new Date().toDateString()
-                  ).length}
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-        
-        <Card>
-          <CardContent className="p-4">
-            <div className="flex items-center gap-2">
-              <User className="w-5 h-5 text-blue-500" />
-              <div>
-                <p className="text-sm font-medium text-gray-600 dark:text-gray-400">Total Tickets</p>
-                <p className="text-2xl font-bold text-gray-900 dark:text-white">{tickets.length}</p>
-              </div>
-            </div>
+    <div className="min-h-screen bg-[#0B193D] p-6">
+      {/* Header */}
+      <div className="max-w-6xl mx-auto mb-8">
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-8 text-center">
+            <MessageCircle className="w-12 h-12 text-[#00d4aa] mx-auto mb-4" />
+            <h1 className="text-4xl font-bold text-white mb-4">Support Panel</h1>
+            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+              Manage customer support tickets and conversations with integrated chat system.
+            </p>
           </CardContent>
         </Card>
       </div>
 
-      {/* Main Content */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Tickets List */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <MessageCircle className="w-5 h-5" />
-              Support Tickets
-            </CardTitle>
+      <div className="max-w-6xl mx-auto space-y-8">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <Badge variant="outline" className="flex items-center gap-1">
+              <Users className="w-4 h-4" />
+              {onlineAgents} Agents Online
+            </Badge>
+            <Button 
+              variant="outline" 
+              size="sm"
+              onClick={() => queryClient.invalidateQueries()}
+            >
+              <RefreshCw className="w-4 h-4 mr-2" />
+              Refresh
+            </Button>
+          </div>
+        </div>
+
+        {/* Summary Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+            <CardContent className="p-4">
+              <div className="flex items-center gap-2">
+                <AlertCircle className="w-5 h-5 text-red-500" />
+                <div>
+                  <p className="text-sm font-medium text-gray-300">Open Tickets</p>
+                  <p className="text-2xl font-bold text-white">
+                    {tickets.filter(t => t.status === 'open').length}
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+            <CardContent className="p-4">
+              <div className="flex items-center gap-2">
+                <Clock className="w-5 h-5 text-yellow-500" />
+                <div>
+                  <p className="text-sm font-medium text-gray-300">Pending</p>
+                  <p className="text-2xl font-bold text-white">
+                    {tickets.filter(t => t.status === 'pending').length}
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+            <CardContent className="p-4">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-5 h-5 text-green-500" />
+                <div>
+                  <p className="text-sm font-medium text-gray-300">Resolved Today</p>
+                  <p className="text-2xl font-bold text-white">
+                    {tickets.filter(t => t.status === 'resolved' && 
+                      t.resolvedAt && 
+                      new Date(t.resolvedAt).toDateString() === new Date().toDateString()
+                    ).length}
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+          
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+            <CardContent className="p-4">
+              <div className="flex items-center gap-2">
+                <User className="w-5 h-5 text-blue-500" />
+                <div>
+                  <p className="text-sm font-medium text-gray-300">Total Tickets</p>
+                  <p className="text-2xl font-bold text-white">{tickets.length}</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Main Content */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Tickets List */}
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-white">
+                <MessageCircle className="w-5 h-5" />
+                Support Tickets
+              </CardTitle>
             <div className="flex gap-2">
               <select
                 value={statusFilter}
@@ -495,7 +503,8 @@ export default function SupportDashboard() {
               </>
             )}
           </CardContent>
-        </Card>
+          </Card>
+        </div>
       </div>
     </div>
   );
