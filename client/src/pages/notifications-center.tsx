@@ -167,7 +167,7 @@ export default function NotificationsCenterPage() {
 
   const markAsReadMutation = useMutation({
     mutationFn: (notificationId: string) => 
-      apiRequest(`/api/notifications/${notificationId}/read`),
+      apiRequest(`/api/notifications/${notificationId}/read`, 'POST'),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/notifications'] });
       toast({ title: 'Notification marked as read' });
@@ -175,7 +175,7 @@ export default function NotificationsCenterPage() {
   });
 
   const markAllAsReadMutation = useMutation({
-    mutationFn: () => apiRequest('/api/notifications/mark-all-read'),
+    mutationFn: () => apiRequest('/api/notifications/mark-all-read', 'POST'),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/notifications'] });
       toast({ title: 'All notifications marked as read' });
@@ -184,7 +184,7 @@ export default function NotificationsCenterPage() {
 
   const updateSettingsMutation = useMutation({
     mutationFn: (newSettings: Partial<NotificationSettings>) =>
-      apiRequest('/api/notifications/settings'),
+      apiRequest('/api/notifications/settings', 'PUT', newSettings),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/notifications/settings'] });
       toast({ title: 'Settings updated successfully' });
@@ -505,7 +505,11 @@ export default function NotificationsCenterPage() {
                     checked={settings?.alerts.accountLimits}
                     onCheckedChange={(checked) => 
                       updateSettingsMutation.mutate({ 
-                        alerts: { ...settings?.alerts, accountLimits: checked }
+                        alerts: { 
+                          accountLimits: checked,
+                          systemMaintenance: settings?.alerts?.systemMaintenance || false,
+                          securityAlerts: settings?.alerts?.securityAlerts || false
+                        }
                       })
                     }
                   />
@@ -517,7 +521,11 @@ export default function NotificationsCenterPage() {
                     checked={settings?.alerts.systemMaintenance}
                     onCheckedChange={(checked) => 
                       updateSettingsMutation.mutate({ 
-                        alerts: { ...settings?.alerts, systemMaintenance: checked }
+                        alerts: { 
+                          accountLimits: settings?.alerts?.accountLimits || false,
+                          systemMaintenance: checked,
+                          securityAlerts: settings?.alerts?.securityAlerts || false
+                        }
                       })
                     }
                   />
@@ -529,7 +537,11 @@ export default function NotificationsCenterPage() {
                     checked={settings?.alerts.securityAlerts}
                     onCheckedChange={(checked) => 
                       updateSettingsMutation.mutate({ 
-                        alerts: { ...settings?.alerts, securityAlerts: checked }
+                        alerts: { 
+                          accountLimits: settings?.alerts?.accountLimits || false,
+                          systemMaintenance: settings?.alerts?.systemMaintenance || false,
+                          securityAlerts: checked
+                        }
                       })
                     }
                   />
@@ -552,7 +564,10 @@ export default function NotificationsCenterPage() {
                     checked={settings?.achievements.enabled}
                     onCheckedChange={(checked) => 
                       updateSettingsMutation.mutate({ 
-                        achievements: { ...settings?.achievements, enabled: checked }
+                        achievements: { 
+                          enabled: checked,
+                          milestones: settings?.achievements?.milestones || false
+                        }
                       })
                     }
                   />
@@ -564,7 +579,11 @@ export default function NotificationsCenterPage() {
                     checked={settings?.marketing.newsletters}
                     onCheckedChange={(checked) => 
                       updateSettingsMutation.mutate({ 
-                        marketing: { ...settings?.marketing, newsletters: checked }
+                        marketing: { 
+                          newsletters: checked,
+                          promotions: settings?.marketing?.promotions || false,
+                          updates: settings?.marketing?.updates || false
+                        }
                       })
                     }
                   />
@@ -576,7 +595,11 @@ export default function NotificationsCenterPage() {
                     checked={settings?.marketing.promotions}
                     onCheckedChange={(checked) => 
                       updateSettingsMutation.mutate({ 
-                        marketing: { ...settings?.marketing, promotions: checked }
+                        marketing: { 
+                          newsletters: settings?.marketing?.newsletters || false,
+                          promotions: checked,
+                          updates: settings?.marketing?.updates || false
+                        }
                       })
                     }
                   />

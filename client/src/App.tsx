@@ -27,7 +27,9 @@ import AdminDashboard from "@/pages/admin/dashboard";
 import AdminSupport from "@/pages/admin/support";
 import AbTesting from "@/pages/admin/ab-testing";
 import GeoCompliance from "@/pages/admin/geo-compliance";
-import { useEffect, lazy } from "react";
+import NotificationsCenter from "@/pages/notifications-center";
+import RiskManagement from "@/pages/risk-management";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { GlobalSidebar } from "@/components/GlobalSidebar";
 import "./i18n";
@@ -75,9 +77,9 @@ function Router() {
               <Route path="/admin/dashboard" component={AdminDashboard} />
               <Route path="/admin/support" component={AdminSupport} />
               <Route path="/admin/ab-testing" component={AbTesting} />
-              <Route path="/admin/geo-compliance" component={lazy(() => import('./pages/admin/geo-compliance'))} />
-              <Route path="/notifications-center" component={lazy(() => import('./pages/notifications-center'))} />
-              <Route path="/risk-management" component={lazy(() => import('./pages/risk-management'))} />
+              <Route path="/admin/geo-compliance" component={GeoCompliance} />
+              <Route path="/notifications-center" component={NotificationsCenter} />
+              <Route path="/risk-management" component={RiskManagement} />
             </>
           )}
           <Route component={NotFound} />

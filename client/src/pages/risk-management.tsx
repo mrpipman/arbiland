@@ -197,7 +197,7 @@ export default function RiskManagementPage() {
 
   const resolveAlertMutation = useMutation({
     mutationFn: (alertId: string) => 
-      apiRequest(`/api/admin/risk-alerts/${alertId}/resolve`, { method: 'POST' }),
+      apiRequest(`/api/admin/risk-alerts/${alertId}/resolve`, 'POST'),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/admin/risk-alerts'] });
       toast({ title: 'Alert resolved successfully' });
@@ -206,7 +206,7 @@ export default function RiskManagementPage() {
 
   const updateUserLimitsMutation = useMutation({
     mutationFn: (data: { userId: string; limits: any }) =>
-      apiRequest(`/api/admin/users/${data.userId}/limits`, { method: 'PUT', body: data.limits }),
+      apiRequest(`/api/admin/users/${data.userId}/limits`, 'PUT', data.limits),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/admin/high-risk-users'] });
       toast({ title: 'User limits updated successfully' });
