@@ -5,26 +5,31 @@
 @tailwind utilities;
 
 :root {
-  /* OddsJam-inspired light theme (kept for fallback) */
-  --background: hsl(0, 0%, 100%);
-  --foreground: hsl(222, 84%, 5%);
-  --muted: hsl(215, 25%, 27%);
-  --muted-foreground: hsl(215, 16%, 47%);
-  --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(222, 84%, 5%);
-  --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(222, 84%, 5%);
-  --border: hsl(215, 28%, 17%);
-  --input: hsl(215, 28%, 17%);
-  --primary: hsl(158, 64%, 52%);
-  --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(215, 28%, 17%);
-  --secondary-foreground: hsl(210, 40%, 98%);
-  --accent: hsl(43, 96%, 56%);
-  --accent-foreground: hsl(0, 0%, 0%);
+  /* OddsJam Color Scheme - Primary Colors */
+  --oddsjam-primary: hsl(210, 52%, 8%); /* #0a0e27 */
+  --oddsjam-secondary: hsl(218, 40%, 16%); /* #1a1f3a */
+  --oddsjam-accent: hsl(168, 100%, 42%); /* #00d4aa */
+  
+  /* Applied to shadcn system */
+  --background: hsl(210, 52%, 8%);
+  --foreground: hsl(0, 0%, 100%);
+  --muted: hsl(218, 40%, 16%);
+  --muted-foreground: hsl(220, 9%, 46%);
+  --popover: hsl(218, 40%, 16%);
+  --popover-foreground: hsl(0, 0%, 100%);
+  --card: hsl(218, 40%, 16%);
+  --card-foreground: hsl(0, 0%, 100%);
+  --border: hsl(214, 16%, 20%);
+  --input: hsl(214, 16%, 20%);
+  --primary: hsl(168, 100%, 42%);
+  --primary-foreground: hsl(210, 52%, 8%);
+  --secondary: hsl(218, 40%, 16%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --accent: hsl(168, 100%, 42%);
+  --accent-foreground: hsl(210, 52%, 8%);
   --destructive: hsl(0, 84%, 60%);
-  --destructive-foreground: hsl(210, 40%, 98%);
-  --ring: hsl(158, 64%, 52%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --ring: hsl(168, 100%, 42%);
   --radius: 0.75rem;
   
   /* Success colors */
@@ -46,13 +51,13 @@
   --surface-300: hsl(240, 4.9%, 83.9%);
   
   /* Sidebar colors - OddsJam style */
-  --sidebar-background: hsl(215, 28%, 17%);
-  --sidebar-foreground: hsl(210, 40%, 98%);
-  --sidebar-primary: hsl(158, 64%, 52%);
-  --sidebar-primary-foreground: hsl(0, 0%, 100%);
-  --sidebar-accent: hsl(215, 25%, 27%);
-  --sidebar-accent-foreground: hsl(210, 40%, 98%);
-  --sidebar-border: hsl(215, 25%, 27%);
+  --sidebar-background: hsl(218, 40%, 16%);
+  --sidebar-foreground: hsl(0, 0%, 100%);
+  --sidebar-primary: hsl(168, 100%, 42%);
+  --sidebar-primary-foreground: hsl(210, 52%, 8%);
+  --sidebar-accent: hsl(214, 16%, 20%);
+  --sidebar-accent-foreground: hsl(0, 0%, 100%);
+  --sidebar-border: hsl(214, 16%, 20%);
   --sidebar-ring: hsl(158, 64%, 52%);
 }
 
@@ -254,6 +259,69 @@ html {
   flex-direction: row-reverse;
 }
 
+/* OddsJam utility classes */
+.oddsjam-card {
+  @apply border rounded-lg shadow-lg;
+  background: hsl(var(--card));
+  border-color: hsl(var(--border));
+}
+
+.oddsjam-surface {
+  @apply border rounded-lg;
+  background: hsl(var(--secondary));
+  border-color: hsl(var(--border));
+}
+
+.oddsjam-text-primary {
+  color: hsl(var(--foreground));
+}
+
+.oddsjam-text-secondary {
+  color: hsl(var(--muted-foreground));
+}
+
+.oddsjam-text-accent {
+  color: hsl(var(--primary));
+}
+
+.oddsjam-text-success {
+  color: hsl(var(--success));
+}
+
+.oddsjam-text-warning {
+  color: hsl(var(--warning));
+}
+
+.oddsjam-text-error {
+  color: hsl(var(--error));
+}
+
+/* OddsJam-style betting table */
+.oddsjam-betting-table {
+  @apply oddsjam-surface;
+}
+
+.oddsjam-betting-row {
+  @apply border-b border-border hover:bg-muted hover:bg-opacity-50 transition-colors;
+}
+
+.oddsjam-percentage-badge {
+  @apply px-3 py-1 rounded font-bold text-sm;
+  background: hsl(var(--success));
+  color: hsl(var(--success-foreground));
+}
+
+.oddsjam-bet-button {
+  @apply px-4 py-2 rounded font-semibold transition-colors;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+.oddsjam-bet-button:hover {
+  background: hsl(var(--primary));
+  opacity: 0.9;
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
@@ -261,12 +329,16 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--surface-100);
+  background: hsl(var(--muted));
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--surface-300);
+  background: hsl(var(--border));
   border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--primary));
 }
 
 ::-webkit-scrollbar-thumb:hover {

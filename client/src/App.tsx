@@ -50,7 +50,7 @@ function Router() {
       {/* Global Sidebar - Only show when authenticated */}
       {!isLoading && isAuthenticated && <GlobalSidebar />}
       
-      <div className={`${!isLoading && isAuthenticated ? 'lg:pl-4' : ''}`}>
+      <div className={`${!isLoading && isAuthenticated ? 'ml-64' : ''} min-h-screen bg-background`}>
         <Switch>
           {isLoading || !isAuthenticated ? (
             <Route path="/" component={Landing} />

@@ -1,31 +1,26 @@
-import { useState, useEffect } from 'react';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { useAuth } from '@/hooks/useAuth';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { 
-  TrendingUp, 
-  Search, 
-  Bell, 
-  Crown, 
-  Calculator,
-  Clock,
-  Building,
+import { useAuth } from '@/hooks/useAuth';
+import { Button } from '@/components/ui/button';
+import {
   BarChart3,
+  Search,
+  Calculator,
+  Building,
+  TrendingUp,
+  Crown,
   Globe,
-  Settings,
-  ChevronLeft,
-  ChevronRight
+  Clock,
+  Bell,
+  Settings
 } from 'lucide-react';
 
 export function GlobalSidebar() {
   const { t, i18n } = useTranslation();
   const { user } = useAuth();
-  const [isExpanded, setIsExpanded] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
 
   const navigation = [
-    { name: t('dashboard'), href: '/', icon: BarChart3, current: window.location.pathname === '/' },
+    { name: t('dashboard'), href: '/', icon: BarChart3 },
     { name: t('liveOpportunities'), href: '/opportunities', icon: Search, badge: '47' },
     { name: 'Scanner', href: '/scanner', icon: Search, badge: 'NEW' },
     { name: t('dutchMatcher'), href: '/matcher', icon: Calculator, premium: true },
@@ -53,59 +48,32 @@ export function GlobalSidebar() {
     { name: t('settings'), href: '/settings', icon: Settings },
   ];
 
-  const shouldShow = isExpanded || isHovered;
-
   return (
     <>
-      {/* Hover trigger area */}
-      <div 
-        className="fixed left-0 top-0 w-4 h-full z-50 bg-transparent"
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-      />
-      
-      {/* Sidebar */}
-      <aside 
-        className={`fixed left-0 top-0 h-full bg-oddsjam-secondary shadow-oddsjam border-r border-oddsjam-surface flex flex-col z-40 transition-all duration-300 ease-in-out ${
-          shouldShow ? 'w-64 translate-x-0' : 'w-64 -translate-x-60'
-        }`}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-      >
+      {/* Fixed Sidebar - OddsJam Style */}
+      <aside className="fixed left-0 top-0 h-full w-64 border-r flex flex-col z-40 bg-card border-border">
         {/* Logo */}
-        <div className="p-6 border-b border-oddsjam-surface shrink-0">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 bg-oddsjam-accent rounded-xl flex items-center justify-center shadow-oddsjam">
-                <TrendingUp className="text-white w-6 h-6" />
-              </div>
-              <div className={`transition-opacity duration-200 ${shouldShow ? 'opacity-100' : 'opacity-0'}`}>
-                <h1 className="text-xl font-inter font-bold text-oddsjam-text-primary">ArbiBoard</h1>
-                <p className="text-sm text-oddsjam-text-muted">Professional</p>
-              </div>
+        <div className="p-6 border-b border-border shrink-0">
+          <div className="flex items-center space-x-3">
+            <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center shadow-lg">
+              <TrendingUp className="text-primary-foreground w-6 h-6" />
             </div>
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => setIsExpanded(!isExpanded)}
-              className="text-oddsjam-text-muted hover:text-oddsjam-text-primary hover:bg-oddsjam-surface"
-            >
-              {isExpanded ? <ChevronLeft className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
-            </Button>
+            <div>
+              <h1 className="text-xl font-inter font-bold text-foreground">ArbiBoard</h1>
+              <p className="text-sm text-muted-foreground">Professional</p>
+            </div>
           </div>
         </div>
 
         {/* Navigation */}
         <nav className="flex-1 py-4 overflow-y-auto">
           <div className="px-4 space-y-1">
-            {navigation.map((item) => {
+            {navigation.map((item, index) => {
               if (item.divider) {
                 return (
                   <div 
-                    key={item.name} 
-                    className={`px-3 py-2 text-xs font-medium text-oddsjam-text-muted uppercase tracking-wider transition-opacity duration-200 ${
-                      shouldShow ? 'opacity-100' : 'opacity-0'
-                    }`}
+                    key={`${item.name}-${index}`}
+                    className="px-3 py-2 text-xs font-medium text-muted-foreground uppercase tracking-wider"
                   >
                     {item.name.replace('--- ', '').replace(' ---', '')}
                   </div>
@@ -117,28 +85,23 @@ export function GlobalSidebar() {
               
               return (
                 <a
-                  key={item.name}
+                  key={`${item.name}-${index}`}
                   href={item.href}
                   className={`flex items-center px-3 py-2 rounded-xl font-medium transition-all duration-200 ${
                     isCurrent
-                      ? 'bg-oddsjam-accent text-white shadow-oddsjam'
-                      : 'text-oddsjam-text-secondary hover:bg-oddsjam-surface hover:text-oddsjam-text-primary'
+                      ? 'bg-primary text-primary-foreground shadow-lg'
+                      : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                   }`}
-                  title={!shouldShow ? item.name : undefined}
                 >
                   {IconComponent && <IconComponent className="w-5 h-5 shrink-0" />}
-                  <span className={`ml-3 transition-opacity duration-200 ${shouldShow ? 'opacity-100' : 'opacity-0'}`}>
-                    {item.name}
-                  </span>
-                  {item.badge && shouldShow && (
-                    <Badge className="ml-auto bg-oddsjam-success text-white text-xs rounded-lg">
+                  <span className="ml-3 truncate">{item.name}</span>
+                  {item.badge && (
+                    <span className="ml-auto px-2 py-0.5 text-xs font-semibold rounded-full bg-primary text-primary-foreground">
                       {item.badge}
-                    </Badge>
+                    </span>
                   )}
-                  {item.premium && shouldShow && (
-                    <Badge className="ml-auto bg-oddsjam-warning text-black text-xs rounded-lg">
-                      PRO
-                    </Badge>
+                  {item.premium && (
+                    <Crown className="w-3 h-3 ml-auto text-primary" />
                   )}
                 </a>
               );
@@ -146,41 +109,23 @@ export function GlobalSidebar() {
           </div>
         </nav>
 
-        {/* User Profile */}
-        <div className="p-4 border-t border-oddsjam-surface shrink-0">
+        {/* User section */}
+        <div className="p-4 border-t border-border">
           <div className="flex items-center space-x-3">
-            <img 
-              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" 
-              alt="User profile" 
-              className="w-10 h-10 rounded-xl object-cover shadow-oddsjam shrink-0" 
-            />
-            <div className={`flex-1 transition-opacity duration-200 ${shouldShow ? 'opacity-100' : 'opacity-0'}`}>
-              <p className="text-sm font-medium text-oddsjam-text-primary">
-                {user ? `${(user as any).firstName || (user as any).email || 'User'}` : 'User'}
-              </p>
-              <p className="text-xs text-oddsjam-text-muted">Pro Trader</p>
+            <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+              <span className="text-primary-foreground text-sm font-semibold">
+                {user?.name?.charAt(0) || 'U'}
+              </span>
             </div>
-            <Button 
-              variant="ghost" 
-              size="sm" 
-              className="text-oddsjam-text-muted hover:text-oddsjam-text-primary hover:bg-oddsjam-surface shrink-0"
-            >
-              <Settings className="w-4 h-4" />
-            </Button>
+            <div className="flex-1">
+              <p className="text-sm font-medium text-foreground">
+                {user?.name || 'User'}
+              </p>
+              <p className="text-xs text-muted-foreground">Premium Plan</p>
+            </div>
           </div>
         </div>
       </aside>
-
-      {/* Overlay for mobile */}
-      {shouldShow && (
-        <div 
-          className="fixed inset-0 bg-black/20 z-30 lg:hidden"
-          onClick={() => {
-            setIsExpanded(false);
-            setIsHovered(false);
-          }}
-        />
-      )}
     </>
   );
 }
