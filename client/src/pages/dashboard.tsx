@@ -131,75 +131,66 @@ function MetricsCards() {
 
   const metricsData = [
     {
-      title: t('todayProfit'),
-      value: formatCurrency((metrics as any)?.todayProfit || 0),
-      change: "+12.4% from yesterday",
+      title: 'Live Opportunities',
+      value: '47',
+      change: '+12%',
       trend: "up",
       icon: TrendingUp,
-      color: "success"
+      color: "primary",
+      badge: '+12%',
+      badgeColor: 'green'
     },
     {
-      title: t('liveOpportunities'),
-      value: (metrics as any)?.liveOpportunities || 0,
-      change: "Across 15 sports",
-      icon: Search,
-      color: "primary"
-    },
-    {
-      title: t('monthlyROI'),
-      value: formatPercentage((metrics as any)?.monthlyROI || 0),
-      change: "Above target (5%)",
+      title: 'Avg ROI',
+      value: '2.8%',
+      change: '+0.3%',
       trend: "up",
       icon: BarChart3,
-      color: "warning"
+      color: "success",
+      badge: '+0.3%',
+      badgeColor: 'green'
     },
     {
-      title: t('activeBookmakers'),
-      value: `${(metrics as any)?.activeBookmakers || 0}/47`,
-      change: "API connections stable",
+      title: 'Today Profit',
+      value: '€1,247',
+      change: '+€89',
+      trend: "up",
+      icon: TrendingUp,
+      color: "success",
+      badge: '+€89',
+      badgeColor: 'green'
+    },
+    {
+      title: 'Active Books',
+      value: '23',
+      change: '+2',
+      trend: "up",
       icon: Building,
-      color: "neutral"
+      color: "warning",
+      badge: '+2',
+      badgeColor: 'orange'
     }
   ];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
       {metricsData.map((metric, index) => (
-        <Card key={index} className="oddsjam-card">
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-oddsjam-text-secondary">{metric.title}</p>
-                <p className={`text-2xl font-bold font-mono ${
-                  metric.color === 'success' ? 'text-oddsjam-success' :
-                  metric.color === 'primary' ? 'text-oddsjam-accent' :
-                  metric.color === 'warning' ? 'text-oddsjam-warning' :
-                  'text-oddsjam-text-primary'
+        <Card key={index} className="oddsjam-card border-0 shadow-lg">
+          <CardContent className="p-4">
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <p className="text-sm font-medium text-gray-400">{metric.title}</p>
+                <div className={`px-2 py-1 rounded text-xs font-medium ${
+                  metric.badgeColor === 'green' ? 'bg-green-900/30 text-green-400' :
+                  metric.badgeColor === 'orange' ? 'bg-orange-900/30 text-orange-400' :
+                  'bg-gray-700 text-gray-300'
                 }`}>
-                  {metric.value}
-                </p>
-                {metric.change && (
-                  <p className={`text-xs mt-1 ${
-                    metric.trend === 'up' ? 'text-oddsjam-success' : 'text-oddsjam-text-muted'
-                  }`}>
-                    {metric.trend === 'up' && <TrendingUp className="inline w-3 h-3 mr-1" />}
-                    {metric.change}
-                  </p>
-                )}
+                  {metric.badge}
+                </div>
               </div>
-              <div className={`w-12 h-12 rounded-xl flex items-center justify-center shadow-oddsjam ${
-                metric.color === 'success' ? 'bg-oddsjam-success/10' :
-                metric.color === 'primary' ? 'bg-oddsjam-accent/10' :
-                metric.color === 'warning' ? 'bg-oddsjam-warning/10' :
-                'bg-oddsjam-surface'
-              }`}>
-                <metric.icon className={`w-6 h-6 ${
-                  metric.color === 'success' ? 'text-oddsjam-success' :
-                  metric.color === 'primary' ? 'text-oddsjam-accent' :
-                  metric.color === 'warning' ? 'text-oddsjam-warning' :
-                  'text-oddsjam-text-primary'
-                }`} />
-              </div>
+              <p className="text-2xl font-bold text-white font-mono">
+                {metric.value}
+              </p>
             </div>
           </CardContent>
         </Card>
@@ -360,6 +351,117 @@ function QuickActions() {
   );
 }
 
+// Live Arbitrage Opportunities Component (New OddsJam Style)
+function LiveArbitrageOpportunities() {
+  // Sample data based on OddsJam structure
+  const sampleOpportunities = [
+    {
+      id: '1',
+      percent: '2.8%',
+      event: 'Chicago Cubs vs New York Mets',
+      market: 'Run Line',
+      books: ['PrizePicks', 'BetMGM'],
+      odds: ['+122', '-119'],
+      profit: '$1.03'
+    },
+    {
+      id: '2',
+      percent: '2.1%',
+      event: 'Philadelphia Phillies vs Los Angeles Angels', 
+      market: '1st Inning Total',
+      books: ['FanDuel', 'DraftKings'],
+      odds: ['+100', '-118'],
+      profit: '$0.58'
+    }
+  ];
+
+  return (
+    <Card className="oddsjam-surface border-0 rounded-lg overflow-hidden">
+      <CardHeader className="border-b border-gray-600">
+        <div className="flex items-center justify-between">
+          <CardTitle className="flex items-center text-white text-lg">
+            <Search className="w-5 h-5 mr-2 text-primary" />
+            Arbitrage Opportunities
+          </CardTitle>
+          <div className="flex items-center gap-3">
+            <Select defaultValue="all_sports">
+              <SelectTrigger className="w-32 bg-gray-700 border-gray-600 text-white">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all_sports">All Sports</SelectItem>
+                <SelectItem value="football">Football</SelectItem>
+                <SelectItem value="tennis">Tennis</SelectItem>
+                <SelectItem value="basketball">Basketball</SelectItem>
+              </SelectContent>
+            </Select>
+            <Select defaultValue="1">
+              <SelectTrigger className="w-32 bg-gray-700 border-gray-600 text-white">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="1">Min 1%</SelectItem>
+                <SelectItem value="2">Min 2%</SelectItem>
+                <SelectItem value="3">Min 3%</SelectItem>
+              </SelectContent>
+            </Select>
+            <div className="flex items-center gap-2 text-sm text-gray-400">
+              <div className="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
+              <span>Auto-refresh: 5s</span>
+            </div>
+          </div>
+        </div>
+      </CardHeader>
+      <CardContent className="p-0">
+        {sampleOpportunities.length > 0 ? (
+          <div className="space-y-0">
+            {sampleOpportunities.map((opp, index) => (
+              <div key={opp.id} className="flex items-center justify-between p-4 border-b border-gray-600 last:border-b-0 hover:bg-gray-700/30 transition-colors">
+                {/* Percentage Badge */}
+                <div className="flex items-center gap-4">
+                  <div className="px-3 py-1 bg-green-900/30 text-green-400 border border-green-700 rounded font-bold text-sm">
+                    {opp.percent}
+                  </div>
+                  <div>
+                    <p className="font-semibold text-white">{opp.event}</p>
+                    <p className="text-sm text-gray-400">{opp.market}</p>
+                  </div>
+                </div>
+
+                {/* Bookmakers and Odds */}
+                <div className="flex items-center gap-4">
+                  <div className="flex gap-2">
+                    {opp.books.map((book, i) => (
+                      <div key={i} className="flex items-center gap-1">
+                        <span className="bg-blue-600 text-white px-2 py-1 rounded text-xs font-medium">
+                          {book}
+                        </span>
+                        <span className="text-white font-mono text-sm">{opp.odds[i]}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="text-right">
+                    <p className="text-white font-bold">{opp.profit}</p>
+                    <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90 mt-1">
+                      BET
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-12">
+            <Search className="w-12 h-12 text-gray-400 mx-auto mb-3" />
+            <p className="text-gray-400">No arbitrage opportunities found</p>
+            <p className="text-sm text-gray-500">Check back in a few seconds</p>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
 // Opportunities Table Component
 function OpportunitiesTable() {
   const { t } = useTranslation();
@@ -511,14 +613,27 @@ export default function Dashboard() {
           {/* Metrics Cards */}
           <MetricsCards />
 
+          {/* Betting Type Tabs */}
+          <div className="flex items-center gap-4 border-b border-gray-600 pb-2">
+            <button className="px-4 py-2 text-sm bg-primary text-primary-foreground rounded-md font-medium">
+              Pre-match
+            </button>
+            <button className="px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 rounded-md">
+              Live (in-play)
+            </button>
+            <button className="px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 rounded-md">
+              Hidden Bets
+            </button>
+          </div>
+
+          {/* Live Arbitrage Opportunities */}
+          <LiveArbitrageOpportunities />
+
           {/* Charts and Quick Actions */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <StatisticsChart />
             <QuickActions />
           </div>
-
-          {/* Opportunities Table */}
-          <OpportunitiesTable />
         </div>
       </main>
     </div>

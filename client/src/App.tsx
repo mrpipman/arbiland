@@ -12,7 +12,7 @@ import Matcher from "@/pages/matcher";
 import Affiliate from "@/pages/affiliate";
 import Docs from "@/pages/docs";
 import Analytics from "@/pages/analytics";
-import TradingDashboard from "@/pages/trading-dashboard";
+
 import Achievements from "@/pages/achievements";
 import Community from "@/pages/community";
 import Learning from "@/pages/learning";
@@ -29,7 +29,7 @@ import AbTesting from "@/pages/admin/ab-testing";
 import GeoCompliance from "@/pages/admin/geo-compliance";
 import NotificationsCenter from "@/pages/notifications-center";
 import RiskManagement from "@/pages/risk-management";
-import OddsJamPreview from "@/pages/oddsjam-preview";
+
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { GlobalSidebar } from "@/components/GlobalSidebar";
@@ -62,10 +62,9 @@ function Router() {
               <Route path="/affiliate" component={Affiliate} />
               <Route path="/docs" component={Docs} />
               <Route path="/analytics" component={Analytics} />
-              <Route path="/opportunities" component={TradingDashboard} />
-              <Route path="/predictions" component={TradingDashboard} />
-              <Route path="/trading" component={TradingDashboard} />
-              <Route path="/trading-dashboard" component={TradingDashboard} />
+              <Route path="/opportunities" component={Dashboard} />
+              <Route path="/predictions" component={Dashboard} />
+              <Route path="/trading" component={Dashboard} />
               <Route path="/settings" component={Settings} />
               <Route path="/achievements" component={Achievements} />
               <Route path="/community" component={Community} />
@@ -82,7 +81,7 @@ function Router() {
               <Route path="/admin/geo-compliance" component={GeoCompliance} />
               <Route path="/notifications-center" component={NotificationsCenter} />
               <Route path="/risk-management" component={RiskManagement} />
-              <Route path="/oddsjam-preview" component={OddsJamPreview} />
+
             </>
           )}
           <Route component={NotFound} />
