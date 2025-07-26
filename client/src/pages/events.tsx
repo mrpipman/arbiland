@@ -15,7 +15,9 @@ import {
   Target,
   Zap,
   Trophy,
-  Bell
+  Bell,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -297,40 +299,300 @@ export default function EventsPage() {
         </TabsList>
 
         <TabsContent value="calendar" className="space-y-6">
-          {/* Calendar - OddsJam Style (sopra) */}
+          {/* Triple Calendar - OddsJam Style (sopra) */}
           <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
             <CardHeader>
               <CardTitle className="text-white">Select Date</CardTitle>
             </CardHeader>
-            <CardContent className="p-4">
-              <div className="flex justify-center">
-                <Calendar
-                  mode="single"
-                  selected={selectedDate}
-                  onSelect={(date) => date && setSelectedDate(date)}
-                  className="rounded-md border border-white/20 bg-white/5 text-white"
-                  classNames={{
-                    months: "flex flex-col space-y-4",
-                    month: "space-y-4",
-                    caption: "flex justify-center pt-1 relative items-center text-white",
-                    caption_label: "text-sm font-medium text-white",
-                    nav: "space-x-1 flex items-center",
-                    nav_button: "h-7 w-7 bg-transparent p-0 opacity-50 hover:opacity-100 text-white",
-                    nav_button_previous: "absolute left-1",
-                    nav_button_next: "absolute right-1",
-                    table: "w-full border-collapse space-y-1",
-                    head_row: "flex",
-                    head_cell: "text-gray-400 rounded-md w-9 font-normal text-[0.8rem] text-center",
-                    row: "flex w-full mt-2",
-                    cell: "text-center text-sm p-0 relative [&:has([aria-selected])]:bg-[#00d4aa] first:[&:has([aria-selected])]:rounded-l-md last:[&:has([aria-selected])]:rounded-r-md focus-within:relative focus-within:z-20",
-                    day: "h-9 w-9 p-0 font-normal text-white hover:bg-white/20 rounded-md flex items-center justify-center",
-                    day_selected: "bg-[#00d4aa] text-white hover:bg-[#00d4aa] hover:text-white focus:bg-[#00d4aa] focus:text-white",
-                    day_today: "bg-white/20 text-white",
-                    day_outside: "text-gray-500 opacity-50",
-                    day_disabled: "text-gray-500 opacity-50",
-                    day_hidden: "invisible",
+            <CardContent className="p-6">
+              <div className="relative">
+                {/* Navigation Arrows */}
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  className="absolute left-0 top-1/2 -translate-y-1/2 z-10 text-white hover:bg-white/20 h-8 w-8 p-0"
+                  onClick={() => {
+                    const newDate = new Date(selectedDate);
+                    newDate.setMonth(newDate.getMonth() - 3);
+                    setSelectedDate(newDate);
                   }}
-                />
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </Button>
+                
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  className="absolute right-0 top-1/2 -translate-y-1/2 z-10 text-white hover:bg-white/20 h-8 w-8 p-0"
+                  onClick={() => {
+                    const newDate = new Date(selectedDate);
+                    newDate.setMonth(newDate.getMonth() + 3);
+                    setSelectedDate(newDate);
+                  }}
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </Button>
+
+                {/* Three Month Calendar Layout */}
+                <div className="grid grid-cols-3 gap-6 px-12">
+                  {/* Previous Month (June 2025) */}
+                  <div className="text-center">
+                    <div className="relative">
+                      <h3 className="text-sm font-medium text-gray-400 mb-3">June 2025</h3>
+                      {/* Profit/Loss Tab for past months */}
+                      <div className="absolute -top-1 right-0 flex gap-1">
+                        <div className="bg-[#00d4aa]/20 text-[#00d4aa] px-2 py-1 rounded text-xs font-medium">
+                          +$2.4K
+                        </div>
+                      </div>
+                    </div>
+                    <div className="bg-white/5 border border-white/10 rounded-lg p-3">
+                      <div className="grid grid-cols-7 gap-1 text-xs">
+                        <div className="text-gray-400 font-medium py-1">S</div>
+                        <div className="text-gray-400 font-medium py-1">M</div>
+                        <div className="text-gray-400 font-medium py-1">T</div>
+                        <div className="text-gray-400 font-medium py-1">W</div>
+                        <div className="text-gray-400 font-medium py-1">T</div>
+                        <div className="text-gray-400 font-medium py-1">F</div>
+                        <div className="text-gray-400 font-medium py-1">S</div>
+                        
+                        {/* June 2025 Days */}
+                        <div className="text-gray-500 py-1">1</div>
+                        <div className="text-gray-500 py-1">2</div>
+                        <div className="text-gray-500 py-1">3</div>
+                        <div className="text-gray-500 py-1">4</div>
+                        <div className="text-gray-500 py-1">5</div>
+                        <div className="text-gray-500 py-1">6</div>
+                        <div className="text-gray-500 py-1">7</div>
+                        <div className="text-gray-500 py-1">8</div>
+                        <div className="text-gray-500 py-1">9</div>
+                        <div className="text-gray-500 py-1">10</div>
+                        <div className="text-gray-500 py-1">11</div>
+                        <div className="text-gray-500 py-1">12</div>
+                        <div className="text-gray-500 py-1">13</div>
+                        <div className="text-gray-500 py-1">14</div>
+                        <div className="text-gray-500 py-1">15</div>
+                        <div className="text-gray-500 py-1">16</div>
+                        <div className="text-gray-500 py-1">17</div>
+                        <div className="text-gray-500 py-1">18</div>
+                        <div className="text-gray-500 py-1">19</div>
+                        <div className="text-gray-500 py-1">20</div>
+                        <div className="text-gray-500 py-1">21</div>
+                        <div className="text-gray-500 py-1">22</div>
+                        <div className="text-gray-500 py-1">23</div>
+                        <div className="text-gray-500 py-1">24</div>
+                        <div className="text-gray-500 py-1">25</div>
+                        <div className="text-gray-500 py-1">26</div>
+                        <div className="text-gray-500 py-1">27</div>
+                        <div className="text-gray-500 py-1">28</div>
+                        <div className="text-gray-500 py-1">29</div>
+                        <div className="text-gray-500 py-1">30</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Current Month (July 2025) - Main Calendar */}
+                  <div className="text-center">
+                    <h3 className="text-lg font-semibold text-white mb-3">July 2025</h3>
+                    <div className="bg-white/10 border border-white/20 rounded-lg p-4">
+                      <div className="grid grid-cols-7 gap-1 text-sm">
+                        <div className="text-gray-300 font-medium py-2">S</div>
+                        <div className="text-gray-300 font-medium py-2">M</div>
+                        <div className="text-gray-300 font-medium py-2">T</div>
+                        <div className="text-gray-300 font-medium py-2">W</div>
+                        <div className="text-gray-300 font-medium py-2">T</div>
+                        <div className="text-gray-300 font-medium py-2">F</div>
+                        <div className="text-gray-300 font-medium py-2">S</div>
+                        
+                        {/* July 2025 Days */}
+                        <div className="text-gray-500 py-2"></div>
+                        <div className="text-gray-500 py-2"></div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 1))}
+                        >1</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 2))}
+                        >2</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 3))}
+                        >3</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 4))}
+                        >4</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 5))}
+                        >5</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 6))}
+                        >6</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 7))}
+                        >7</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 8))}
+                        >8</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 9))}
+                        >9</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 10))}
+                        >10</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 11))}
+                        >11</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 12))}
+                        >12</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 13))}
+                        >13</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 14))}
+                        >14</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 15))}
+                        >15</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 16))}
+                        >16</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 17))}
+                        >17</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 18))}
+                        >18</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 19))}
+                        >19</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 20))}
+                        >20</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 21))}
+                        >21</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 22))}
+                        >22</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 23))}
+                        >23</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 24))}
+                        >24</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 25))}
+                        >25</div>
+                        <div 
+                          className={`py-2 rounded cursor-pointer transition-all ${
+                            selectedDate.getDate() === 26 && selectedDate.getMonth() === 6 
+                              ? 'bg-[#00d4aa] text-white' 
+                              : 'text-white hover:bg-white/20'
+                          }`}
+                          onClick={() => setSelectedDate(new Date(2025, 6, 26))}
+                        >26</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 27))}
+                        >27</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 28))}
+                        >28</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 29))}
+                        >29</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 30))}
+                        >30</div>
+                        <div 
+                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
+                          onClick={() => setSelectedDate(new Date(2025, 6, 31))}
+                        >31</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Next Month (August 2025) */}
+                  <div className="text-center">
+                    <h3 className="text-sm font-medium text-gray-400 mb-3">August 2025</h3>
+                    <div className="bg-white/5 border border-white/10 rounded-lg p-3">
+                      <div className="grid grid-cols-7 gap-1 text-xs">
+                        <div className="text-gray-400 font-medium py-1">S</div>
+                        <div className="text-gray-400 font-medium py-1">M</div>
+                        <div className="text-gray-400 font-medium py-1">T</div>
+                        <div className="text-gray-400 font-medium py-1">W</div>
+                        <div className="text-gray-400 font-medium py-1">T</div>
+                        <div className="text-gray-400 font-medium py-1">F</div>
+                        <div className="text-gray-400 font-medium py-1">S</div>
+                        
+                        {/* August 2025 Days */}
+                        <div className="text-gray-500 py-1"></div>
+                        <div className="text-gray-500 py-1"></div>
+                        <div className="text-gray-500 py-1"></div>
+                        <div className="text-gray-500 py-1"></div>
+                        <div className="text-gray-500 py-1"></div>
+                        <div className="text-gray-500 py-1">1</div>
+                        <div className="text-gray-500 py-1">2</div>
+                        <div className="text-gray-500 py-1">3</div>
+                        <div className="text-gray-500 py-1">4</div>
+                        <div className="text-gray-500 py-1">5</div>
+                        <div className="text-gray-500 py-1">6</div>
+                        <div className="text-gray-500 py-1">7</div>
+                        <div className="text-gray-500 py-1">8</div>
+                        <div className="text-gray-500 py-1">9</div>
+                        <div className="text-gray-500 py-1">10</div>
+                        <div className="text-gray-500 py-1">11</div>
+                        <div className="text-gray-500 py-1">12</div>
+                        <div className="text-gray-500 py-1">13</div>
+                        <div className="text-gray-500 py-1">14</div>
+                        <div className="text-gray-500 py-1">15</div>
+                        <div className="text-gray-500 py-1">16</div>
+                        <div className="text-gray-500 py-1">17</div>
+                        <div className="text-gray-500 py-1">18</div>
+                        <div className="text-gray-500 py-1">19</div>
+                        <div className="text-gray-500 py-1">20</div>
+                        <div className="text-gray-500 py-1">21</div>
+                        <div className="text-gray-500 py-1">22</div>
+                        <div className="text-gray-500 py-1">23</div>
+                        <div className="text-gray-500 py-1">24</div>
+                        <div className="text-gray-500 py-1">25</div>
+                        <div className="text-gray-500 py-1">26</div>
+                        <div className="text-gray-500 py-1">27</div>
+                        <div className="text-gray-500 py-1">28</div>
+                        <div className="text-gray-500 py-1">29</div>
+                        <div className="text-gray-500 py-1">30</div>
+                        <div className="text-gray-500 py-1">31</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </CardContent>
           </Card>
