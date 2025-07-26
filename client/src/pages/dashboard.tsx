@@ -379,8 +379,11 @@ function QuickActions() {
               </SelectContent>
             </Select>
           </div>
-          <Button className="bg-primary text-white hover:bg-primary/90 w-full border border-primary" onClick={handleCalculate}>
-            Calculate Stakes
+          <Button 
+            className="bg-white text-black hover:bg-gray-100 w-full border-2 border-white font-semibold" 
+            onClick={handleCalculate}
+          >
+            Calculator
           </Button>
         </CardContent>
       </Card>

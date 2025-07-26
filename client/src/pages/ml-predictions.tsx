@@ -278,7 +278,15 @@ export default function MLPredictions() {
                     </div>
                     
                     <div className="flex items-center space-x-2">
-                      <Button size="sm" variant="outline" className="border-white/20 text-white hover:bg-white/10">
+                      <Button 
+                        size="sm" 
+                        variant="outline" 
+                        className="border-white/20 text-white hover:bg-white/10"
+                        onClick={() => {
+                          // Open analysis modal or navigate to detailed analysis
+                          console.log('Opening analysis for prediction:', prediction.id);
+                        }}
+                      >
                         <BarChart3 className="w-4 h-4 mr-1" />
                         Analysis
                       </Button>

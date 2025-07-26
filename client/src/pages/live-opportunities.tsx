@@ -252,6 +252,10 @@ export default function LiveOpportunities() {
                     size="sm" 
                     variant="outline" 
                     className="border-white/20 text-white hover:bg-white/10"
+                    onClick={() => {
+                      // Navigate to calculator or open modal
+                      console.log('Opening calculator for opportunity:', opportunity.id);
+                    }}
                   >
                     <Calculator className="w-4 h-4 mr-1" />
                     Calculate
