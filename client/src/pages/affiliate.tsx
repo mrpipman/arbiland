@@ -170,9 +170,9 @@ function ReferralLink({ code }: { code: string }) {
           <h4 className="font-medium mb-2">How it works:</h4>
           <ul className="space-y-1">
             <li>• Share your referral link with friends</li>
-            <li>• Earn 20% commission on their subscription fees</li>
-            <li>• Minimum payout threshold: $50</li>
-            <li>• Payments processed monthly via crypto or bank transfer</li>
+            <li>• Earn 20%/15%/10% commission by plan tier</li>
+            <li>• Minimum payout threshold: €50</li>
+            <li>• Payments processed monthly via bank transfer or crypto</li>
           </ul>
         </div>
       </CardContent>
@@ -428,7 +428,7 @@ export default function AffiliateDashboard() {
       <div>
         <h1 className="text-3xl font-bold text-gray-900 mb-2">Affiliate Dashboard</h1>
         <p className="text-gray-600">
-          Earn commission by referring new users to ArbiBoard. Get paid 20% of subscription fees.
+          Earn commission by referring new users to ArbiBoard. Get 20% for Basics, 15% for Standard, 10% for Premium plans.
         </p>
       </div>
 
@@ -457,13 +457,26 @@ export default function AffiliateDashboard() {
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="text-center p-4 border rounded-lg">
-              <div className="text-2xl font-bold text-primary-600 mb-2">20%</div>
-              <div className="text-sm text-gray-600">Commission Rate</div>
-              <div className="text-xs text-gray-500 mt-1">On all subscription fees</div>
+            <div className="text-center p-4 border rounded-lg bg-blue-50">
+              <div className="text-2xl font-bold text-blue-600 mb-2">20%</div>
+              <div className="text-sm text-gray-600">Basics Plan</div>
+              <div className="text-xs text-gray-500 mt-1">€19.8 per €99 subscription</div>
             </div>
+            <div className="text-center p-4 border rounded-lg bg-green-50">
+              <div className="text-2xl font-bold text-green-600 mb-2">15%</div>
+              <div className="text-sm text-gray-600">Standard Plan</div>
+              <div className="text-xs text-gray-500 mt-1">€44.85 per €299 subscription</div>
+            </div>
+            <div className="text-center p-4 border rounded-lg bg-purple-50">
+              <div className="text-2xl font-bold text-purple-600 mb-2">10%</div>
+              <div className="text-sm text-gray-600">Premium Plan</div>
+              <div className="text-xs text-gray-500 mt-1">€59.9 per €599 subscription</div>
+            </div>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="text-center p-4 border rounded-lg">
-              <div className="text-2xl font-bold text-success-600 mb-2">$50</div>
+              <div className="text-2xl font-bold text-success-600 mb-2">€50</div>
               <div className="text-sm text-gray-600">Minimum Payout</div>
               <div className="text-xs text-gray-500 mt-1">Monthly payment threshold</div>
             </div>
@@ -474,17 +487,31 @@ export default function AffiliateDashboard() {
             </div>
           </div>
 
-          <div className="mt-6 p-4 bg-primary-50 rounded-lg">
-            <h4 className="font-medium text-primary-900 mb-2">ERC-20 Token Bonuses</h4>
-            <p className="text-sm text-primary-800">
-              Earn additional ARB tokens for reaching monthly milestones:
+          <div className="mt-6 p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg border">
+            <h4 className="font-medium text-gray-900 mb-2">Commission Structure Details</h4>
+            <p className="text-sm text-gray-800 mb-3">
+              Your commission percentage varies by plan tier to incentivize quality referrals:
             </p>
-            <ul className="text-sm text-primary-700 mt-2 space-y-1">
-              <li>• 5+ referrals: 100 ARB tokens</li>
-              <li>• 10+ referrals: 250 ARB tokens</li>
-              <li>• 25+ referrals: 500 ARB tokens</li>
-              <li>• 50+ referrals: 1,000 ARB tokens</li>
-            </ul>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+              <div className="bg-white p-3 rounded border">
+                <div className="font-medium text-blue-600">Basics Plan (€99/month)</div>
+                <div className="text-gray-600">20% commission = €19.8/month</div>
+                <div className="text-xs text-gray-500 mt-1">Higher % for entry-level users</div>
+              </div>
+              <div className="bg-white p-3 rounded border">
+                <div className="font-medium text-green-600">Standard Plan (€299/month)</div>
+                <div className="text-gray-600">15% commission = €44.85/month</div>
+                <div className="text-xs text-gray-500 mt-1">Balanced % for professional users</div>
+              </div>
+              <div className="bg-white p-3 rounded border">
+                <div className="font-medium text-purple-600">Premium Plan (€599/month)</div>
+                <div className="text-gray-600">10% commission = €59.9/month</div>
+                <div className="text-xs text-gray-500 mt-1">Lower % but highest value per referral</div>
+              </div>
+            </div>
+            <p className="text-xs text-gray-600 mt-3">
+              * Commissions paid monthly for active subscriptions. Annual plans calculated proportionally.
+            </p>
           </div>
         </CardContent>
       </Card>

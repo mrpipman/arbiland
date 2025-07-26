@@ -54,12 +54,13 @@ export default function PlansPage() {
       }
     },
     {
-      id: 'pro',
-      name: 'Pro',
-      price: billingPeriod === 'month' ? 29 : 290,
+      id: 'basics',
+      name: 'Basics',
+      price: billingPeriod === 'month' ? 99 : 990,
       period: billingPeriod,
       popular: true,
       features: [
+        { name: '7-day free trial', included: true },
         { name: 'Advanced arbitrage calculator', included: true },
         { name: 'Unlimited opportunities', included: true },
         { name: 'Real-time odds tracking', included: true },
@@ -80,23 +81,48 @@ export default function PlansPage() {
       }
     },
     {
-      id: 'enterprise',
-      name: 'Enterprise',
-      price: billingPeriod === 'month' ? 99 : 990,
+      id: 'standard',
+      name: 'Standard',
+      price: billingPeriod === 'month' ? 299 : 2990,
+      period: billingPeriod,
+      features: [
+        { name: 'Everything in Basics', included: true },
+        { name: 'Advanced ML predictions', included: true },
+        { name: 'Custom risk profiles', included: true },
+        { name: 'Advanced API access', included: true, limit: '5,000/day' },
+        { name: 'Phone support', included: true },
+        { name: 'Advanced reporting', included: true },
+        { name: 'Multiple account management', included: true },
+        { name: 'Advanced filtering', included: true },
+        { name: 'Custom alerts', included: true },
+        { name: 'White-label solution', included: false },
+        { name: 'Dedicated account manager', included: false }
+      ],
+      limits: {
+        opportunities: 'Unlimited',
+        bookmakers: '75+ bookmakers',
+        alerts: 'Unlimited',
+        apiCalls: '5,000/day'
+      }
+    },
+    {
+      id: 'premium',
+      name: 'Premium',
+      price: billingPeriod === 'month' ? 599 : 5990,
       period: billingPeriod,
       enterprise: true,
       features: [
-        { name: 'Everything in Pro', included: true },
-        { name: 'Advanced ML predictions', included: true },
-        { name: 'Custom risk profiles', included: true },
-        { name: 'Advanced API access', included: true, limit: '10,000/day' },
+        { name: 'Everything in Standard', included: true },
         { name: 'Dedicated account manager', included: true },
         { name: 'White-label solution', included: true },
         { name: 'Custom integrations', included: true },
-        { name: 'Advanced reporting', included: true },
-        { name: '24/7 phone support', included: true },
+        { name: 'Advanced API access', included: true, limit: '10,000/day' },
+        { name: '24/7 priority support', included: true },
         { name: 'SLA guarantee', included: true },
-        { name: 'Custom training', included: true }
+        { name: 'Custom training', included: true },
+        { name: 'Enterprise reporting', included: true },
+        { name: 'Custom development', included: true },
+        { name: 'On-premise deployment', included: true }
       ],
       limits: {
         opportunities: 'Unlimited',
@@ -110,8 +136,9 @@ export default function PlansPage() {
   const getPlanIcon = (planId: string) => {
     switch (planId) {
       case 'free': return <Star className="w-5 h-5" />;
-      case 'pro': return <Zap className="w-5 h-5" />;
-      case 'enterprise': return <Crown className="w-5 h-5" />;
+      case 'basics': return <Zap className="w-5 h-5" />;
+      case 'standard': return <Crown className="w-5 h-5" />;
+      case 'premium': return <Crown className="w-5 h-5" />;
       default: return <Star className="w-5 h-5" />;
     }
   };
@@ -119,8 +146,9 @@ export default function PlansPage() {
   const getPlanColor = (planId: string) => {
     switch (planId) {
       case 'free': return 'border-gray-200';
-      case 'pro': return 'border-blue-500 shadow-lg';
-      case 'enterprise': return 'border-purple-500 shadow-lg';
+      case 'basics': return 'border-blue-500 shadow-lg';
+      case 'standard': return 'border-green-500 shadow-lg';
+      case 'premium': return 'border-purple-500 shadow-lg';
       default: return 'border-gray-200';
     }
   };
@@ -164,7 +192,7 @@ export default function PlansPage() {
       </div>
 
       {/* Plans Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
         {plans.map((plan) => (
           <Card 
             key={plan.id} 
@@ -192,11 +220,21 @@ export default function PlansPage() {
               </div>
             )}
 
+            {/* Free Trial Badge */}
+            {plan.id === 'basics' && (
+              <div className="absolute -top-3 right-4">
+                <Badge className="bg-green-500 text-white px-3 py-1 text-xs">
+                  7-Day Free Trial
+                </Badge>
+              </div>
+            )}
+
             <CardHeader className="text-center">
               <div className="flex justify-center mb-4">
                 <div className={`p-3 rounded-full ${
                   plan.id === 'free' ? 'bg-gray-100' :
-                  plan.id === 'pro' ? 'bg-blue-100' :
+                  plan.id === 'basics' ? 'bg-blue-100' :
+                  plan.id === 'standard' ? 'bg-green-100' :
                   'bg-purple-100'
                 }`}>
                   {getPlanIcon(plan.id)}
@@ -277,21 +315,24 @@ export default function PlansPage() {
               <Button 
                 className={`w-full mt-6 ${
                   plan.id === 'free' ? 'bg-gray-600 hover:bg-gray-700' :
-                  plan.id === 'pro' ? 'bg-blue-600 hover:bg-blue-700' :
+                  plan.id === 'basics' ? 'bg-blue-600 hover:bg-blue-700' :
+                  plan.id === 'standard' ? 'bg-green-600 hover:bg-green-700' :
                   'bg-purple-600 hover:bg-purple-700'
                 }`}
                 size="lg"
               >
                 {plan.id === 'free' ? 'Get Started Free' : 
-                 plan.id === 'pro' ? 'Start Pro Trial' :
-                 'Contact Sales'}
+                 plan.id === 'basics' ? 'Start 7-Day Trial' :
+                 plan.id === 'standard' ? 'Choose Standard' :
+                 'Choose Premium'}
               </Button>
 
               {/* Additional Info */}
               {plan.id !== 'free' && (
                 <p className="text-xs text-gray-500 text-center mt-3">
-                  {plan.id === 'pro' ? '14-day free trial • Cancel anytime' :
-                   'Custom pricing • Dedicated support'}
+                  {plan.id === 'basics' ? '7-day free trial • Cancel anytime' :
+                   plan.id === 'standard' ? 'Advanced features • Phone support' :
+                   'Enterprise features • Dedicated support'}
                 </p>
               )}
             </CardContent>
@@ -321,7 +362,7 @@ export default function PlansPage() {
             <div>
               <h3 className="font-semibold mb-2">Is there a free trial?</h3>
               <p className="text-gray-600 text-sm">
-                Yes! Pro plans include a 14-day free trial. Enterprise plans can be trialed 
+                Yes! Basics plans include a 7-day free trial. Standard and Premium plans can be trialed 
                 with a custom demo. No credit card required for the free plan.
               </p>
             </div>
