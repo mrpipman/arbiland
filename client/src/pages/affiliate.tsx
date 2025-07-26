@@ -74,12 +74,12 @@ function ReferralStats({ data }: { data: any }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       {stats.map((stat, index) => (
-        <Card key={index} className="oddsjam-card">
+        <Card key={index} className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-oddsjam-text-secondary">{stat.title}</p>
-                <p className="text-2xl font-bold text-oddsjam-text-primary font-mono">
+                <p className="text-sm font-medium text-gray-300">{stat.title}</p>
+                <p className="text-2xl font-bold text-white font-mono">
                   {stat.value}
                 </p>
               </div>
@@ -90,10 +90,10 @@ function ReferralStats({ data }: { data: any }) {
                 'bg-oddsjam-accent/10'
               }`}>
                 <stat.icon className={`w-6 h-6 ${
-                  stat.color === 'primary' ? 'text-oddsjam-accent' :
-                  stat.color === 'success' ? 'text-oddsjam-success' :
-                  stat.color === 'warning' ? 'text-oddsjam-warning' :
-                  'text-oddsjam-accent'
+                  stat.color === 'primary' ? 'text-[#00d4aa]' :
+                  stat.color === 'success' ? 'text-green-400' :
+                  stat.color === 'warning' ? 'text-yellow-400' :
+                  'text-[#00d4aa]'
                 }`} />
               </div>
             </div>
@@ -142,10 +142,10 @@ function ReferralLink({ code }: { code: string }) {
   };
 
   return (
-    <Card>
+    <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
       <CardHeader>
-        <CardTitle className="flex items-center">
-          <Share2 className="w-5 h-5 mr-2" />
+        <CardTitle className="flex items-center text-white text-xl">
+          <Share2 className="w-5 h-5 mr-2 text-[#00d4aa]" />
           Your Referral Link
         </CardTitle>
       </CardHeader>
@@ -164,10 +164,10 @@ function ReferralLink({ code }: { code: string }) {
           </Button>
         </div>
 
-        <div className="bg-surface-50 p-4 rounded-lg">
-          <h4 className="font-medium text-gray-900 mb-2">Referral Code</h4>
+        <div className="bg-white/10 p-4 rounded-lg">
+          <h4 className="font-medium text-white mb-2">Referral Code</h4>
           <div className="flex items-center space-x-2">
-            <code className="bg-white px-2 py-1 rounded border text-lg font-mono">
+            <code className="bg-white/20 text-white px-2 py-1 rounded border border-white/20 text-lg font-mono">
               {code}
             </code>
             <Button variant="outline" size="sm" onClick={() => navigator.clipboard.writeText(code)}>
@@ -176,8 +176,8 @@ function ReferralLink({ code }: { code: string }) {
           </div>
         </div>
 
-        <div className="text-sm text-gray-600">
-          <h4 className="font-medium mb-2">How it works:</h4>
+        <div className="text-sm text-gray-300">
+          <h4 className="font-medium mb-2 text-white">How it works:</h4>
           <ul className="space-y-1">
             <li>• Share your referral link with friends</li>
             <li>• Earn 20%/15%/10% commission by plan tier</li>
@@ -214,10 +214,10 @@ function ReferralTable({ data }: { data: ReferralData[] }) {
   };
 
   return (
-    <Card>
+    <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle>Referral Performance</CardTitle>
+          <CardTitle className="text-white text-xl">Referral Performance</CardTitle>
           <div className="flex items-center space-x-2">
             <Select value={filterStatus} onValueChange={setFilterStatus}>
               <SelectTrigger className="w-32">
@@ -333,10 +333,10 @@ function PayoutHistory() {
   };
 
   return (
-    <Card>
+    <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
       <CardHeader>
-        <CardTitle className="flex items-center">
-          <Calendar className="w-5 h-5 mr-2" />
+        <CardTitle className="flex items-center text-white text-xl">
+          <Calendar className="w-5 h-5 mr-2 text-[#00d4aa]" />
           Payout History
         </CardTitle>
       </CardHeader>
@@ -433,15 +433,21 @@ export default function AffiliateDashboard() {
   const userReferralCode = user?.id?.slice(-8).toUpperCase() || 'USER1234';
 
   return (
-    <div className="min-h-screen bg-oddsjam-primary">
-      <div className="p-6 max-w-7xl mx-auto space-y-8">
-        {/* Header */}
-        <div>
-          <h1 className="text-3xl font-bold text-oddsjam-text-primary mb-2">Affiliate Dashboard</h1>
-          <p className="text-oddsjam-text-secondary">
-            Earn commission by referring new users to ArbiBoard. Get 20% for Basics, 15% for Standard, 10% for Premium plans.
-          </p>
-        </div>
+    <div className="min-h-screen bg-[#0B193D] p-6">
+      {/* Header */}
+      <div className="max-w-6xl mx-auto mb-8">
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-8 text-center">
+            <TrendingUp className="w-12 h-12 text-[#00d4aa] mx-auto mb-4" />
+            <h1 className="text-4xl font-bold text-white mb-4">Affiliate Dashboard</h1>
+            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+              Earn commission by referring new users to ArbiBoard. Get 20% for Basics, 15% for Standard, 10% for Premium plans.
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="max-w-6xl mx-auto space-y-8">
 
       {/* Stats Overview */}
       <ReferralStats data={stats} />

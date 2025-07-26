@@ -174,28 +174,32 @@ export default function KYCPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 py-8">
-      <div className="container mx-auto px-4 max-w-4xl">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-4">
-            Identity Verification (KYC)
-          </h1>
-          <p className="text-gray-600 dark:text-gray-300">
-            Complete your identity verification to unlock all platform features
-          </p>
-        </div>
+    <div className="min-h-screen bg-[#0B193D] p-6">
+      {/* Header */}
+      <div className="max-w-6xl mx-auto mb-8">
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-8 text-center">
+            <Shield className="w-12 h-12 text-[#00d4aa] mx-auto mb-4" />
+            <h1 className="text-4xl font-bold text-white mb-4">Identity Verification (KYC)</h1>
+            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+              Complete your identity verification to unlock all platform features
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="max-w-6xl mx-auto space-y-8">
 
         {/* KYC Status Card */}
-        <Card className="mb-8">
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm mb-8">
           <CardHeader>
             <div className="flex items-center justify-between">
               <div>
-                <CardTitle className="flex items-center gap-2">
-                  <Shield className="w-5 h-5" />
+                <CardTitle className="flex items-center gap-2 text-white text-xl">
+                  <Shield className="w-5 h-5 text-[#00d4aa]" />
                   Verification Status
                 </CardTitle>
-                <CardDescription>
+                <CardDescription className="text-gray-300">
                   Current status of your identity verification
                 </CardDescription>
               </div>
@@ -217,10 +221,10 @@ export default function KYCPage() {
             <div className="space-y-4">
               <div>
                 <div className="flex justify-between text-sm mb-2">
-                  <span>Completion Progress</span>
-                  <span>{completionProgress}%</span>
+                  <span className="text-gray-300">Completion Progress</span>
+                  <span className="text-white font-mono">{completionProgress}%</span>
                 </div>
-                <Progress value={completionProgress} className="h-2" />
+                <Progress value={completionProgress} className="h-2 bg-white/10" />
               </div>
               
               {kycStatus === 'approved' && (
@@ -246,10 +250,10 @@ export default function KYCPage() {
 
         {/* Document Upload Section */}
         {kycStatus !== 'approved' && (
-          <Card className="mb-8">
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm mb-8">
             <CardHeader>
-              <CardTitle>Upload Documents</CardTitle>
-              <CardDescription>
+              <CardTitle className="text-white text-xl">Upload Documents</CardTitle>
+              <CardDescription className="text-gray-300">
                 Upload required documents for identity verification
               </CardDescription>
             </CardHeader>
@@ -390,10 +394,10 @@ export default function KYCPage() {
         )}
 
         {/* Requirements Info */}
-        <Card className="mt-8">
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
           <CardHeader>
-            <CardTitle>Verification Requirements</CardTitle>
-            <CardDescription>
+            <CardTitle className="text-white text-xl">Verification Requirements</CardTitle>
+            <CardDescription className="text-gray-300">
               What you need to complete identity verification
             </CardDescription>
           </CardHeader>
@@ -401,16 +405,16 @@ export default function KYCPage() {
             <div className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <h4 className="font-medium mb-2">Required Documents</h4>
-                  <ul className="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+                  <h4 className="font-medium mb-2 text-white">Required Documents</h4>
+                  <ul className="space-y-1 text-sm text-gray-300">
                     <li>• Government-issued photo ID (passport, ID card, or driver's license)</li>
                     <li>• Proof of address (utility bill, bank statement, or lease agreement)</li>
                     <li>• Documents must be recent (within 3 months for address proof)</li>
                   </ul>
                 </div>
                 <div>
-                  <h4 className="font-medium mb-2">Photo Guidelines</h4>
-                  <ul className="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+                  <h4 className="font-medium mb-2 text-white">Photo Guidelines</h4>
+                  <ul className="space-y-1 text-sm text-gray-300">
                     <li>• Ensure all text is clearly readable</li>
                     <li>• Avoid shadows, glare, or blurred images</li>
                     <li>• Capture the entire document within the frame</li>
