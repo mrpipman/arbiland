@@ -271,9 +271,9 @@ export default function AchievementsPage() {
   const lockedAchievements = filteredAchievements.filter(a => !a.unlockedAt);
 
   return (
-    <div className="pl-6 space-y-6">
+    <div className="pl-6 pt-6 space-y-6">
       {/* Header - OddsJam Style with White Border */}
-      <Card className="bg-white/5 border-2 border-white rounded-xl shadow-lg backdrop-blur-sm">
+      <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
         <CardContent className="p-6">
           <h1 className="text-3xl font-bold text-white mb-2">Achievements</h1>
           <p className="text-white">
