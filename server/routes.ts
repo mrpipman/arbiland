@@ -11,6 +11,7 @@ import { surebetsRouter } from './routes/surebets';
 import { betExecutorRoutes } from './routes/betExecutor';
 import analyticsRouter from './routes/analytics';
 import analyticsQuickRouter from './routes/analytics-quick';
+import Stripe from "stripe";
 // Temporarily disabled pending schema updates
 // import affiliateRouter from './routes/affiliate';
 // import complianceRouter from './routes/compliance';
@@ -22,6 +23,14 @@ import analyticsQuickRouter from './routes/analytics-quick';
 // import supportRouter from './routes/support';
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Initialize Stripe
+  if (!process.env.STRIPE_SECRET_KEY) {
+    throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
+  }
+  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+    apiVersion: "2023-10-16" as any,
+  });
+
   // Auth middleware
   await setupAuth(app);
 
@@ -50,6 +59,112 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Enhanced surebet routes with caching (removed duplicate)
+
+  // Stripe checkout session endpoint
+  app.post("/api/create-checkout-session", isAuthenticated, async (req: any, res) => {
+    try {
+      const { planId, planName, amount } = req.body;
+      const user = req.user;
+
+      if (!user) {
+        return res.status(401).json({ message: "User not authenticated" });
+      }
+
+      const paymentIntent = await stripe.paymentIntents.create({
+        amount: Math.round(amount), // Amount in cents
+        currency: "eur",
+        automatic_payment_methods: {
+          enabled: true,
+        },
+        metadata: {
+          planId,
+          planName,
+          userId: user.claims.sub,
+          userEmail: user.claims.email || '',
+        },
+      });
+
+      res.json({ 
+        clientSecret: paymentIntent.client_secret,
+        paymentIntentId: paymentIntent.id
+      });
+    } catch (error: any) {
+      console.error('Stripe payment intent creation error:', error);
+      res.status(500).json({ 
+        message: "Error creating payment intent: " + error.message 
+      });
+    }
+  });
+
+  // Stripe subscription endpoint for recurring payments
+  app.post('/api/create-subscription', isAuthenticated, async (req: any, res) => {
+    try {
+      const { planId } = req.body;
+      const user = req.user;
+
+      if (!user) {
+        return res.status(401).json({ message: "User not authenticated" });
+      }
+
+      // Get user from database
+      let dbUser = await storage.getUser(user.claims.sub);
+      if (!dbUser) {
+        return res.status(404).json({ message: 'User not found' });
+      }
+
+      // Plan pricing mapping
+      const planPricing = {
+        'basics': { priceId: 'price_basics_monthly', amount: 9900 },
+        'standard': { priceId: 'price_standard_monthly', amount: 29900 },
+        'premium': { priceId: 'price_premium_monthly', amount: 59900 }
+      };
+
+      const selectedPlan = planPricing[planId as keyof typeof planPricing];
+      if (!selectedPlan) {
+        return res.status(400).json({ message: 'Invalid plan selected' });
+      }
+
+      // Create customer if doesn't exist
+      if (!dbUser.stripeCustomerId) {
+        const customer = await stripe.customers.create({
+          email: user.claims.email || '',
+          name: user.claims.name || `${dbUser.firstName || ''} ${dbUser.lastName || ''}`.trim(),
+          metadata: {
+            userId: user.claims.sub,
+          },
+        });
+
+        await storage.updateUserStripeInfo(user.claims.sub, {
+          stripeCustomerId: customer.id,
+          stripeSubscriptionId: null
+        });
+
+        dbUser = { ...dbUser, stripeCustomerId: customer.id };
+      }
+
+      // Create setup intent for trial subscription
+      const setupIntent = await stripe.setupIntents.create({
+        customer: dbUser.stripeCustomerId || undefined,
+        payment_method_types: ['card'],
+        usage: 'off_session',
+        metadata: {
+          planId,
+          userId: user.claims.sub,
+        },
+      });
+
+      res.json({
+        clientSecret: setupIntent.client_secret,
+        customerId: dbUser.stripeCustomerId,
+        planId,
+      });
+    } catch (error: any) {
+      console.error('Stripe subscription creation error:', error);
+      res.status(500).json({ 
+        message: "Error creating subscription: " + error.message 
+      });
+    }
+  });
 
   // Dutch Matcher with advanced parameters
   app.post('/api/matcher/calculate', isAuthenticated, async (req, res) => {

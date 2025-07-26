@@ -36,6 +36,8 @@ export const users = pgTable("users", {
   plan: varchar("plan").default("free"), // free, pro, enterprise
   balance: decimal("balance", { precision: 10, scale: 2 }).default("0.00"),
   features: jsonb("features").default([]), // array of feature names
+  stripeCustomerId: varchar("stripe_customer_id"),
+  stripeSubscriptionId: varchar("stripe_subscription_id"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });

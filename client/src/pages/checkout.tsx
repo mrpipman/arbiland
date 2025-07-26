@@ -63,7 +63,7 @@ const CheckoutForm = ({ planId, planName, planPrice }: { planId: string, planNam
           <Badge variant="secondary">{planName}</Badge>
         </CardTitle>
         <CardDescription>
-          Complete your payment for ${planPrice}/month
+          Complete your payment for €{planPrice}/month
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -84,7 +84,7 @@ const CheckoutForm = ({ planId, planName, planPrice }: { planId: string, planNam
                 Processing...
               </>
             ) : (
-              `Pay $${planPrice}/month`
+              `Pay €${planPrice}/month`
             )}
           </Button>
         </form>

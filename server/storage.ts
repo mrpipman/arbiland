@@ -427,6 +427,23 @@ export class DatabaseStorage implements IStorage {
       activeBookmakers: (activeBookmakers.rows[0] as any).active_bookmakers,
     };
   }
+
+  // Stripe-related methods
+  async updateUserStripeInfo(userId: string, stripeInfo: { stripeCustomerId: string; stripeSubscriptionId: string | null }): Promise<typeof users.$inferSelect> {
+    const [user] = await db.update(users)
+      .set({
+        stripeCustomerId: stripeInfo.stripeCustomerId,
+        stripeSubscriptionId: stripeInfo.stripeSubscriptionId,
+      })
+      .where(eq(users.id, userId))
+      .returning();
+    
+    if (!user) {
+      throw new Error('User not found');
+    }
+    
+    return user;
+  }
 }
 
 export const storage = new DatabaseStorage();

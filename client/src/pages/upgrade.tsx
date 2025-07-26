@@ -111,9 +111,16 @@ export default function Upgrade() {
   ];
 
   const handleUpgrade = (planId: string) => {
-    // In production, this would integrate with Stripe
-    console.log('Upgrading to plan:', planId);
-    setLocation('/checkout?plan=' + planId);
+    const plan = plans.find(p => p.id === planId);
+    if (!plan) return;
+    
+    // Redirect to checkout with correct pricing
+    const params = new URLSearchParams({
+      plan: planId,
+      name: plan.name,
+      price: plan.price.toString()
+    });
+    setLocation('/checkout?' + params.toString());
   };
 
   const currentPlan = plans.find(plan => plan.id === selectedPlan);
