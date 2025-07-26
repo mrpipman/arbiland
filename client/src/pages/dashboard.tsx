@@ -716,33 +716,45 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-oddsjam-primary">
+    <div className="min-h-screen" style={{ backgroundColor: '#0B193D' }}>
       <Header />
 
       <main className="p-6">
         <div className="max-w-7xl mx-auto space-y-8">
+          {/* Page Title */}
+          <div className="text-center mb-8">
+            <h1 className="text-4xl font-bold text-white mb-2">Arbitrage Bets</h1>
+            <p className="text-gray-300">Risk-free betting opportunities with guaranteed profit</p>
+          </div>
+
           {/* Metrics Cards */}
           <MetricsCards />
 
           {/* Betting Type Tabs */}
-          <div className="flex items-center gap-4 border-b border-gray-600 pb-2">
-            <button className="px-4 py-2 text-sm bg-primary text-primary-foreground rounded-md font-medium">
-              Pre-match
-            </button>
-            <button className="px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 rounded-md">
-              Live (in-play)
-            </button>
-            <button className="px-4 py-2 text-sm text-gray-300 hover:bg-gray-700 rounded-md">
-              Hidden Bets
-            </button>
-          </div>
+          <Card className="bg-gray-800 border-gray-600 rounded-xl overflow-hidden">
+            <CardContent className="p-0">
+              <div className="flex items-center gap-0 bg-gray-800">
+                <button className="px-6 py-3 text-sm bg-primary text-white rounded-tl-xl font-medium border-r border-gray-600">
+                  Pre-match
+                </button>
+                <button className="px-6 py-3 text-sm text-gray-300 hover:bg-gray-700 font-medium border-r border-gray-600">
+                  Live (in-play)
+                </button>
+                <button className="px-6 py-3 text-sm text-gray-300 hover:bg-gray-700 font-medium">
+                  Hidden Bets
+                </button>
+              </div>
+            </CardContent>
+          </Card>
 
           {/* Live Arbitrage Opportunities */}
           <LiveArbitrageOpportunities />
 
           {/* Charts and Quick Actions */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <StatisticsChart />
+            <div className="lg:col-span-2">
+              <StatisticsChart />
+            </div>
             <QuickActions />
           </div>
         </div>
