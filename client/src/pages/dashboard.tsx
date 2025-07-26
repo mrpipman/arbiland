@@ -70,16 +70,16 @@ function Sidebar() {
   ];
 
   return (
-    <aside className="w-64 bg-white shadow-lg border-r border-surface-200 flex flex-col">
+    <aside className="w-64 bg-oddsjam-secondary shadow-oddsjam-lg border-r border-oddsjam-surface flex flex-col">
       {/* Logo */}
-      <div className="p-6 border-b border-surface-200">
+      <div className="p-6 border-b border-oddsjam-surface">
         <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 bg-primary-500 rounded-lg flex items-center justify-center">
+          <div className="w-10 h-10 bg-oddsjam-accent rounded-xl flex items-center justify-center shadow-oddsjam">
             <TrendingUp className="text-white w-6 h-6" />
           </div>
           <div>
-            <h1 className="text-xl font-inter font-bold text-gray-900">ArbiBoard</h1>
-            <p className="text-sm text-gray-500">Professional</p>
+            <h1 className="text-xl font-inter font-bold text-oddsjam-text-primary">ArbiBoard</h1>
+            <p className="text-sm text-oddsjam-text-muted">Professional</p>
           </div>
         </div>
       </div>
@@ -90,7 +90,7 @@ function Sidebar() {
           {navigation.map((item) => {
             if (item.divider) {
               return (
-                <div key={item.name} className="px-3 py-2 text-xs font-medium text-gray-400 uppercase tracking-wider">
+                <div key={item.name} className="px-3 py-2 text-xs font-medium text-oddsjam-text-muted uppercase tracking-wider">
                   {item.name.replace('--- ', '').replace(' ---', '')}
                 </div>
               );
@@ -101,21 +101,21 @@ function Sidebar() {
               <a
                 key={item.name}
                 href={item.href}
-                className={`flex items-center px-3 py-2 rounded-lg font-medium ${
+                className={`flex items-center px-3 py-2 rounded-xl font-medium transition-all duration-200 ${
                   item.current
-                    ? 'bg-primary-50 text-primary-700'
-                    : 'text-gray-700 hover:bg-surface-100'
+                    ? 'bg-oddsjam-accent text-white shadow-oddsjam'
+                    : 'text-oddsjam-text-secondary hover:bg-oddsjam-surface hover:text-oddsjam-text-primary'
                 }`}
               >
                 {IconComponent && <IconComponent className="w-5 h-5 mr-3" />}
                 {item.name}
                 {item.badge && (
-                  <Badge className="ml-auto bg-success-500 text-white text-xs">
+                  <Badge className="ml-auto bg-oddsjam-success text-white text-xs rounded-lg">
                     {item.badge}
                   </Badge>
                 )}
                 {item.premium && (
-                  <Badge variant="secondary" className="ml-auto bg-warning-500 text-white text-xs">
+                  <Badge className="ml-auto bg-oddsjam-warning text-black text-xs rounded-lg">
                     PRO
                   </Badge>
                 )}
@@ -126,20 +126,20 @@ function Sidebar() {
       </nav>
 
       {/* User Profile */}
-      <div className="p-4 border-t border-surface-200">
+      <div className="p-4 border-t border-oddsjam-surface">
         <div className="flex items-center space-x-3">
           <img 
             src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" 
             alt="User profile" 
-            className="w-10 h-10 rounded-full object-cover" 
+            className="w-10 h-10 rounded-xl object-cover shadow-oddsjam" 
           />
           <div className="flex-1">
-            <p className="text-sm font-medium text-gray-900">
+            <p className="text-sm font-medium text-oddsjam-text-primary">
               {user ? `${(user as any).firstName || (user as any).email || 'User'}` : 'User'}
             </p>
-            <p className="text-xs text-gray-500">Pro Trader</p>
+            <p className="text-xs text-oddsjam-text-muted">Pro Trader</p>
           </div>
-          <Button variant="ghost" size="sm">
+          <Button variant="ghost" size="sm" className="text-oddsjam-text-muted hover:text-oddsjam-text-primary hover:bg-oddsjam-surface">
             <Settings className="w-4 h-4" />
           </Button>
         </div>
@@ -158,13 +158,13 @@ function Header() {
   };
 
   return (
-    <header className="bg-white shadow-sm border-b border-surface-200 px-6 py-4">
+    <header className="bg-oddsjam-primary shadow-oddsjam border-b border-oddsjam-surface px-6 py-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-4">
-          <h2 className="text-2xl font-inter font-bold text-gray-900">{t('dashboard')}</h2>
-          <div className="flex items-center space-x-2 text-sm text-gray-500">
+          <h2 className="text-2xl font-inter font-bold text-oddsjam-text-primary">{t('dashboard')}</h2>
+          <div className="flex items-center space-x-2 text-sm text-oddsjam-text-muted">
             <div className="flex items-center">
-              <div className="w-2 h-2 bg-success-500 rounded-full mr-2 animate-pulse"></div>
+              <div className="w-2 h-2 bg-oddsjam-accent rounded-full mr-2 animate-pulse"></div>
               Live Data
             </div>
             <span>•</span>
@@ -198,9 +198,9 @@ function Header() {
           </Button>
 
           {/* Balance */}
-          <div className="bg-success-50 px-4 py-2 rounded-lg">
-            <div className="text-xs text-success-700 font-medium">{t('balance')}</div>
-            <div className="text-lg font-mono font-bold text-success-700">
+          <div className="bg-oddsjam-accent/10 border border-oddsjam-accent/20 px-4 py-2 rounded-xl shadow-oddsjam">
+            <div className="text-xs text-oddsjam-accent font-medium">{t('balance')}</div>
+            <div className="text-lg font-mono font-bold text-oddsjam-accent">
               {formatCurrency(0)}
             </div>
           </div>
@@ -594,14 +594,14 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="flex h-screen">
+    <div className="flex h-screen bg-oddsjam-primary">
       <Sidebar />
 
       <div className="flex-1 flex flex-col overflow-hidden">
         <Header />
 
         <main className="flex-1 overflow-auto p-6">
-          <div className="space-y-8">
+          <div className="oddsjam-container space-y-8">
             {/* Metrics Cards */}
             <MetricsCards />
 

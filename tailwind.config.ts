@@ -11,6 +11,20 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
+        // OddsJam-inspired color palette
+        oddsjam: {
+          primary: '#0f172a',     // Deep navy blue
+          secondary: '#1e293b',   // Lighter navy
+          surface: '#334155',     // Card surfaces
+          accent: '#10b981',      // Bright green
+          warning: '#f59e0b',     // Orange/yellow
+          success: '#059669',     // Dark green
+          text: {
+            primary: '#ffffff',
+            secondary: '#f1f5f9',
+            muted: '#64748b',
+          }
+        },
         background: "var(--background)",
         foreground: "var(--foreground)",
         card: {
@@ -61,6 +75,13 @@ export default {
           border: "var(--sidebar-border)",
           ring: "var(--sidebar-ring)",
         },
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+      },
+      boxShadow: {
+        'oddsjam': '0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2)',
+        'oddsjam-lg': '0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3)',
       },
       keyframes: {
         "accordion-down": {

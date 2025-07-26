@@ -130,80 +130,81 @@ export default function PlansPage() {
   };
 
   return (
-    <div className="space-y-8">
-      {/* Header */}
-      <div className="text-center space-y-4">
-        <h1 className="text-4xl font-bold">Choose Your Plan</h1>
-        <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-          Unlock the full potential of arbitrage trading with our comprehensive platform. 
-          Start with 7 days free, then choose the plan that fits your needs.
-        </p>
-      </div>
-
-      {/* Billing Toggle */}
-      <div className="flex justify-center">
-        <div className="bg-gray-100 p-1 rounded-lg">
-          <button
-            onClick={() => setBillingPeriod('month')}
-            className={`px-4 py-2 rounded-md transition-all ${
-              billingPeriod === 'month' 
-                ? 'bg-white shadow-sm text-gray-900' 
-                : 'text-gray-600 hover:text-gray-900'
-            }`}
-          >
-            Monthly
-          </button>
-          <button
-            onClick={() => setBillingPeriod('year')}
-            className={`px-4 py-2 rounded-md transition-all ${
-              billingPeriod === 'year' 
-                ? 'bg-white shadow-sm text-gray-900' 
-                : 'text-gray-600 hover:text-gray-900'
-            }`}
-          >
-            Yearly
-            <Badge className="ml-2 bg-green-100 text-green-800">Save 17%</Badge>
-          </button>
+    <div className="min-h-screen bg-oddsjam-primary">
+      <div className="oddsjam-container space-y-8 py-12">
+        {/* Header */}
+        <div className="text-center space-y-4">
+          <h1 className="text-4xl font-bold oddsjam-text-gradient">Choose Your Plan</h1>
+          <p className="text-xl text-oddsjam-text-secondary max-w-3xl mx-auto">
+            Unlock the full potential of arbitrage trading with our comprehensive platform. 
+            Start with 7 days free, then choose the plan that fits your needs.
+          </p>
         </div>
-      </div>
 
-      {/* Plans Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-        {plans.map((plan) => (
-          <Card 
-            key={plan.id} 
-            className={`relative ${getPlanColor(plan.id)} ${
-              plan.popular ? 'ring-2 ring-blue-500' : ''
-            } ${
-              plan.enterprise ? 'ring-2 ring-purple-500' : ''
-            }`}
-          >
-            {/* Popular Badge */}
-            {plan.popular && (
-              <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                <Badge className="bg-blue-500 text-white px-4 py-1">
-                  Most Popular
-                </Badge>
-              </div>
-            )}
+        {/* Billing Toggle */}
+        <div className="flex justify-center">
+          <div className="bg-oddsjam-surface p-1 rounded-xl shadow-oddsjam">
+            <button
+              onClick={() => setBillingPeriod('month')}
+              className={`px-4 py-2 rounded-xl transition-all ${
+                billingPeriod === 'month' 
+                  ? 'bg-oddsjam-accent text-white shadow-oddsjam' 
+                  : 'text-oddsjam-text-secondary hover:text-oddsjam-text-primary'
+              }`}
+            >
+              Monthly
+            </button>
+            <button
+              onClick={() => setBillingPeriod('year')}
+              className={`px-4 py-2 rounded-xl transition-all ${
+                billingPeriod === 'year' 
+                  ? 'bg-oddsjam-accent text-white shadow-oddsjam' 
+                  : 'text-oddsjam-text-secondary hover:text-oddsjam-text-primary'
+              }`}
+            >
+              Yearly
+              <Badge className="ml-2 bg-oddsjam-warning text-black rounded-lg">Save 17%</Badge>
+            </button>
+          </div>
+        </div>
 
-            {/* Enterprise Badge */}
-            {plan.enterprise && (
-              <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                <Badge className="bg-purple-500 text-white px-4 py-1">
-                  Enterprise
-                </Badge>
-              </div>
-            )}
+        {/* Plans Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {plans.map((plan) => (
+            <Card 
+              key={plan.id} 
+              className={`oddsjam-card relative ${
+                plan.popular ? 'ring-2 ring-oddsjam-accent' : ''
+              } ${
+                plan.enterprise ? 'ring-2 ring-oddsjam-warning' : ''
+              }`}
+            >
+              {/* Popular Badge */}
+              {plan.popular && (
+                <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                  <Badge className="bg-oddsjam-accent text-white px-4 py-1 rounded-xl shadow-oddsjam">
+                    Most Popular
+                  </Badge>
+                </div>
+              )}
 
-            {/* Free Trial Badge */}
-            {plan.id === 'basics' && (
-              <div className="absolute -top-3 right-4">
-                <Badge className="bg-green-500 text-white px-3 py-1 text-xs">
-                  7 Days Free
-                </Badge>
-              </div>
-            )}
+              {/* Enterprise Badge */}
+              {plan.enterprise && (
+                <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                  <Badge className="bg-oddsjam-warning text-black px-4 py-1 rounded-xl shadow-oddsjam">
+                    Enterprise
+                  </Badge>
+                </div>
+              )}
+
+              {/* Free Trial Badge */}
+              {plan.id === 'basics' && (
+                <div className="absolute -top-3 right-4">
+                  <Badge className="bg-oddsjam-success text-white px-3 py-1 text-xs rounded-xl">
+                    7 Days Free
+                  </Badge>
+                </div>
+              )}
 
             <CardHeader className="text-center">
               <div className="flex justify-center mb-4">
@@ -374,6 +375,7 @@ export default function PlansPage() {
         <Button variant="secondary" size="lg">
           Contact Sales Team
         </Button>
+        </div>
       </div>
     </div>
   );

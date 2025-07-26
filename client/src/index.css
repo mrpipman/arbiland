@@ -1,28 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
+  /* OddsJam-inspired light theme (kept for fallback) */
   --background: hsl(0, 0%, 100%);
-  --foreground: hsl(20, 14.3%, 4.1%);
-  --muted: hsl(60, 4.8%, 95.9%);
-  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --foreground: hsl(222, 84%, 5%);
+  --muted: hsl(215, 25%, 27%);
+  --muted-foreground: hsl(215, 16%, 47%);
   --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --popover-foreground: hsl(222, 84%, 5%);
   --card: hsl(0, 0%, 100%);
-  --card-foreground: hsl(20, 14.3%, 4.1%);
-  --border: hsl(20, 5.9%, 90%);
-  --input: hsl(20, 5.9%, 90%);
-  --primary: hsl(207, 90%, 54%);
-  --primary-foreground: hsl(211, 100%, 99%);
-  --secondary: hsl(60, 4.8%, 95.9%);
-  --secondary-foreground: hsl(24, 9.8%, 10%);
-  --accent: hsl(60, 4.8%, 95.9%);
-  --accent-foreground: hsl(24, 9.8%, 10%);
-  --destructive: hsl(0, 84.2%, 60.2%);
-  --destructive-foreground: hsl(60, 9.1%, 97.8%);
-  --ring: hsl(20, 14.3%, 4.1%);
-  --radius: 0.5rem;
+  --card-foreground: hsl(222, 84%, 5%);
+  --border: hsl(215, 28%, 17%);
+  --input: hsl(215, 28%, 17%);
+  --primary: hsl(158, 64%, 52%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(215, 28%, 17%);
+  --secondary-foreground: hsl(210, 40%, 98%);
+  --accent: hsl(43, 96%, 56%);
+  --accent-foreground: hsl(0, 0%, 0%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(210, 40%, 98%);
+  --ring: hsl(158, 64%, 52%);
+  --radius: 0.75rem;
   
   /* Success colors */
   --success: hsl(142, 76%, 36%);
@@ -42,37 +45,38 @@
   --surface-200: hsl(240, 5.9%, 90%);
   --surface-300: hsl(240, 4.9%, 83.9%);
   
-  /* Sidebar colors */
-  --sidebar-background: hsl(0, 0%, 98%);
-  --sidebar-foreground: hsl(240, 5.3%, 26.1%);
-  --sidebar-primary: hsl(240, 5.9%, 10%);
-  --sidebar-primary-foreground: hsl(0, 0%, 98%);
-  --sidebar-accent: hsl(240, 4.8%, 95.9%);
-  --sidebar-accent-foreground: hsl(240, 5.9%, 10%);
-  --sidebar-border: hsl(240, 5.9%, 90%);
-  --sidebar-ring: hsl(240, 4.9%, 83.9%);
+  /* Sidebar colors - OddsJam style */
+  --sidebar-background: hsl(215, 28%, 17%);
+  --sidebar-foreground: hsl(210, 40%, 98%);
+  --sidebar-primary: hsl(158, 64%, 52%);
+  --sidebar-primary-foreground: hsl(0, 0%, 100%);
+  --sidebar-accent: hsl(215, 25%, 27%);
+  --sidebar-accent-foreground: hsl(210, 40%, 98%);
+  --sidebar-border: hsl(215, 25%, 27%);
+  --sidebar-ring: hsl(158, 64%, 52%);
 }
 
 .dark {
-  --background: hsl(240, 10%, 3.9%);
-  --foreground: hsl(0, 0%, 98%);
-  --muted: hsl(240, 3.7%, 15.9%);
-  --muted-foreground: hsl(240, 5%, 64.9%);
-  --popover: hsl(240, 10%, 3.9%);
-  --popover-foreground: hsl(0, 0%, 98%);
-  --card: hsl(240, 10%, 3.9%);
-  --card-foreground: hsl(0, 0%, 98%);
-  --border: hsl(240, 3.7%, 15.9%);
-  --input: hsl(240, 3.7%, 15.9%);
-  --primary: hsl(207, 90%, 54%);
-  --primary-foreground: hsl(211, 100%, 99%);
-  --secondary: hsl(240, 3.7%, 15.9%);
-  --secondary-foreground: hsl(0, 0%, 98%);
-  --accent: hsl(240, 3.7%, 15.9%);
-  --accent-foreground: hsl(0, 0%, 98%);
-  --destructive: hsl(0, 62.8%, 30.6%);
-  --destructive-foreground: hsl(0, 0%, 98%);
-  --ring: hsl(240, 4.9%, 83.9%);
+  /* OddsJam-inspired dark theme */
+  --background: hsl(222, 84%, 5%);         /* #0f172a - Deep navy */
+  --foreground: hsl(210, 40%, 98%);        /* #f1f5f9 - Light text */
+  --muted: hsl(215, 25%, 27%);             /* #334155 - Muted backgrounds */
+  --muted-foreground: hsl(215, 16%, 47%);  /* #64748b - Muted text */
+  --popover: hsl(215, 25%, 27%);           /* #334155 - Popover background */
+  --popover-foreground: hsl(210, 40%, 98%); /* #f1f5f9 - Popover text */
+  --card: hsl(215, 25%, 27%);              /* #334155 - Card surfaces */
+  --card-foreground: hsl(210, 40%, 98%);   /* #f1f5f9 - Card text */
+  --border: hsl(215, 28%, 17%);            /* #1e293b - Border color */
+  --input: hsl(215, 28%, 17%);             /* #1e293b - Input background */
+  --primary: hsl(158, 64%, 52%);           /* #10b981 - Green accent */
+  --primary-foreground: hsl(0, 0%, 100%);  /* #ffffff - White text */
+  --secondary: hsl(215, 28%, 17%);         /* #1e293b - Secondary navy */
+  --secondary-foreground: hsl(210, 40%, 98%); /* #f1f5f9 - Secondary text */
+  --accent: hsl(43, 96%, 56%);             /* #f59e0b - Orange accent */
+  --accent-foreground: hsl(0, 0%, 0%);     /* #000000 - Dark text on orange */
+  --destructive: hsl(0, 84%, 60%);         /* #ef4444 - Red for errors */
+  --destructive-foreground: hsl(210, 40%, 98%); /* #f1f5f9 - Light text */
+  --ring: hsl(158, 64%, 52%);              /* #10b981 - Focus ring */
   
   /* Dark mode success colors */
   --success: hsl(142, 71%, 45%);
@@ -267,6 +271,37 @@ html {
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--surface-300);
+}
+
+/* OddsJam-inspired component styles */
+@layer components {
+  .oddsjam-card {
+    @apply bg-card border border-border rounded-xl shadow-oddsjam hover:shadow-oddsjam-lg transition-all duration-200;
+  }
+  
+  .oddsjam-button {
+    @apply bg-primary text-primary-foreground px-6 py-3 rounded-xl font-medium shadow-oddsjam hover:shadow-oddsjam-lg hover:scale-105 transition-all duration-200;
+  }
+  
+  .oddsjam-button-secondary {
+    @apply bg-secondary text-secondary-foreground border border-border px-6 py-3 rounded-xl font-medium hover:bg-muted transition-all duration-200;
+  }
+  
+  .oddsjam-input {
+    @apply bg-input border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-ring focus:border-transparent transition-all duration-200;
+  }
+  
+  .oddsjam-gradient {
+    @apply bg-gradient-to-r from-primary via-accent to-primary;
+  }
+  
+  .oddsjam-text-gradient {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+  
+  .oddsjam-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
 }
 
 /* Loading states */

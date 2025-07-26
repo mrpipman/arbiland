@@ -12,26 +12,26 @@ export default function Landing() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-50 to-surface-50">
+    <div className="min-h-screen bg-oddsjam-primary">
       {/* Header */}
-      <header className="bg-white shadow-sm border-b border-surface-200 px-6 py-4">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
+      <header className="bg-oddsjam-secondary shadow-oddsjam border-b border-oddsjam-surface px-6 py-4">
+        <div className="oddsjam-container flex items-center justify-between">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-primary-500 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-oddsjam-accent rounded-xl flex items-center justify-center shadow-oddsjam">
               <TrendingUp className="text-white w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-xl font-inter font-bold text-gray-900">ArbiBoard</h1>
-              <p className="text-sm text-gray-500">Professional Arbitrage Platform</p>
+              <h1 className="text-xl font-inter font-bold text-oddsjam-text-primary">ArbiBoard</h1>
+              <p className="text-sm text-oddsjam-text-muted">Professional Arbitrage Platform</p>
             </div>
           </div>
           
           <div className="flex items-center space-x-4">
-            <Badge variant="secondary" className="hidden md:flex">
+            <Badge className="hidden md:flex bg-oddsjam-warning text-black rounded-lg">
               <Zap className="w-3 h-3 mr-1" />
               47 Live Opportunities
             </Badge>
-            <Button onClick={handleLogin}>
+            <Button onClick={handleLogin} className="oddsjam-button">
               Get Started
             </Button>
           </div>
@@ -39,22 +39,22 @@ export default function Landing() {
       </header>
 
       {/* Hero Section */}
-      <section className="max-w-7xl mx-auto px-6 py-20">
+      <section className="oddsjam-container py-20">
         <div className="text-center">
-          <h1 className="text-5xl font-bold text-gray-900 mb-6">
+          <h1 className="text-5xl font-bold text-oddsjam-text-primary mb-6">
             Professional Sports Betting
-            <span className="text-primary-600 block">Arbitrage Platform</span>
+            <span className="oddsjam-text-gradient block">Arbitrage Platform</span>
           </h1>
-          <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
+          <p className="text-xl text-oddsjam-text-secondary mb-8 max-w-3xl mx-auto">
             Find guaranteed profit opportunities across 400+ bookmakers with real-time odds monitoring, 
             ML-powered predictions, and advanced trading tools.
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4 mb-12">
-            <Button size="lg" onClick={handleLogin} className="w-full sm:w-auto">
+            <Button size="lg" onClick={handleLogin} className="oddsjam-button w-full sm:w-auto">
               Start Free Trial
             </Button>
-            <Button variant="outline" size="lg" className="w-full sm:w-auto">
+            <Button size="lg" className="oddsjam-button-secondary w-full sm:w-auto">
               Watch Demo
             </Button>
           </div>
@@ -62,20 +62,20 @@ export default function Landing() {
           {/* Stats */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             <div className="text-center">
-              <div className="text-3xl font-bold text-gray-900">400+</div>
-              <div className="text-gray-600">Bookmakers</div>
+              <div className="text-3xl font-bold text-oddsjam-accent">400+</div>
+              <div className="text-oddsjam-text-muted">Bookmakers</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-gray-900">8.7%</div>
-              <div className="text-gray-600">Avg Monthly ROI</div>
+              <div className="text-3xl font-bold text-oddsjam-accent">8.7%</div>
+              <div className="text-oddsjam-text-muted">Avg Monthly ROI</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-gray-900">50+</div>
-              <div className="text-gray-600">Sports Covered</div>
+              <div className="text-3xl font-bold text-oddsjam-accent">50+</div>
+              <div className="text-oddsjam-text-muted">Sports Covered</div>
             </div>
             <div className="text-center">
-              <div className="text-3xl font-bold text-gray-900">&lt; 100ms</div>
-              <div className="text-gray-600">Response Time</div>
+              <div className="text-3xl font-bold text-oddsjam-accent">&lt; 100ms</div>
+              <div className="text-oddsjam-text-muted">Response Time</div>
             </div>
           </div>
         </div>

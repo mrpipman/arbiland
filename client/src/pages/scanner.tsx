@@ -167,12 +167,13 @@ export default function ScannerPage() {
   };
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold">SureBet Scanner</h1>
-          <p className="text-muted-foreground">Real-time arbitrage opportunities with Dutch betting calculations</p>
+    <div className="min-h-screen bg-oddsjam-primary">
+      <div className="oddsjam-container p-6 space-y-6">
+        {/* Header */}
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-bold text-oddsjam-text-primary">SureBet Scanner</h1>
+            <p className="text-oddsjam-text-secondary">Real-time arbitrage opportunities with Dutch betting calculations</p>
         </div>
         <div className="flex items-center gap-2">
           <div className={`w-3 h-3 rounded-full ${isConnected ? 'bg-green-500' : 'bg-red-500'}`} />
@@ -463,6 +464,7 @@ export default function ScannerPage() {
           </Card>
         </TabsContent>
       </Tabs>
+      </div>
     </div>
   );
 }
