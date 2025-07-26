@@ -288,12 +288,15 @@ function ReferralTable({ data }: { data: ReferralData[] }) {
         </Table>
 
         {filteredData.length === 0 && (
-          <div className="text-center py-8">
-            <Users className="w-12 h-12 text-gray-400 mx-auto mb-3" />
-            <h3 className="text-lg font-medium text-gray-900 mb-2">No referrals found</h3>
-            <p className="text-gray-500">
+          <div className="text-center py-12 bg-white/5 rounded-lg border border-white/10">
+            <Users className="w-16 h-16 text-[#00d4aa] mx-auto mb-4" />
+            <h3 className="text-xl font-semibold text-white mb-3">No referrals found</h3>
+            <p className="text-gray-300 text-lg mb-4">
               Start sharing your referral link to earn commissions
             </p>
+            <div className="text-sm text-gray-400">
+              Share your link and earn up to 20% commission on every referral
+            </div>
           </div>
         )}
       </CardContent>
@@ -468,67 +471,70 @@ export default function AffiliateDashboard() {
       <ReferralTable data={referrals || []} />
 
       {/* Commission Structure */}
-      <Card className="oddsjam-card">
+      <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
         <CardHeader>
-          <CardTitle className="text-oddsjam-text-primary">Commission Structure</CardTitle>
+          <CardTitle className="text-white text-2xl">Commission Structure</CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="text-center p-4 border rounded-lg bg-blue-50">
-              <div className="text-2xl font-bold text-blue-600 mb-2">20%</div>
-              <div className="text-sm text-gray-600">Basics Plan</div>
-              <div className="text-xs text-gray-500 mt-1">€19.8 per €99 subscription</div>
+            <div className="text-center p-6 bg-blue-500/10 border border-blue-500/20 rounded-xl">
+              <div className="text-3xl font-bold text-blue-400 mb-2">20%</div>
+              <div className="text-lg font-medium text-white mb-1">Basics Plan</div>
+              <div className="text-sm text-gray-300">€19.8 per €99 subscription</div>
+              <div className="text-xs text-gray-400 mt-2">Higher % for entry-level users</div>
             </div>
-            <div className="text-center p-4 border rounded-lg bg-green-50">
-              <div className="text-2xl font-bold text-green-600 mb-2">15%</div>
-              <div className="text-sm text-gray-600">Standard Plan</div>
-              <div className="text-xs text-gray-500 mt-1">€44.85 per €299 subscription</div>
+            <div className="text-center p-6 bg-green-500/10 border border-green-500/20 rounded-xl">
+              <div className="text-3xl font-bold text-green-400 mb-2">15%</div>
+              <div className="text-lg font-medium text-white mb-1">Standard Plan</div>
+              <div className="text-sm text-gray-300">€44.85 per €299 subscription</div>
+              <div className="text-xs text-gray-400 mt-2">Balanced % for professional users</div>
             </div>
-            <div className="text-center p-4 border rounded-lg bg-purple-50">
-              <div className="text-2xl font-bold text-purple-600 mb-2">10%</div>
-              <div className="text-sm text-gray-600">Premium Plan</div>
-              <div className="text-xs text-gray-500 mt-1">€59.9 per €599 subscription</div>
-            </div>
-          </div>
-
-          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="text-center p-4 border rounded-lg">
-              <div className="text-2xl font-bold text-success-600 mb-2">€50</div>
-              <div className="text-sm text-gray-600">Minimum Payout</div>
-              <div className="text-xs text-gray-500 mt-1">Monthly payment threshold</div>
-            </div>
-            <div className="text-center p-4 border rounded-lg">
-              <div className="text-2xl font-bold text-warning-600 mb-2">∞</div>
-              <div className="text-sm text-gray-600">Lifetime Earnings</div>
-              <div className="text-xs text-gray-500 mt-1">No earning limits</div>
+            <div className="text-center p-6 bg-purple-500/10 border border-purple-500/20 rounded-xl">
+              <div className="text-3xl font-bold text-purple-400 mb-2">10%</div>
+              <div className="text-lg font-medium text-white mb-1">Premium Plan</div>
+              <div className="text-sm text-gray-300">€59.9 per €599 subscription</div>
+              <div className="text-xs text-gray-400 mt-2">Lower % but highest value per referral</div>
             </div>
           </div>
 
-          <div className="mt-6 p-4 bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg border">
-            <h4 className="font-medium text-gray-900 mb-2">Commission Structure Details</h4>
-            <p className="text-sm text-gray-800 mb-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="text-center p-6 bg-[#00d4aa]/10 border border-[#00d4aa]/20 rounded-xl">
+              <div className="text-3xl font-bold text-[#00d4aa] mb-2">€50</div>
+              <div className="text-lg font-medium text-white mb-1">Minimum Payout</div>
+              <div className="text-sm text-gray-300">Monthly payment threshold</div>
+            </div>
+            <div className="text-center p-6 bg-orange-500/10 border border-orange-500/20 rounded-xl">
+              <div className="text-3xl font-bold text-orange-400 mb-2">∞</div>
+              <div className="text-lg font-medium text-white mb-1">Lifetime Earnings</div>
+              <div className="text-sm text-gray-300">No earning limits</div>
+            </div>
+          </div>
+
+          <div className="p-6 bg-white/5 border border-white/10 rounded-xl">
+            <h4 className="text-lg font-semibold text-white mb-3">Commission Structure Details</h4>
+            <p className="text-gray-300 mb-4">
               Your commission percentage varies by plan tier to incentivize quality referrals:
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-              <div className="bg-white p-3 rounded border">
-                <div className="font-medium text-blue-600">Basics Plan (€99/month)</div>
-                <div className="text-gray-600">20% commission = €19.8/month</div>
-                <div className="text-xs text-gray-500 mt-1">Higher % for entry-level users</div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="p-4 bg-white/5 border border-white/10 rounded-lg">
+                <div className="font-medium text-blue-400 mb-1">Basics Plan (€99/month)</div>
+                <div className="text-white font-mono">20% commission = €19.8/month</div>
+                <div className="text-xs text-gray-400 mt-2">Higher % for entry-level users</div>
               </div>
-              <div className="bg-white p-3 rounded border">
-                <div className="font-medium text-green-600">Standard Plan (€299/month)</div>
-                <div className="text-gray-600">15% commission = €44.85/month</div>
-                <div className="text-xs text-gray-500 mt-1">Balanced % for professional users</div>
+              <div className="p-4 bg-white/5 border border-white/10 rounded-lg">
+                <div className="font-medium text-green-400 mb-1">Standard Plan (€299/month)</div>
+                <div className="text-white font-mono">15% commission = €44.85/month</div>
+                <div className="text-xs text-gray-400 mt-2">Balanced % for professional users</div>
               </div>
-              <div className="bg-white p-3 rounded border">
-                <div className="font-medium text-purple-600">Premium Plan (€599/month)</div>
-                <div className="text-gray-600">10% commission = €59.9/month</div>
-                <div className="text-xs text-gray-500 mt-1">Lower % but highest value per referral</div>
+              <div className="p-4 bg-white/5 border border-white/10 rounded-lg">
+                <div className="font-medium text-purple-400 mb-1">Premium Plan (€599/month)</div>
+                <div className="text-white font-mono">10% commission = €59.9/month</div>
+                <div className="text-xs text-gray-400 mt-2">Lower % but highest value per referral</div>
               </div>
             </div>
-            <p className="text-xs text-gray-600 mt-3">
+            <div className="text-xs text-gray-400 mt-4 p-3 bg-white/5 rounded border border-white/10">
               * Commissions paid monthly for active subscriptions. Annual plans calculated proportionally.
-            </p>
+            </div>
           </div>
         </CardContent>
       </Card>
