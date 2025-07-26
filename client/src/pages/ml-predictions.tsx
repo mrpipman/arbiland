@@ -21,6 +21,7 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { BettingTypeTabs } from '@/components/BettingTypeTabs';
+import { AnalysisModal } from '@/components/AnalysisModal';
 
 interface Prediction {
   id: string;
@@ -49,6 +50,10 @@ export default function MLPredictions() {
   const [sport, setSport] = useState('all');
   const [minEV, setMinEV] = useState('');
   const [minConfidence, setMinConfidence] = useState('70');
+  const [analysisModal, setAnalysisModal] = useState<{isOpen: boolean, prediction: Prediction | null}>({
+    isOpen: false,
+    prediction: null
+  });
 
   // Enhanced ML predictions data for Intelligence Center
   const mockPredictions: Prediction[] = [
@@ -283,8 +288,7 @@ export default function MLPredictions() {
                         variant="outline" 
                         className="border-white/20 text-white hover:bg-white/10"
                         onClick={() => {
-                          // Open analysis modal or navigate to detailed analysis
-                          console.log('Opening analysis for prediction:', prediction.id);
+                          setAnalysisModal({ isOpen: true, prediction });
                         }}
                       >
                         <BarChart3 className="w-4 h-4 mr-1" />
@@ -376,6 +380,15 @@ export default function MLPredictions() {
           </Card>
         </TabsContent>
       </Tabs>
+
+      {/* Analysis Modal */}
+      {analysisModal.prediction && (
+        <AnalysisModal
+          isOpen={analysisModal.isOpen}
+          onClose={() => setAnalysisModal({ isOpen: false, prediction: null })}
+          prediction={analysisModal.prediction}
+        />
+      )}
       </div>
     </div>
   );

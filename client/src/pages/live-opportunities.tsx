@@ -20,6 +20,7 @@ import {
   AlertTriangle
 } from 'lucide-react';
 import { BettingTypeTabs } from '@/components/BettingTypeTabs';
+import { CalculatorModal } from '@/components/CalculatorModal';
 
 interface LiveOpportunity {
   id: string;
@@ -41,6 +42,10 @@ export default function LiveOpportunities() {
   const [minProfit, setMinProfit] = useState('');
   const [autoRefresh, setAutoRefresh] = useState(true);
   const [lastUpdate, setLastUpdate] = useState(new Date());
+  const [calculatorModal, setCalculatorModal] = useState<{isOpen: boolean, opportunity: LiveOpportunity | null}>({
+    isOpen: false,
+    opportunity: null
+  });
 
   // Fetch live opportunities
   const { data: opportunities = [], isLoading } = useQuery({
@@ -253,8 +258,7 @@ export default function LiveOpportunities() {
                     variant="outline" 
                     className="border-white/20 text-white hover:bg-white/10"
                     onClick={() => {
-                      // Navigate to calculator or open modal
-                      console.log('Opening calculator for opportunity:', opportunity.id);
+                      setCalculatorModal({ isOpen: true, opportunity });
                     }}
                   >
                     <Calculator className="w-4 h-4 mr-1" />
@@ -310,6 +314,15 @@ export default function LiveOpportunities() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Calculator Modal */}
+        {calculatorModal.opportunity && (
+          <CalculatorModal
+            isOpen={calculatorModal.isOpen}
+            onClose={() => setCalculatorModal({ isOpen: false, opportunity: null })}
+            opportunity={calculatorModal.opportunity}
+          />
+        )}
       </div>
     </div>
   );
