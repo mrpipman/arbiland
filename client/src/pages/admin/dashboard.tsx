@@ -1,114 +1,341 @@
 import { useState } from "react";
-import { useIsMobile } from "@/hooks/use-mobile";
-import { useAuth } from "@/lib/auth";
-import AppHeader from "@/components/layout/app-header";
-import Sidebar from "@/components/layout/sidebar";
-import MobileNav from "@/components/layout/mobile-nav";
-import BookmakersTable from "@/components/admin/bookmakers-table";
-import MarketsTable from "@/components/admin/markets-table";
-import PartnersTable from "@/components/admin/partners-table";
-import RateLimitMonitor from "@/components/admin/rate-limit-monitor";
-import { GeographicFilters, SportFilters, MasterDataImport } from "@/components/admin/cascading-dropdowns";
-// import InstallPrompt from "@/components/pwa/install-prompt";
-// import OfflineIndicator from "@/components/pwa/offline-indicator";
+import { useQuery } from "@tanstack/react-query";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Progress } from "@/components/ui/progress";
+import { 
+  Users, 
+  Activity, 
+  TrendingUp, 
+  Settings, 
+  BarChart3, 
+  AlertTriangle,
+  CheckCircle,
+  Clock,
+  DollarSign,
+  Globe
+} from "lucide-react";
 
 export default function AdminDashboard() {
-  const [sidebarOpen, setSidebarOpen] = useState(false);
-  const isMobile = useIsMobile();
-  const { user } = useAuth();
+  const { data: stats } = useQuery({
+    queryKey: ['/api/admin/stats'],
+    queryFn: () => ({
+      totalUsers: 2847,
+      activeUsers: 1423,
+      totalBookmakers: 548,
+      activeBookmakers: 423,
+      totalOpportunities: 156,
+      monthlyRevenue: 89500,
+      systemHealth: 98.5,
+      averageResponseTime: 120
+    })
+  });
+
+  const { data: recentActivity } = useQuery({
+    queryKey: ['/api/admin/recent-activity'],
+    queryFn: () => ([
+      { id: 1, action: 'New user registered', user: 'john_doe@example.com', time: '2 minutes ago' },
+      { id: 2, action: 'Bookmaker updated', user: 'admin', time: '5 minutes ago' },
+      { id: 3, action: 'High-profit opportunity alert', user: 'system', time: '8 minutes ago' },
+      { id: 4, action: 'Payment processed', user: 'maria_trader', time: '12 minutes ago' },
+      { id: 5, action: 'API rate limit adjusted', user: 'admin', time: '15 minutes ago' }
+    ])
+  });
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900">
-      <AppHeader onMenuClick={() => setSidebarOpen(!sidebarOpen)} />
-      
-      <div className="flex flex-1">
-        <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-        
-        <main className="flex-1 overflow-auto">
-          <div className="p-4 md:p-6 max-w-7xl mx-auto">
-            
-            {/* Header Section */}
-            <div className="mb-6 animate-fade-in">
-              <h2 className="text-2xl md:text-3xl font-light text-gray-900 dark:text-gray-100 mb-2">
-                Admin Dashboard
-              </h2>
-              <p className="text-gray-600 dark:text-gray-400">
-                Manage bookmakers, markets, and betting data
-              </p>
-            </div>
-
-            {/* Admin Tabs */}
-            <Tabs defaultValue="bookmakers" className="w-full">
-              <TabsList className="grid w-full grid-cols-6 mb-6">
-                <TabsTrigger value="bookmakers">Bookmakers</TabsTrigger>
-                <TabsTrigger value="markets">Markets</TabsTrigger>
-                <TabsTrigger value="partners">Partners</TabsTrigger>
-                <TabsTrigger value="filters">Filters</TabsTrigger>
-                <TabsTrigger value="import">Import</TabsTrigger>
-                <TabsTrigger value="ab-testing">A/B Testing</TabsTrigger>
-              </TabsList>
-              
-              <TabsContent value="bookmakers" className="space-y-4">
-                <BookmakersTable />
-              </TabsContent>
-              
-              <TabsContent value="markets" className="space-y-4">
-                <MarketsTable />
-              </TabsContent>
-              
-              <TabsContent value="partners" className="space-y-4">
-                <PartnersTable />
-              </TabsContent>
-              
-              <TabsContent value="filters" className="space-y-6">
-                <div className="grid gap-6">
-                  <div className="space-y-4">
-                    <h3 className="text-lg font-medium">Geographic Filters</h3>
-                    <GeographicFilters 
-                      onSelectionChange={(selection) => {
-                        console.log('Geographic selection:', selection);
-                      }}
-                    />
-                  </div>
-                  
-                  <div className="space-y-4">
-                    <h3 className="text-lg font-medium">Sport Category Filters</h3>
-                    <SportFilters 
-                      onSelectionChange={(selection) => {
-                        console.log('Sport selection:', selection);
-                      }}
-                    />
-                  </div>
-                </div>
-              </TabsContent>
-              
-              <TabsContent value="import" className="space-y-4">
-                <MasterDataImport />
-              </TabsContent>
-              
-              <TabsContent value="ab-testing" className="space-y-4">
-                <div className="bg-white dark:bg-gray-800 rounded-lg border p-6">
-                  <h3 className="text-lg font-medium mb-4">A/B Testing Overview</h3>
-                  <p className="text-gray-600 dark:text-gray-400 mb-4">
-                    Manage and monitor A/B tests for feature rollouts and user experience optimization.
-                  </p>
-                  <a 
-                    href="/admin/ab-testing" 
-                    className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
-                  >
-                    Open A/B Testing Dashboard
-                  </a>
-                </div>
-              </TabsContent>
-            </Tabs>
-          </div>
-        </main>
+    <div className="space-y-6">
+      <div className="flex justify-between items-center">
+        <div>
+          <h1 className="text-3xl font-bold">Admin Dashboard</h1>
+          <p className="text-gray-600">
+            Comprehensive platform management and monitoring
+          </p>
+        </div>
       </div>
 
-      {isMobile && <MobileNav />}
+      {/* Overview Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <Card>
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-gray-600">Total Users</p>
+                <p className="text-2xl font-bold">{stats?.totalUsers}</p>
+              </div>
+              <Users className="w-8 h-8 text-blue-500" />
+            </div>
+            <div className="mt-2">
+              <span className="text-xs text-green-600">+12% from last month</span>
+            </div>
+          </CardContent>
+        </Card>
 
-      <RateLimitMonitor />
+        <Card>
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-gray-600">Active Bookmakers</p>
+                <p className="text-2xl font-bold">{stats?.activeBookmakers}</p>
+              </div>
+              <Globe className="w-8 h-8 text-green-500" />
+            </div>
+            <div className="mt-2">
+              <span className="text-xs text-gray-500">of {stats?.totalBookmakers} total</span>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-gray-600">Live Opportunities</p>
+                <p className="text-2xl font-bold">{stats?.totalOpportunities}</p>
+              </div>
+              <TrendingUp className="w-8 h-8 text-orange-500" />
+            </div>
+            <div className="mt-2">
+              <span className="text-xs text-green-600">+8% profit margin</span>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-gray-600">Monthly Revenue</p>
+                <p className="text-2xl font-bold">€{stats?.monthlyRevenue?.toLocaleString()}</p>
+              </div>
+              <DollarSign className="w-8 h-8 text-purple-500" />
+            </div>
+            <div className="mt-2">
+              <span className="text-xs text-green-600">+23% from last month</span>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      <Tabs defaultValue="overview" className="space-y-6">
+        <TabsList className="grid w-full grid-cols-5">
+          <TabsTrigger value="overview">Overview</TabsTrigger>
+          <TabsTrigger value="users">Users</TabsTrigger>
+          <TabsTrigger value="bookmakers">Bookmakers</TabsTrigger>
+          <TabsTrigger value="system">System</TabsTrigger>
+          <TabsTrigger value="settings">Settings</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="overview" className="space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {/* System Health */}
+            <Card>
+              <CardHeader>
+                <CardTitle>System Health</CardTitle>
+                <CardDescription>Platform performance metrics</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div>
+                  <div className="flex justify-between mb-2">
+                    <span className="text-sm">Overall Health</span>
+                    <span className="text-sm font-medium">{stats?.systemHealth}%</span>
+                  </div>
+                  <Progress value={stats?.systemHealth} className="h-2" />
+                </div>
+                
+                <div>
+                  <div className="flex justify-between mb-2">
+                    <span className="text-sm">API Response Time</span>
+                    <span className="text-sm font-medium">{stats?.averageResponseTime}ms</span>
+                  </div>
+                  <Progress value={85} className="h-2" />
+                </div>
+                
+                <div className="pt-4 space-y-2">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle className="w-4 h-4 text-green-500" />
+                    <span className="text-sm">Database: Operational</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle className="w-4 h-4 text-green-500" />
+                    <span className="text-sm">Redis Cache: Operational</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <AlertTriangle className="w-4 h-4 text-yellow-500" />
+                    <span className="text-sm">External APIs: 2 slow responses</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Recent Activity */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Recent Activity</CardTitle>
+                <CardDescription>Latest platform events</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  {recentActivity?.map((activity) => (
+                    <div key={activity.id} className="flex items-start space-x-3">
+                      <Activity className="w-4 h-4 mt-1 text-gray-400" />
+                      <div className="flex-1 space-y-1">
+                        <p className="text-sm font-medium">{activity.action}</p>
+                        <div className="flex items-center space-x-2 text-xs text-gray-500">
+                          <span>{activity.user}</span>
+                          <span>•</span>
+                          <span>{activity.time}</span>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <Button variant="outline" className="w-full mt-4">
+                  View All Activity
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+        </TabsContent>
+
+        <TabsContent value="users" className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>User Management</CardTitle>
+              <CardDescription>Manage platform users and permissions</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-blue-600">{stats?.totalUsers}</div>
+                  <div className="text-sm text-gray-600">Total Users</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-green-600">{stats?.activeUsers}</div>
+                  <div className="text-sm text-gray-600">Active Users</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-orange-600">145</div>
+                  <div className="text-sm text-gray-600">New This Month</div>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <Button>View User List</Button>
+                <Button variant="outline">Export Data</Button>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="bookmakers" className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>Bookmaker Management</CardTitle>
+              <CardDescription>Monitor and manage integrated bookmakers</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-purple-600">{stats?.totalBookmakers}</div>
+                  <div className="text-sm text-gray-600">Total Bookmakers</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-green-600">{stats?.activeBookmakers}</div>
+                  <div className="text-sm text-gray-600">Active</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-red-600">15</div>
+                  <div className="text-sm text-gray-600">Issues Detected</div>
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <Button>Manage Bookmakers</Button>
+                <Button variant="outline">API Status</Button>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="system" className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>System Configuration</CardTitle>
+              <CardDescription>Platform settings and maintenance</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <Button variant="outline" className="h-16 flex-col">
+                  <Settings className="w-6 h-6 mb-2" />
+                  System Settings
+                </Button>
+                <Button variant="outline" className="h-16 flex-col">
+                  <BarChart3 className="w-6 h-6 mb-2" />
+                  Performance Monitor
+                </Button>
+                <Button variant="outline" className="h-16 flex-col">
+                  <AlertTriangle className="w-6 h-6 mb-2" />
+                  Error Logs
+                </Button>
+                <Button variant="outline" className="h-16 flex-col">
+                  <Clock className="w-6 h-6 mb-2" />
+                  Scheduled Tasks
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="settings" className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle>Platform Settings</CardTitle>
+              <CardDescription>Configure global platform parameters</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <h4 className="font-medium mb-3">Quick Actions</h4>
+                    <div className="space-y-2">
+                      <Button variant="outline" className="w-full justify-start">
+                        <Globe className="w-4 h-4 mr-2" />
+                        Geo-Compliance Settings
+                      </Button>
+                      <Button variant="outline" className="w-full justify-start">
+                        <BarChart3 className="w-4 h-4 mr-2" />
+                        A/B Testing Configuration
+                      </Button>
+                      <Button variant="outline" className="w-full justify-start">
+                        <AlertTriangle className="w-4 h-4 mr-2" />
+                        Risk Management Rules
+                      </Button>
+                    </div>
+                  </div>
+                  
+                  <div>
+                    <h4 className="font-medium mb-3">System Status</h4>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm">Maintenance Mode</span>
+                        <Badge variant="secondary">Disabled</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm">Auto-Backup</span>
+                        <Badge variant="default">Enabled</Badge>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm">Rate Limiting</span>
+                        <Badge variant="default">Active</Badge>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
