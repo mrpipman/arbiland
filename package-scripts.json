@@ -1,0 +1,56 @@
+{
+  "scripts": {
+    "generate-sdk": {
+      "description": "Generate TypeScript and Python SDK clients from OpenAPI spec",
+      "script": "npm run generate-sdk:typescript && npm run generate-sdk:python"
+    },
+    "generate-sdk:typescript": {
+      "description": "Generate TypeScript SDK for NPM",
+      "script": "swagger-codegen generate -i monitoring/openapi.json -l typescript-fetch -o sdk/typescript -c sdk/typescript-config.json"
+    },
+    "generate-sdk:python": {
+      "description": "Generate Python SDK for PyPI",
+      "script": "swagger-codegen generate -i monitoring/openapi.json -l python -o sdk/python -c sdk/python-config.json"
+    },
+    "test:load": {
+      "description": "Run load tests with k6",
+      "script": "k6 run scripts/load-test.js"
+    },
+    "test:e2e": {
+      "description": "Run end-to-end tests with Playwright",
+      "script": "npx playwright test tests/e2e/"
+    },
+    "test:accessibility": {
+      "description": "Run accessibility tests",
+      "script": "npx playwright test tests/e2e/accessibility.spec.ts"
+    },
+    "import:bookmakers": {
+      "description": "Import bookmaker master data",
+      "script": "tsx server/scripts/importBookmakers.ts"
+    },
+    "import:sports": {
+      "description": "Import sports master data",
+      "script": "tsx server/scripts/importSports.ts"
+    },
+    "etl:daily": {
+      "description": "Run daily ETL process",
+      "script": "bash scripts/etl.sh"
+    },
+    "cache:flush": {
+      "description": "Flush all Redis cache",
+      "script": "redis-cli FLUSHALL"
+    },
+    "scheduler:start": {
+      "description": "Start background schedulers",
+      "script": "tsx server/scheduler.ts"
+    },
+    "build:extension": {
+      "description": "Build browser extension",
+      "script": "cd extension && npm run build"
+    },
+    "analytics:notebook": {
+      "description": "Launch Jupyter notebook for analytics",
+      "script": "jupyter notebook analytics/notebooks/"
+    }
+  }
+}

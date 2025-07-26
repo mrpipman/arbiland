@@ -1,0 +1,834 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "ArbiBoard API",
+    "description": "Professional sports betting arbitrage platform API providing real-time odds, ML predictions, and comprehensive trading tools",
+    "version": "1.0.0",
+    "contact": {
+      "name": "ArbiBoard Support",
+      "email": "api@arbiboard.com",
+      "url": "https://docs.arbiboard.com"
+    },
+    "license": {
+      "name": "Commercial License",
+      "url": "https://arbiboard.com/license"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.arbiboard.com/v1",
+      "description": "Production server"
+    },
+    {
+      "url": "https://staging-api.arbiboard.com/v1",
+      "description": "Staging server"
+    },
+    {
+      "url": "http://localhost:5000",
+      "description": "Development server"
+    }
+  ],
+  "security": [
+    {
+      "BearerAuth": []
+    },
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "paths": {
+    "/api/get_surebets": {
+      "get": {
+        "summary": "Get arbitrage opportunities",
+        "description": "Retrieve real-time arbitrage betting opportunities with filtering and pagination",
+        "tags": ["Arbitrage"],
+        "parameters": [
+          {
+            "name": "sport",
+            "in": "query",
+            "description": "Filter by sport (e.g., football, basketball)",
+            "schema": {
+              "type": "string",
+              "enum": ["football", "basketball", "tennis", "cricket", "rugby", "golf", "baseball", "hockey"]
+            }
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "description": "Filter by country code (ISO 3166-1 alpha-2)",
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$"
+            }
+          },
+          {
+            "name": "bookmaker",
+            "in": "query",
+            "description": "Filter by bookmaker name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "minROI",
+            "in": "query",
+            "description": "Minimum ROI percentage",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "maxROI",
+            "in": "query",
+            "description": "Maximum ROI percentage",
+            "schema": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "description": "Number of results per page",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "description": "Page number",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "headers": {
+              "X-Cache-Status": {
+                "description": "Cache hit/miss status",
+                "schema": {
+                  "type": "string",
+                  "enum": ["HIT", "MISS"]
+                }
+              },
+              "X-Cache-Region": {
+                "description": "Regional cache shard used",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SurebetsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
+    },
+    "/api/get_surebets/{id}": {
+      "get": {
+        "summary": "Get specific arbitrage opportunity",
+        "description": "Retrieve detailed information about a specific arbitrage opportunity",
+        "tags": ["Arbitrage"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Opportunity ID",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detailed opportunity information",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DetailedOpportunity"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/matcher/calculate": {
+      "post": {
+        "summary": "Calculate Dutch betting stakes",
+        "description": "Calculate optimal stakes for Dutch betting with advanced risk parameters",
+        "tags": ["Dutch Betting"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DutchBettingRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Calculation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DutchBettingResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/api/predict-probability": {
+      "post": {
+        "summary": "ML probability predictions",
+        "description": "Get machine learning powered probability predictions for events",
+        "tags": ["Machine Learning"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Prediction results",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictionResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/bookmakers": {
+      "get": {
+        "summary": "Get bookmakers list",
+        "description": "Retrieve list of supported bookmakers with filtering",
+        "tags": ["Bookmakers"],
+        "parameters": [
+          {
+            "name": "country",
+            "in": "query",
+            "description": "Filter by country",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "description": "Filter by status",
+            "schema": {
+              "type": "string",
+              "enum": ["active", "inactive", "maintenance"]
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "description": "Search by name",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of bookmakers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BookmakersResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboard/metrics": {
+      "get": {
+        "summary": "Dashboard metrics",
+        "description": "Get user dashboard metrics including profit, ROI, and opportunities",
+        "tags": ["Dashboard"],
+        "responses": {
+          "200": {
+            "description": "Dashboard metrics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardMetrics"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "JWT token for authenticated users"
+      },
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "API key for programmatic access"
+      }
+    },
+    "schemas": {
+      "SurebetsResponse": {
+        "type": "object",
+        "properties": {
+          "opportunities": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Opportunity"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/Pagination"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/ResponseMetadata"
+          }
+        }
+      },
+      "Opportunity": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique opportunity identifier"
+          },
+          "sport": {
+            "type": "string",
+            "description": "Sport name"
+          },
+          "event": {
+            "type": "string",
+            "description": "Event name"
+          },
+          "market": {
+            "type": "string",
+            "description": "Market type"
+          },
+          "roi": {
+            "type": "number",
+            "description": "Return on investment percentage",
+            "minimum": 0
+          },
+          "totalStake": {
+            "type": "number",
+            "description": "Total stake required",
+            "minimum": 0
+          },
+          "expectedProfit": {
+            "type": "number",
+            "description": "Expected profit amount",
+            "minimum": 0
+          },
+          "bookmakers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookmakerOdds"
+            }
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Opportunity creation time"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Opportunity expiration time"
+          },
+          "region": {
+            "type": "string",
+            "description": "Geographic region"
+          }
+        },
+        "required": ["id", "sport", "event", "market", "roi", "totalStake", "expectedProfit"]
+      },
+      "DetailedOpportunity": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Opportunity"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "bookmakerDetails": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/DetailedBookmakerOdds"
+                }
+              },
+              "marketAnalysis": {
+                "$ref": "#/components/schemas/MarketAnalysis"
+              },
+              "riskFactors": {
+                "$ref": "#/components/schemas/RiskFactors"
+              }
+            }
+          }
+        ]
+      },
+      "BookmakerOdds": {
+        "type": "object",
+        "properties": {
+          "bookmakerId": {
+            "type": "string"
+          },
+          "selection": {
+            "type": "string"
+          },
+          "odds": {
+            "type": "number",
+            "minimum": 1.01
+          },
+          "stake": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      },
+      "DetailedBookmakerOdds": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BookmakerOdds"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "logo": {
+                "type": "string",
+                "format": "uri"
+              },
+              "country": {
+                "type": "string"
+              },
+              "betUrl": {
+                "type": "string",
+                "format": "uri"
+              }
+            }
+          }
+        ]
+      },
+      "DutchBettingRequest": {
+        "type": "object",
+        "properties": {
+          "selections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "selection": {
+                  "type": "string"
+                },
+                "odds": {
+                  "type": "number",
+                  "minimum": 1.01
+                },
+                "confidence": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": ["selection", "odds"]
+            },
+            "minItems": 2
+          },
+          "bankroll": {
+            "type": "number",
+            "minimum": 1
+          },
+          "commission": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "default": 0.01
+          },
+          "slippage": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "default": 0.005
+          },
+          "riskLevel": {
+            "type": "string",
+            "enum": ["conservative", "balanced", "aggressive"],
+            "default": "balanced"
+          }
+        },
+        "required": ["selections", "bankroll"]
+      },
+      "DutchBettingResponse": {
+        "type": "object",
+        "properties": {
+          "totalStake": {
+            "type": "number"
+          },
+          "expectedProfit": {
+            "type": "number"
+          },
+          "roi": {
+            "type": "number"
+          },
+          "stakes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "bookmaker": {
+                  "type": "string"
+                },
+                "stake": {
+                  "type": "number"
+                },
+                "odds": {
+                  "type": "number"
+                },
+                "potentialReturn": {
+                  "type": "number"
+                },
+                "commission": {
+                  "type": "number"
+                },
+                "netReturn": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "riskAssessment": {
+            "$ref": "#/components/schemas/RiskAssessment"
+          }
+        }
+      },
+      "PredictionRequest": {
+        "type": "object",
+        "properties": {
+          "eventIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sport": {
+            "type": "string"
+          },
+          "market": {
+            "type": "string"
+          }
+        },
+        "required": ["eventIds", "sport", "market"]
+      },
+      "PredictionResponse": {
+        "type": "object",
+        "properties": {
+          "predictions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "eventId": {
+                  "type": "string"
+                },
+                "probabilities": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number"
+                  }
+                },
+                "confidence": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "modelVersion": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "BookmakersResponse": {
+        "type": "object",
+        "properties": {
+          "bookmakers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Bookmaker"
+            }
+          },
+          "total": {
+            "type": "integer"
+          }
+        }
+      },
+      "Bookmaker": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["active", "inactive", "maintenance"]
+          },
+          "logoUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "reputation": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 10
+          }
+        }
+      },
+      "DashboardMetrics": {
+        "type": "object",
+        "properties": {
+          "todayProfit": {
+            "type": "string"
+          },
+          "liveOpportunities": {
+            "type": "string"
+          },
+          "monthlyROI": {
+            "type": "string"
+          },
+          "activeBookmakers": {
+            "type": "string"
+          }
+        }
+      },
+      "Pagination": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "hasMore": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ResponseMetadata": {
+        "type": "object",
+        "properties": {
+          "region": {
+            "type": "string"
+          },
+          "lastUpdate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "filters": {
+            "type": "object"
+          }
+        }
+      },
+      "MarketAnalysis": {
+        "type": "object",
+        "properties": {
+          "averageOdds": {
+            "type": "number"
+          },
+          "oddsSpread": {
+            "type": "number"
+          },
+          "marketDepth": {
+            "type": "integer"
+          }
+        }
+      },
+      "RiskFactors": {
+        "type": "object",
+        "properties": {
+          "timeToExpiry": {
+            "type": "integer",
+            "description": "Milliseconds until expiry"
+          },
+          "volatility": {
+            "type": "string",
+            "enum": ["low", "medium", "high"]
+          },
+          "liquidityScore": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      },
+      "RiskAssessment": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": ["Low", "Medium", "High"]
+          },
+          "factors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "responses": {
+      "Unauthorized": {
+        "description": "Authentication required",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "BadRequest": {
+        "description": "Invalid request",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Resource not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "InternalServerError": {
+        "description": "Internal server error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Arbitrage",
+      "description": "Arbitrage betting opportunities"
+    },
+    {
+      "name": "Dutch Betting",
+      "description": "Dutch betting calculations"
+    },
+    {
+      "name": "Machine Learning",
+      "description": "ML predictions and analysis"
+    },
+    {
+      "name": "Bookmakers",
+      "description": "Bookmaker management"
+    },
+    {
+      "name": "Dashboard",
+      "description": "User dashboard and metrics"
+    }
+  ]
+}

@@ -5,6 +5,9 @@ import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertBetSchema, insertBookmakerSchema, insertSportSchema } from "@shared/schema";
 import { z } from "zod";
+import { CacheManager, generateCacheKey } from "./cache";
+import { PredictiveDeliveryOptimizer } from "./predictive-delivery-optimizer";
+import surebetsRouter from "./routes/surebets";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
@@ -31,6 +34,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching dashboard metrics:", error);
       res.status(500).json({ message: "Failed to fetch metrics" });
+    }
+  });
+
+  // Enhanced surebet routes with caching
+  app.use(surebetsRouter);
+
+  // Dutch Matcher with advanced parameters
+  app.post('/api/matcher/calculate', isAuthenticated, async (req, res) => {
+    try {
+      const { selections, bankroll, commission = 0.01, slippage = 0.005, riskLevel = 'balanced' } = req.body;
+      
+      if (!selections || !Array.isArray(selections) || selections.length < 2) {
+        return res.status(400).json({ error: 'At least 2 selections required' });
+      }
+
+      const result = await PredictiveDeliveryOptimizer.calculateDutchBetting(selections, {
+        bankroll: parseFloat(bankroll),
+        commission: parseFloat(commission),
+        slippage: parseFloat(slippage),
+        riskLevel,
+        maxStakePercentage: 0.1,
+        minOdds: 1.1,
+        maxOdds: 10,
+      });
+
+      res.json(result);
+    } catch (error) {
+      console.error('Dutch matcher calculation error:', error);
+      res.status(500).json({ error: 'Calculation failed', message: error.message });
     }
   });
 
