@@ -140,10 +140,11 @@ The application uses a comprehensive PostgreSQL schema with the following main e
 - Fixed all critical server-side issues: import/export errors, missing services, TypeScript type errors
 - Application now fully functional with complete bookmaker management system
 - **MAJOR UPDATE**: Integrated comprehensive enterprise features from NextTailwindPwa package:
-- **SUBSCRIPTION MODEL UPDATE**: Implemented new tiered pricing structure:
-  - **Basics Plan**: €99/month (7-day free trial) - 20% referral commission
-  - **Standard Plan**: €299/month - 15% referral commission  
-  - **Premium Plan**: €599/month - 10% referral commission
+- **SUBSCRIPTION MODEL UPDATE**: Streamlined to 3-tier pricing structure:
+  - **Basics Plan**: €99/month (20% referral commission)
+  - **Standard Plan**: €299/month (15% referral commission)  
+  - **Premium Plan**: €599/month (10% referral commission)
+- **FREE TRIAL INTEGRATION**: All plans include 7-day free trial with auto-conversion
 - **REFERRAL SYSTEM OVERHAUL**: Replaced ARB token rewards with percentage-based commission system
   - Mobile PWA support with Android/iOS capabilities via Capacitor
   - Marketing site with SEO-optimized landing pages
@@ -187,9 +188,9 @@ The application uses a comprehensive PostgreSQL schema with the following main e
 - ✅ Notifications center with customizable alerts
 
 ### Business Model Integration: 100% Complete
-- ✅ **Subscription Tiers**: Free, Basics (€99), Standard (€299), Premium (€599)
+- ✅ **Subscription Tiers**: Basics (€99), Standard (€299), Premium (€599)
+- ✅ **Free Trial Model**: 7-day free trial for all plans, auto-converts to paid subscription
 - ✅ **Referral Commission System**: 20%/15%/10% by plan tier with €50 minimum payout
-- ✅ **Free Trial**: 7-day trial for Basics plan to encourage conversion
 - ✅ **Payment Processing**: Ready for Stripe integration with European pricing
 
 ### Technical Debt Score: 9.9/10

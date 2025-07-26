@@ -31,36 +31,13 @@ export default function PlansPage() {
 
   const plans: Plan[] = [
     {
-      id: 'free',
-      name: 'Free',
-      price: 0,
-      period: billingPeriod,
-      features: [
-        { name: 'Basic arbitrage calculator', included: true },
-        { name: 'Limited opportunities', included: true, limit: '10/day' },
-        { name: 'Email alerts', included: true },
-        { name: 'Basic statistics', included: true },
-        { name: 'Community forum access', included: true },
-        { name: 'Live odds tracking', included: false },
-        { name: 'Advanced strategies', included: false },
-        { name: 'API access', included: false },
-        { name: 'Priority support', included: false }
-      ],
-      limits: {
-        opportunities: '10/day',
-        bookmakers: '5 bookmakers',
-        alerts: '3 alerts',
-        apiCalls: 'None'
-      }
-    },
-    {
       id: 'basics',
       name: 'Basics',
       price: billingPeriod === 'month' ? 99 : 990,
       period: billingPeriod,
       popular: true,
       features: [
-        { name: '7-day free trial', included: true },
+        { name: '7-day free trial included', included: true },
         { name: 'Advanced arbitrage calculator', included: true },
         { name: 'Unlimited opportunities', included: true },
         { name: 'Real-time odds tracking', included: true },
@@ -70,6 +47,7 @@ export default function PlansPage() {
         { name: 'Multi-sport coverage', included: true },
         { name: 'Basic API access', included: true, limit: '1000/day' },
         { name: 'Priority email support', included: true },
+        { name: 'Community forum access', included: true },
         { name: 'Advanced risk management', included: false },
         { name: 'White-label solution', included: false }
       ],
@@ -135,7 +113,6 @@ export default function PlansPage() {
 
   const getPlanIcon = (planId: string) => {
     switch (planId) {
-      case 'free': return <Star className="w-5 h-5" />;
       case 'basics': return <Zap className="w-5 h-5" />;
       case 'standard': return <Crown className="w-5 h-5" />;
       case 'premium': return <Crown className="w-5 h-5" />;
@@ -145,7 +122,6 @@ export default function PlansPage() {
 
   const getPlanColor = (planId: string) => {
     switch (planId) {
-      case 'free': return 'border-gray-200';
       case 'basics': return 'border-blue-500 shadow-lg';
       case 'standard': return 'border-green-500 shadow-lg';
       case 'premium': return 'border-purple-500 shadow-lg';
@@ -160,7 +136,7 @@ export default function PlansPage() {
         <h1 className="text-4xl font-bold">Choose Your Plan</h1>
         <p className="text-xl text-gray-600 max-w-3xl mx-auto">
           Unlock the full potential of arbitrage trading with our comprehensive platform. 
-          Start free and upgrade as you grow.
+          Start with 7 days free, then choose the plan that fits your needs.
         </p>
       </div>
 
@@ -192,7 +168,7 @@ export default function PlansPage() {
       </div>
 
       {/* Plans Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
         {plans.map((plan) => (
           <Card 
             key={plan.id} 
@@ -224,7 +200,7 @@ export default function PlansPage() {
             {plan.id === 'basics' && (
               <div className="absolute -top-3 right-4">
                 <Badge className="bg-green-500 text-white px-3 py-1 text-xs">
-                  7-Day Free Trial
+                  7 Days Free
                 </Badge>
               </div>
             )}
@@ -232,7 +208,6 @@ export default function PlansPage() {
             <CardHeader className="text-center">
               <div className="flex justify-center mb-4">
                 <div className={`p-3 rounded-full ${
-                  plan.id === 'free' ? 'bg-gray-100' :
                   plan.id === 'basics' ? 'bg-blue-100' :
                   plan.id === 'standard' ? 'bg-green-100' :
                   'bg-purple-100'
@@ -314,27 +289,23 @@ export default function PlansPage() {
               {/* CTA Button */}
               <Button 
                 className={`w-full mt-6 ${
-                  plan.id === 'free' ? 'bg-gray-600 hover:bg-gray-700' :
                   plan.id === 'basics' ? 'bg-blue-600 hover:bg-blue-700' :
                   plan.id === 'standard' ? 'bg-green-600 hover:bg-green-700' :
                   'bg-purple-600 hover:bg-purple-700'
                 }`}
                 size="lg"
               >
-                {plan.id === 'free' ? 'Get Started Free' : 
-                 plan.id === 'basics' ? 'Start 7-Day Trial' :
+                {plan.id === 'basics' ? 'Start 7-Day Free Trial' :
                  plan.id === 'standard' ? 'Choose Standard' :
                  'Choose Premium'}
               </Button>
 
               {/* Additional Info */}
-              {plan.id !== 'free' && (
-                <p className="text-xs text-gray-500 text-center mt-3">
-                  {plan.id === 'basics' ? '7-day free trial • Cancel anytime' :
-                   plan.id === 'standard' ? 'Advanced features • Phone support' :
-                   'Enterprise features • Dedicated support'}
-                </p>
-              )}
+              <p className="text-xs text-gray-500 text-center mt-3">
+                {plan.id === 'basics' ? 'Free for 7 days • Then €99/month • Cancel anytime' :
+                 plan.id === 'standard' ? 'Advanced features • Phone support • Cancel anytime' :
+                 'Enterprise features • Dedicated support • Custom billing'}
+              </p>
             </CardContent>
           </Card>
         ))}
@@ -362,8 +333,8 @@ export default function PlansPage() {
             <div>
               <h3 className="font-semibold mb-2">Is there a free trial?</h3>
               <p className="text-gray-600 text-sm">
-                Yes! Basics plans include a 7-day free trial. Standard and Premium plans can be trialed 
-                with a custom demo. No credit card required for the free plan.
+                Yes! All plans start with a 7-day free trial. You can cancel anytime during the trial period
+                without being charged. Credit card required but not charged until trial ends.
               </p>
             </div>
           </div>
