@@ -39,114 +39,7 @@ import {
   Settings
 } from 'lucide-react';
 
-// Sidebar Component
-function Sidebar() {
-  const { t, i18n } = useTranslation();
-  const { user } = useAuth();
-
-  const navigation = [
-    { name: t('dashboard'), href: '/', icon: BarChart3, current: true },
-    { name: t('liveOpportunities'), href: '/opportunities', icon: Search, badge: '47' },
-    { name: 'Scanner', href: '/scanner', icon: Search, badge: 'NEW' },
-    { name: t('dutchMatcher'), href: '/matcher', icon: Calculator, premium: true },
-    { name: t('bookmakers'), href: '/bookmakers', icon: Building },
-    { name: t('analytics'), href: '/analytics', icon: BarChart3 },
-    { name: t('mlPredictions'), href: '/predictions', icon: TrendingUp, premium: true },
-    { name: 'Learning Hub', href: '/learning', icon: TrendingUp, badge: 'NEW' },
-    { name: 'Achievements', href: '/achievements', icon: Crown, badge: 'NEW' },
-    { name: 'Community', href: '/community', icon: Globe, badge: 'NEW' },
-    { name: 'Events', href: '/events', icon: Clock, badge: 'NEW' },
-    { name: 'Plans', href: '/plans', icon: Crown },
-    { name: 'KYC Verification', href: '/kyc', icon: Building, premium: true },
-    { name: t('referrals'), href: '/affiliate', icon: Globe },
-    { name: '--- ADMIN ---', href: '#', icon: null, divider: true },
-    { name: 'Admin Dashboard', href: '/admin/dashboard', icon: BarChart3, premium: true },
-    { name: 'A/B Testing', href: '/admin/ab-testing', icon: Settings, premium: true },
-    { name: 'Geo Compliance', href: '/admin/geo-compliance', icon: Globe, premium: true },
-    { name: 'Support Panel', href: '/admin/support', icon: Bell, premium: true },
-    { name: '--- TOOLS ---', href: '#', icon: null, divider: true },
-    { name: 'API Docs', href: '/api-docs', icon: Settings },
-    { name: t('settings'), href: '/settings', icon: Settings },
-  ];
-
-  return (
-    <aside className="w-64 bg-oddsjam-secondary shadow-oddsjam border-r border-oddsjam-surface flex flex-col shrink-0 h-screen sticky top-0">
-      {/* Logo */}
-      <div className="p-6 border-b border-oddsjam-surface shrink-0">
-        <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 bg-oddsjam-accent rounded-xl flex items-center justify-center shadow-oddsjam">
-            <TrendingUp className="text-white w-6 h-6" />
-          </div>
-          <div>
-            <h1 className="text-xl font-inter font-bold text-oddsjam-text-primary">ArbiBoard</h1>
-            <p className="text-sm text-oddsjam-text-muted">Professional</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Navigation */}
-      <nav className="flex-1 py-4 overflow-y-auto">
-        <div className="px-4 space-y-1">
-          {navigation.map((item) => {
-            if (item.divider) {
-              return (
-                <div key={item.name} className="px-3 py-2 text-xs font-medium text-oddsjam-text-muted uppercase tracking-wider">
-                  {item.name.replace('--- ', '').replace(' ---', '')}
-                </div>
-              );
-            }
-            
-            const IconComponent = item.icon;
-            return (
-              <a
-                key={item.name}
-                href={item.href}
-                className={`flex items-center px-3 py-2 rounded-xl font-medium transition-all duration-200 ${
-                  item.current
-                    ? 'bg-oddsjam-accent text-white shadow-oddsjam'
-                    : 'text-oddsjam-text-secondary hover:bg-oddsjam-surface hover:text-oddsjam-text-primary'
-                }`}
-              >
-                {IconComponent && <IconComponent className="w-5 h-5 mr-3" />}
-                {item.name}
-                {item.badge && (
-                  <Badge className="ml-auto bg-oddsjam-success text-white text-xs rounded-lg">
-                    {item.badge}
-                  </Badge>
-                )}
-                {item.premium && (
-                  <Badge className="ml-auto bg-oddsjam-warning text-black text-xs rounded-lg">
-                    PRO
-                  </Badge>
-                )}
-              </a>
-            );
-          })}
-        </div>
-      </nav>
-
-      {/* User Profile */}
-      <div className="p-4 border-t border-oddsjam-surface shrink-0">
-        <div className="flex items-center space-x-3">
-          <img 
-            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" 
-            alt="User profile" 
-            className="w-10 h-10 rounded-xl object-cover shadow-oddsjam" 
-          />
-          <div className="flex-1">
-            <p className="text-sm font-medium text-oddsjam-text-primary">
-              {user ? `${(user as any).firstName || (user as any).email || 'User'}` : 'User'}
-            </p>
-            <p className="text-xs text-oddsjam-text-muted">Pro Trader</p>
-          </div>
-          <Button variant="ghost" size="sm" className="text-oddsjam-text-muted hover:text-oddsjam-text-primary hover:bg-oddsjam-surface">
-            <Settings className="w-4 h-4" />
-          </Button>
-        </div>
-      </div>
-    </aside>
-  );
-}
+// Sidebar Component removed - now using GlobalSidebar
 
 // Header Component
 function Header() {
@@ -610,28 +503,24 @@ export default function Dashboard() {
   }
 
   return (
-    <div className="flex h-screen bg-oddsjam-primary">
-      <Sidebar />
+    <div className="min-h-screen bg-oddsjam-primary">
+      <Header />
 
-      <div className="flex-1 flex flex-col overflow-hidden">
-        <Header />
+      <main className="p-6">
+        <div className="max-w-7xl mx-auto space-y-8">
+          {/* Metrics Cards */}
+          <MetricsCards />
 
-        <main className="flex-1 overflow-auto p-6">
-          <div className="oddsjam-container space-y-8">
-            {/* Metrics Cards */}
-            <MetricsCards />
-
-            {/* Charts and Quick Actions */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <StatisticsChart />
-              <QuickActions />
-            </div>
-
-            {/* Opportunities Table */}
-            <OpportunitiesTable />
+          {/* Charts and Quick Actions */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <StatisticsChart />
+            <QuickActions />
           </div>
-        </main>
-      </div>
+
+          {/* Opportunities Table */}
+          <OpportunitiesTable />
+        </div>
+      </main>
     </div>
   );
 }

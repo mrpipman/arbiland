@@ -29,6 +29,7 @@ import AbTesting from "@/pages/admin/ab-testing";
 import GeoCompliance from "@/pages/admin/geo-compliance";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
+import { GlobalSidebar } from "@/components/GlobalSidebar";
 import "./i18n";
 
 function Router() {
@@ -42,38 +43,45 @@ function Router() {
   }, [i18n.language]);
 
   return (
-    <Switch>
-      {isLoading || !isAuthenticated ? (
-        <Route path="/" component={Landing} />
-      ) : (
-        <>
-          <Route path="/" component={Dashboard} />
-          <Route path="/bookmakers" component={Bookmakers} />
-          <Route path="/matcher" component={Matcher} />
-          <Route path="/affiliate" component={Affiliate} />
-          <Route path="/docs" component={Docs} />
-          <Route path="/analytics" component={Analytics} />
-          <Route path="/opportunities" component={TradingDashboard} />
-          <Route path="/predictions" component={TradingDashboard} />
-          <Route path="/trading" component={TradingDashboard} />
-          <Route path="/settings" component={Settings} />
-          <Route path="/achievements" component={Achievements} />
-          <Route path="/community" component={Community} />
-          <Route path="/learning" component={Learning} />
-          <Route path="/plans" component={Plans} />
-          <Route path="/scanner" component={Scanner} />
-          <Route path="/api-docs" component={ApiDocs} />
-          <Route path="/events" component={Events} />
-          <Route path="/checkout" component={Checkout} />
-          <Route path="/kyc" component={KYC} />
-          <Route path="/admin/dashboard" component={AdminDashboard} />
-          <Route path="/admin/support" component={AdminSupport} />
-          <Route path="/admin/ab-testing" component={AbTesting} />
-          <Route path="/admin/geo-compliance" component={GeoCompliance} />
-        </>
-      )}
-      <Route component={NotFound} />
-    </Switch>
+    <>
+      {/* Global Sidebar - Only show when authenticated */}
+      {!isLoading && isAuthenticated && <GlobalSidebar />}
+      
+      <div className={`${!isLoading && isAuthenticated ? 'lg:pl-4' : ''}`}>
+        <Switch>
+          {isLoading || !isAuthenticated ? (
+            <Route path="/" component={Landing} />
+          ) : (
+            <>
+              <Route path="/" component={Dashboard} />
+              <Route path="/bookmakers" component={Bookmakers} />
+              <Route path="/matcher" component={Matcher} />
+              <Route path="/affiliate" component={Affiliate} />
+              <Route path="/docs" component={Docs} />
+              <Route path="/analytics" component={Analytics} />
+              <Route path="/opportunities" component={TradingDashboard} />
+              <Route path="/predictions" component={TradingDashboard} />
+              <Route path="/trading" component={TradingDashboard} />
+              <Route path="/settings" component={Settings} />
+              <Route path="/achievements" component={Achievements} />
+              <Route path="/community" component={Community} />
+              <Route path="/learning" component={Learning} />
+              <Route path="/plans" component={Plans} />
+              <Route path="/scanner" component={Scanner} />
+              <Route path="/api-docs" component={ApiDocs} />
+              <Route path="/events" component={Events} />
+              <Route path="/checkout" component={Checkout} />
+              <Route path="/kyc" component={KYC} />
+              <Route path="/admin/dashboard" component={AdminDashboard} />
+              <Route path="/admin/support" component={AdminSupport} />
+              <Route path="/admin/ab-testing" component={AbTesting} />
+              <Route path="/admin/geo-compliance" component={GeoCompliance} />
+            </>
+          )}
+          <Route component={NotFound} />
+        </Switch>
+      </div>
+    </>
   );
 }
 
