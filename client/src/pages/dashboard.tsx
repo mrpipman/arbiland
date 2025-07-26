@@ -36,7 +36,9 @@ import {
   Building,
   BarChart3,
   Globe,
-  Settings
+  Settings,
+  Power,
+  LogOut
 } from 'lucide-react';
 
 // Sidebar Component removed - now using GlobalSidebar
@@ -90,12 +92,23 @@ function Header() {
             </Badge>
           </Button>
 
-          {/* Balance */}
-          <div className="bg-oddsjam-accent/10 border border-oddsjam-accent/20 px-4 py-2 rounded-xl shadow-oddsjam">
-            <div className="text-xs text-oddsjam-accent font-medium">{t('balance')}</div>
-            <div className="text-lg font-mono font-bold text-oddsjam-accent">
-              {formatCurrency(0)}
+          {/* Balance with Logout */}
+          <div className="flex items-center gap-2">
+            <div className="bg-oddsjam-accent/10 border border-oddsjam-accent/20 px-4 py-2 rounded-xl shadow-oddsjam">
+              <div className="text-xs text-oddsjam-accent font-medium">{t('balance')}</div>
+              <div className="text-lg font-mono font-bold text-oddsjam-accent">
+                {formatCurrency(0)}
+              </div>
             </div>
+            <Button 
+              variant="ghost" 
+              size="sm" 
+              className="text-white hover:text-red-400 hover:bg-red-600/20 p-2"
+              onClick={() => window.location.href = '/api/logout'}
+              title="Logout"
+            >
+              <Power className="w-5 h-5" />
+            </Button>
           </div>
         </div>
       </div>
