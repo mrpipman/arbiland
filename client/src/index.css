@@ -5,28 +5,28 @@
 @tailwind utilities;
 
 :root {
-  /* OddsJam Color Scheme - Primary Colors */
-  --oddsjam-primary: hsl(210, 52%, 8%); /* #0a0e27 */
-  --oddsjam-secondary: hsl(218, 40%, 16%); /* #1a1f3a */
+  /* OddsJam Color Scheme - Navy Profondo */
+  --oddsjam-primary: hsl(218, 64%, 15%); /* #0B193D */
+  --oddsjam-secondary: hsl(218, 50%, 20%); /* Leggermente più chiaro per le card */
   --oddsjam-accent: hsl(168, 100%, 42%); /* #00d4aa */
   
   /* Applied to shadcn system */
-  --background: hsl(210, 52%, 8%);
-  --foreground: hsl(0, 0%, 100%);
-  --muted: hsl(218, 40%, 16%);
-  --muted-foreground: hsl(220, 9%, 46%);
-  --popover: hsl(218, 40%, 16%);
+  --background: hsl(218, 64%, 15%); /* #0B193D */
+  --foreground: hsl(0, 0%, 100%); /* #FFFFFF */
+  --muted: hsl(218, 50%, 20%);
+  --muted-foreground: hsl(0, 0%, 100%); /* #FFFFFF invece di grigio */
+  --popover: hsl(218, 50%, 20%);
   --popover-foreground: hsl(0, 0%, 100%);
-  --card: hsl(218, 40%, 16%);
+  --card: hsl(218, 50%, 20%);
   --card-foreground: hsl(0, 0%, 100%);
-  --border: hsl(214, 16%, 20%);
-  --input: hsl(214, 16%, 20%);
+  --border: hsl(218, 40%, 25%);
+  --input: hsl(218, 40%, 25%);
   --primary: hsl(168, 100%, 42%);
-  --primary-foreground: hsl(210, 52%, 8%);
-  --secondary: hsl(218, 40%, 16%);
+  --primary-foreground: hsl(218, 64%, 15%);
+  --secondary: hsl(218, 50%, 20%);
   --secondary-foreground: hsl(0, 0%, 100%);
   --accent: hsl(168, 100%, 42%);
-  --accent-foreground: hsl(210, 52%, 8%);
+  --accent-foreground: hsl(218, 64%, 15%);
   --destructive: hsl(0, 84%, 60%);
   --destructive-foreground: hsl(0, 0%, 100%);
   --ring: hsl(168, 100%, 42%);
@@ -51,13 +51,13 @@
   --surface-300: hsl(240, 4.9%, 83.9%);
   
   /* Sidebar colors - OddsJam style */
-  --sidebar-background: hsl(218, 40%, 16%);
+  --sidebar-background: hsl(218, 50%, 20%);
   --sidebar-foreground: hsl(0, 0%, 100%);
   --sidebar-primary: hsl(168, 100%, 42%);
-  --sidebar-primary-foreground: hsl(210, 52%, 8%);
-  --sidebar-accent: hsl(214, 16%, 20%);
+  --sidebar-primary-foreground: hsl(218, 64%, 15%);
+  --sidebar-accent: hsl(218, 40%, 25%);
   --sidebar-accent-foreground: hsl(0, 0%, 100%);
-  --sidebar-border: hsl(214, 16%, 20%);
+  --sidebar-border: hsl(218, 40%, 25%);
   --sidebar-ring: hsl(158, 64%, 52%);
 }
 

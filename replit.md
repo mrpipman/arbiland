@@ -8,6 +8,12 @@ ArbiBoard is a professional sports betting arbitrage platform built with a moder
 
 Preferred communication style: Simple, everyday language.
 
+**Color Scheme Preferences (July 26, 2025):**
+- Background: Navy profondo #0B193D (blu notte)
+- Text: Tutte le scritte in bianco puro #FFFFFF
+- Accent: Verde #00d4aa per elementi interattivi
+- Cards: Tonalità leggermente più chiara del background per contrasto
+
 ## System Architecture
 
 ### Frontend Architecture

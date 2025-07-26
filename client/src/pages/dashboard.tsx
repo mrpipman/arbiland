@@ -51,13 +51,13 @@ function Header() {
   };
 
   return (
-    <header className="bg-oddsjam-primary shadow-oddsjam border-b border-oddsjam-surface px-6 py-4">
+    <header className="bg-card shadow-lg border-b border-border px-6 py-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-4">
-          <h2 className="text-2xl font-inter font-bold text-oddsjam-text-primary">{t('dashboard')}</h2>
-          <div className="flex items-center space-x-2 text-sm text-oddsjam-text-muted">
+          <h2 className="text-2xl font-inter font-bold text-foreground">{t('dashboard')}</h2>
+          <div className="flex items-center space-x-2 text-sm text-foreground">
             <div className="flex items-center">
-              <div className="w-2 h-2 bg-oddsjam-accent rounded-full mr-2 animate-pulse"></div>
+              <div className="w-2 h-2 bg-primary rounded-full mr-2 animate-pulse"></div>
               Live Data
             </div>
             <span>•</span>
