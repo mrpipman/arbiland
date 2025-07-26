@@ -7,6 +7,8 @@ import { useAuth } from "@/hooks/useAuth";
 import NotFound from "@/pages/not-found";
 import Landing from "@/pages/landing";
 import Dashboard from "@/pages/dashboard";
+import LiveOpportunities from "@/pages/live-opportunities";
+import MLPredictions from "@/pages/ml-predictions";
 import Bookmakers from "@/pages/admin/bookmakers";
 import Matcher from "@/pages/matcher";
 import Affiliate from "@/pages/affiliate";
@@ -62,9 +64,9 @@ function Router() {
               <Route path="/affiliate" component={Affiliate} />
               <Route path="/docs" component={Docs} />
               <Route path="/analytics" component={Analytics} />
-              <Route path="/opportunities" component={Dashboard} />
-              <Route path="/predictions" component={Dashboard} />
-              <Route path="/trading" component={Dashboard} />
+              <Route path="/opportunities" component={LiveOpportunities} />
+              <Route path="/predictions" component={MLPredictions} />
+              <Route path="/trading" component={Scanner} />
               <Route path="/settings" component={Settings} />
               <Route path="/achievements" component={Achievements} />
               <Route path="/community" component={Community} />
