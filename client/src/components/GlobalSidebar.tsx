@@ -56,8 +56,8 @@ export function GlobalSidebar() {
         {/* Logo */}
         <div className="p-6 border-b border-white/10 shrink-0">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center">
-              <img src="/icons/logo.svg" alt="ArbiBoard Logo" className="w-10 h-10 block" />
+            <div className="w-10 h-10 bg-[#00d4aa] rounded-xl flex items-center justify-center shadow-lg">
+              <TrendingUp className="text-white w-6 h-6" />
             </div>
             <div>
               <h1 className="text-xl font-inter font-bold text-white">ArbiBoard</h1>
