@@ -197,31 +197,37 @@ export default function GeoCompliancePage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <div>
-          <h1 className="text-3xl font-bold">Geo-Compliance Management</h1>
-          <p className="text-gray-600">
-            Manage geographical restrictions and ensure regulatory compliance
-          </p>
-        </div>
-      </div>
-
-      {/* Statistics Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600">Compliance Score</p>
-                <p className="text-2xl font-bold text-green-600">
-                  {geoStats?.complianceScore}%
-                </p>
-              </div>
-              <Shield className="w-8 h-8 text-green-500" />
-            </div>
+    <div className="min-h-screen bg-[#0B193D] p-6">
+      {/* Header */}
+      <div className="max-w-6xl mx-auto mb-8">
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-8 text-center">
+            <Globe className="w-12 h-12 text-[#00d4aa] mx-auto mb-4" />
+            <h1 className="text-4xl font-bold text-white mb-4">Geo-Compliance Management</h1>
+            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+              Manage geographical restrictions and ensure regulatory compliance across all markets.
+            </p>
           </CardContent>
         </Card>
+      </div>
+
+      <div className="max-w-6xl mx-auto space-y-8">
+
+      {/* Statistics Overview */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium text-gray-300">Compliance Score</p>
+                  <p className="text-2xl font-bold text-[#00d4aa]">
+                    {geoStats?.complianceScore}%
+                  </p>
+                </div>
+                <Shield className="w-8 h-8 text-green-400" />
+              </div>
+            </CardContent>
+          </Card>
 
         <Card>
           <CardContent className="p-6">
@@ -512,7 +518,8 @@ export default function GeoCompliancePage() {
             </CardContent>
           </Card>
         </TabsContent>
-      </Tabs>
+        </Tabs>
+      </div>
     </div>
   );
 }

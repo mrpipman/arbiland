@@ -30,60 +30,53 @@ export default function SettingsPage() {
   const childVariants = getChildVariants();
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-gray-900">
-      <AppHeader onMenuClick={() => setSidebarOpen(!sidebarOpen)} />
-      
-      <div className="flex flex-1">
-        <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-        
-        <main className="flex-1 overflow-auto">
-          <AnimatedLayout className="p-4 md:p-6 max-w-4xl mx-auto">
-            
-            {/* Page Header */}
-            <motion.div className="mb-6" variants={childVariants}>
-              <div className="flex items-center justify-between">
-                <div>
-                  <h2 className="text-2xl md:text-3xl font-light text-gray-900 dark:text-gray-100 mb-2 flex items-center gap-2">
-                    <Settings className="w-8 h-8" />
-                    {t('navigation.settings')}
-                  </h2>
-                  <p className="text-gray-600 dark:text-gray-400">
-                    {t('settings.description')}
-                  </p>
-                </div>
-                <NativeStatusIndicator />
-              </div>
-            </motion.div>
+    <div className="min-h-screen bg-[#0B193D] p-6">
+      {/* Header */}
+      <div className="max-w-6xl mx-auto mb-8">
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-8 text-center">
+            <Settings className="w-12 h-12 text-[#00d4aa] mx-auto mb-4" />
+            <h1 className="text-4xl font-bold text-white mb-4">{t('navigation.settings')}</h1>
+            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+              {t('settings.description')} Configure your platform preferences and account settings.
+            </p>
+            <div className="mt-4">
+              <NativeStatusIndicator />
+            </div>
+          </CardContent>
+        </Card>
+      </div>
 
-            {/* Settings Tabs */}
-            <motion.div variants={childVariants}>
-              <Tabs defaultValue="notifications" className="space-y-6">
-              <TabsList className="grid w-full grid-cols-7">
-                <TabsTrigger value="notifications" className="flex items-center gap-2">
+      <div className="max-w-6xl mx-auto space-y-8">
+        <AnimatedLayout>
+          <motion.div variants={childVariants}>
+            <Tabs defaultValue="notifications" className="space-y-6">
+              <TabsList className="grid w-full grid-cols-7 bg-white/10 border-white/20">
+                <TabsTrigger value="notifications" className="flex items-center gap-2 text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
                   <Bell className="w-4 h-4" />
                   {t('settings.tabs.notifications')}
                 </TabsTrigger>
-                <TabsTrigger value="smart-filter" className="flex items-center gap-2">
+                <TabsTrigger value="smart-filter" className="flex items-center gap-2 text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
                   <Brain className="w-4 h-4" />
                   {t('settings.tabs.aiFilter')}
                 </TabsTrigger>
-                <TabsTrigger value="profile" className="flex items-center gap-2">
+                <TabsTrigger value="profile" className="flex items-center gap-2 text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
                   <User className="w-4 h-4" />
                   {t('settings.tabs.profile')}
                 </TabsTrigger>
-                <TabsTrigger value="language" className="flex items-center gap-2">
+                <TabsTrigger value="language" className="flex items-center gap-2 text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
                   <Settings className="w-4 h-4" />
                   {t('settings.tabs.language')}
                 </TabsTrigger>
-                <TabsTrigger value="security" className="flex items-center gap-2">
+                <TabsTrigger value="security" className="flex items-center gap-2 text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
                   <Shield className="w-4 h-4" />
                   {t('settings.tabs.security')}
                 </TabsTrigger>
-                <TabsTrigger value="animations" className="flex items-center gap-2">
+                <TabsTrigger value="animations" className="flex items-center gap-2 text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
                   <Zap className="w-4 h-4" />
                   {t('settings.tabs.animations')}
                 </TabsTrigger>
-                <TabsTrigger value="mobile" className="flex items-center gap-2">
+                <TabsTrigger value="mobile" className="flex items-center gap-2 text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
                   <Smartphone className="w-4 h-4" />
                   {t('settings.tabs.mobile')}
                 </TabsTrigger>
@@ -109,13 +102,13 @@ export default function SettingsPage() {
 
               {/* Profile Tab */}
               <TabsContent value="profile" className="space-y-6">
-                <Card>
+                <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
                   <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
+                    <CardTitle className="flex items-center gap-2 text-white">
                       <User className="w-5 h-5" />
                       Profile Information
                     </CardTitle>
-                    <CardDescription>
+                    <CardDescription className="text-gray-300">
                       Update your personal information and preferences
                     </CardDescription>
                   </CardHeader>
@@ -241,8 +234,7 @@ export default function SettingsPage() {
               </Tabs>
             </motion.div>
           </AnimatedLayout>
-        </main>
-      </div>
+        </div>
 
       {isMobile && <MobileNav />}
     </div>

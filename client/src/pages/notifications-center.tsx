@@ -221,39 +221,49 @@ export default function NotificationsCenterPage() {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <div>
-          <h1 className="text-3xl font-bold">Notifications Center</h1>
-          <p className="text-gray-600">
-            Manage your alerts, opportunities, and system notifications
-          </p>
-        </div>
-        <div className="flex items-center gap-3">
-          <Badge variant="secondary" className="text-sm">
-            {unreadCount} unread
-          </Badge>
-          <Button 
-            variant="outline" 
-            onClick={() => markAllAsReadMutation.mutate()}
-            disabled={markAllAsReadMutation.isPending || unreadCount === 0}
-          >
-            Mark All Read
-          </Button>
-        </div>
+    <div className="min-h-screen bg-[#0B193D] p-6">
+      {/* Header */}
+      <div className="max-w-6xl mx-auto mb-8">
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-8 text-center">
+            <Bell className="w-12 h-12 text-[#00d4aa] mx-auto mb-4" />
+            <h1 className="text-4xl font-bold text-white mb-4">Notifications Center</h1>
+            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+              Manage your alerts, opportunities, and system notifications in one centralized hub.
+            </p>
+          </CardContent>
+        </Card>
       </div>
 
-      <Tabs defaultValue="notifications" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="notifications">Notifications</TabsTrigger>
-          <TabsTrigger value="settings">Settings</TabsTrigger>
-        </TabsList>
+      <div className="max-w-6xl mx-auto space-y-8">
+        <div className="flex justify-between items-center">
+          <div>
+          <div className="flex items-center gap-3">
+            <Badge variant="secondary" className="text-sm bg-white/10 text-white border-white/20">
+              {unreadCount} unread
+            </Badge>
+            <Button 
+              variant="outline" 
+              onClick={() => markAllAsReadMutation.mutate()}
+              disabled={markAllAsReadMutation.isPending || unreadCount === 0}
+              className="bg-white/10 border-white/20 text-white hover:bg-white/20"
+            >
+              Mark All Read
+            </Button>
+          </div>
+        </div>
 
-        <TabsContent value="notifications" className="space-y-6">
-          {/* Filters */}
-          <Card>
-            <CardContent className="p-4">
-              <div className="flex items-center justify-between gap-4">
+        <Tabs defaultValue="notifications" className="space-y-6">
+          <TabsList className="grid w-full grid-cols-2 bg-white/10 border-white/20">
+            <TabsTrigger value="notifications" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Notifications</TabsTrigger>
+            <TabsTrigger value="settings" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Settings</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="notifications" className="space-y-6">
+            {/* Filters */}
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-4">
                   <div className="flex items-center gap-2">
                     <Filter className="w-4 h-4" />

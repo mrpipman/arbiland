@@ -82,53 +82,58 @@ export default function ApiDocsPage() {
   };
 
   return (
-    <div className="container mx-auto p-6 space-y-6">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold">API Documentation & Monitoring</h1>
-          <p className="text-muted-foreground mt-2">
-            Comprehensive API documentation and real-time system monitoring
-          </p>
-        </div>
-        
-        <div className="flex gap-2">
-          <Button
-            variant="outline"
-            onClick={() => window.open('/docs', '_blank')}
-            className="flex items-center gap-2"
-          >
-            <ExternalLink className="w-4 h-4" />
-            Open Swagger UI
-          </Button>
-          
-          <Button
-            variant="outline"
-            onClick={() => window.open('/openapi.json', '_blank')}
-            className="flex items-center gap-2"
-          >
-            <ExternalLink className="w-4 h-4" />
-            OpenAPI Spec
-          </Button>
-        </div>
+    <div className="min-h-screen bg-[#0B193D] p-6">
+      {/* Header */}
+      <div className="max-w-6xl mx-auto mb-8">
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-8 text-center">
+            <ExternalLink className="w-12 h-12 text-[#00d4aa] mx-auto mb-4" />
+            <h1 className="text-4xl font-bold text-white mb-4">API Documentation & Monitoring</h1>
+            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+              Comprehensive API documentation and real-time system monitoring with circuit breaker protection.
+            </p>
+            <div className="flex justify-center items-center gap-3 mt-6">
+              <Button
+                variant="outline"
+                onClick={() => window.open('/docs', '_blank')}
+                className="flex items-center gap-2 bg-white/10 border-white/20 text-white hover:bg-white/20"
+              >
+                <ExternalLink className="w-4 h-4" />
+                Open Swagger UI
+              </Button>
+              
+              <Button
+                variant="outline"
+                onClick={() => window.open('/openapi.json', '_blank')}
+                className="flex items-center gap-2 bg-white/10 border-white/20 text-white hover:bg-white/20"
+              >
+                <ExternalLink className="w-4 h-4" />
+                OpenAPI Spec
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
       </div>
 
-      <Tabs defaultValue="overview" className="space-y-4">
-        <TabsList>
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="circuit-breakers">Circuit Breakers</TabsTrigger>
-          <TabsTrigger value="health">Service Health</TabsTrigger>
-        </TabsList>
+      <div className="max-w-6xl mx-auto space-y-8">
+
+        <Tabs defaultValue="overview" className="space-y-4">
+          <TabsList className="bg-white/10 border-white/20">
+            <TabsTrigger value="overview" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Overview</TabsTrigger>
+            <TabsTrigger value="circuit-breakers" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Circuit Breakers</TabsTrigger>
+            <TabsTrigger value="health" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Service Health</TabsTrigger>
+          </TabsList>
 
         <TabsContent value="overview" className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <Card>
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
               <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">API Documentation</CardTitle>
-                <ExternalLink className="h-4 w-4 text-muted-foreground" />
+                <CardTitle className="text-sm font-medium text-white">API Documentation</CardTitle>
+                <ExternalLink className="h-4 w-4 text-gray-300" />
               </CardHeader>
               <CardContent>
-                <div className="text-2xl font-bold">Swagger UI</div>
-                <p className="text-xs text-muted-foreground">
+                <div className="text-2xl font-bold text-white">Swagger UI</div>
+                <p className="text-xs text-gray-300">
                   Interactive API testing interface available at /docs
                 </p>
               </CardContent>
@@ -350,7 +355,8 @@ export default function ApiDocsPage() {
             </Card>
           )}
         </TabsContent>
-      </Tabs>
+        </Tabs>
+      </div>
     </div>
   );
 }

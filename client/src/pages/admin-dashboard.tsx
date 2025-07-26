@@ -141,85 +141,94 @@ export default function AdminDashboard() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="min-h-screen bg-[#0B193D] p-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold">Admin Dashboard</h1>
-          <p className="text-gray-600">Monitor system health, users, and business metrics</p>
-        </div>
-        <div className="flex items-center gap-4">
-          <select 
-            value={timeRange}
-            onChange={(e) => setTimeRange(e.target.value)}
-            className="border border-gray-300 rounded-md px-3 py-2"
-          >
-            <option value="1d">Last 24 hours</option>
-            <option value="7d">Last 7 days</option>
-            <option value="30d">Last 30 days</option>
-            <option value="90d">Last 90 days</option>
-          </select>
-          <Button variant="outline">
-            <Settings className="w-4 h-4 mr-2" />
-            Settings
-          </Button>
-        </div>
-      </div>
-
-      {/* Key Metrics */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600">Total Users</p>
-                <p className="text-2xl font-bold">{adminStats?.users.total.toLocaleString()}</p>
-                <p className="text-xs text-green-600">+{adminStats?.users.newThisWeek} this week</p>
-              </div>
-              <Users className="w-8 h-8 text-blue-500" />
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600">Monthly Revenue</p>
-                <p className="text-2xl font-bold">€{adminStats?.revenue.thisMonth.toLocaleString()}</p>
-                <p className="text-xs text-green-600">+12% vs last month</p>
-              </div>
-              <DollarSign className="w-8 h-8 text-green-500" />
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600">System Uptime</p>
-                <p className="text-2xl font-bold">{adminStats?.system.uptime}</p>
-                <p className="text-xs text-green-600">Last 30 days</p>
-              </div>
-              <Server className="w-8 h-8 text-purple-500" />
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-gray-600">Active Users</p>
-                <p className="text-2xl font-bold">{adminStats?.users.active.toLocaleString()}</p>
-                <p className="text-xs text-gray-600">Currently online</p>
-              </div>
-              <Activity className="w-8 h-8 text-orange-500" />
-            </div>
+      <div className="max-w-6xl mx-auto mb-8">
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-8 text-center">
+            <Shield className="w-12 h-12 text-[#00d4aa] mx-auto mb-4" />
+            <h1 className="text-4xl font-bold text-white mb-4">Admin Dashboard</h1>
+            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+              Monitor system health, users, and business metrics with comprehensive admin controls.
+            </p>
           </CardContent>
         </Card>
       </div>
+
+      <div className="max-w-6xl mx-auto space-y-8">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <select 
+              value={timeRange}
+              onChange={(e) => setTimeRange(e.target.value)}
+              className="bg-white/10 border border-white/20 text-white rounded-md px-3 py-2"
+            >
+              <option value="1d" className="bg-[#0B193D] text-white">Last 24 hours</option>
+              <option value="7d" className="bg-[#0B193D] text-white">Last 7 days</option>
+              <option value="30d" className="bg-[#0B193D] text-white">Last 30 days</option>
+              <option value="90d" className="bg-[#0B193D] text-white">Last 90 days</option>
+            </select>
+            <Button variant="outline" className="bg-white/10 border-white/20 text-white hover:bg-white/20">
+              <Settings className="w-4 h-4 mr-2" />
+              Settings
+            </Button>
+          </div>
+        </div>
+
+        {/* Key Metrics */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium text-gray-300">Total Users</p>
+                  <p className="text-2xl font-bold text-white">{adminStats?.users.total.toLocaleString()}</p>
+                  <p className="text-xs text-[#00d4aa]">+{adminStats?.users.newThisWeek} this week</p>
+                </div>
+                <Users className="w-8 h-8 text-blue-400" />
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium text-gray-300">Monthly Revenue</p>
+                  <p className="text-2xl font-bold text-white">€{adminStats?.revenue.thisMonth.toLocaleString()}</p>
+                  <p className="text-xs text-[#00d4aa]">+12% vs last month</p>
+                </div>
+                <DollarSign className="w-8 h-8 text-green-400" />
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium text-gray-300">System Uptime</p>
+                  <p className="text-2xl font-bold text-white">{adminStats?.system.uptime}</p>
+                  <p className="text-xs text-[#00d4aa]">Last 30 days</p>
+                </div>
+                <Server className="w-8 h-8 text-purple-400" />
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium text-gray-300">Active Users</p>
+                  <p className="text-2xl font-bold text-white">{adminStats?.users.active.toLocaleString()}</p>
+                  <p className="text-xs text-gray-300">Currently online</p>
+                </div>
+                <Activity className="w-8 h-8 text-orange-400" />
+              </div>
+            </CardContent>
+          </Card>
+        </div>
 
       <Tabs defaultValue="overview" className="space-y-6">
         <TabsList className="grid w-full grid-cols-4">
