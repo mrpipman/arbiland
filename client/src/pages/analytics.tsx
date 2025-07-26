@@ -36,8 +36,8 @@ import {
   Legend,
   ResponsiveContainer,
   PieChart as RechartsPieChart,
-  Cell,
-  Heatmap
+  Pie,
+  Cell
 } from 'recharts';
 
 // Color palette for charts
@@ -393,7 +393,7 @@ function SportPerformanceChart({ data, isLoading }: {
                 outerRadius={80}
                 fill="#00d4aa"
                 dataKey="opportunities"
-                label={({ sport, opportunities }) => `${sport}: ${opportunities}`}
+                label={({ sport, opportunities }: { sport: string; opportunities: number }) => `${sport}: ${opportunities}`}
                 labelStyle={{ fill: '#ffffff', fontSize: '12px', fontWeight: 'bold' }}
               >
                 {data?.map((entry, index) => (
@@ -505,36 +505,27 @@ export default function AnalyticsPage() {
   const [dateRange, setDateRange] = useState('30d');
 
   // Fetch analytics data
-  const { data: metrics, isLoading: metricsLoading } = useQuery({
+  const { data: metrics, isLoading: metricsLoading } = useQuery<AnalyticsMetrics>({
     queryKey: [`/api/analytics/metrics?range=${dateRange}`],
     enabled: isAuthenticated,
-    onError: (error: Error) => {
-      if (isUnauthorizedError(error)) {
-        toast({
-          title: "Unauthorized",
-          description: "Please log in to view analytics",
-          variant: "destructive",
-        });
-      }
-    },
   });
 
-  const { data: roiData, isLoading: roiLoading } = useQuery({
+  const { data: roiData, isLoading: roiLoading } = useQuery<ROIData[]>({
     queryKey: [`/api/analytics/roi-heatmap?range=${dateRange}`],
     enabled: isAuthenticated,
   });
 
-  const { data: timeSeriesData, isLoading: timeSeriesLoading } = useQuery({
+  const { data: timeSeriesData, isLoading: timeSeriesLoading } = useQuery<TimeSeriesData[]>({
     queryKey: [`/api/analytics/time-series?range=${dateRange}`],
     enabled: isAuthenticated,
   });
 
-  const { data: sportData, isLoading: sportLoading } = useQuery({
+  const { data: sportData, isLoading: sportLoading } = useQuery<SportPerformance[]>({
     queryKey: [`/api/analytics/sports?range=${dateRange}`],
     enabled: isAuthenticated,
   });
 
-  const { data: geoData, isLoading: geoLoading } = useQuery({
+  const { data: geoData, isLoading: geoLoading } = useQuery<GeographicData[]>({
     queryKey: [`/api/analytics/geographic?range=${dateRange}`],
     enabled: isAuthenticated,
   });
