@@ -266,7 +266,7 @@ export default function Upgrade() {
       </div>
 
       {/* FAQ Section */}
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
           <CardHeader>
             <CardTitle className="text-2xl font-bold text-white text-center">
