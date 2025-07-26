@@ -26,7 +26,7 @@ const oddsjamColors = {
   border: '#2d3748'
 };
 
-export function OddsJamPreview() {
+export default function OddsJamPreview() {
   const [activeTab, setActiveTab] = useState('arbitrage');
 
   return (

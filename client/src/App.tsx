@@ -29,7 +29,8 @@ import AbTesting from "@/pages/admin/ab-testing";
 import GeoCompliance from "@/pages/admin/geo-compliance";
 import NotificationsCenter from "@/pages/notifications-center";
 import RiskManagement from "@/pages/risk-management";
-import { useEffect, lazy } from "react";
+import OddsJamPreview from "@/pages/oddsjam-preview";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { GlobalSidebar } from "@/components/GlobalSidebar";
 import "./i18n";
@@ -80,7 +81,7 @@ function Router() {
               <Route path="/admin/geo-compliance" component={GeoCompliance} />
               <Route path="/notifications-center" component={NotificationsCenter} />
               <Route path="/risk-management" component={RiskManagement} />
-              <Route path="/oddsjam-preview" component={lazy(() => import('./pages/oddsjam-preview').then(m => ({ default: m.OddsJamPreview })))} />
+              <Route path="/oddsjam-preview" component={OddsJamPreview} />
             </>
           )}
           <Route component={NotFound} />
