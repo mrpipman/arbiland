@@ -49,6 +49,7 @@ import AuthTest from "@/pages/auth-test";
 import DebugWorking from "@/pages/debug-working";
 import DebugUltraSimple from "@/pages/debug-ultra-simple";
 import PlanDemo from "@/pages/plan-demo";
+import DebugSidebar from "@/pages/debug-sidebar";
 // import AdminPartnerStats from "@/pages/admin/partner-stats";
 // import AdminNotificationAnalytics from "@/pages/admin/notification-analytics";
 // import AdminBookmakers from "@/pages/admin/bookmakers";
@@ -125,6 +126,7 @@ function Router() {
           <Route path="/debug-working" component={DebugWorking} />
           <Route path="/debug-ultra-simple" component={DebugUltraSimple} />
           <Route path="/plan-demo" component={PlanDemo} />
+          <Route path="/debug-sidebar" component={DebugSidebar} />
           {/* <Route path="/admin/partner-stats" component={AdminPartnerStats} />
           <Route path="/admin/notification-analytics" component={AdminNotificationAnalytics} />
           <Route path="/admin/bookmakers" component={AdminBookmakers} /> */}
