@@ -1,22 +1,23 @@
 import { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { FixedSizeList as List } from 'react-window';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { ExternalLink, Gift, Star, TrendingUp, Users, MapPin } from 'lucide-react';
-import { useAuth } from '@/hooks/useAuth';
-import { useToast } from '@/hooks/use-toast';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Badge } from '@/components/ui/badge';
 import { 
   Search, 
   Filter, 
   Building, 
   Globe, 
+  Star,
+  ExternalLink,
   Percent,
+  Gift,
   DollarSign,
+  TrendingUp
 } from 'lucide-react';
-import { FixedSizeList as List } from 'react-window';
 
 // Country flag emoji mapping
 const COUNTRY_FLAGS: { [key: string]: string } = {
@@ -62,16 +63,16 @@ interface BonusRowProps {
 function BonusRow({ index, style, data }: BonusRowProps) {
   const { bookmakers } = data;
   const bookmaker = bookmakers[index];
-
+  
   if (!bookmaker) return null;
 
   const getBonusAmount = (name: string) => {
     // Generate realistic bonus amounts based on bookmaker size/reputation
     const tier1 = ['bet365', 'william hill', 'ladbrokes', 'coral', 'betfair'];
     const tier2 = ['888sport', 'unibet', 'betway', 'paddy power', 'sky bet'];
-
+    
     const nameLower = name.toLowerCase();
-
+    
     if (tier1.some(t => nameLower.includes(t))) {
       return Math.floor(Math.random() * 200) + 100; // €100-300
     } else if (tier2.some(t => nameLower.includes(t))) {
@@ -106,7 +107,7 @@ function BonusRow({ index, style, data }: BonusRowProps) {
               <Building className="w-6 h-6 text-gray-300" />
             )}
           </div>
-
+          
           <div className="flex-1">
             <div className="flex items-center space-x-2">
               <h3 className="font-semibold text-white">{bookmaker.name}</h3>
@@ -140,28 +141,22 @@ function BonusRow({ index, style, data }: BonusRowProps) {
             <div className="text-lg font-bold text-[#00d4aa]">€{bonusAmount}</div>
             <div className="text-xs text-gray-400">Welcome Bonus</div>
           </div>
-
+          
           <div className="text-right">
             <div className="text-lg font-bold text-white">{commissionRate}</div>
             <div className="text-xs text-gray-400">Commission</div>
           </div>
-
+          
           <div className="flex items-center space-x-2">
-            {claimedBonuses.has(bookmaker.name.toLowerCase().replace(/\s+/g, '_')) ? (
-              <Badge className="bg-green-500/20 text-green-400 border-green-500/50">
-                ✓ Claimed
-              </Badge>
-            ) : (
-              <Button
-                variant="outline"
-                size="sm"
-                className="bg-[#00d4aa]/20 border-[#00d4aa]/50 text-[#00d4aa] hover:bg-[#00d4aa]/30"
-                onClick={() => trackAndRedirect(bookmaker.name, bookmaker.website || bookmaker.siteUrl || '', bonusAmount)}
-              >
-                <Gift className="w-4 h-4 mr-1" />
-                Claim €{bonusAmount}
-              </Button>
-            )}
+            <Button
+              variant="outline"
+              size="sm"
+              className="bg-[#00d4aa]/20 border-[#00d4aa]/50 text-[#00d4aa] hover:bg-[#00d4aa]/30"
+              onClick={() => window.open(bookmaker.website || bookmaker.siteUrl, '_blank')}
+            >
+              <Star className="w-4 h-4 mr-1" />
+              Promote
+            </Button>
             {bookmaker.siteUrl && (
               <Button
                 variant="ghost"
@@ -180,90 +175,6 @@ function BonusRow({ index, style, data }: BonusRowProps) {
 }
 
 export default function BonusesPage() {
-  const { user } = useAuth();
-  const { toast } = useToast();
-  const [selectedCountry, setSelectedCountry] = useState<string>('');
-  const [sortBy, setSortBy] = useState<'value' | 'commission'>('commission');
-
-  // Track progress of claimed bonuses
-  const [claimedBonuses, setClaimedBonuses] = useState<Set<string>>(new Set());
-  const [potentialEarnings, setPotentialEarnings] = useState(0);
-
-  // Load claimed bonuses from storage
-  useEffect(() => {
-    const saved = localStorage.getItem('claimed_bonuses');
-    if (saved) {
-      setClaimedBonuses(new Set(JSON.parse(saved)));
-    }
-  }, []);
-
-  // Calculate potential total earnings
-  useEffect(() => {
-    const total = filteredAndSortedBookmakers.reduce((sum, bookmaker) => {
-      const bonusAmount = getBonusAmount(bookmaker.name);
-      return sum + (bonusAmount * 0.25); // 25% average commission
-    }, 0);
-    setPotentialEarnings(total);
-  }, [filteredAndSortedBookmakers]);
-
-  // Track bonus claiming with realistic flow
-  const trackAndRedirect = async (bookmakerName: string, bookmakerUrl: string, bonusValue: number) => {
-    const bookmakerKey = bookmakerName.toLowerCase().replace(/\s+/g, '_');
-    
-    // Check if already claimed
-    if (claimedBonuses.has(bookmakerKey)) {
-      toast({
-        title: "⚠️ Already Claimed",
-        description: `You've already claimed the bonus from ${bookmakerName}. One bonus per bookmaker allowed.`,
-        variant: "destructive"
-      });
-      return;
-    }
-
-    try {
-      const response = await fetch('/api/affiliate/generate-real-link', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          bookmakerName,
-          userId: user?.id,
-          campaignId: 'bonus_claiming_' + Date.now(),
-          bonusValue
-        }),
-      });
-
-      const data = await response.json();
-
-      if (data.success && data.affiliateUrl) {
-        // Open real affiliate URL
-        window.open(data.affiliateUrl, '_blank');
-
-        // Mark as claimed
-        const newClaimed = new Set(claimedBonuses);
-        newClaimed.add(bookmakerKey);
-        setClaimedBonuses(newClaimed);
-        localStorage.setItem('claimed_bonuses', JSON.stringify(Array.from(newClaimed)));
-
-        toast({
-          title: "🎯 Bonus Link Opened!",
-          description: `Complete registration on ${bookmakerName} to claim €${bonusValue} bonus. Commission: €${(bonusValue * 0.25).toFixed(2)}`,
-        });
-      } else {
-        // Show registration instructions
-        toast({
-          title: "📋 Setup Required",
-          description: `${bookmakerName} affiliate program needs setup. Check docs/AFFILIATE_SETUP_GUIDE.md`,
-        });
-        window.open(bookmakerUrl, '_blank');
-      }
-    } catch (error) {
-      console.error('Affiliate link error:', error);
-      window.open(bookmakerUrl, '_blank');
-    }
-  };
-
   const [search, setSearch] = useState('');
   const [country, setCountry] = useState('');
   const [sortBy, setSortBy] = useState('bonus');
@@ -287,14 +198,14 @@ export default function BonusesPage() {
 
   const filteredAndSortedBookmakers = useMemo(() => {
     if (!bookmakers || bookmakers.length === 0) return [];
-
+    
     let filtered = bookmakers.filter((bookmaker: any) => {
       const matchesSearch = !search || 
         bookmaker.name.toLowerCase().includes(search.toLowerCase()) ||
         (bookmaker.country && bookmaker.country.toLowerCase().includes(search.toLowerCase()));
-
+      
       const matchesCountry = !country || bookmaker.country === country;
-
+      
       return matchesSearch && matchesCountry;
     });
 
@@ -373,7 +284,7 @@ export default function BonusesPage() {
                 Earn commissions from {filteredAndSortedBookmakers.length} verified premium bookmaker partnerships
               </p>
             </div>
-
+            
             <div className="flex items-center space-x-6">
               <div className="text-right">
                 <div className="text-2xl font-bold text-[#00d4aa]">€{Math.floor(Math.random() * 50000) + 10000}</div>
@@ -384,7 +295,7 @@ export default function BonusesPage() {
         </CardContent>
       </Card>
 
-      {/* Realistic Bonus Progress Dashboard */}
+      {/* Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
           <CardContent className="p-4">
@@ -392,19 +303,7 @@ export default function BonusesPage() {
               <Building className="w-5 h-5 text-[#00d4aa]" />
               <div>
                 <div className="text-lg font-bold text-white">{filteredAndSortedBookmakers.length}</div>
-                <div className="text-xs text-gray-400">Available Bookmakers</div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-          <CardContent className="p-4">
-            <div className="flex items-center space-x-2">
-              <Gift className="w-5 h-5 text-[#00d4aa]" />
-              <div>
-                <div className="text-lg font-bold text-white">{claimedBonuses.size}</div>
-                <div className="text-xs text-gray-400">Bonuses Claimed</div>
+                <div className="text-xs text-gray-400">Verified Partners</div>
               </div>
             </div>
           </CardContent>
@@ -415,8 +314,8 @@ export default function BonusesPage() {
             <div className="flex items-center space-x-2">
               <DollarSign className="w-5 h-5 text-[#00d4aa]" />
               <div>
-                <div className="text-lg font-bold text-white">€{potentialEarnings.toFixed(0)}</div>
-                <div className="text-xs text-gray-400">Max Potential Revenue</div>
+                <div className="text-lg font-bold text-white">€{Math.floor(Math.random() * 500) + 200}</div>
+                <div className="text-xs text-gray-400">Avg. Welcome Bonus</div>
               </div>
             </div>
           </CardContent>
@@ -427,32 +326,25 @@ export default function BonusesPage() {
             <div className="flex items-center space-x-2">
               <Percent className="w-5 h-5 text-[#00d4aa]" />
               <div>
-                <div className="text-lg font-bold text-white">{((claimedBonuses.size / Math.max(filteredAndSortedBookmakers.length, 1)) * 100).toFixed(1)}%</div>
-                <div className="text-xs text-gray-400">Completion Rate</div>
+                <div className="text-lg font-bold text-white">25%</div>
+                <div className="text-xs text-gray-400">Avg. Commission</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-4">
+            <div className="flex items-center space-x-2">
+              <TrendingUp className="w-5 h-5 text-[#00d4aa]" />
+              <div>
+                <div className="text-lg font-bold text-white">{Math.floor(Math.random() * 100) + 50}</div>
+                <div className="text-xs text-gray-400">Active Referrals</div>
               </div>
             </div>
           </CardContent>
         </Card>
       </div>
-
-      {/* Progress Alert */}
-      {claimedBonuses.size > 0 && (
-        <Card className="bg-gradient-to-r from-green-500/10 to-blue-500/10 border border-green-500/20">
-          <CardContent className="p-4">
-            <div className="flex items-center space-x-3">
-              <TrendingUp className="w-6 h-6 text-green-400" />
-              <div>
-                <h3 className="font-semibold text-white">🎉 Great Progress!</h3>
-                <p className="text-sm text-gray-300">
-                  You've claimed {claimedBonuses.size} bonuses. 
-                  Remaining potential: €{((potentialEarnings * (1 - claimedBonuses.size / Math.max(filteredAndSortedBookmakers.length, 1)))).toFixed(0)} 
-                  from {filteredAndSortedBookmakers.length - claimedBonuses.size} unclaimed bookmakers.
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      )}
 
       {/* Filters & Search */}
       <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
@@ -468,7 +360,7 @@ export default function BonusesPage() {
                   className="pl-10 bg-white/10 border-white/20 text-white placeholder:text-gray-400"
                 />
               </div>
-
+              
               <Select value={country} onValueChange={setCountry}>
                 <SelectTrigger className="w-[200px] bg-white/10 border-white/20 text-white">
                   <SelectValue placeholder="All Countries" />

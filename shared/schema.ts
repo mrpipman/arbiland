@@ -12,13 +12,11 @@ export const users = pgTable('users', {
   firstName: text('first_name'),
   lastName: text('last_name'),
   avatar: text('avatar'),
-  role: text('role').default('user'), // admin, user  
   plan: text('plan').default('free'), // free, basics, standard, premium
   subscriptionId: text('subscription_id'),
   trialEndsAt: timestamp('trial_ends_at'),
   subscriptionExpiresAt: timestamp('subscription_expires_at'),
   isActive: boolean('is_active').default(true),
-  isTrial: boolean('is_trial').default(true),
   riskProfile: text('risk_profile').default('moderate'), // conservative, moderate, aggressive
   preferredCurrency: text('preferred_currency').default('EUR'),
   timezone: text('timezone').default('UTC'),

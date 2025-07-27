@@ -21,8 +21,7 @@ import {
   GraduationCap,
   Users,
   Shield,
-  Gift,
-  DollarSign
+  Gift
 } from 'lucide-react';
 import { NotificationBell } from '@/components/NotificationBell';
 
@@ -37,7 +36,6 @@ export function GlobalSidebar() {
     { name: 'Dutch Matcher', href: '/matcher', icon: Calculator, premium: true },
     { name: t('navigation.bookmakers'), href: '/bookmakers', icon: Building },
     { name: 'Bonus Bookmaker', href: '/bonuses', icon: Gift, badge: 'HOT' },
-    { name: 'Affiliate Revenue', href: '/affiliate-revenue-dashboard', icon: DollarSign },
     { name: t('navigation.analytics'), href: '/analytics', icon: BarChart3 },
     { name: t('navigation.portfolio'), href: '/portfolio', icon: Target, premium: true },
     { name: t('navigation.predictions'), href: '/predictions', icon: TrendingUp, premium: true },
