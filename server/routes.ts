@@ -478,6 +478,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // 2FA authentication routes
   app.use('/api/auth/2fa', auth2faRouter);
   
+  // Push notification routes
+  const pushNotificationRoutes = await import('./routes/pushNotifications.js');
+  app.use('/api/push-notifications', pushNotificationRoutes.default);
+  
   // Portfolio routes
   const portfolioRoutes = await import('./routes/portfolio.js');
   app.use('/api/portfolio', portfolioRoutes.default);

@@ -23,6 +23,7 @@ import {
   Shield
 } from 'lucide-react';
 import { NotificationBell } from '@/components/NotificationBell';
+import { NotificationCenter } from '@/components/notifications/NotificationCenter';
 
 export function GlobalSidebar() {
   const { t, i18n } = useTranslation();
@@ -132,6 +133,8 @@ export function GlobalSidebar() {
                 {(user as any)?.name || 'User'}
               </p>
               <p className="text-xs text-gray-300">Premium Plan</p>
+            </div>
+            <NotificationCenter />
             </div>
             <NotificationBell />
           </div>

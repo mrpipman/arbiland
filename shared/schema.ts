@@ -330,6 +330,108 @@ export const tradingRules = pgTable('trading_rules', {
   enabledIdx: index('trading_rules_enabled_idx').on(table.isEnabled)
 }));
 
+// Push notification subscriptions
+export const pushSubscriptions = pgTable('push_subscriptions', {
+  id: serial('id').primaryKey(),
+  userId: integer('user_id').references(() => users.id).notNull(),
+  endpoint: text('endpoint').notNull(),
+  p256dhKey: text('p256dh_key').notNull(),
+  authKey: text('auth_key').notNull(),
+  userAgent: text('user_agent'),
+  isActive: boolean('is_active').default(true),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow()
+}, (table) => ({
+  userIdx: index('push_subscriptions_user_idx').on(table.userId),
+  endpointIdx: index('push_subscriptions_endpoint_idx').on(table.endpoint),
+  activeIdx: index('push_subscriptions_active_idx').on(table.isActive)
+}));
+
+// In-app notifications
+export const inAppNotifications = pgTable('in_app_notifications', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: integer('user_id').references(() => users.id).notNull(),
+  type: text('type').notNull(), // arbitrage, portfolio, market_alert, system, news
+  title: text('title').notNull(),
+  body: text('body').notNull(),
+  data: json('data').$type<Record<string, any>>(),
+  isRead: boolean('is_read').default(false),
+  readAt: timestamp('read_at'),
+  createdAt: timestamp('created_at').defaultNow()
+}, (table) => ({
+  userIdx: index('notifications_user_idx').on(table.userId),
+  typeIdx: index('notifications_type_idx').on(table.type),
+  readIdx: index('notifications_read_idx').on(table.isRead),
+  createdIdx: index('notifications_created_idx').on(table.createdAt)
+}));
+
+// User notification preferences
+export const notificationPreferences = pgTable('notification_preferences', {
+  id: serial('id').primaryKey(),
+  userId: integer('user_id').references(() => users.id).notNull().unique(),
+  pushEnabled: boolean('push_enabled').default(true),
+  inAppEnabled: boolean('in_app_enabled').default(true),
+  arbitrageAlerts: boolean('arbitrage_alerts').default(true),
+  portfolioUpdates: boolean('portfolio_updates').default(true),
+  marketAlerts: boolean('market_alerts').default(true),
+  systemNotifications: boolean('system_notifications').default(true),
+  newsUpdates: boolean('news_updates').default(false),
+  minProfitThreshold: decimal('min_profit_threshold', { precision: 5, scale: 2 }).default('1.0'),
+  maxAlertsPerHour: integer('max_alerts_per_hour').default(10),
+  quietHoursStart: integer('quiet_hours_start').default(22), // 22:00
+  quietHoursEnd: integer('quiet_hours_end').default(7), // 07:00
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow()
+}, (table) => ({
+  userIdx: index('notification_prefs_user_idx').on(table.userId)
+}));
+
+// Alert metrics for analytics and optimization
+export const alertMetrics = pgTable('alert_metrics', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  opportunityId: text('opportunity_id'),
+  sport: text('sport').notNull(),
+  profitMargin: decimal('profit_margin', { precision: 5, scale: 2 }).notNull(),
+  confidence: decimal('confidence', { precision: 3, scale: 2 }).notNull(),
+  eligibleUsersCount: integer('eligible_users_count').notNull(),
+  alertsSent: integer('alerts_sent').default(0),
+  clicksReceived: integer('clicks_received').default(0),
+  executionsCount: integer('executions_count').default(0),
+  clickThroughRate: decimal('click_through_rate', { precision: 5, scale: 2 }).default('0'),
+  executionRate: decimal('execution_rate', { precision: 5, scale: 2 }).default('0'),
+  avgResponseTime: integer('avg_response_time'), // milliseconds
+  timestamp: timestamp('timestamp').defaultNow(),
+  createdAt: timestamp('created_at').defaultNow()
+}, (table) => ({
+  opportunityIdx: index('alert_metrics_opportunity_idx').on(table.opportunityId),
+  sportIdx: index('alert_metrics_sport_idx').on(table.sport),
+  timestampIdx: index('alert_metrics_timestamp_idx').on(table.timestamp),
+  profitIdx: index('alert_metrics_profit_idx').on(table.profitMargin)
+}));
+
+// User alert engagement metrics
+export const userAlertMetrics = pgTable('user_alert_metrics', {
+  id: serial('id').primaryKey(),
+  userId: integer('user_id').references(() => users.id).notNull(),
+  lastAlertScore: decimal('last_alert_score', { precision: 5, scale: 2 }),
+  lastOpportunityType: text('last_opportunity_type'),
+  lastAlertTime: timestamp('last_alert_time'),
+  totalAlertsReceived: integer('total_alerts_received').default(0),
+  totalAlertsClicked: integer('total_alerts_clicked').default(0),
+  totalExecutions: integer('total_executions').default(0),
+  avgResponseTime: integer('avg_response_time'), // milliseconds
+  preferredSports: text('preferred_sports').array(),
+  responsiveness: decimal('responsiveness', { precision: 3, scale: 2 }).default('50'), // 0-100 score
+  engagement: decimal('engagement', { precision: 3, scale: 2 }).default('50'), // 0-100 score
+  lastEngagementAt: timestamp('last_engagement_at'),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow()
+}, (table) => ({
+  userIdx: index('user_alert_metrics_user_idx').on(table.userId),
+  responsivenessIdx: index('user_alert_metrics_responsiveness_idx').on(table.responsiveness),
+  engagementIdx: index('user_alert_metrics_engagement_idx').on(table.engagement)
+}));
+
 // Relations
 export const usersRelations = relations(users, ({ many }) => ({
   bets: many(bets),
@@ -371,6 +473,11 @@ export const insertBetSchema = createInsertSchema(bets);
 export const insertPredictionSchema = createInsertSchema(predictions);
 export const insertPortfolioSchema = createInsertSchema(portfolios);
 export const insertTradingRuleSchema = createInsertSchema(tradingRules);
+export const insertPushSubscriptionSchema = createInsertSchema(pushSubscriptions);
+export const insertInAppNotificationSchema = createInsertSchema(inAppNotifications);
+export const insertNotificationPreferencesSchema = createInsertSchema(notificationPreferences);
+export const insertAlertMetricsSchema = createInsertSchema(alertMetrics);
+export const insertUserAlertMetricsSchema = createInsertSchema(userAlertMetrics);
 
 // Types
 export type User = typeof users.$inferSelect;
@@ -387,3 +494,13 @@ export type Portfolio = typeof portfolios.$inferSelect;
 export type InsertPortfolio = z.infer<typeof insertPortfolioSchema>;
 export type TradingRule = typeof tradingRules.$inferSelect;
 export type InsertTradingRule = z.infer<typeof insertTradingRuleSchema>;
+export type PushSubscription = typeof pushSubscriptions.$inferSelect;
+export type InsertPushSubscription = z.infer<typeof insertPushSubscriptionSchema>;
+export type InAppNotification = typeof inAppNotifications.$inferSelect;
+export type InsertInAppNotification = z.infer<typeof insertInAppNotificationSchema>;
+export type NotificationPreferences = typeof notificationPreferences.$inferSelect;
+export type InsertNotificationPreferences = z.infer<typeof insertNotificationPreferencesSchema>;
+export type AlertMetrics = typeof alertMetrics.$inferSelect;
+export type InsertAlertMetrics = z.infer<typeof insertAlertMetricsSchema>;
+export type UserAlertMetrics = typeof userAlertMetrics.$inferSelect;
+export type InsertUserAlertMetrics = z.infer<typeof insertUserAlertMetricsSchema>;

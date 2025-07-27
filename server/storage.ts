@@ -127,6 +127,19 @@ export interface IStorage {
     recentBets: Bet[];
     topOpportunities: Opportunity[];
   }>;
+
+  // Push notification storage methods
+  savePushSubscription(userId: string, subscription: any): Promise<void>;
+  removePushSubscription(userId: string, endpoint: string): Promise<void>;
+  getUserPushSubscriptions(userId: string): Promise<any[]>;
+  getAllPushSubscriptions(): Promise<Array<{ userId: string; subscription: any }>>;
+  getUserNotificationPreferences(userId: string): Promise<any>;
+  saveInAppNotification(userId: string, notification: any): Promise<void>;
+  updateUserAlertMetrics(userId: string, metrics: any): Promise<void>;
+  logAlertMetrics(metrics: any): Promise<void>;
+  getAllUserProfiles(): Promise<any[]>;
+  getStatsLive(): Promise<any>;
+  getStatsPrematch(): Promise<any>;
 }
 
 /**
@@ -583,6 +596,115 @@ export class DatabaseStorage implements IStorage {
       },
       recentBets,
       topOpportunities
+    };
+  }
+
+  // Push notification storage methods - Mock implementations for now
+  async savePushSubscription(userId: string, subscription: any): Promise<void> {
+    // Mock implementation - would save to pushSubscriptions table
+    console.log(`Saving push subscription for user ${userId}:`, subscription.endpoint);
+  }
+
+  async removePushSubscription(userId: string, endpoint: string): Promise<void> {
+    // Mock implementation - would remove from pushSubscriptions table
+    console.log(`Removing push subscription for user ${userId}:`, endpoint);
+  }
+
+  async getUserPushSubscriptions(userId: string): Promise<any[]> {
+    // Mock implementation - would query pushSubscriptions table
+    console.log(`Getting push subscriptions for user ${userId}`);
+    return [];
+  }
+
+  async getAllPushSubscriptions(): Promise<Array<{ userId: string; subscription: any }>> {
+    // Mock implementation - would query all active pushSubscriptions
+    console.log('Getting all push subscriptions');
+    return [];
+  }
+
+  async getUserNotificationPreferences(userId: string): Promise<any> {
+    // Mock implementation - would query notificationPreferences table
+    console.log(`Getting notification preferences for user ${userId}`);
+    return {
+      pushEnabled: true,
+      inAppEnabled: true,
+      arbitrageAlerts: true,
+      portfolioUpdates: true,
+      marketAlerts: true,
+      systemNotifications: true,
+      newsUpdates: false
+    };
+  }
+
+  async saveInAppNotification(userId: string, notification: any): Promise<void> {
+    // Mock implementation - would save to inAppNotifications table
+    console.log(`Saving in-app notification for user ${userId}:`, notification.title);
+  }
+
+  async updateUserAlertMetrics(userId: string, metrics: any): Promise<void> {
+    // Mock implementation - would update userAlertMetrics table
+    console.log(`Updating alert metrics for user ${userId}:`, metrics);
+  }
+
+  async logAlertMetrics(metrics: any): Promise<void> {
+    // Mock implementation - would save to alertMetrics table
+    console.log('Logging alert metrics:', metrics);
+  }
+
+  async getAllUserProfiles(): Promise<any[]> {
+    // Mock implementation - would join users with preferences and behavior data
+    console.log('Getting all user profiles');
+    const allUsers = await db.select().from(users).where(eq(users.isActive, true));
+    
+    return allUsers.map(user => ({
+      id: user.externalId,
+      preferences: {
+        sports: [],
+        minProfitMargin: 1.0,
+        maxStakeAmount: 1000,
+        riskTolerance: user.riskProfile || 'moderate',
+        tradingStyle: 'balanced',
+        timePreferences: {
+          startHour: 8,
+          endHour: 22,
+          timezone: user.timezone || 'UTC'
+        }
+      },
+      behavior: {
+        avgSessionDuration: 30,
+        preferredMarkets: ['1X2', 'Over/Under'],
+        successRate: parseFloat(user.winRate || '0') / 100,
+        avgProfit: parseFloat(user.totalProfit || '0'),
+        lastActiveAt: user.updatedAt || new Date()
+      }
+    }));
+  }
+
+  async getStatsLive(): Promise<any> {
+    // Mock implementation for live stats
+    console.log('Getting live stats');
+    return {
+      totalOpportunities: 150,
+      arbitrageCount: 45,
+      valueBetCount: 80,
+      scalpingCount: 25,
+      avgProfitMargin: 2.8,
+      totalVolume: 125000,
+      activeBookmakers: 248
+    };
+  }
+
+  async getStatsPrematch(): Promise<any> {
+    // Mock implementation for pre-match stats
+    console.log('Getting pre-match stats');
+    return {
+      totalOpportunities: 320,
+      arbitrageCount: 95,
+      valueBetCount: 180,
+      scalpingCount: 45,
+      avgProfitMargin: 1.9,
+      totalVolume: 280000,
+      activeBookmakers: 398
     };
   }
 }
