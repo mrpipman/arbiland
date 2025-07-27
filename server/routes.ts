@@ -36,19 +36,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
     apiVersion: "2023-10-16" as any,
   });
 
-  // Auth middleware
-  await setupAuth(app);
+  // Auth middleware (temporaneamente disabilitato per sviluppo)
+  // await setupAuth(app);
 
-  // Auth routes
-  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+  // Auth routes (temporaneamente semplificato per sviluppo)
+  app.get('/api/auth/user', async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUserByExternalId(userId);
-      res.json(user);
+      // Demo user per sviluppo - rimuovere in produzione
+      const demoUser = {
+        id: 1,
+        username: "demo",
+        email: "demo@arbiboard.com",
+        role: "user",
+        plan: "premium"
+      };
+      res.json(demoUser);
     } catch (error) {
       console.error("Error fetching user:", error);
       res.status(500).json({ message: "Failed to fetch user" });
     }
+  });
+  
+  app.get('/api/login', (req, res) => {
+    res.redirect('/?authenticated=true');
+  });
+  
+  app.get('/api/logout', (req, res) => {
+    res.redirect('/?authenticated=false');
   });
 
   // Dashboard metrics
