@@ -16,67 +16,83 @@ export function StrategicTest() {
       </div>
 
       {/* Executive Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card className="oddsjam-card">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm hover:bg-white/10 transition-colors">
           <CardContent className="p-6">
-            <div className="flex items-center space-x-3">
-              <div className="p-3 bg-green-500/20 rounded-xl">
+            <div className="flex items-center justify-between mb-4">
+              <div className="w-12 h-12 bg-green-400/10 rounded-xl flex items-center justify-center border border-white/10">
                 <Award className="w-6 h-6 text-green-400" />
               </div>
-              <div>
-                <p className="text-sm text-gray-300">Market Position</p>
-                <p className="text-lg font-semibold text-white">Market Leader</p>
-              </div>
+              <Badge className="bg-green-500 text-white text-xs px-2 py-1 border border-white/20">
+                Leader
+              </Badge>
+            </div>
+            <div className="space-y-1">
+              <p className="text-gray-300 text-sm font-medium">Market Position</p>
+              <p className="text-2xl font-bold text-white font-mono">Market Leader</p>
+              <p className="text-sm text-green-400">+5% market share</p>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="oddsjam-card">
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm hover:bg-white/10 transition-colors">
           <CardContent className="p-6">
-            <div className="flex items-center space-x-3">
-              <div className="p-3 bg-blue-500/20 rounded-xl">
+            <div className="flex items-center justify-between mb-4">
+              <div className="w-12 h-12 bg-blue-400/10 rounded-xl flex items-center justify-center border border-white/10">
                 <Activity className="w-6 h-6 text-blue-400" />
               </div>
-              <div>
-                <p className="text-sm text-gray-300">Performance Score</p>
-                <p className="text-lg font-semibold text-white">87.5%</p>
-              </div>
+              <Badge className="bg-blue-500 text-white text-xs px-2 py-1 border border-white/20">
+                +2.8%
+              </Badge>
+            </div>
+            <div className="space-y-1">
+              <p className="text-gray-300 text-sm font-medium">Performance Score</p>
+              <p className="text-2xl font-bold text-white font-mono">87.5%</p>
+              <p className="text-sm text-blue-400">+2.8% improvement</p>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="oddsjam-card">
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm hover:bg-white/10 transition-colors">
           <CardContent className="p-6">
-            <div className="flex items-center space-x-3">
-              <div className="p-3 bg-purple-500/20 rounded-xl">
+            <div className="flex items-center justify-between mb-4">
+              <div className="w-12 h-12 bg-purple-400/10 rounded-xl flex items-center justify-center border border-white/10">
                 <Users className="w-6 h-6 text-purple-400" />
               </div>
-              <div>
-                <p className="text-sm text-gray-300">User Satisfaction</p>
-                <p className="text-lg font-semibold text-white">68.5%</p>
-              </div>
+              <Badge className="bg-purple-500 text-white text-xs px-2 py-1 border border-white/20">
+                +1.5%
+              </Badge>
+            </div>
+            <div className="space-y-1">
+              <p className="text-gray-300 text-sm font-medium">User Satisfaction</p>
+              <p className="text-2xl font-bold text-white font-mono">68.5%</p>
+              <p className="text-sm text-purple-400">+1.5% this month</p>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="oddsjam-card">
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm hover:bg-white/10 transition-colors">
           <CardContent className="p-6">
-            <div className="flex items-center space-x-3">
-              <div className="p-3 bg-yellow-500/20 rounded-xl">
+            <div className="flex items-center justify-between mb-4">
+              <div className="w-12 h-12 bg-yellow-400/10 rounded-xl flex items-center justify-center border border-white/10">
                 <Target className="w-6 h-6 text-yellow-400" />
               </div>
-              <div>
-                <p className="text-sm text-gray-300">Market Opportunity</p>
-                <p className="text-lg font-semibold text-white">47%</p>
-              </div>
+              <Badge className="bg-yellow-500 text-white text-xs px-2 py-1 border border-white/20">
+                High
+              </Badge>
+            </div>
+            <div className="space-y-1">
+              <p className="text-gray-300 text-sm font-medium">Market Opportunity</p>
+              <p className="text-2xl font-bold text-white font-mono">47%</p>
+              <p className="text-sm text-yellow-400">Strong potential</p>
             </div>
           </CardContent>
         </Card>
       </div>
 
       {/* Strategic Initiatives */}
-      <Card className="oddsjam-card">
-        <CardHeader>
+      <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+        <CardHeader className="border-b border-white/10">
           <CardTitle className="text-white flex items-center">
             <Target className="w-5 h-5 mr-2 text-[#00d4aa]" />
             Top Strategic Initiatives

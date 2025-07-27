@@ -226,66 +226,98 @@ export function StrategicDashboard() {
       </div>
 
       {/* Executive Overview */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <Card className="oddsjam-card">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm hover:bg-white/10 transition-colors">
           <CardContent className="p-6">
-            <div className="flex items-center space-x-3">
-              <div className="p-3 bg-green-500/20 rounded-xl">
+            <div className="flex items-center justify-between mb-4">
+              <div className="w-12 h-12 bg-green-400/10 rounded-xl flex items-center justify-center border border-white/10">
                 <Award className="w-6 h-6 text-green-400" />
               </div>
-              <div>
-                <p className="text-sm text-gray-300">Market Position</p>
-                <p className="text-lg font-semibold text-white">{dashboardData?.overview.market_position}</p>
-              </div>
+              <Badge className="bg-green-500 text-white text-xs px-2 py-1 border border-white/20">
+                Leader
+              </Badge>
+            </div>
+            <div className="space-y-1">
+              <p className="text-gray-300 text-sm font-medium">Market Position</p>
+              <p className="text-2xl font-bold text-white font-mono">
+                {dashboardData?.overview.market_position}
+              </p>
+              <p className="text-sm text-green-400">
+                +12% market share
+              </p>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="oddsjam-card">
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm hover:bg-white/10 transition-colors">
           <CardContent className="p-6">
-            <div className="flex items-center space-x-3">
-              <div className="p-3 bg-blue-500/20 rounded-xl">
+            <div className="flex items-center justify-between mb-4">
+              <div className="w-12 h-12 bg-blue-400/10 rounded-xl flex items-center justify-center border border-white/10">
                 <Activity className="w-6 h-6 text-blue-400" />
               </div>
-              <div>
-                <p className="text-sm text-gray-300">Performance Score</p>
-                <p className="text-lg font-semibold text-white">{dashboardData?.overview.performance_score}%</p>
-              </div>
+              <Badge className="bg-blue-500 text-white text-xs px-2 py-1 border border-white/20">
+                +5.2%
+              </Badge>
+            </div>
+            <div className="space-y-1">
+              <p className="text-gray-300 text-sm font-medium">Performance Score</p>
+              <p className="text-2xl font-bold text-white font-mono">
+                {dashboardData?.overview.performance_score}%
+              </p>
+              <p className="text-sm text-blue-400">
+                +5.2% from last week
+              </p>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="oddsjam-card">
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm hover:bg-white/10 transition-colors">
           <CardContent className="p-6">
-            <div className="flex items-center space-x-3">
-              <div className="p-3 bg-purple-500/20 rounded-xl">
+            <div className="flex items-center justify-between mb-4">
+              <div className="w-12 h-12 bg-purple-400/10 rounded-xl flex items-center justify-center border border-white/10">
                 <Users className="w-6 h-6 text-purple-400" />
               </div>
-              <div>
-                <p className="text-sm text-gray-300">User Satisfaction</p>
-                <p className="text-lg font-semibold text-white">{dashboardData?.overview.user_satisfaction}%</p>
-              </div>
+              <Badge className="bg-purple-500 text-white text-xs px-2 py-1 border border-white/20">
+                +3.1%
+              </Badge>
+            </div>
+            <div className="space-y-1">
+              <p className="text-gray-300 text-sm font-medium">User Satisfaction</p>
+              <p className="text-2xl font-bold text-white font-mono">
+                {dashboardData?.overview.user_satisfaction}%
+              </p>
+              <p className="text-sm text-purple-400">
+                +3.1% this month
+              </p>
             </div>
           </CardContent>
         </Card>
 
-        <Card className="oddsjam-card">
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm hover:bg-white/10 transition-colors">
           <CardContent className="p-6">
-            <div className="flex items-center space-x-3">
-              <div className="p-3 bg-yellow-500/20 rounded-xl">
+            <div className="flex items-center justify-between mb-4">
+              <div className="w-12 h-12 bg-yellow-400/10 rounded-xl flex items-center justify-center border border-white/10">
                 <Target className="w-6 h-6 text-yellow-400" />
               </div>
-              <div>
-                <p className="text-sm text-gray-300">Market Opportunity</p>
-                <p className="text-lg font-semibold text-white">{dashboardData?.overview.market_opportunity}%</p>
-              </div>
+              <Badge className="bg-yellow-500 text-white text-xs px-2 py-1 border border-white/20">
+                +8.7%
+              </Badge>
+            </div>
+            <div className="space-y-1">
+              <p className="text-gray-300 text-sm font-medium">Market Opportunity</p>
+              <p className="text-2xl font-bold text-white font-mono">
+                {dashboardData?.overview.market_opportunity}%
+              </p>
+              <p className="text-sm text-yellow-400">
+                +8.7% opportunity detected
+              </p>
             </div>
           </CardContent>
         </Card>
       </div>
 
       {/* Key Performance Indicators */}
-      <Card className="oddsjam-card">
+      <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
         <CardHeader>
           <CardTitle className="text-white flex items-center">
             <BarChart3 className="w-5 h-5 mr-2 text-[#00d4aa]" />
@@ -346,8 +378,8 @@ export function StrategicDashboard() {
         </TabsList>
 
         <TabsContent value="initiatives" className="space-y-4">
-          <Card className="oddsjam-card">
-            <CardHeader>
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+            <CardHeader className="border-b border-white/10">
               <CardTitle className="text-white flex items-center">
                 <Rocket className="w-5 h-5 mr-2 text-[#00d4aa]" />
                 Top Strategic Initiatives
@@ -386,8 +418,8 @@ export function StrategicDashboard() {
         <TabsContent value="metrics" className="space-y-4">
           {strategicMetrics && (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <Card className="oddsjam-card">
-                <CardHeader>
+              <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+                <CardHeader className="border-b border-white/10">
                   <CardTitle className="text-white flex items-center">
                     <Globe className="w-5 h-5 mr-2 text-[#00d4aa]" />
                     Market Intelligence
@@ -418,8 +450,8 @@ export function StrategicDashboard() {
                 </CardContent>
               </Card>
 
-              <Card className="oddsjam-card">
-                <CardHeader>
+              <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+                <CardHeader className="border-b border-white/10">
                   <CardTitle className="text-white flex items-center">
                     <Users className="w-5 h-5 mr-2 text-[#00d4aa]" />
                     User Behavior
@@ -456,8 +488,8 @@ export function StrategicDashboard() {
                 </CardContent>
               </Card>
 
-              <Card className="oddsjam-card">
-                <CardHeader>
+              <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+                <CardHeader className="border-b border-white/10">
                   <CardTitle className="text-white flex items-center">
                     <Activity className="w-5 h-5 mr-2 text-[#00d4aa]" />
                     Platform Performance
@@ -499,8 +531,8 @@ export function StrategicDashboard() {
         </TabsContent>
 
         <TabsContent value="risks" className="space-y-4">
-          <Card className="oddsjam-card">
-            <CardHeader>
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+            <CardHeader className="border-b border-white/10">
               <CardTitle className="text-white flex items-center">
                 <Shield className="w-5 h-5 mr-2 text-[#00d4aa]" />
                 Risk Assessment Overview
@@ -526,8 +558,8 @@ export function StrategicDashboard() {
         </TabsContent>
 
         <TabsContent value="resources" className="space-y-4">
-          <Card className="oddsjam-card">
-            <CardHeader>
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+            <CardHeader className="border-b border-white/10">
               <CardTitle className="text-white flex items-center">
                 <PieChart className="w-5 h-5 mr-2 text-[#00d4aa]" />
                 Resource Allocation
