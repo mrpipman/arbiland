@@ -70,7 +70,6 @@ function Header() {
         </div>
 
         <div className="flex items-center space-x-4">
-          
           {/* Language Switcher */}
           <Select value={i18n.language} onValueChange={handleLanguageChange}>
             <SelectTrigger className="w-32">
