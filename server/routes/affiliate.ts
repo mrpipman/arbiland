@@ -3,6 +3,58 @@ import { standardRateLimit } from "../middleware/rate-limiter";
 import { storage } from "../storage";
 
 export function registerAffiliateRoutes(app: Express) {
+  // Track realistic bonus claiming progress
+  app.post('/api/affiliate/track-bonus-claim', standardRateLimit, async (req, res) => {
+    try {
+      const { userId, bookmakerName, bonusValue, action } = req.body;
+
+      if (!userId || !bookmakerName || !bonusValue) {
+        return res.status(400).json({
+          success: false,
+          error: 'User ID, bookmaker name, and bonus value are required'
+        });
+      }
+
+      // Store claim tracking (in production, use database)
+      if (!global.bonusClaims) {
+        global.bonusClaims = [];
+      }
+
+      const claimData = {
+        userId,
+        bookmakerName,
+        bonusValue,
+        action: action || 'claimed',
+        timestamp: new Date().toISOString(),
+        potentialCommission: bonusValue * 0.25, // 25% average commission
+        status: 'pending_registration'
+      };
+
+      global.bonusClaims.push(claimData);
+
+      console.log('[BONUS-TRACKING] Bonus claim tracked:', claimData);
+
+      // Calculate user's total potential
+      const userClaims = global.bonusClaims.filter(claim => claim.userId === userId);
+      const totalPotential = userClaims.reduce((sum, claim) => sum + claim.potentialCommission, 0);
+
+      res.json({
+        success: true,
+        message: `Bonus claim tracked for ${bookmakerName}`,
+        potentialCommission: claimData.potentialCommission,
+        totalUserPotential: totalPotential,
+        claimsCount: userClaims.length
+      });
+
+    } catch (error) {
+      console.error('Bonus claim tracking error:', error);
+      res.status(500).json({
+        success: false,
+        error: 'Failed to track bonus claim'
+      });
+    }
+  });
+
   // Generate real affiliate links
   app.post('/api/affiliate/generate-real-link', standardRateLimit, async (req, res) => {
     try {
