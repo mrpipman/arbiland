@@ -70,8 +70,6 @@ function Header() {
         </div>
 
         <div className="flex items-center space-x-4">
-          {/* Voice Commands */}
-          <VoiceCommands />
           
           {/* Language Switcher */}
           <Select value={i18n.language} onValueChange={handleLanguageChange}>
