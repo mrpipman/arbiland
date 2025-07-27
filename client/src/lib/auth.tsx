@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
-import { useLocation } from "wouter";
 
 interface User {
   id: number;
@@ -40,7 +39,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [, setLocation] = useLocation();
 
   const status: 'authenticated' | 'unauthenticated' | 'loading' = 
     isLoading ? 'loading' : user ? 'authenticated' : 'unauthenticated';
@@ -104,8 +102,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem('auth_token', token);
       console.log('[AUTH] Token stored in localStorage');
     }
-    // Redirect to dashboard after login (NextAuth-style)
-    setLocation('/dashboard');
+    // Login successful - redirect will be handled by Router
   };
 
   const signIn = async (credentials: { email: string; password: string }): Promise<boolean> => {
@@ -156,7 +153,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       localStorage.removeItem('auth_token');
       setUser(null);
       setSession(null);
-      setLocation("/auth/signin");
+      // Logout complete - redirect will be handled by Router
     }
   };
 
@@ -209,16 +206,9 @@ export async function signOut(options?: { callbackUrl?: string }) {
   await logout();
 }
 
-// Protected route wrapper (NextAuth-style)
+// Protected route wrapper (NextAuth-style) - simplified without useLocation
 export function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { status } = useSession();
-  const [, setLocation] = useLocation();
-
-  useEffect(() => {
-    if (status === 'unauthenticated') {
-      setLocation("/auth/signin");
-    }
-  }, [status, setLocation]);
 
   if (status === 'loading') {
     return (
@@ -232,7 +222,14 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
   }
 
   if (status === 'unauthenticated') {
-    return null; // Will redirect to sign in
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <h2 className="text-xl font-semibold mb-2">Access Denied</h2>
+          <p className="text-gray-600">Please sign in to access this page.</p>
+        </div>
+      </div>
+    );
   }
 
   return <>{children}</>;

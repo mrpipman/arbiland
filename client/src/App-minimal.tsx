@@ -1,15 +1,12 @@
+// Minimal App for debugging
 import React from 'react';
 
 function App() {
   return (
-    <div style={{ padding: '20px', backgroundColor: 'white', minHeight: '100vh' }}>
-      <h1 style={{ color: 'black', fontSize: '24px' }}>TaskFlow - Test Minimo</h1>
-      <p style={{ color: 'black' }}>L'applicazione è in caricamento...</p>
-      <div style={{ marginTop: '20px' }}>
-        <button style={{ padding: '10px 20px', backgroundColor: '#007bff', color: 'white', border: 'none', borderRadius: '4px' }}>
-          Test Button
-        </button>
-      </div>
+    <div style={{ backgroundColor: '#0B193D', color: 'white', minHeight: '100vh', padding: '20px' }}>
+      <h1>🚀 ArbiBoard - Debug Mode</h1>
+      <p>If you see this, React is working properly.</p>
+      <p>The issue is likely in complex components or routing.</p>
     </div>
   );
 }
