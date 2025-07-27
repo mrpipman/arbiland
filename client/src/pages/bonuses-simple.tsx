@@ -231,96 +231,121 @@ export default function BonusesPage() {
         </Card>
       </div>
 
-      {/* Search Only - NO SELECT (causes crash) */}
+      {/* Enhanced Search & Controls Bar */}
       <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-        <CardContent className="p-6">
-          <div className="flex items-center justify-between">
+        <CardContent className="p-4">
+          <div className="flex flex-col lg:flex-row gap-4 items-start lg:items-center justify-between">
+            {/* Search Section */}
             <div className="relative flex-1 max-w-md">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
               <Input
                 placeholder="Search bookmakers..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="pl-10 bg-white/10 border-white/20 text-white placeholder:text-gray-400"
+                className="pl-10 bg-white/10 border-white/20 text-white placeholder:text-gray-400 h-10"
               />
             </div>
-            <div className="flex items-center space-x-4">
-              <div className="flex items-center space-x-2 text-sm text-gray-300">
-                <Filter className="w-4 h-4" />
-                <span>{filteredAndSortedBookmakers?.length || 0} verified partners</span>
-              </div>
-              
-              {/* Simple button-based sorting and filtering - NO SELECT */}
-              <div className="flex items-center space-x-4">
-                <div className="flex items-center space-x-2">
-                  <span className="text-sm text-gray-400">Sort:</span>
-                  <Button
-                    variant={sortBy === 'bonus' ? 'default' : 'ghost'}
-                    size="sm"
-                    onClick={() => setSortBy('bonus')}
-                    className={sortBy === 'bonus' ? 'bg-[#00d4aa] text-black' : 'text-gray-300 hover:text-white'}
-                  >
-                    <DollarSign className="w-3 h-3 mr-1" />
-                    Bonus
-                  </Button>
-                  <Button
-                    variant={sortBy === 'commission' ? 'default' : 'ghost'}
-                    size="sm"
-                    onClick={() => setSortBy('commission')}
-                    className={sortBy === 'commission' ? 'bg-[#00d4aa] text-black' : 'text-gray-300 hover:text-white'}
-                  >
-                    <Percent className="w-3 h-3 mr-1" />
-                    Commission
-                  </Button>
-                  <Button
-                    variant={sortBy === 'name' ? 'default' : 'ghost'}
-                    size="sm"
-                    onClick={() => setSortBy('name')}
-                    className={sortBy === 'name' ? 'bg-[#00d4aa] text-black' : 'text-gray-300 hover:text-white'}
-                  >
-                    <ArrowUpDown className="w-3 h-3 mr-1" />
-                    Name
-                  </Button>
-                </div>
+            
+            {/* Results Counter */}
+            <div className="flex items-center space-x-2 text-sm text-gray-300 whitespace-nowrap">
+              <Filter className="w-4 h-4 text-[#00d4aa]" />
+              <span className="font-medium">{filteredAndSortedBookmakers?.length || 0}</span>
+              <span>verified partners</span>
+            </div>
+            
+            {/* Sorting Controls */}
+            <div className="flex items-center space-x-3">
+              <span className="text-sm text-gray-400 whitespace-nowrap">Sort:</span>
+              <div className="flex items-center space-x-1">
+                <Button
+                  variant={sortBy === 'bonus' ? 'default' : 'ghost'}
+                  size="sm"
+                  onClick={() => setSortBy('bonus')}
+                  className={sortBy === 'bonus' 
+                    ? 'bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 h-8 px-3' 
+                    : 'text-gray-300 hover:text-white hover:bg-white/10 h-8 px-3'
+                  }
+                >
+                  <DollarSign className="w-3 h-3 mr-1" />
+                  Bonus
+                </Button>
+                <Button
+                  variant={sortBy === 'commission' ? 'default' : 'ghost'}
+                  size="sm"
+                  onClick={() => setSortBy('commission')}
+                  className={sortBy === 'commission' 
+                    ? 'bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 h-8 px-3' 
+                    : 'text-gray-300 hover:text-white hover:bg-white/10 h-8 px-3'
+                  }
+                >
+                  <Percent className="w-3 h-3 mr-1" />
+                  Commission
+                </Button>
+                <Button
+                  variant={sortBy === 'name' ? 'default' : 'ghost'}
+                  size="sm"
+                  onClick={() => setSortBy('name')}
+                  className={sortBy === 'name' 
+                    ? 'bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 h-8 px-3' 
+                    : 'text-gray-300 hover:text-white hover:bg-white/10 h-8 px-3'
+                  }
+                >
+                  <ArrowUpDown className="w-3 h-3 mr-1" />
+                  Name
+                </Button>
               </div>
             </div>
           </div>
         </CardContent>
       </Card>
 
-      {/* Country Filter Buttons - Alternative to Select */}
+      {/* Professional Country Filter */}
       {uniqueCountries.length > 0 && (
         <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
           <CardContent className="p-4">
             <div className="flex flex-wrap gap-2">
+              {/* All Countries Button */}
               <Button
                 variant={!selectedCountry ? 'default' : 'ghost'}
                 size="sm"
                 onClick={() => setSelectedCountry('')}
-                className={!selectedCountry ? 'bg-[#00d4aa] text-black' : 'text-gray-300 hover:text-white'}
+                className={!selectedCountry 
+                  ? 'bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 h-8 px-3 font-medium' 
+                  : 'text-gray-300 hover:text-white hover:bg-white/10 h-8 px-3 border border-white/20'
+                }
               >
                 All Countries ({bookmakers.length})
               </Button>
+              
+              {/* Country Buttons with Flags */}
               {uniqueCountries.slice(0, 12).map(country => {
                 const countryCount = bookmakers.filter((bm: any) => bm.country === country).length;
                 const flag = COUNTRY_FLAGS[country] || '🌍';
+                const isSelected = selectedCountry === country;
                 
                 return (
                   <Button
                     key={country}
-                    variant={selectedCountry === country ? 'default' : 'ghost'}
+                    variant={isSelected ? 'default' : 'ghost'}
                     size="sm"
                     onClick={() => setSelectedCountry(country)}
-                    className={selectedCountry === country ? 'bg-[#00d4aa] text-black' : 'text-gray-300 hover:text-white'}
+                    className={isSelected 
+                      ? 'bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 h-8 px-3 font-medium' 
+                      : 'text-gray-300 hover:text-white hover:bg-white/10 h-8 px-3 border border-white/20'
+                    }
                   >
-                    {flag} {country} ({countryCount})
+                    <span className="text-base mr-1.5">{flag}</span>
+                    <span className="uppercase text-xs font-medium">{country}</span>
+                    <span className="ml-1.5 text-xs opacity-75">({countryCount})</span>
                   </Button>
                 );
               })}
+              
+              {/* More Countries Indicator */}
               {uniqueCountries.length > 12 && (
-                <span className="text-sm text-gray-400 self-center">
-                  +{uniqueCountries.length - 12} more countries
-                </span>
+                <div className="flex items-center px-3 h-8 text-sm text-gray-400 bg-white/5 border border-white/10 rounded-md">
+                  <span className="text-xs">+{uniqueCountries.length - 12} more</span>
+                </div>
               )}
             </div>
           </CardContent>
