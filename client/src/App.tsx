@@ -10,6 +10,7 @@ import Dashboard from "@/pages/dashboard";
 import LiveOpportunities from "@/pages/live-opportunities";
 import MLPredictions from "@/pages/ml-predictions";
 import Bookmakers from "@/pages/admin/bookmakers";
+import Bonuses from "@/pages/bonuses";
 import Matcher from "@/pages/matcher";
 import Affiliate from "@/pages/affiliate";
 import Docs from "@/pages/docs";
@@ -69,6 +70,7 @@ function Router() {
         <Switch>
           <Route path="/" component={Dashboard} />
           <Route path="/bookmakers" component={Bookmakers} />
+          <Route path="/bonuses" component={Bonuses} />
           <Route path="/matcher" component={Matcher} />
           <Route path="/affiliate" component={Affiliate} />
           <Route path="/docs" component={Docs} />
