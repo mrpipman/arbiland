@@ -13,7 +13,10 @@ import {
   Clock,
   Bell,
   Settings,
-  Target
+  Target,
+  User,
+  Power,
+  ChevronRight
 } from 'lucide-react';
 
 export function GlobalSidebar() {
@@ -111,19 +114,39 @@ export function GlobalSidebar() {
         </nav>
 
         {/* User section */}
-        <div className="p-4 border-t border-border">
-          <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
-              <span className="text-primary-foreground text-sm font-semibold">
+        <div className="p-4 border-t border-white/10">
+          <div className="flex items-center space-x-3 mb-3">
+            <div className="w-8 h-8 bg-[#00d4aa] rounded-full flex items-center justify-center">
+              <span className="text-white text-sm font-semibold">
                 {user?.name?.charAt(0) || 'U'}
               </span>
             </div>
             <div className="flex-1">
-              <p className="text-sm font-medium text-foreground">
+              <p className="text-sm font-medium text-white">
                 {user?.name || 'User'}
               </p>
-              <p className="text-xs text-muted-foreground">Premium Plan</p>
+              <p className="text-xs text-gray-300">Premium Plan</p>
             </div>
+          </div>
+          
+          {/* Profile and Logout buttons */}
+          <div className="space-y-1">
+            <a
+              href="/profile"
+              className="flex items-center px-3 py-2 rounded-xl font-medium transition-all duration-200 text-gray-300 hover:bg-white/10 hover:text-white"
+            >
+              <User className="w-4 h-4" />
+              <span className="ml-3">Profile</span>
+              <ChevronRight className="w-4 h-4 ml-auto" />
+            </a>
+            
+            <a
+              href="/api/logout"
+              className="flex items-center px-3 py-2 rounded-xl font-medium transition-all duration-200 text-red-400 hover:bg-red-500/20 hover:text-red-300"
+            >
+              <Power className="w-4 h-4" />
+              <span className="ml-3">Logout</span>
+            </a>
           </div>
         </div>
       </aside>
