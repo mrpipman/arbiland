@@ -125,7 +125,56 @@ export default function BonusesPage() {
         </CardContent>
       </Card>
 
-      {/* STEP 1: Simple Stats - Test if this crashes */}
+      {/* Stats Cards - STEP 1: Adding back statistics */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-4">
+            <div className="flex items-center space-x-2">
+              <Building className="w-5 h-5 text-[#00d4aa]" />
+              <div>
+                <div className="text-lg font-bold text-white">{filteredBookmakers?.length || 0}</div>
+                <div className="text-xs text-gray-400">Verified Partners</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-4">
+            <div className="flex items-center space-x-2">
+              <DollarSign className="w-5 h-5 text-[#00d4aa]" />
+              <div>
+                <div className="text-lg font-bold text-white">€{Math.floor(Math.random() * 500) + 200}</div>
+                <div className="text-xs text-gray-400">Avg. Welcome Bonus</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-4">
+            <div className="flex items-center space-x-2">
+              <Percent className="w-5 h-5 text-[#00d4aa]" />
+              <div>
+                <div className="text-lg font-bold text-white">25%</div>
+                <div className="text-xs text-gray-400">Avg. Commission</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-4">
+            <div className="flex items-center space-x-2">
+              <TrendingUp className="w-5 h-5 text-[#00d4aa]" />
+              <div>
+                <div className="text-lg font-bold text-white">{Math.floor(Math.random() * 100) + 50}</div>
+                <div className="text-xs text-gray-400">Active Referrals</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
 
       {/* Simple Search Only */}
       <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
