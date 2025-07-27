@@ -45,11 +45,10 @@ export default function Profile() {
                     <Label htmlFor="name" className="text-gray-300">Full Name</Label>
                     <Input
                       id="name"
-                      value={(user as any)?.name || 'John Doe'}
+                      defaultValue={(user as any)?.name || 'John Doe'}
                       className="bg-white/10 border-white/20 text-white"
                       placeholder="Enter your name"
                       readOnly
-                      onChange={() => {}}
                     />
                   </div>
                   <div>
@@ -57,11 +56,10 @@ export default function Profile() {
                     <Input
                       id="email"
                       type="email"
-                      value={(user as any)?.email || 'user@example.com'}
+                      defaultValue={(user as any)?.email || 'user@example.com'}
                       className="bg-white/10 border-white/20 text-white"
                       placeholder="Enter your email"
                       readOnly
-                      onChange={() => {}}
                     />
                   </div>
                 </div>
@@ -70,11 +68,10 @@ export default function Profile() {
                   <Label htmlFor="timezone" className="text-gray-300">Timezone</Label>
                   <Input
                     id="timezone"
-                    value="UTC+1 (Europe/Rome)"
+                    defaultValue="UTC+1 (Europe/Rome)"
                     className="bg-white/10 border-white/20 text-white"
                     placeholder="Select timezone"
                     readOnly
-                    onChange={() => {}}
                   />
                 </div>
 

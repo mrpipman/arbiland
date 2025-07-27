@@ -53,6 +53,7 @@ import RecoveryTest from "@/pages/recovery-test";
 import RecoverySimple from "@/pages/recovery-simple";
 import EmergencyFix from "@/pages/emergency-fix";
 import SystemRecovery from "@/pages/system-recovery";
+import BlankFix from "@/pages/blank-fix";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 
 import { useEffect } from "react";
@@ -146,6 +147,7 @@ function Router() {
           <Route path="/recovery-simple" component={RecoverySimple} />
           <Route path="/emergency-fix" component={EmergencyFix} />
           <Route path="/system-recovery" component={SystemRecovery} />
+          <Route path="/blank-fix" component={BlankFix} />
           <Route component={NotFound} />
         </Switch>
       </div>
