@@ -109,6 +109,9 @@ function Router() {
           <Route path="/admin/support" component={AdminSupport} />
           <Route path="/admin/ab-testing" component={AbTesting} />
           <Route path="/admin/geo-compliance" component={GeoCompliance} />
+          <Route path="/admin/partner-stats" component={AdminPartnerStats} />
+          <Route path="/admin/notification-analytics" component={AdminNotificationAnalytics} />
+          <Route path="/admin/bookmakers" component={AdminBookmakers} />
           <Route path="/notifications-center" component={NotificationsCenter} />
           <Route path="/risk-management" component={RiskManagement} />
           <Route path="/competitive-intelligence" component={CompetitiveIntelligence} />
