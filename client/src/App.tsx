@@ -10,7 +10,7 @@ import Dashboard from "@/pages/dashboard";
 import LiveOpportunities from "@/pages/live-opportunities";
 import MLPredictions from "@/pages/ml-predictions";
 import Bookmakers from "@/pages/admin/bookmakers";
-import Bonuses from "@/pages/bonuses-safe";
+import Bonuses from "@/pages/bonuses-simple";
 import Matcher from "@/pages/matcher";
 import Affiliate from "@/pages/affiliate";
 import Docs from "@/pages/docs";
