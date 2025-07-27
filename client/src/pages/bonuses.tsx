@@ -1,23 +1,22 @@
 import { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { FixedSizeList as List } from 'react-window';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { ExternalLink, Gift, Star, TrendingUp, Users, MapPin } from 'lucide-react';
+import { useAuth } from '@/hooks/useAuth';
+import { useToast } from '@/hooks/use-toast';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Badge } from '@/components/ui/badge';
 import { 
   Search, 
   Filter, 
   Building, 
   Globe, 
-  Star,
-  ExternalLink,
   Percent,
-  Gift,
   DollarSign,
-  TrendingUp
 } from 'lucide-react';
+import { FixedSizeList as List } from 'react-window';
 
 // Country flag emoji mapping
 const COUNTRY_FLAGS: { [key: string]: string } = {
@@ -63,16 +62,16 @@ interface BonusRowProps {
 function BonusRow({ index, style, data }: BonusRowProps) {
   const { bookmakers } = data;
   const bookmaker = bookmakers[index];
-  
+
   if (!bookmaker) return null;
 
   const getBonusAmount = (name: string) => {
     // Generate realistic bonus amounts based on bookmaker size/reputation
     const tier1 = ['bet365', 'william hill', 'ladbrokes', 'coral', 'betfair'];
     const tier2 = ['888sport', 'unibet', 'betway', 'paddy power', 'sky bet'];
-    
+
     const nameLower = name.toLowerCase();
-    
+
     if (tier1.some(t => nameLower.includes(t))) {
       return Math.floor(Math.random() * 200) + 100; // €100-300
     } else if (tier2.some(t => nameLower.includes(t))) {
@@ -107,7 +106,7 @@ function BonusRow({ index, style, data }: BonusRowProps) {
               <Building className="w-6 h-6 text-gray-300" />
             )}
           </div>
-          
+
           <div className="flex-1">
             <div className="flex items-center space-x-2">
               <h3 className="font-semibold text-white">{bookmaker.name}</h3>
@@ -141,12 +140,12 @@ function BonusRow({ index, style, data }: BonusRowProps) {
             <div className="text-lg font-bold text-[#00d4aa]">€{bonusAmount}</div>
             <div className="text-xs text-gray-400">Welcome Bonus</div>
           </div>
-          
+
           <div className="text-right">
             <div className="text-lg font-bold text-white">{commissionRate}</div>
             <div className="text-xs text-gray-400">Commission</div>
           </div>
-          
+
           <div className="flex items-center space-x-2">
             <Button
               variant="outline"
@@ -175,6 +174,52 @@ function BonusRow({ index, style, data }: BonusRowProps) {
 }
 
 export default function BonusesPage() {
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const [selectedCountry, setSelectedCountry] = useState<string>('');
+  const [sortBy, setSortBy] = useState<'value' | 'commission'>('commission');
+
+  // Track affiliate click and redirect
+  const trackAndRedirect = async (bookmakerName: string, bookmakerUrl: string, bonusValue: number) => {
+    try {
+      const response = await fetch('/api/affiliate/track-click', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          affiliateId: 'platform',
+          destination: bookmakerUrl,
+          campaign: 'bonus_page',
+          referrer: window.location.href,
+          userAgent: navigator.userAgent,
+          bookmakerName,
+          bonusValue,
+          userId: user?.id
+        }),
+      });
+
+      const data = await response.json();
+
+      if (data.success) {
+        // Redirect to tracked URL
+        window.open(data.redirectUrl, '_blank');
+
+        toast({
+          title: "Link Tracked",
+          description: `Click tracked for ${bookmakerName} - Potential commission: €${(bonusValue * 0.1).toFixed(2)}`,
+        });
+      } else {
+        // Fallback to direct link
+        window.open(bookmakerUrl, '_blank');
+      }
+    } catch (error) {
+      console.error('Tracking error:', error);
+      // Fallback to direct link
+      window.open(bookmakerUrl, '_blank');
+    }
+  };
+
   const [search, setSearch] = useState('');
   const [country, setCountry] = useState('');
   const [sortBy, setSortBy] = useState('bonus');
@@ -198,14 +243,14 @@ export default function BonusesPage() {
 
   const filteredAndSortedBookmakers = useMemo(() => {
     if (!bookmakers || bookmakers.length === 0) return [];
-    
+
     let filtered = bookmakers.filter((bookmaker: any) => {
       const matchesSearch = !search || 
         bookmaker.name.toLowerCase().includes(search.toLowerCase()) ||
         (bookmaker.country && bookmaker.country.toLowerCase().includes(search.toLowerCase()));
-      
+
       const matchesCountry = !country || bookmaker.country === country;
-      
+
       return matchesSearch && matchesCountry;
     });
 
@@ -284,7 +329,7 @@ export default function BonusesPage() {
                 Earn commissions from {filteredAndSortedBookmakers.length} verified premium bookmaker partnerships
               </p>
             </div>
-            
+
             <div className="flex items-center space-x-6">
               <div className="text-right">
                 <div className="text-2xl font-bold text-[#00d4aa]">€{Math.floor(Math.random() * 50000) + 10000}</div>
@@ -360,7 +405,7 @@ export default function BonusesPage() {
                   className="pl-10 bg-white/10 border-white/20 text-white placeholder:text-gray-400"
                 />
               </div>
-              
+
               <Select value={country} onValueChange={setCountry}>
                 <SelectTrigger className="w-[200px] bg-white/10 border-white/20 text-white">
                   <SelectValue placeholder="All Countries" />

@@ -47,6 +47,7 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { GlobalSidebar } from "@/components/GlobalSidebar";
 import "./i18n";
+import { lazy } from "react";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -67,12 +68,13 @@ function Router() {
   return (
     <>
       <GlobalSidebar />
-      
+
       <div className="ml-64 min-h-screen" style={{ backgroundColor: '#0B193D' }}>
         <Switch>
           <Route path="/" component={Dashboard} />
           <Route path="/bookmakers" component={Bookmakers} />
           <Route path="/bonuses" component={Bonuses} />
+          <Route path="/affiliate-revenue-dashboard" component={lazy(() => import("./pages/affiliate-revenue-dashboard"))} />
           <Route path="/debug-bonuses" component={DebugBonuses} />
           <Route path="/bonuses-minimal" component={BonusesMinimal} />
           <Route path="/matcher" component={Matcher} />

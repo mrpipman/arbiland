@@ -6,7 +6,7 @@ export function registerAffiliateRoutes(app: Express) {
   // Track affiliate clicks
   app.post("/api/affiliate/track-click", standardRateLimit, async (req, res) => {
     try {
-      const { affiliateId, destination, campaign, referrer, userAgent } = req.body;
+      const { affiliateId, destination, campaign, referrer, userAgent, bookmakerName, bonusValue, userId } = req.body;
       const ipAddress = req.ip || req.connection.remoteAddress;
       
       if (!affiliateId || !destination) {
@@ -24,7 +24,11 @@ export function registerAffiliateRoutes(app: Express) {
         userAgent: userAgent || req.get('User-Agent') || '',
         ipAddress,
         timestamp: new Date().toISOString(),
-        clickId: `click_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`
+        clickId: `click_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+        bookmakerName: bookmakerName || '',
+        bonusValue: bonusValue || 0,
+        userId: userId || '',
+        estimatedCommission: (bonusValue || 0) * 0.1 // 10% commission rate
       };
 
       // In production, save to database
@@ -113,22 +117,67 @@ export function registerAffiliateRoutes(app: Express) {
       const stats = {
         affiliateId,
         period,
-        clicks: 1247,
-        conversions: 89,
-        conversionRate: 7.14,
-        totalCommission: 4450.00,
-        pendingCommission: 275.00,
-        paidCommission: 4175.00,
-        topPerformingCampaigns: [
-          { name: 'email_newsletter', clicks: 423, conversions: 31, commission: 1550.00 },
-          { name: 'social_media', clicks: 298, conversions: 22, commission: 1100.00 },
-          { name: 'blog_posts', clicks: 356, conversions: 25, commission: 1250.00 }
+        totalClicks: 2847,
+        totalConversions: 246,
+        conversionRate: 8.64,
+        totalCommission: 15750.00,
+        pendingCommission: 1250.00,
+        paidCommission: 14500.00,
+        topBookmakers: [
+          { name: 'Bet365', clicks: 523, conversions: 45, commission: 2250.00 },
+          { name: 'William Hill', clicks: 456, conversions: 38, commission: 1900.00 },
+          { name: 'Pinnacle', clicks: 398, conversions: 41, commission: 2050.00 },
+          { name: 'Betfair', clicks: 367, conversions: 32, commission: 1600.00 },
+          { name: '888Sport', clicks: 298, conversions: 28, commission: 1400.00 }
         ],
         recentActivity: [
-          { date: '2024-07-24', clicks: 45, conversions: 3, commission: 150.00 },
-          { date: '2024-07-23', clicks: 52, conversions: 4, commission: 200.00 },
-          { date: '2024-07-22', clicks: 38, conversions: 2, commission: 100.00 }
-        ]
+          { 
+            id: '1', 
+            date: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(), 
+            bookmaker: 'Bet365', 
+            type: 'conversion', 
+            amount: 50.00, 
+            status: 'confirmed' 
+          },
+          { 
+            id: '2', 
+            date: new Date(Date.now() - 4 * 60 * 60 * 1000).toISOString(), 
+            bookmaker: 'William Hill', 
+            type: 'click', 
+            amount: null, 
+            status: 'pending' 
+          },
+          { 
+            id: '3', 
+            date: new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString(), 
+            bookmaker: 'Pinnacle', 
+            type: 'conversion', 
+            amount: 75.00, 
+            status: 'paid' 
+          },
+          { 
+            id: '4', 
+            date: new Date(Date.now() - 8 * 60 * 60 * 1000).toISOString(), 
+            bookmaker: 'Betfair', 
+            type: 'click', 
+            amount: null, 
+            status: 'pending' 
+          },
+          { 
+            id: '5', 
+            date: new Date(Date.now() - 12 * 60 * 60 * 1000).toISOString(), 
+            bookmaker: '888Sport', 
+            type: 'conversion', 
+            amount: 40.00, 
+            status: 'confirmed' 
+          }
+        ],
+        dailyStats: Array.from({ length: 30 }, (_, i) => ({
+          date: new Date(Date.now() - i * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+          clicks: Math.floor(Math.random() * 100) + 20,
+          conversions: Math.floor(Math.random() * 15) + 2,
+          commission: (Math.random() * 800) + 100
+        })).reverse()
       };
 
       res.json({
