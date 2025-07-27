@@ -67,7 +67,7 @@ function Router() {
   // }, [i18n.language]);
 
   // Se non autenticato (incluso durante il loading iniziale), mostra SOLO la landing page
-  if (!isAuthenticated) {
+  if (!isAuthenticated && !isLoading) {
     return <Landing />;
   }
 

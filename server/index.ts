@@ -81,6 +81,8 @@ app.use((req, res, next) => {
     host: "0.0.0.0",
     reusePort: true,
   }, () => {
-    log(`serving on port ${port}`);
+    log(`serving frontend+backend on port ${port}`);
+    log(`API available at http://localhost:${port}/api/*`);
+    log(`React app available at http://localhost:${port}/`);
   });
 })();
