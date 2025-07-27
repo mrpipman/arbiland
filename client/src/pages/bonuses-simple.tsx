@@ -6,37 +6,65 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Search, Building, Star, Gift, DollarSign, Percent, TrendingUp, ExternalLink, Filter, ArrowUpDown } from 'lucide-react';
 
-const COUNTRY_FLAGS: Record<string, string> = {
-  'GB': '🇬🇧', 'UK': '🇬🇧', 'EN': '🇬🇧',
-  'US': '🇺🇸', 'USA': '🇺🇸',
-  'DE': '🇩🇪', 'GER': '🇩🇪',
-  'FR': '🇫🇷', 'FRA': '🇫🇷',
-  'IT': '🇮🇹', 'ITA': '🇮🇹',
-  'ES': '🇪🇸', 'ESP': '🇪🇸',
-  'AU': '🇦🇺', 'AUS': '🇦🇺',
-  'CA': '🇨🇦', 'CAN': '🇨🇦',
-  'NL': '🇳🇱', 'NET': '🇳🇱',
-  'SE': '🇸🇪', 'SWE': '🇸🇪',
-  'DK': '🇩🇰', 'DEN': '🇩🇰',
-  'NO': '🇳🇴', 'NOR': '🇳🇴',
-  'BE': '🇧🇪', 'BEL': '🇧🇪',
-  'AT': '🇦🇹', 'AUT': '🇦🇹',
-  'CH': '🇨🇭', 'SUI': '🇨🇭',
-  'IE': '🇮🇪', 'IRL': '🇮🇪',
-  'MT': '🇲🇹', 'MAL': '🇲🇹',
-  'CY': '🇨🇾', 'CYP': '🇨🇾',
-  'PT': '🇵🇹', 'POR': '🇵🇹',
-  'CW': '🇨🇼', 'CUR': '🇨🇼',
-  'NG': '🇳🇬', 'NIG': '🇳🇬',
-  'KE': '🇰🇪', 'KEN': '🇰🇪',
-  'IM': '🇮🇲', 'MAN': '🇮🇲',
-  'NZ': '🇳🇿', 'NEW': '🇳🇿',
-  'GI': '🇬🇮', 'GIB': '🇬🇮'
+// Instead of emoji flags, use colored circles or symbols that work in all browsers
+const COUNTRY_SYMBOLS: Record<string, { symbol: string; color: string; name: string }> = {
+  'GB': { symbol: '●', color: '#1f77b4', name: 'United Kingdom' },
+  'UK': { symbol: '●', color: '#1f77b4', name: 'United Kingdom' },
+  'EN': { symbol: '●', color: '#1f77b4', name: 'United Kingdom' },
+  'US': { symbol: '★', color: '#ff7f0e', name: 'United States' },
+  'USA': { symbol: '★', color: '#ff7f0e', name: 'United States' },
+  'DE': { symbol: '◆', color: '#2ca02c', name: 'Germany' },
+  'GER': { symbol: '◆', color: '#2ca02c', name: 'Germany' },
+  'FR': { symbol: '♦', color: '#d62728', name: 'France' },
+  'FRA': { symbol: '♦', color: '#d62728', name: 'France' },
+  'IT': { symbol: '◉', color: '#9467bd', name: 'Italy' },
+  'ITA': { symbol: '◉', color: '#9467bd', name: 'Italy' },
+  'ES': { symbol: '◈', color: '#8c564b', name: 'Spain' },
+  'ESP': { symbol: '◈', color: '#8c564b', name: 'Spain' },
+  'AU': { symbol: '⬟', color: '#e377c2', name: 'Australia' },
+  'AUS': { symbol: '⬟', color: '#e377c2', name: 'Australia' },
+  'CA': { symbol: '🍁', color: '#7f7f7f', name: 'Canada' },
+  'CAN': { symbol: '🍁', color: '#7f7f7f', name: 'Canada' },
+  'NL': { symbol: '■', color: '#bcbd22', name: 'Netherlands' },
+  'NET': { symbol: '■', color: '#bcbd22', name: 'Netherlands' },
+  'SE': { symbol: '▲', color: '#17becf', name: 'Sweden' },
+  'SWE': { symbol: '▲', color: '#17becf', name: 'Sweden' },
+  'DK': { symbol: '◐', color: '#ff9999', name: 'Denmark' },
+  'DEN': { symbol: '◐', color: '#ff9999', name: 'Denmark' },
+  'NO': { symbol: '◗', color: '#66b3ff', name: 'Norway' },
+  'NOR': { symbol: '◗', color: '#66b3ff', name: 'Norway' },
+  'BE': { symbol: '⬢', color: '#99ff99', name: 'Belgium' },
+  'BEL': { symbol: '⬢', color: '#99ff99', name: 'Belgium' },
+  'AT': { symbol: '⟐', color: '#ffcc99', name: 'Austria' },
+  'AUT': { symbol: '⟐', color: '#ffcc99', name: 'Austria' },
+  'CH': { symbol: '⊞', color: '#ff99cc', name: 'Switzerland' },
+  'SUI': { symbol: '⊞', color: '#ff99cc', name: 'Switzerland' },
+  'IE': { symbol: '♣', color: '#c2c2f0', name: 'Ireland' },
+  'IRL': { symbol: '♣', color: '#c2c2f0', name: 'Ireland' },
+  'MT': { symbol: '⊗', color: '#ffb3e6', name: 'Malta' },
+  'MAL': { symbol: '⊗', color: '#ffb3e6', name: 'Malta' },
+  'CY': { symbol: '◎', color: '#c4e17f', name: 'Cyprus' },
+  'CYP': { symbol: '◎', color: '#c4e17f', name: 'Cyprus' },
+  'PT': { symbol: '◐', color: '#76b900', name: 'Portugal' },
+  'POR': { symbol: '◐', color: '#76b900', name: 'Portugal' },
+  'CW': { symbol: '◊', color: '#03d3fc', name: 'Curacao' },
+  'CUR': { symbol: '◊', color: '#03d3fc', name: 'Curacao' },
+  'NG': { symbol: '⬢', color: '#00a86b', name: 'Nigeria' },
+  'NIG': { symbol: '⬢', color: '#00a86b', name: 'Nigeria' },
+  'KE': { symbol: '●', color: '#ff6b35', name: 'Kenya' },
+  'KEN': { symbol: '●', color: '#ff6b35', name: 'Kenya' },
+  'IM': { symbol: '⚙', color: '#004c99', name: 'Isle of Man' },
+  'MAN': { symbol: '⚙', color: '#004c99', name: 'Isle of Man' },
+  'NZ': { symbol: '★', color: '#00cc99', name: 'New Zealand' },
+  'NEW': { symbol: '★', color: '#00cc99', name: 'New Zealand' },
+  'GI': { symbol: '◆', color: '#8b4513', name: 'Gibraltar' },
+  'GIB': { symbol: '◆', color: '#8b4513', name: 'Gibraltar' }
 };
 
-const getCountryFlag = (countryCode: string): string => {
-  if (!countryCode) return '🌍';
-  return COUNTRY_FLAGS[countryCode.toUpperCase()] || '🌍';
+const getCountryIndicator = (countryCode: string) => {
+  if (!countryCode) return { symbol: '🌍', color: '#6b7280', name: 'Global' };
+  const indicator = COUNTRY_SYMBOLS[countryCode.toUpperCase()];
+  return indicator || { symbol: '●', color: '#6b7280', name: countryCode };
 };
 
 const getBonusAmount = (name: string): number => {
@@ -335,7 +363,13 @@ export default function BonusesPage() {
                       className="text-[#00d4aa] border-[#00d4aa]/50 bg-[#00d4aa]/10 cursor-pointer hover:bg-[#00d4aa]/20"
                       onClick={() => setSelectedCountry(suggestedCountry)}
                     >
-                      {getCountryFlag(suggestedCountry)} Suggested: {suggestedCountry}
+                      <span 
+                        className="mr-1.5" 
+                        style={{ color: getCountryIndicator(suggestedCountry).color }}
+                      >
+                        {getCountryIndicator(suggestedCountry).symbol}
+                      </span>
+                      Suggested: {suggestedCountry}
                     </Badge>
                   )}
                 </div>
@@ -359,7 +393,7 @@ export default function BonusesPage() {
                   <div className="flex flex-wrap gap-2">
                     {popularCountries.map(country => {
                       const countryCount = bookmakers.filter((bm: any) => bm.country === country).length;
-                      const flag = getCountryFlag(country);
+                      const indicator = getCountryIndicator(country);
                       const isSelected = selectedCountry === country;
                       
                       return (
@@ -372,8 +406,14 @@ export default function BonusesPage() {
                             ? 'bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 h-8 px-3 font-medium' 
                             : 'text-gray-300 hover:text-white hover:bg-white/10 h-8 px-3 border border-white/20'
                           }
+                          title={indicator.name}
                         >
-                          <span className="text-sm mr-1.5">{flag}</span>
+                          <span 
+                            className="text-sm mr-1.5" 
+                            style={{ color: isSelected ? '#000000' : indicator.color }}
+                          >
+                            {indicator.symbol}
+                          </span>
                           <span className="uppercase text-xs font-medium">{country}</span>
                           <span className="ml-1.5 text-xs opacity-75">({countryCount})</span>
                         </Button>
@@ -401,7 +441,7 @@ export default function BonusesPage() {
                   <div className="flex flex-wrap gap-2">
                     {(showAllCountries ? otherCountries : otherCountries.slice(0, 8)).map(country => {
                       const countryCount = bookmakers.filter((bm: any) => bm.country === country).length;
-                      const flag = getCountryFlag(country);
+                      const indicator = getCountryIndicator(country);
                       const isSelected = selectedCountry === country;
                       
                       return (
@@ -414,8 +454,14 @@ export default function BonusesPage() {
                             ? 'bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 h-7 px-2.5 font-medium' 
                             : 'text-gray-300 hover:text-white hover:bg-white/10 h-7 px-2.5 border border-white/20'
                           }
+                          title={indicator.name}
                         >
-                          <span className="text-sm mr-1">{flag}</span>
+                          <span 
+                            className="text-sm mr-1" 
+                            style={{ color: isSelected ? '#000000' : indicator.color }}
+                          >
+                            {indicator.symbol}
+                          </span>
                           <span className="uppercase text-xs">{country}</span>
                           <span className="ml-1 text-xs opacity-60">({countryCount})</span>
                         </Button>
@@ -467,7 +513,7 @@ export default function BonusesPage() {
                 {filteredAndSortedBookmakers.map((bookmaker: any, index: number) => {
                   const name = bookmaker?.name || 'Unknown';
                   const country = bookmaker?.country || '';
-                  const flag = COUNTRY_FLAGS[country] || '🌍';
+                  const indicator = getCountryIndicator(country);
                   const bonusAmount = getBonusAmount(name);
                   const commissionRate = getCommissionRate(name);
                 
@@ -482,7 +528,15 @@ export default function BonusesPage() {
                           <div className="flex-1">
                             <div className="flex items-center space-x-2">
                               <h3 className="font-semibold text-white">{name}</h3>
-                              {country && <span className="text-lg">{flag}</span>}
+                              {country && (
+                                <span 
+                                  className="text-lg" 
+                                  style={{ color: indicator.color }}
+                                  title={indicator.name}
+                                >
+                                  {indicator.symbol}
+                                </span>
+                              )}
                               {country && (
                                 <Badge variant="secondary" className="text-xs bg-white/10 text-gray-300 border border-white/20">
                                   {country.toUpperCase()}
