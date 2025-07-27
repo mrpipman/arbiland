@@ -182,43 +182,39 @@ export default function BonusesPage() {
   // Track affiliate click and redirect
   const trackAndRedirect = async (bookmakerName: string, bookmakerUrl: string, bonusValue: number) => {
     try {
-      const response = await fetch('/api/affiliate/track-click', {
+      const response = await fetch('/api/affiliate/generate-real-link', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          affiliateId: 'platform',
-          destination: bookmakerUrl,
-          campaign: 'bonus_page',
-          referrer: window.location.href,
-          userAgent: navigator.userAgent,
           bookmakerName,
-          bonusValue,
-          userId: user?.id
+          userId: user?.id,
+          campaignId: 'bonus_page_' + Date.now(),
+          bonusValue
         }),
       });
 
       const data = await response.json();
 
-      if (data.success) {
-        // Redirect to tracked URL
-        window.open(data.redirectUrl, '_blank');
+      if (data.success && data.affiliateUrl) {
+        // Open real affiliate URL
+        window.open(data.affiliateUrl, '_blank');
 
         toast({
-          title: "Link Tracked",
-          description: `Click tracked for ${bookmakerName} - Potential commission: €${(bonusValue * 0.1).toFixed(2)}`,
+          title: "🎯 Real Affiliate Link",
+          description: `You'll earn real commission when users register via this link: ${bookmakerName}`,
         });
-
-        // Real conversion tracking happens via bookmaker webhooks
-        // when users actually register and meet conversion criteria
       } else {
-        // Fallback to direct link
+        // Fallback to registration instruction
+        toast({
+          title: "Manual Registration Required",
+          description: `Apply for ${bookmakerName} affiliate program first to earn commissions`,
+        });
         window.open(bookmakerUrl, '_blank');
       }
     } catch (error) {
-      console.error('Tracking error:', error);
-      // Fallback to direct link
+      console.error('Affiliate link error:', error);
       window.open(bookmakerUrl, '_blank');
     }
   };
