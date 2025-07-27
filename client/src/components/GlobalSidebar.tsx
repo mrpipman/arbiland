@@ -50,7 +50,7 @@ export function GlobalSidebar() {
     { name: t('navigation.affiliate'), href: '/affiliate', icon: Globe },
     { name: '--- ADMIN ---', href: '#admin', icon: null, divider: true, adminOnly: true },
     { name: t('navigation.adminDashboard'), href: '/admin/dashboard', icon: BarChart3, premium: true, adminOnly: true },
-    { name: t('navigation.geoCompliance'), href: '/admin/geo-compliance', icon: Globe, premium: true, adminOnly: true },
+    { name: t('navigation.supportPanel'), href: '/admin/support', icon: Bell, premium: true, adminOnly: true },
     { name: '--- TOOLS ---', href: '#tools', icon: null, divider: true },
     { name: t('navigation.apiDocs'), href: '/api-docs', icon: Settings },
     { name: t('navigation.settings'), href: '/settings', icon: Settings },
