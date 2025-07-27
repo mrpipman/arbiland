@@ -51,6 +51,7 @@ import DebugUltraSimple from "@/pages/debug-ultra-simple";
 import PlanDemo from "@/pages/plan-demo";
 import RecoveryTest from "@/pages/recovery-test";
 import RecoverySimple from "@/pages/recovery-simple";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -61,7 +62,7 @@ import "./i18n";
 function Router() {
   // const { isAuthenticated, isLoading } = useAuth();
   const { i18n } = useTranslation();
-  
+
   // Temporary: Always show as authenticated to fix the system
   const isAuthenticated = true;
   const isLoading = false;
@@ -80,11 +81,11 @@ function Router() {
       </div>
     );
   }
-  
+
   if (window.location.pathname === '/recovery-simple') {
     return <RecoverySimple />;
   }
-  
+
   if (!isAuthenticated) {
     return <Landing />;
   }
@@ -93,7 +94,7 @@ function Router() {
   return (
     <>
       <GlobalSidebar />
-      
+
       <div className="ml-64 min-h-screen" style={{ backgroundColor: '#0B193D' }}>
         <Switch>
           <Route path="/" component={Dashboard} />
@@ -150,12 +151,14 @@ function Router() {
 
 function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Router />
-      </TooltipProvider>
-    </QueryClientProvider>
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <Toaster />
+          <Router />
+        </TooltipProvider>
+      </QueryClientProvider>
+    </ErrorBoundary>
   );
 }
 
