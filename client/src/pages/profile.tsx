@@ -13,22 +13,29 @@ export default function Profile() {
     <div className="min-h-screen bg-[#0B193D] flex">
       <GlobalSidebar />
       
-      <div className="flex-1 ml-64">
-        <div className="p-6">
-          {/* Header Card */}
-          <Card className="bg-white/5 border border-white/10 rounded-lg backdrop-blur-sm mb-6">
-            <CardContent className="p-6">
-              <div className="flex items-center space-x-4">
-                <div className="w-12 h-12 bg-[#00d4aa] rounded-xl flex items-center justify-center shadow-lg">
-                  <User className="text-white w-7 h-7" />
+      {/* Main Content */}
+      <div className="flex-1 ml-64 flex flex-col">
+        {/* Header Card - Separated from sidebar */}
+        <div className="border-b border-white/10 bg-[#0B193D]">
+          <div className="p-6">
+            <Card className="bg-white/5 border border-white/10 rounded-lg backdrop-blur-sm">
+              <CardContent className="p-6">
+                <div className="flex items-center space-x-4">
+                  <div className="w-12 h-12 bg-[#00d4aa] rounded-xl flex items-center justify-center shadow-lg">
+                    <User className="text-white w-7 h-7" />
+                  </div>
+                  <div>
+                    <h1 className="text-2xl font-bold text-white">Profile Settings</h1>
+                    <p className="text-gray-300">Manage your account and preferences</p>
+                  </div>
                 </div>
-                <div>
-                  <h1 className="text-2xl font-bold text-white">Profile Settings</h1>
-                  <p className="text-gray-300">Manage your account and preferences</p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+
+        {/* Content Area */}
+        <div className="flex-1 p-6">
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Profile Information */}
@@ -46,7 +53,7 @@ export default function Profile() {
                       <Label htmlFor="name" className="text-gray-300">Full Name</Label>
                       <Input
                         id="name"
-                        value={user?.name || ''}
+                        value={(user as any)?.name || 'John Doe'}
                         className="bg-white/10 border-white/20 text-white"
                         placeholder="Enter your name"
                       />
@@ -56,7 +63,7 @@ export default function Profile() {
                       <Input
                         id="email"
                         type="email"
-                        value={user?.email || ''}
+                        value={(user as any)?.email || 'user@example.com'}
                         className="bg-white/10 border-white/20 text-white"
                         placeholder="Enter your email"
                       />
