@@ -53,7 +53,12 @@ export class BetRouter {
     ];
   }
 
-  async getNextBookmaker(userId: string): Promise<string> {
+  async getNextBookmaker(userId: string): Promise<{
+    bookmakerId: string;
+    affiliateUrl: string;
+    bonusOffer: string;
+    commission: number;
+  }> {
     const weights = await this.getBookmakerWeights(userId);
     const activeBookmakers = weights.filter(b => b.isActive);
     
@@ -61,25 +66,42 @@ export class BetRouter {
       throw new Error('No active bookmakers available');
     }
 
-    // Calculate selection scores: lower utilization + higher weight = better score
+    // Prioritize bookmakers with higher affiliate commissions
     const scoredBookmakers = activeBookmakers.map(bookmaker => ({
       ...bookmaker,
-      selectionScore: bookmaker.weight * (1 - bookmaker.recentUtilization)
+      selectionScore: (bookmaker.weight * (1 - bookmaker.recentUtilization)) + 
+                     (bookmaker.affiliateCommission * 0.1) // Bonus for higher commissions
     }));
 
-    // Sort by selection score and pick the best one
     scoredBookmakers.sort((a, b) => b.selectionScore - a.selectionScore);
     
-    // Add some randomness to avoid always picking the same bookmaker
     const topCandidates = scoredBookmakers.slice(0, Math.min(3, scoredBookmakers.length));
     const selected = topCandidates[Math.floor(Math.random() * topCandidates.length)];
 
-    // Update utilization for the selected bookmaker
     await this.updateUtilization(userId, selected.id);
     
-    console.log(`[BET_ROUTER] Selected ${selected.name} (score: ${selected.selectionScore.toFixed(3)}) for user ${userId}`);
+    // Generate affiliate URL with tracking
+    const affiliateUrl = this.generateAffiliateUrl(selected, userId);
     
-    return selected.id;
+    console.log(`[BET_ROUTER] Selected ${selected.name} (score: ${selected.selectionScore.toFixed(3)}, commission: ${selected.affiliateCommission}%) for user ${userId}`);
+    
+    return {
+      bookmakerId: selected.id,
+      affiliateUrl,
+      bonusOffer: selected.currentBonusOffer || '',
+      commission: selected.affiliateCommission || 0
+    };
+  }
+
+  private generateAffiliateUrl(bookmaker: any, userId: string): string {
+    const trackingParams = new URLSearchParams({
+      ref: 'arbiboard',
+      user_id: userId,
+      campaign: 'arbitrage_signup',
+      medium: 'platform'
+    });
+    
+    return `${bookmaker.affiliateBaseUrl}?${trackingParams.toString()}`;
   }
 
   private async updateUtilization(userId: string, bookmakerId: string): Promise<void> {
