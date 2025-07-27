@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -63,68 +64,70 @@ export default function Profile() {
                   </div>
                 </div>
 
-                  <div>
-                    <Label htmlFor="timezone" className="text-gray-300">Timezone</Label>
-                    <Input
-                      id="timezone"
-                      defaultValue="UTC+1 (Europe/Rome)"
-                      className="bg-white/10 border-white/20 text-white"
-                      placeholder="Select timezone"
-                      readOnly
-                    />
-                  </div>
+                <div>
+                  <Label htmlFor="timezone" className="text-gray-300">Timezone</Label>
+                  <Input
+                    id="timezone"
+                    defaultValue="UTC+1 (Europe/Rome)"
+                    className="bg-white/10 border-white/20 text-white"
+                    placeholder="Select timezone"
+                    readOnly
+                  />
+                </div>
 
-                  <Button className="bg-[#00d4aa] hover:bg-[#00c199] text-white">
-                    Save Changes
-                  </Button>
-                </CardContent>
-              </Card>
+                <Button className="bg-[#00d4aa] hover:bg-[#00c199] text-white">
+                  Save Changes
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
 
+          {/* Right Sidebar */}
+          <div className="space-y-6">
             {/* Account Status */}
-            <div>
-              <Card className="bg-white/5 border border-white/10 rounded-lg backdrop-blur-sm mb-6">
-                <CardHeader>
-                  <CardTitle className="text-white flex items-center">
-                    <Crown className="w-5 h-5 mr-2 text-[#00d4aa]" />
-                    Account Status
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
-                      <span className="text-gray-300">Plan</span>
-                      <span className="text-[#00d4aa] font-medium">Premium</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-gray-300">Status</span>
-                      <span className="text-green-400 font-medium">Active</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-gray-300">Next Billing</span>
-                      <span className="text-white font-medium">Feb 28, 2024</span>
-                    </div>
+            <Card className="bg-white/5 border border-white/10 rounded-lg backdrop-blur-sm">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center">
+                  <Crown className="w-5 h-5 mr-2 text-[#00d4aa]" />
+                  Account Status
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-gray-300">Plan</span>
+                    <span className="text-[#00d4aa] font-medium">Premium</span>
                   </div>
-                </CardContent>
-              </Card>
+                  <div className="flex items-center justify-between">
+                    <span className="text-gray-300">Status</span>
+                    <span className="text-green-400 font-medium">Active</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-gray-300">Next Billing</span>
+                    <span className="text-white font-medium">Feb 28, 2024</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
 
-              {/* Security */}
-              <Card className="bg-white/5 border border-white/10 rounded-lg backdrop-blur-sm">
-                <CardHeader>
-                  <CardTitle className="text-white flex items-center">
-                    <Shield className="w-5 h-5 mr-2" />
-                    Security
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
-                  <Button variant="outline" className="w-full border-white/20 text-white hover:bg-white/10">
-                    Change Password
-                  </Button>
-                  <Button variant="outline" className="w-full border-white/20 text-white hover:bg-white/10">
-                    Enable 2FA
-                  </Button>
-                </CardContent>
-              </Card>
-            </div>
+            {/* Security */}
+            <Card className="bg-white/5 border border-white/10 rounded-lg backdrop-blur-sm">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center">
+                  <Shield className="w-5 h-5 mr-2" />
+                  Security
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <Button variant="outline" className="w-full border-white/20 text-white hover:bg-white/10">
+                  Change Password
+                </Button>
+                <Button variant="outline" className="w-full border-white/20 text-white hover:bg-white/10">
+                  Enable 2FA
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
         </div>
       </div>
     </div>
