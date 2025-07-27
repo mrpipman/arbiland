@@ -112,6 +112,7 @@ function BonusRow({ index, style, data }: BonusRowProps) {
               variant="outline"
               size="sm"
               className="bg-[#00d4aa]/20 border-[#00d4aa]/50 text-[#00d4aa] hover:bg-[#00d4aa]/30"
+              onClick={() => window.open(bookmaker.website || bookmaker.siteUrl, '_blank')}
             >
               <Star className="w-4 h-4 mr-1" />
               Promote
