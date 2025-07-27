@@ -12,6 +12,7 @@ import MLPredictions from "@/pages/ml-predictions";
 import Bookmakers from "@/pages/admin/bookmakers";
 import Bonuses from "@/pages/bonuses-simple";
 import DebugBonuses from "@/pages/debug-bonuses";
+import BonusesMinimal from "@/pages/bonuses-minimal";
 import Matcher from "@/pages/matcher";
 import Affiliate from "@/pages/affiliate";
 import Docs from "@/pages/docs";
@@ -73,6 +74,7 @@ function Router() {
           <Route path="/bookmakers" component={Bookmakers} />
           <Route path="/bonuses" component={Bonuses} />
           <Route path="/debug-bonuses" component={DebugBonuses} />
+          <Route path="/bonuses-minimal" component={BonusesMinimal} />
           <Route path="/matcher" component={Matcher} />
           <Route path="/affiliate" component={Affiliate} />
           <Route path="/docs" component={Docs} />

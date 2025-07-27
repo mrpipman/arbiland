@@ -1,0 +1,142 @@
+Step 1
+2025-07-27T13:33:11.645Z
+{
+  "data": {
+    "bookmakers": [
+      {
+        "id": "e3f54ee4-3296-46e0-ad38-891205ed5e1f",
+        "name": "0xBET",
+        "displayName": "0xBET",
+        "website": "https://www.0xbet.com",
+        "country": "GB",
+        "license": null,
+        "isActive": true,
+        "trustScore": "0.00",
+        "createdAt": "2025-07-26 04:45:10.915",
+        "updatedAt": "2025-07-27 12:57:11.484195"
+      },
+      {
+        "id": "9272f28a-c8a9-4848-bf2f-b51d7a8a402c",
+        "name": "10bet",
+        "displayName": "10bet",
+        "website": "https://www.10bet.com",
+        "country": "CY",
+        "license": null,
+        "isActive": true,
+        "trustScore": "0.00",
+        "createdAt": "2025-07-26 04:45:11.071",
+        "updatedAt": "2025-07-27 12:57:11.484195"
+      },
+      {
+        "id": "07c43f69-6c4c-49ce-9b44-58bfd50dccb7",
+        "name": "10bet.com",
+        "displayName": "10bet.com",
+        "website": "https://www.10betcom.com",
+        "country": "GB",
+        "license": null,
+        "isActive": true,
+        "trustScore": "0.00",
+        "createdAt": "2025-07-26 04:45:11.096",
+        "updatedAt": "2025-07-27 12:57:11.484195"
+      },
+      {
+        "id": "06dab54a-9f5c-41ad-bb1f-78a7f8042ea9",
+        "name": "123bet",
+        "displayName": "123bet",
+        "website": "https://www.123bet.com",
+        "country": "GB",
+        "license": null,
+        "isActive": true,
+        "trustScore": "0.00",
+        "createdAt": "2025-07-26 04:45:11.143",
+        "updatedAt": "2025-07-27 12:57:11.484195"
+      },
+      {
+        "id": "5a7a1a22-7b74-4c89-a027-5efa17bcc5cf",
+        "name": "12BET",
+        "displayName": "12BET",
+        "website": "https://www.12bet.com",
+        "country": "AU",
+        "license": null,
+        "isActive": true,
+        "trustScore": "0.00",
+        "createdAt": "2025-07-26 04:45:11.166",
+        "updatedAt": "2025-07-27 12:57:11.484195"
+      }
+    ],
+    "total": 262,
+    "page": 1,
+    "limit": 5,
+    "totalPages": 53
+  },
+  "isLoading": false,
+  "bookmakers": 5
+}
+Step 2
+2025-07-27T13:33:16.532Z
+{
+  "bookmakers_type": true,
+  "bookmakers_length": 5,
+  "first_item": {
+    "id": "e3f54ee4-3296-46e0-ad38-891205ed5e1f",
+    "name": "0xBET",
+    "displayName": "0xBET",
+    "website": "https://www.0xbet.com",
+    "country": "GB",
+    "license": null,
+    "isActive": true,
+    "trustScore": "0.00",
+    "createdAt": "2025-07-26 04:45:10.915",
+    "updatedAt": "2025-07-27 12:57:11.484195"
+  }
+}
+Step 3
+2025-07-27T13:33:17.883Z
+{
+  "countries_array": [
+    "GB",
+    "CY",
+    "GB",
+    "GB",
+    "AU"
+  ],
+  "countries_length": 5
+}
+Step 4
+2025-07-27T13:33:19.244Z
+{
+  "set_created": true,
+  "set_size": 3,
+  "set_values": [
+    "GB",
+    "CY",
+    "AU"
+  ]
+}
+Step 5
+2025-07-27T13:33:20.054Z
+{
+  "array_from_success": true,
+  "unique_countries": [
+    "GB",
+    "CY",
+    "AU"
+  ]
+}
+Step 6
+2025-07-27T13:33:20.557Z
+{
+  "filter_success": true,
+  "filtered_length": 5
+}
+Step 7
+2025-07-27T13:33:21.046Z
+{
+  "complete_flow_success": true,
+  "unique_countries": [
+    "GB",
+    "CY",
+    "AU"
+  ],
+  "filtered_bookmakers": 5
+}
