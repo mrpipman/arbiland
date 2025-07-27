@@ -187,7 +187,7 @@ export default function Portfolio() {
 
         {/* Main Content */}
         <Tabs defaultValue="overview" className="space-y-6">
-          <TabsList className="bg-white/5 border-white/10 w-full justify-start">
+          <TabsList className="bg-white/5 border-white/10 w-full justify-between grid grid-cols-4">
             <TabsTrigger value="overview" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-white">
               Overview
             </TabsTrigger>
