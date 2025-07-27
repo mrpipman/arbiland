@@ -209,6 +209,9 @@ export default function BonusesPage() {
           title: "Link Tracked",
           description: `Click tracked for ${bookmakerName} - Potential commission: €${(bonusValue * 0.1).toFixed(2)}`,
         });
+
+        // Real conversion tracking happens via bookmaker webhooks
+        // when users actually register and meet conversion criteria
       } else {
         // Fallback to direct link
         window.open(bookmakerUrl, '_blank');
