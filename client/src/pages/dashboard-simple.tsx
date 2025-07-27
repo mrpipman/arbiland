@@ -41,7 +41,7 @@ export default function DashboardSimple() {
               {isAdmin ? 'Admin' : 'User'}
             </div>
             <p className="text-gray-400 text-sm">
-              {user?.email || 'Not logged in'}
+              {(user as any)?.email || 'Not logged in'}
             </p>
           </CardContent>
         </Card>
