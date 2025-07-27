@@ -14,9 +14,9 @@ export default function Profile() {
       <GlobalSidebar />
       
       {/* Main Content */}
-      <div className="flex-1 ml-64 flex flex-col">
+      <div className="flex-1 flex flex-col">
         {/* Header Card - Separated from sidebar */}
-        <div className="border-b border-white/10 bg-[#0B193D]">
+        <div className="border-b border-white/10 bg-[#0B193D] ml-64">
           <div className="p-6">
             <Card className="bg-white/5 border border-white/10 rounded-lg backdrop-blur-sm">
               <CardContent className="p-6">
@@ -35,8 +35,8 @@ export default function Profile() {
         </div>
 
         {/* Content Area */}
-        <div className="flex-1 p-6">
-          <div className="max-w-6xl mx-auto">
+        <div className="flex-1 ml-64 p-6">
+          <div className="max-w-5xl mx-auto">
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Profile Information */}
             <div className="lg:col-span-2">
