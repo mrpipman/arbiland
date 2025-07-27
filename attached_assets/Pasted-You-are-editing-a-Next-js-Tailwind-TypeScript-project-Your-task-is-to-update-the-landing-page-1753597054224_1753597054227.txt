@@ -1,0 +1,37 @@
+You are editing a Next.js + Tailwind + TypeScript project. Your task is to update the **landing page** (`pages/index.tsx` or equivalent) to display **all available signup/login options** in a clear, accessible, mobile‑friendly hero section—without touching any existing backend logic or API routes.
+
+1. **Layout & Styling**  
+   - Wrap the login/signup area in a centered `<section>` under the main hero.  
+   - Use a responsive grid or flex‑column with Tailwind (`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4`) for the buttons.  
+   - Each button should be a Tailwind‑styled `<button>` or `<a>` with icon + label, full‑width on mobile, inline on desktop.
+
+2. **Providers to Include**  
+   - **Email / Password**: link to `/auth/signup` and `/auth/signin`  
+   - **Google**: `signIn('google')`  
+   - **GitHub**: `signIn('github')`  
+   - **Facebook**: `signIn('facebook')`  
+   - **Apple**: `signIn('apple')`  
+   - **LinkedIn**: `signIn('linkedin')`  
+   - **Twitter**: `signIn('twitter')`  
+   - **Microsoft**: `signIn('azure')`  
+   - **Discord**: `signIn('discord')`  
+   - **Phone / SMS OTP**: link to your phone‑login flow (e.g. `/auth/phone`)
+
+3. **Icons & Accessibility**  
+   - Import provider SVG icons from `/public/icons/{provider}.svg` and render them with `<Image>` or inline `<svg>`.  
+   - Add `aria-label="Sign in with Google"`, etc., to each button.  
+   - Ensure focus states (`focus:outline-none focus:ring-2`) and `hover:bg-…` for visual feedback.
+
+4. **Visual Hierarchy**  
+   - Highlight the primary “Email Signup” and “Email Sign in” buttons with a solid color (`bg-primary`), and render social buttons with white background and colored icon or border.  
+   - Add a short heading:  
+     ```jsx
+     <h2 className="text-2xl font-semibold mb-4">Create an account or sign in</h2>
+     ```
+
+5. **Behavior**  
+   - Wire each button to call `await signIn('provider')` from `next-auth/react`.  
+   - For email signup/signin links, use Next.js `<Link>` to navigate to `/auth/signup` and `/auth/signin`.
+
+6. **At the end**, list which files you modified or created (`pages/index.tsx`, any new CSS/module files, icon imports) and the Tailwind classes you added.
+
