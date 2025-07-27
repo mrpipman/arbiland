@@ -141,7 +141,7 @@ export default function BonusesPage() {
   const [sortBy, setSortBy] = useState('bonus');
 
   const { data = { bookmakers: [], total: 0 }, isLoading } = useQuery({
-    queryKey: ['/api/bookmakers', { limit: 1000, page: 1 }],
+    queryKey: ['/api/bookmakers?limit=1000&page=1'],
     retry: false,
   }) as { data: { bookmakers: any[]; total: number }, isLoading: boolean };
 

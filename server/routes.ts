@@ -3,7 +3,9 @@ import { createServer, type Server } from "http";
 import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
-import { insertBetSchema, insertBookmakerSchema } from "@shared/schema";
+import { insertBetSchema, insertBookmakerSchema, bookmakers } from "@shared/schema";
+import { db } from './db';
+import { sql } from 'drizzle-orm';
 import { z } from "zod";
 import { CacheManager, generateCacheKey } from "./cache";
 import { PredictiveDeliveryOptimizer } from "./predictive-delivery-optimizer";
@@ -232,23 +234,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Test endpoint to debug
+  app.get('/api/test-bookmakers', async (req, res) => {
+    try {
+      const result = await db.select().from(bookmakers).limit(5);
+      res.json({ success: true, bookmakers: result });
+    } catch (error) {
+      console.error("Test error:", error);
+      res.status(500).json({ message: "Test failed", error: error.message });
+    }
+  });
+
   // Bookmakers API with virtualization support
   app.get('/api/bookmakers', async (req, res) => {
     try {
+      console.log("Fetching bookmakers...");
       const limit = parseInt(req.query.limit as string) || 100;
       const page = parseInt(req.query.page as string) || 1;
       const offset = (page - 1) * limit;
       const search = req.query.search as string;
       const country = req.query.country as string;
 
-      const result = await storage.getBookmakers(limit, offset, search, country);
+      // Simple query first to debug
+      const result = await db.select().from(bookmakers).limit(limit).offset(offset);
+      const countResult = await db.select({ count: sql<number>`count(*)` }).from(bookmakers);
+      
+      const total = parseInt(countResult[0]?.count) || 0;
 
       res.json({
-        bookmakers: result.bookmakers,
-        total: result.total,
+        bookmakers: result,
+        total,
         page,
         limit,
-        totalPages: Math.ceil(result.total / limit),
+        totalPages: Math.ceil(total / limit),
       });
     } catch (error) {
       console.error("Error fetching bookmakers:", error);

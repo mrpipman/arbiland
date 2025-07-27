@@ -24,7 +24,7 @@ import {
   type InsertTradingRule
 } from '@shared/schema';
 import { db } from './db';
-import { eq, and, gte, lte, desc, asc, sql, count, sum, avg } from 'drizzle-orm';
+import { eq, and, gte, lte, desc, asc, sql, count, sum, avg, or, ilike } from 'drizzle-orm';
 
 /**
  * Advanced Storage Interface for Market Monopolization Platform
@@ -205,7 +205,52 @@ export class DatabaseStorage implements IStorage {
     return bookmaker || undefined;
   }
 
-  async getBookmakers(filters: { isActive?: boolean; country?: string } = {}): Promise<Bookmaker[]> {
+  async getBookmakers(limit?: number, offset?: number, search?: string, country?: string): Promise<{ bookmakers: Bookmaker[], total: number }> {
+    let query = db.select().from(bookmakers);
+    let countQuery = db.select({ count: sql<number>`count(*)` }).from(bookmakers);
+    
+    const conditions = [];
+    
+    if (search) {
+      conditions.push(
+        or(
+          ilike(bookmakers.name, `%${search}%`),
+          ilike(bookmakers.country, `%${search}%`)
+        )
+      );
+    }
+    
+    if (country) {
+      conditions.push(eq(bookmakers.country, country));
+    }
+    
+    if (conditions.length > 0) {
+      query = query.where(and(...conditions));
+      countQuery = countQuery.where(and(...conditions));
+    }
+    
+    query = query.orderBy(bookmakers.name);
+    
+    if (limit) {
+      query = query.limit(limit);
+    }
+    
+    if (offset) {
+      query = query.offset(offset);
+    }
+    
+    const [bookmakers, totalResult] = await Promise.all([
+      query,
+      countQuery
+    ]);
+    
+    return {
+      bookmakers,
+      total: totalResult[0]?.count || 0
+    };
+  }
+
+  async getBookmakersByFilters(filters: { isActive?: boolean; country?: string } = {}): Promise<Bookmaker[]> {
     let query = db.select().from(bookmakers);
     
     const conditions = [];
@@ -220,7 +265,7 @@ export class DatabaseStorage implements IStorage {
       query = query.where(and(...conditions));
     }
     
-    return await query.orderBy(desc(bookmakers.trustScore));
+    return await query.orderBy(bookmakers.name);
   }
 
   async createBookmaker(insertBookmaker: InsertBookmaker): Promise<Bookmaker> {
