@@ -60,14 +60,24 @@ export default function DebugSidebar() {
           <p className="mb-4">Controlla la console del browser (F12) per eventuali errori JavaScript.</p>
           <button 
             onClick={() => {
-              console.log('Test console log from debug page');
-              console.log('User:', user);
-              console.log('Is Admin:', isAdmin);
-              console.log('Has Access:', { 
-                hasAdminAccess: hasAccess('hasAdminAccess'),
-                hasMLPredictions: hasAccess('hasMLPredictions'),
-                hasLiveBetting: hasAccess('hasLiveBetting')
-              });
+              try {
+                console.log('=== DEBUG CONSOLE TEST ===');
+                console.log('User:', user);
+                console.log('Is Admin:', isAdmin);
+                console.log('Has Access:', { 
+                  hasAdminAccess: hasAccess('hasAdminAccess'),
+                  hasMLPredictions: hasAccess('hasMLPredictions'),
+                  hasLiveBetting: hasAccess('hasLiveBetting')
+                });
+                console.log('LocalStorage:', {
+                  selectedPlan: localStorage.getItem('selectedPlan'),
+                  simulateUserExperience: localStorage.getItem('simulateUserExperience')
+                });
+                alert('Console logs written! Check browser console (F12)');
+              } catch (error) {
+                console.error('Console test error:', error);
+                alert('Error in console test: ' + error.message);
+              }
             }}
             className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded"
           >
@@ -76,14 +86,15 @@ export default function DebugSidebar() {
           <button 
             onClick={() => {
               try {
-                // Test dashboard navigation issue
+                console.log('=== DASHBOARD ACCESS TEST ===');
                 console.log('Testing dashboard access...');
-                const dashboardPath = '/';
-                console.log('Dashboard path:', dashboardPath);
                 console.log('Current location:', window.location.href);
-                window.location.href = dashboardPath;
+                console.log('User authenticated:', !!user);
+                console.log('Target: /dashboard-simple (working version)');
+                window.location.href = '/dashboard-simple';
               } catch (error) {
                 console.error('Dashboard navigation error:', error);
+                alert('Navigation error: ' + error.message);
               }
             }}
             className="bg-green-600 hover:bg-green-700 px-4 py-2 rounded ml-4"
