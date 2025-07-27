@@ -13,6 +13,7 @@ import analyticsRouter from './routes/analytics';
 import analyticsQuickRouter from './routes/analytics-quick';
 import monopolizationRouter from './routes/monopolization';
 import auth2faRouter from './routes/auth2fa';
+import { strategicRouter } from './routes/strategic';
 import Stripe from "stripe";
 // Temporarily disabled pending schema updates
 // import affiliateRouter from './routes/affiliate';
@@ -70,6 +71,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.use('/api/analytics', analyticsRouter);
   app.use('/api/analytics-quick', analyticsQuickRouter);
   app.use('/api/monopolization', monopolizationRouter);
+  app.use('/api/strategic', strategicRouter);
 
   // Stripe checkout session endpoint
   app.post("/api/create-checkout-session", isAuthenticated, async (req: any, res) => {

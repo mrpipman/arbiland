@@ -46,6 +46,7 @@ export function GlobalSidebar() {
     { name: t('navigation.kycVerification'), href: '/kyc', icon: Building, premium: true },
     { name: t('navigation.affiliate'), href: '/affiliate', icon: Globe },
     { name: '--- ADMIN ---', href: '#admin', icon: null, divider: true },
+    { name: 'Strategic Command Center', href: '/strategic-dashboard', icon: Target, premium: true },
     { name: t('navigation.adminDashboard'), href: '/admin/dashboard', icon: BarChart3, premium: true },
     { name: t('navigation.abTesting'), href: '/admin/ab-testing', icon: Settings, premium: true },
     { name: t('navigation.geoCompliance'), href: '/admin/geo-compliance', icon: Globe, premium: true },
