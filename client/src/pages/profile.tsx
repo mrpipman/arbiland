@@ -36,8 +36,8 @@ export default function Profile() {
 
         {/* Content Area */}
         <div className="flex-1 p-6">
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="max-w-6xl mx-auto">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Profile Information */}
             <div className="lg:col-span-2">
               <Card className="bg-white/5 border border-white/10 rounded-lg backdrop-blur-sm">
@@ -132,6 +132,7 @@ export default function Profile() {
                 </CardContent>
               </Card>
             </div>
+          </div>
           </div>
         </div>
       </div>
