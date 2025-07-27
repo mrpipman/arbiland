@@ -50,7 +50,7 @@ import "./i18n";
 import { lazy } from "react";
 
 function Router() {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { status, user } = useAuth();
   const { i18n } = useTranslation();
 
   useEffect(() => {
@@ -59,8 +59,8 @@ function Router() {
     document.documentElement.setAttribute('dir', isRTL ? 'rtl' : 'ltr');
   }, [i18n.language]);
 
-  // Se non autenticato (incluso durante il loading iniziale), mostra SOLO la landing page
-  if (!isAuthenticated) {
+  // Se non autenticato o durante il loading, mostra SOLO la landing page
+  if (status !== 'authenticated' || !user) {
     return <Landing />;
   }
 
