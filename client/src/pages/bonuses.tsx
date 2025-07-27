@@ -179,23 +179,27 @@ export default function BonusesPage() {
   const [country, setCountry] = useState('');
   const [sortBy, setSortBy] = useState('bonus');
 
-  const { data = { bookmakers: [], total: 0 }, isLoading, error } = useQuery({
+  const { data, isLoading, error } = useQuery({
     queryKey: ['/api/bookmakers?limit=1000&page=1'],
     retry: false,
-  }) as { data: { bookmakers: any[]; total: number }, isLoading: boolean, error: any };
+  });
+
+  // Safe data handling with proper defaults
+  const bookmakers = data?.bookmakers || [];
+  const total = data?.total || 0;
 
   // Get unique countries from bookmakers for filter dropdown
   const uniqueCountries = useMemo(() => {
-    if (!data.bookmakers) return [];
-    const countriesSet = new Set(data.bookmakers.map((bm: any) => bm.country).filter(Boolean));
+    if (!bookmakers || bookmakers.length === 0) return [];
+    const countriesSet = new Set(bookmakers.map((bm: any) => bm.country).filter(Boolean));
     const countries = Array.from(countriesSet);
     return countries.sort();
-  }, [data.bookmakers]);
+  }, [bookmakers]);
 
   const filteredAndSortedBookmakers = useMemo(() => {
-    if (!data.bookmakers) return [];
+    if (!bookmakers || bookmakers.length === 0) return [];
     
-    let filtered = data.bookmakers.filter((bookmaker: any) => {
+    let filtered = bookmakers.filter((bookmaker: any) => {
       const matchesSearch = !search || 
         bookmaker.name.toLowerCase().includes(search.toLowerCase()) ||
         (bookmaker.country && bookmaker.country.toLowerCase().includes(search.toLowerCase()));
@@ -219,7 +223,7 @@ export default function BonusesPage() {
     }
 
     return filtered;
-  }, [data.bookmakers, search, country, sortBy]);
+  }, [bookmakers, search, country, sortBy]);
 
   if (isLoading) {
     return (
