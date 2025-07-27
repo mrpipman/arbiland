@@ -96,13 +96,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       await apiRequest("POST", "/api/logout");
     },
     onSuccess: () => {
+      console.log('Logout successful, redirecting to home');
       queryClient.setQueryData(["/api/auth/user"], null);
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
       toast({
         title: "Signed out",
         description: "You have been successfully signed out.",
       });
+      // Force redirect to landing page
+      window.location.href = "/";
     },
     onError: (error: Error) => {
+      console.error('Logout failed:', error);
       toast({
         title: "Sign out failed",
         description: error.message,
