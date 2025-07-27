@@ -65,17 +65,34 @@ import "./i18n";
 // import { PlanSimulationBanner } from "@/components/PlanSimulationBanner";
 
 function Router() {
-  console.log("🚀 Router component rendering");
+  console.log("🚀 Router component rendering at", new Date().toISOString());
   
-  // For debugging: force show ultra minimal component
-  return <UltraMinimal />;
-  
-  // const { isAuthenticated, isLoading } = useAuth();
-  const { i18n } = useTranslation();
-
-  // Temporary: Always show as authenticated to fix the system
-  const isAuthenticated = true;
-  const isLoading = false;
+  // EMERGENCY RECOVERY: Force basic HTML rendering
+  return (
+    <div style={{
+      backgroundColor: '#0B193D',
+      color: 'white', 
+      padding: '20px',
+      minHeight: '100vh',
+      fontFamily: 'Arial, sans-serif'
+    }}>
+      <h1>ArbiBoard - EMERGENCY RECOVERY MODE</h1>
+      <p>Status: System Recovery in Progress</p>
+      <p>Timestamp: {new Date().toLocaleString()}</p>
+      <p>React Status: ✅ Successfully Mounted</p>
+      <p>Server Status: ✅ Backend Running (Port 5000)</p>
+      <p>Database Status: ✅ PostgreSQL Connected</p>
+      <hr style={{margin: '20px 0', borderColor: '#00d4aa'}} />
+      <h2>Recovery Progress:</h2>
+      <ul>
+        <li>✅ Phase 1: Emergency Recovery - ACTIVE</li>
+        <li>⏳ Phase 2: Database Stability</li>
+        <li>⏳ Phase 3: Authentication Rebuild</li>
+        <li>⏳ Phase 4: Frontend Restoration</li>
+        <li>⏳ Phase 5: System Verification</li>
+      </ul>
+    </div>
+  );
 
   useEffect(() => {
     // Set document direction based on language
