@@ -174,7 +174,7 @@ export function GlobalSidebar() {
                   <button
                     onClick={() => {
                       // Logout logic here
-                      window.location.href = '/api/auth/logout';
+                      window.location.href = '/api/logout';
                     }}
                     className="w-full flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-red-500/10 text-gray-300 hover:text-red-400 transition-colors"
                   >
