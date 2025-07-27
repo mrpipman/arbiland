@@ -50,6 +50,7 @@ import DebugWorking from "@/pages/debug-working";
 import DebugUltraSimple from "@/pages/debug-ultra-simple";
 import PlanDemo from "@/pages/plan-demo";
 import RecoveryTest from "@/pages/recovery-test";
+import RecoverySimple from "@/pages/recovery-simple";
 
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -67,10 +68,22 @@ function Router() {
     document.documentElement.setAttribute('dir', isRTL ? 'rtl' : 'ltr');
   }, [i18n.language]);
 
-  // TEMPORARY: bypass authentication for recovery
-  // if (!isAuthenticated) {
-  //   return <Landing />;
-  // }
+  // TEMPORARY: bypass authentication for recovery - show recovery page directly
+  if (window.location.pathname === '/recovery-test') {
+    return (
+      <div className="ml-0 min-h-screen" style={{ backgroundColor: '#0B193D' }}>
+        <RecoveryTest />
+      </div>
+    );
+  }
+  
+  if (window.location.pathname === '/recovery-simple') {
+    return <RecoverySimple />;
+  }
+  
+  if (!isAuthenticated) {
+    return <Landing />;
+  }
 
   // Se autenticato, mostra la dashboard con sidebar
   return (
@@ -123,6 +136,7 @@ function Router() {
           <Route path="/debug-ultra-simple" component={DebugUltraSimple} />
           <Route path="/plan-demo" component={PlanDemo} />
           <Route path="/recovery-test" component={RecoveryTest} />
+          <Route path="/recovery-simple" component={RecoverySimple} />
           <Route component={NotFound} />
         </Switch>
       </div>
