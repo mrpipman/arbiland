@@ -21,6 +21,7 @@ import {
   GraduationCap,
   Users
 } from 'lucide-react';
+import { NotificationBell } from '@/components/NotificationBell';
 
 export function GlobalSidebar() {
   const { t, i18n } = useTranslation();
@@ -130,6 +131,7 @@ export function GlobalSidebar() {
               </p>
               <p className="text-xs text-gray-300">Premium Plan</p>
             </div>
+            <NotificationBell />
           </div>
           
           {/* Profile and Logout buttons */}

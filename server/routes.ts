@@ -460,6 +460,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.use('/api/analytics', analyticsRouter);
   app.use('/api/analytics/quick', analyticsQuickRouter);
   
+  // Notifications routes
+  const notificationRoutes = await import('./routes/notifications.js');
+  app.use('/api/notifications', notificationRoutes.default);
+  
   // Advanced feature routes (temporarily disabled pending schema updates)
   // app.use('/api/affiliate', affiliateRouter);
   // app.use('/api/compliance', complianceRouter);
@@ -469,6 +473,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // app.use('/api/payment', paymentRouter);
   // app.use('/api/pwa', pwaRouter);
   // app.use('/api/support', supportRouter);
+
+  // Initialize notification WebSocket server
+  const { initializeNotificationWebSocket } = await import('./websocket/notificationServer.js');
+  const notificationWS = initializeNotificationWebSocket(httpServer);
+  
+  // Test notification sending (remove in production)
+  setTimeout(() => {
+    notificationWS.sendSystemNotification(
+      'ArbiBoard notification system is now active!',
+      'low'
+    );
+  }, 5000);
 
   return httpServer;
 }
