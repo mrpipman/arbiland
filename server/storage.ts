@@ -40,7 +40,8 @@ export interface IStorage {
 
   // Bookmaker management
   getBookmaker(id: number): Promise<Bookmaker | undefined>;
-  getBookmakers(filters?: { isActive?: boolean; country?: string }): Promise<Bookmaker[]>;
+  getBookmakers(limit?: number, offset?: number, search?: string, country?: string): Promise<{ bookmakers: Bookmaker[], total: number }>;
+  getBookmakersByFilters(filters?: { isActive?: boolean; country?: string }): Promise<Bookmaker[]>;
   createBookmaker(insertBookmaker: InsertBookmaker): Promise<Bookmaker>;
   updateBookmaker(id: number, updates: Partial<Bookmaker>): Promise<Bookmaker>;
 
@@ -239,13 +240,13 @@ export class DatabaseStorage implements IStorage {
       query = query.offset(offset);
     }
     
-    const [bookmakers, totalResult] = await Promise.all([
+    const [bookmakerResults, totalResult] = await Promise.all([
       query,
       countQuery
     ]);
     
     return {
-      bookmakers,
+      bookmakers: bookmakerResults,
       total: totalResult[0]?.count || 0
     };
   }
