@@ -2,29 +2,19 @@ import { useState, useEffect } from "react";
 import { useSession } from "@/lib/auth";
 
 export interface PlanLimits {
-  starter: {
-    surebetsPerDay: 5;
-    liveStreaming: false;
-    mlPredictions: false;
-    realTimeNotifications: false;
-    analytics: false;
-    kellyCriterion: false;
-    dutchMatching: false;
-    apiAccess: false;
-    prioritySupport: false;
-  };
-  pro: {
-    surebetsPerDay: -1; // unlimited
+  basics: {
+    surebetsPerDay: 50;
     liveStreaming: true;
-    mlPredictions: true;
+    mlPredictions: false;
     realTimeNotifications: true;
     analytics: true;
     kellyCriterion: true;
     dutchMatching: true;
     apiAccess: false;
-    prioritySupport: true;
+    prioritySupport: false;
+    bookmakerAccess: 50;
   };
-  enterprise: {
+  standard: {
     surebetsPerDay: -1; // unlimited
     liveStreaming: true;
     mlPredictions: true;
@@ -34,42 +24,50 @@ export interface PlanLimits {
     dutchMatching: true;
     apiAccess: true;
     prioritySupport: true;
+    bookmakerAccess: -1;
+    advancedFilters: true;
+  };
+  premium: {
+    surebetsPerDay: -1; // unlimited
+    liveStreaming: true;
+    mlPredictions: true;
+    realTimeNotifications: true;
+    analytics: true;
+    kellyCriterion: true;
+    dutchMatching: true;
+    apiAccess: true;
+    prioritySupport: true;
+    bookmakerAccess: -1;
+    advancedFilters: true;
     whiteLabel: true;
     customIntegrations: true;
+    betExecutor: true;
+    strategicDashboard: true;
   };
 }
 
 const planHierarchy = {
-  free: 0,
-  starter: 1,
-  pro: 2,
-  enterprise: 3
+  trial: 0,
+  basics: 1,
+  standard: 2,
+  premium: 3,
+  admin: 999 // Admin has access to everything
 };
 
 const planLimits: PlanLimits = {
-  starter: {
-    surebetsPerDay: 5,
-    liveStreaming: false,
-    mlPredictions: false,
-    realTimeNotifications: false,
-    analytics: false,
-    kellyCriterion: false,
-    dutchMatching: false,
-    apiAccess: false,
-    prioritySupport: false,
-  },
-  pro: {
-    surebetsPerDay: -1,
+  basics: {
+    surebetsPerDay: 50,
     liveStreaming: true,
-    mlPredictions: true,
+    mlPredictions: false,
     realTimeNotifications: true,
     analytics: true,
     kellyCriterion: true,
     dutchMatching: true,
     apiAccess: false,
-    prioritySupport: true,
+    prioritySupport: false,
+    bookmakerAccess: 50,
   },
-  enterprise: {
+  standard: {
     surebetsPerDay: -1,
     liveStreaming: true,
     mlPredictions: true,
@@ -79,24 +77,43 @@ const planLimits: PlanLimits = {
     dutchMatching: true,
     apiAccess: true,
     prioritySupport: true,
+    bookmakerAccess: -1,
+    advancedFilters: true,
+  },
+  premium: {
+    surebetsPerDay: -1,
+    liveStreaming: true,
+    mlPredictions: true,
+    realTimeNotifications: true,
+    analytics: true,
+    kellyCriterion: true,
+    dutchMatching: true,
+    apiAccess: true,
+    prioritySupport: true,
+    bookmakerAccess: -1,
+    advancedFilters: true,
     whiteLabel: true,
     customIntegrations: true,
+    betExecutor: true,
+    strategicDashboard: true,
   }
 };
 
-export function usePaidAccess(requiredPlan: "starter" | "pro" | "enterprise") {
+export function usePaidAccess(requiredPlan: "basics" | "standard" | "premium") {
   const { session } = useSession();
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const [dailyUsage, setDailyUsage] = useState(0);
 
-  // Ottieni il piano dell'utente corrente (mock - in produzione verrebbe dal backend)
+  // Ottieni il piano dell'utente corrente dal backend
   const getCurrentUserPlan = (): keyof typeof planHierarchy => {
-    if (!session) return "free";
+    if (!session?.user) return "trial";
     
-    // Mock: simula diversi piani per testing
-    const mockPlans = ["free", "starter", "pro", "enterprise"];
-    const userId = session.user?.id || 1;
-    return mockPlans[userId % mockPlans.length] as keyof typeof planHierarchy;
+    // Check if user is admin
+    if (session.user.role === 'admin') return "admin";
+    
+    // Get user plan from session data
+    const userPlan = session.user.plan || "trial";
+    return userPlan as keyof typeof planHierarchy;
   };
 
   const currentPlan = getCurrentUserPlan();
@@ -119,9 +136,30 @@ export function usePaidAccess(requiredPlan: "starter" | "pro" | "enterprise") {
 
   // Ottieni informazioni sui limiti per il piano corrente
   const getCurrentLimits = () => {
-    if (currentPlan === "free") {
+    // Admin has unlimited access
+    if (currentPlan === "admin") {
       return {
-        surebetsPerDay: 0,
+        surebetsPerDay: -1,
+        liveStreaming: true,
+        mlPredictions: true,
+        realTimeNotifications: true,
+        analytics: true,
+        kellyCriterion: true,
+        dutchMatching: true,
+        apiAccess: true,
+        prioritySupport: true,
+        bookmakerAccess: -1,
+        advancedFilters: true,
+        whiteLabel: true,
+        customIntegrations: true,
+        betExecutor: true,
+        strategicDashboard: true,
+      };
+    }
+    
+    if (currentPlan === "trial") {
+      return {
+        surebetsPerDay: 5,
         liveStreaming: false,
         mlPredictions: false,
         realTimeNotifications: false,
@@ -130,10 +168,11 @@ export function usePaidAccess(requiredPlan: "starter" | "pro" | "enterprise") {
         dutchMatching: false,
         apiAccess: false,
         prioritySupport: false,
+        bookmakerAccess: 10,
       };
     }
     
-    return planLimits[currentPlan as keyof PlanLimits] || planLimits.starter;
+    return planLimits[currentPlan as keyof PlanLimits] || planLimits.basics;
   };
 
   // Controlla se una feature specifica è disponibile
@@ -169,6 +208,10 @@ export function usePaidAccess(requiredPlan: "starter" | "pro" | "enterprise") {
     localStorage.setItem(`daily-usage-${today}`, dailyUsage.toString());
   }, [dailyUsage]);
 
+  // Helper for admin access
+  const isAdmin = currentPlan === "admin";
+  const hasAdminAccess = () => isAdmin;
+  
   return {
     hasAccess,
     currentPlan,
@@ -182,5 +225,22 @@ export function usePaidAccess(requiredPlan: "starter" | "pro" | "enterprise") {
     resetDailyUsage,
     dailyUsage,
     planLimits: getCurrentLimits(),
+    isAdmin,
+    hasAdminAccess,
+  };
+}
+
+// Helper function for admin-only pages
+export function useAdminAccess() {
+  const { session } = useSession();
+  const isAdmin = session?.user?.role === 'admin';
+  
+  return {
+    isAdmin,
+    requireAdmin: () => {
+      if (!isAdmin) {
+        throw new Error('Admin access required');
+      }
+    }
   };
 }

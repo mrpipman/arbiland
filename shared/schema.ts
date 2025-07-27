@@ -97,50 +97,26 @@ export const odds = pgTable('odds', {
   timestampIdx: index('odds_timestamp_idx').on(table.lastUpdated)
 }));
 
-// Advanced arbitrage opportunities with ML predictions
+// Simplified opportunities table matching actual database
 export const opportunities = pgTable('opportunities', {
   id: uuid('id').primaryKey().defaultRandom(),
-  eventId: text('event_id').notNull(),
-  sport: text('sport').notNull(),
+  eventId: uuid('event_id').notNull(),
+  sport: text('sport'),
   league: text('league'),
-  homeTeam: text('home_team').notNull(),
-  awayTeam: text('away_team').notNull(),
+  homeTeam: text('home_team'),
+  awayTeam: text('away_team'),
   market: text('market').notNull(),
-  type: text('type').notNull(), // arbitrage, value_bet, middle_bet, scalping
-  profitMargin: decimal('profit_margin', { precision: 5, scale: 2 }).notNull(),
-  totalStake: decimal('total_stake', { precision: 15, scale: 2 }).notNull(),
-  expectedProfit: decimal('expected_profit', { precision: 15, scale: 2 }).notNull(),
-  roi: decimal('roi', { precision: 5, scale: 2 }).notNull(),
-  variance: decimal('variance', { precision: 5, scale: 2 }),
-  sharpeRatio: decimal('sharpe_ratio', { precision: 5, scale: 2 }),
-  kellyFraction: decimal('kelly_fraction', { precision: 5, scale: 4 }),
-  confidenceScore: decimal('confidence_score', { precision: 3, scale: 2 }).default('100'),
-  riskScore: decimal('risk_score', { precision: 3, scale: 2 }),
-  liquidityScore: decimal('liquidity_score', { precision: 3, scale: 2 }),
-  timeDecay: decimal('time_decay', { precision: 5, scale: 4 }),
-  legs: json('legs').$type<Array<{
-    bookmakerId: number;
-    bookmakerName: string;
-    selection: string;
-    odds: number;
-    stake: number;
-    maxStake: number;
-  }>>(),
-  eventStartTime: timestamp('event_start_time'),
+  type: text('type').default('arbitrage'), // arbitrage, value_bet, middle_bet, scalping
+  profit: decimal('profit', { precision: 15, scale: 2 }).notNull(),
+  profitMargin: decimal('profit_margin', { precision: 5, scale: 2 }).default('0'),
+  totalStake: decimal('total_stake', { precision: 15, scale: 2 }).default('0'),
+  expectedProfit: decimal('expected_profit', { precision: 15, scale: 2 }).default('0'),
+  roi: decimal('roi', { precision: 5, scale: 2 }).default('0'),
+  stakes: json('stakes'),
   expiresAt: timestamp('expires_at'),
   isActive: boolean('is_active').default(true),
-  priority: text('priority').default('medium'), // low, medium, high, critical
-  tags: text('tags').array(),
-  createdAt: timestamp('created_at').defaultNow(),
-  updatedAt: timestamp('updated_at').defaultNow()
-}, (table) => ({
-  sportIdx: index('opportunities_sport_idx').on(table.sport),
-  typeIdx: index('opportunities_type_idx').on(table.type),
-  profitIdx: index('opportunities_profit_idx').on(table.profitMargin),
-  activeIdx: index('opportunities_active_idx').on(table.isActive),
-  priorityIdx: index('opportunities_priority_idx').on(table.priority),
-  expiresIdx: index('opportunities_expires_idx').on(table.expiresAt)
-}));
+  createdAt: timestamp('created_at').defaultNow()
+});
 
 // Advanced bet tracking with performance analytics
 export const bets = pgTable('bets', {

@@ -322,7 +322,7 @@ export class DatabaseStorage implements IStorage {
       query = query.limit(filters.limit);
     }
     
-    return query;
+    return await query;
   }
 
   async createOpportunity(insertOpportunity: InsertOpportunity): Promise<Opportunity> {
@@ -330,10 +330,10 @@ export class DatabaseStorage implements IStorage {
     return opportunity;
   }
 
-  async updateOpportunity(id: string, updates: Partial<Opportunity>): Promise<Opportunity> {
+  async updateOpportunity(id: string, updates: Partial<typeof opportunities.$inferSelect>): Promise<typeof opportunities.$inferSelect> {
     const [opportunity] = await db
       .update(opportunities)
-      .set({ ...updates, updatedAt: new Date() })
+      .set({ ...updates })
       .where(eq(opportunities.id, id))
       .returning();
     return opportunity;
@@ -386,7 +386,7 @@ export class DatabaseStorage implements IStorage {
       query = query.limit(filters.limit);
     }
     
-    return query;
+    return await query;
   }
 
   async createBet(insertBet: InsertBet): Promise<Bet> {
@@ -438,7 +438,7 @@ export class DatabaseStorage implements IStorage {
       query = query.limit(filters.limit);
     }
     
-    return query;
+    return await query;
   }
 
   async createPrediction(insertPrediction: InsertPrediction): Promise<Prediction> {
