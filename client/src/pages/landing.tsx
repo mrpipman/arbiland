@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { TrendingUp, Zap, Shield, Globe, BarChart3, Brain } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { GlobalSidebar } from "@/components/GlobalSidebar";
 
 export default function Landing() {
   const { t } = useTranslation();
@@ -13,12 +12,9 @@ export default function Landing() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B193D] flex">
-      {/* Sidebar */}
-      <GlobalSidebar />
-      
-      {/* Main Content */}
-      <div className="flex-1 ml-64">
+    <div className="min-h-screen bg-[#0B193D]">
+      {/* Main Content - Full width without sidebar */}
+      <div className="w-full">
         {/* Header Card - Separated from sidebar like other pages */}
         <div className="p-6">
           <Card className="bg-white/5 border border-white/10 rounded-lg backdrop-blur-sm mb-6">
