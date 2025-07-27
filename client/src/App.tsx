@@ -3,7 +3,7 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { useAuth } from "@/hooks/useAuth";
+import { useAuth, AuthProvider } from "@/hooks/use-auth";
 import NotFound from "@/pages/not-found";
 import Landing from "@/pages/landing";
 import Dashboard from "@/pages/dashboard";
@@ -35,6 +35,7 @@ import RiskManagement from "@/pages/risk-management";
 import CompetitiveIntelligence from "@/pages/competitive-intelligence";
 import Profile from "@/pages/profile";
 import Billing from "@/pages/billing";
+import AuthPage from "@/pages/auth-page";
 
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -59,7 +60,10 @@ function Router() {
       <div className={`${!isLoading && isAuthenticated ? 'ml-64' : ''} min-h-screen`} style={{ backgroundColor: '#0B193D' }}>
         <Switch>
           {isLoading || !isAuthenticated ? (
-            <Route path="/" component={Landing} />
+            <>
+              <Route path="/" component={Landing} />
+              <Route path="/auth" component={AuthPage} />
+            </>
           ) : (
             <>
               <Route path="/" component={Dashboard} />
@@ -104,10 +108,12 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Router />
-      </TooltipProvider>
+      <AuthProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Router />
+        </TooltipProvider>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

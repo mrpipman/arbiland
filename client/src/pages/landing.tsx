@@ -15,17 +15,51 @@ export default function Landing() {
   };
 
   const handleEmailSignin = () => {
-    alert("Email authentication coming soon! Currently using Replit Auth for secure login.");
-    setTimeout(() => {
-      handleLogin();
-    }, 1000);
+    // Create simple login form with email/password
+    const email = prompt("Enter your email:");
+    const password = prompt("Enter your password:");
+    
+    if (email && password) {
+      fetch("/auth/signin", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.user) {
+          window.location.href = "/";
+        } else {
+          alert("Login failed. Please check your credentials.");
+        }
+      })
+      .catch(() => alert("Login failed. Please try again."));
+    }
   };
 
   const handleEmailSignup = () => {
-    alert("Email registration coming soon! Currently using Replit Auth for secure signup.");
-    setTimeout(() => {
-      handleLogin();
-    }, 1000);
+    // Create simple signup form
+    const email = prompt("Enter your email:");
+    const password = prompt("Enter your password:");
+    const firstName = prompt("Enter your first name (optional):");
+    const lastName = prompt("Enter your last name (optional):");
+    
+    if (email && password) {
+      fetch("/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password, firstName, lastName })
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.user) {
+          window.location.href = "/";
+        } else {
+          alert("Registration failed. Email might already exist.");
+        }
+      })
+      .catch(() => alert("Registration failed. Please try again."));
+    }
   };
 
   const handlePhoneAuth = () => {
@@ -141,12 +175,12 @@ export default function Landing() {
         <div className="text-center mb-8">
           <h2 className="text-2xl font-semibold mb-4 text-white">Create an account or sign in</h2>
           <p className="text-white/70">Choose your preferred method to get started with ArbiBoard</p>
-          <div className="mt-4 p-3 bg-blue-500/20 border border-blue-500/30 rounded-lg">
-            <p className="text-sm text-blue-200">
-              ✅ Currently available: <strong>Replit Authentication</strong> (secure & instant)
+          <div className="mt-4 p-3 bg-green-500/20 border border-green-500/30 rounded-lg">
+            <p className="text-sm text-green-200">
+              ✅ Available: <strong>Email/Password</strong> + <strong>Social Login</strong> (Google, GitHub, etc.)
             </p>
-            <p className="text-xs text-blue-300 mt-1">
-              Additional providers being integrated for enhanced user experience
+            <p className="text-xs text-green-300 mt-1">
+              Choose your preferred method to create an account or sign in
             </p>
           </div>
         </div>
@@ -171,7 +205,7 @@ export default function Landing() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {/* Email Sign-in */}
               <button
-                onClick={handleEmailSignin}
+                onClick={() => window.location.href = '/auth'}
                 className="w-full flex items-center justify-center space-x-3 px-6 py-4 rounded-lg font-medium text-lg transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2"
                 style={{ backgroundColor: '#00d4aa', color: '#0B193D' }}
                 aria-label="Sign in with Email"
@@ -302,7 +336,7 @@ export default function Landing() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {/* Email Sign-up */}
               <button
-                onClick={handleEmailSignup}
+                onClick={() => window.location.href = '/auth'}
                 className="w-full flex items-center justify-center space-x-3 px-6 py-4 rounded-lg font-medium text-lg transition-all duration-200 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-offset-2"
                 style={{ backgroundColor: '#00d4aa', color: '#0B193D' }}
                 aria-label="Sign up with Email"

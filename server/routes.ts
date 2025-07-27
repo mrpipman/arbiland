@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
-import { setupAuth, isAuthenticated } from "./replitAuth";
+import { setupAuth } from "./auth";
 import { insertBetSchema, insertBookmakerSchema, insertSportSchema } from "@shared/schema";
 import { z } from "zod";
 import { CacheManager, generateCacheKey } from "./cache";
@@ -34,22 +34,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
   await setupAuth(app);
 
-  // Auth routes
-  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      res.json(user);
-    } catch (error) {
-      console.error("Error fetching user:", error);
-      res.status(500).json({ message: "Failed to fetch user" });
-    }
+  // Auth routes - using standard authentication
+  app.get('/api/auth/user', (req, res) => {
+    if (!req.isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
+    res.json({ ...req.user, password: undefined });
   });
 
-  // Dashboard metrics
-  app.get('/api/dashboard/metrics', isAuthenticated, async (req: any, res) => {
+  // Dashboard metrics - using standard auth check
+  app.get('/api/dashboard/metrics', async (req: any, res) => {
+    if (!req.isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const metrics = await storage.getDashboardMetrics(userId);
       res.json(metrics);
     } catch (error) {
@@ -61,7 +56,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Enhanced surebet routes with caching (removed duplicate)
 
   // Stripe checkout session endpoint
-  app.post("/api/create-checkout-session", isAuthenticated, async (req: any, res) => {
+  app.post("/api/create-checkout-session", async (req: any, res) => {
+    if (!req.isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
     try {
       const { planId, planName, amount } = req.body;
       const user = req.user;
@@ -79,8 +75,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         metadata: {
           planId,
           planName,
-          userId: user.claims.sub,
-          userEmail: user.claims.email || '',
+          userId: user.id,
+          userEmail: user.email || '',
         },
       });
 
@@ -97,7 +93,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Stripe subscription endpoint for recurring payments
-  app.post('/api/create-subscription', isAuthenticated, async (req: any, res) => {
+  app.post('/api/create-subscription', async (req: any, res) => {
+    if (!req.isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
     try {
       const { planId } = req.body;
       const user = req.user;
@@ -107,7 +104,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       // Get user from database
-      let dbUser = await storage.getUser(user.claims.sub);
+      let dbUser = await storage.getUser(user.id);
       if (!dbUser) {
         return res.status(404).json({ message: 'User not found' });
       }
@@ -127,14 +124,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Create customer if doesn't exist
       if (!dbUser.stripeCustomerId) {
         const customer = await stripe.customers.create({
-          email: user.claims.email || '',
+          email: user.email || '',
           name: user.claims.name || `${dbUser.firstName || ''} ${dbUser.lastName || ''}`.trim(),
           metadata: {
-            userId: user.claims.sub,
+            userId: user.id,
           },
         });
 
-        await storage.updateUserStripeInfo(user.claims.sub, {
+        await storage.updateUserStripeInfo(user.id, {
           stripeCustomerId: customer.id,
           stripeSubscriptionId: null
         });
@@ -149,7 +146,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         usage: 'off_session',
         metadata: {
           planId,
-          userId: user.claims.sub,
+          userId: user.id,
         },
       });
 
@@ -167,7 +164,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Dutch Matcher with advanced parameters
-  app.post('/api/matcher/calculate', isAuthenticated, async (req, res) => {
+  app.post('/api/matcher/calculate',  async (req, res) => {
     try {
       const { selections, bankroll, commission = 0.01, slippage = 0.005, riskLevel = 'balanced' } = req.body;
 
@@ -243,7 +240,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/bookmakers', isAuthenticated, async (req, res) => {
+  app.post('/api/bookmakers',  async (req, res) => {
+    if (!req.isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
     try {
       const validatedData = insertBookmakerSchema.parse(req.body);
       const bookmaker = await storage.createBookmaker(validatedData);
@@ -265,7 +263,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/sports', isAuthenticated, async (req, res) => {
+  app.post('/api/sports',  async (req, res) => {
+    if (!req.isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
     try {
       const validatedData = insertSportSchema.parse(req.body);
       const sport = await storage.createSport(validatedData);
@@ -301,7 +300,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Dutch Matcher Calculator
-  app.post('/api/matcher/calculate', isAuthenticated, async (req, res) => {
+  app.post('/api/matcher/calculate',  async (req, res) => {
+    if (!req.isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
     try {
       const { market, bankroll, commission = 0, slippage = 0, riskLevel = 1 } = req.body;
 
@@ -325,7 +325,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // ML Predictions API
-  app.post('/api/predict-probability', isAuthenticated, async (req, res) => {
+  app.post('/api/predict-probability',  async (req, res) => {
+    if (!req.isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
     try {
       const { eventIds } = req.body;
 
@@ -356,9 +357,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Bet placement
-  app.post('/api/place-bet', isAuthenticated, async (req: any, res) => {
+  app.post('/api/place-bet',  async (req: any, res) => {
+    if (!req.isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
     try {
-      const userId = req.user?.claims?.sub;
+      const userId = req.user?.id;
       const validatedData = insertBetSchema.parse({ ...req.body, userId });
 
       const bet = await storage.createBet(validatedData);
@@ -370,9 +372,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // User bets history
-  app.get('/api/bets', isAuthenticated, async (req: any, res) => {
+  app.get('/api/bets',  async (req: any, res) => {
+    if (!req.isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const limit = parseInt(req.query.limit as string) || 50;
 
       const bets = await storage.getUserBets(userId, limit);
@@ -384,9 +387,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Referral system
-  app.get('/api/referrals', isAuthenticated, async (req: any, res) => {
+  app.get('/api/referrals',  async (req: any, res) => {
+    if (!req.isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
     try {
-      const userId = req.user.claims.sub;
+      const userId = req.user.id;
       const referrals = await storage.getUserReferrals(userId);
       res.json(referrals);
     } catch (error) {
