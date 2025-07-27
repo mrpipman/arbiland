@@ -469,9 +469,14 @@ export default function BonusesPage() {
                     })}
                     
                     {!showAllCountries && otherCountries.length > 8 && (
-                      <div className="flex items-center px-2.5 h-7 text-xs text-gray-400 bg-white/5 border border-white/10 rounded-md">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setShowAllCountries(true)}
+                        className="text-gray-400 hover:text-[#00d4aa] hover:bg-white/10 h-7 px-2.5 text-xs border border-white/20"
+                      >
                         +{otherCountries.length - 8} more
-                      </div>
+                      </Button>
                     )}
                   </div>
                 </div>
