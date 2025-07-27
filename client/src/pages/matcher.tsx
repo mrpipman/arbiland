@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
-import { useAuth } from '@/hooks/useAuth';
+import { useAccessControl } from '@/hooks/useAccessControl';
 import { useToast } from '@/hooks/use-toast';
 import { isUnauthorizedError } from '@/lib/authUtils';
-import { withPaidAccess } from '@/components/Paywall';
+import { AccessGate } from '@/components/AccessControl';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -561,7 +561,10 @@ function DutchMatcher() {
   );
 }
 
-export default withPaidAccess(DutchMatcher, { 
-  feature: 'dutch_matcher',
-  requiredPlan: 'pro' 
-});
+export default function DutchMatcherPage() {
+  return (
+    <AccessGate feature="dutchCalculator">
+      <DutchMatcher />
+    </AccessGate>
+  );
+}
