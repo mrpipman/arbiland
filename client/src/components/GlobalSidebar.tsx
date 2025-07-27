@@ -135,9 +135,8 @@ export function GlobalSidebar() {
               <p className="text-xs text-gray-300">Premium Plan</p>
             </div>
             <NotificationCenter />
-            </div>
-            <NotificationBell />
           </div>
+          <NotificationBell />
           
           {/* Profile and Logout buttons */}
           <div className="space-y-1">
