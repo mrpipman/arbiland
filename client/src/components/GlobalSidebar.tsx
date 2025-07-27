@@ -23,7 +23,6 @@ import {
   Shield
 } from 'lucide-react';
 import { NotificationBell } from '@/components/NotificationBell';
-import { NotificationCenter } from '@/components/notifications/NotificationCenter';
 
 export function GlobalSidebar() {
   const { t, i18n } = useTranslation();
@@ -48,6 +47,7 @@ export function GlobalSidebar() {
     { name: '--- ADMIN ---', href: '#admin', icon: null, divider: true },
     { name: t('navigation.adminDashboard'), href: '/admin/dashboard', icon: BarChart3, premium: true },
     { name: 'Strategic Command Center', href: '/strategic-dashboard', icon: Target, premium: true },
+    { name: 'Strategic Test', href: '/strategic-test', icon: Target, badge: 'TEST' },
     { name: t('navigation.abTesting'), href: '/admin/ab-testing', icon: Settings, premium: true },
     { name: t('navigation.geoCompliance'), href: '/admin/geo-compliance', icon: Globe, premium: true },
     { name: t('navigation.supportPanel'), href: '/admin/support', icon: Bell, premium: true },
@@ -134,8 +134,8 @@ export function GlobalSidebar() {
               </p>
               <p className="text-xs text-gray-300">Premium Plan</p>
             </div>
-            <NotificationCenter />
           </div>
+          <NotificationBell />
           
           {/* Profile and Logout buttons */}
           <div className="space-y-1">

@@ -38,6 +38,7 @@ import Portfolio from "@/pages/portfolio";
 import Monopolization from "@/pages/monopolization";
 import Security from "@/pages/security";
 import { StrategicDashboard } from "@/pages/StrategicDashboard";
+import { StrategicTest } from "@/pages/strategic-test";
 
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -98,6 +99,7 @@ function Router() {
           <Route path="/monopolization" component={Monopolization} />
           <Route path="/security" component={Security} />
           <Route path="/strategic-dashboard" component={StrategicDashboard} />
+          <Route path="/strategic-test" component={StrategicTest} />
           <Route component={NotFound} />
         </Switch>
       </div>
