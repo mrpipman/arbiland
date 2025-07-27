@@ -3,7 +3,6 @@ import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { Search, Building, Star, Gift, DollarSign, Percent, TrendingUp, ExternalLink, Filter } from 'lucide-react';
 
@@ -66,7 +65,6 @@ const getCommissionRate = (name: string): string => {
 
 export default function BonusesPage() {
   const [search, setSearch] = useState('');
-  const [country, setCountry] = useState('');
 
   const { data, isLoading, error } = useQuery({
     queryKey: ['/api/bookmakers?limit=100&page=1'],
@@ -76,22 +74,12 @@ export default function BonusesPage() {
   // Safe data handling - SIMPLIFIED VERSION
   const bookmakers = (data as any)?.bookmakers || [];
   
-  // Simple inline filter with country - STEP 2 test
+  // Simple inline filter - NO Select components
   const filteredBookmakers = bookmakers.filter((bookmaker: any) => {
+    if (!search) return true;
     if (!bookmaker?.name) return false;
-    
-    const matchesSearch = !search || bookmaker.name.toLowerCase().includes(search.toLowerCase());
-    const matchesCountry = !country || bookmaker.country === country;
-    
-    return matchesSearch && matchesCountry;
+    return bookmaker.name.toLowerCase().includes(search.toLowerCase());
   });
-
-  // Get unique countries - SAFE version without useMemo
-  const uniqueCountries = Array.from(new Set(
-    bookmakers
-      .map((bm: any) => bm?.country)
-      .filter((c: any) => c && typeof c === 'string')
-  )).sort();
 
   if (isLoading) {
     return (
@@ -188,39 +176,22 @@ export default function BonusesPage() {
         </Card>
       </div>
 
-      {/* STEP 2: Adding Search + Country Filter */}
+      {/* Search Only - NO SELECT (causes crash) */}
       <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
         <CardContent className="p-6">
-          <div className="flex flex-col md:flex-row gap-4 items-start md:items-end justify-between">
-            <div className="flex flex-col md:flex-row gap-4 flex-1">
-              <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-                <Input
-                  placeholder="Search bookmakers..."
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  className="pl-10 bg-white/10 border-white/20 text-white placeholder:text-gray-400"
-                />
-              </div>
-              
-              <Select value={country} onValueChange={setCountry}>
-                <SelectTrigger className="w-[200px] bg-white/10 border-white/20 text-white">
-                  <SelectValue placeholder="All Countries" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="">All Countries</SelectItem>
-                  {uniqueCountries.map(countryCode => (
-                    <SelectItem key={countryCode} value={countryCode}>
-                      {COUNTRY_FLAGS[countryCode] || '🌍'} {countryCode}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-
-              <div className="flex items-center space-x-2 text-sm text-gray-300">
-                <Filter className="w-4 h-4" />
-                <span>{filteredBookmakers?.length || 0} verified partners</span>
-              </div>
+          <div className="flex items-center justify-between">
+            <div className="relative flex-1 max-w-md">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+              <Input
+                placeholder="Search bookmakers..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="pl-10 bg-white/10 border-white/20 text-white placeholder:text-gray-400"
+              />
+            </div>
+            <div className="flex items-center space-x-2 text-sm text-gray-300">
+              <Filter className="w-4 h-4" />
+              <span>{filteredBookmakers?.length || 0} verified partners</span>
             </div>
           </div>
         </CardContent>
