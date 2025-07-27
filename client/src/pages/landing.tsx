@@ -11,6 +11,15 @@ export default function Landing() {
     window.location.href = "/api/login";
   };
 
+  const handleAdminLogin = () => {
+    // Clear any plan simulation for admin login
+    localStorage.removeItem('selectedPlan');
+    localStorage.removeItem('simulateUserExperience');
+    
+    // Direct admin login without plan simulation
+    window.location.href = "/api/login";
+  };
+
   const handlePlanSelection = (planId: string) => {
     // Store selected plan in localStorage to simulate plan-based experience
     localStorage.setItem('selectedPlan', planId);
@@ -53,7 +62,7 @@ export default function Landing() {
                       Get Started
                     </Button>
                     <Button 
-                      onClick={handleLogin} 
+                      onClick={handleAdminLogin} 
                       variant="outline" 
                       className="border-white/20 text-white hover:bg-white/10"
                     >
@@ -87,7 +96,7 @@ export default function Landing() {
                   </Button>
                   <Button 
                     size="lg" 
-                    onClick={handleLogin}
+                    onClick={handleAdminLogin}
                     variant="outline" 
                     className="border-[#00d4aa]/30 text-[#00d4aa] hover:bg-[#00d4aa]/10 w-full sm:w-auto"
                   >
@@ -384,7 +393,7 @@ export default function Landing() {
                 </Button>
                 <Button 
                   size="lg" 
-                  onClick={handleLogin}
+                  onClick={handleAdminLogin}
                   variant="outline" 
                   className="border-white/30 text-white hover:bg-white/10 w-full sm:w-auto"
                 >
