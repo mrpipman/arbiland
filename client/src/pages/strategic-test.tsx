@@ -6,21 +6,14 @@ import { Target, Award, Activity, Users } from 'lucide-react';
 
 export function StrategicTest() {
   return (
-    <div className="p-6 space-y-6 max-w-7xl mx-auto">
-      {/* Header Card - Consistent with other pages */}
-      <Card className="oddsjam-card">
-        <CardHeader className="pb-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <CardTitle className="text-2xl font-bold text-white flex items-center gap-3">
-                <Target className="w-8 h-8 text-[#00d4aa]" />
-                Strategic Test Center
-              </CardTitle>
-              <p className="text-gray-300 mt-2">Test version of Strategic Enhancement Engine</p>
-            </div>
-          </div>
-        </CardHeader>
-      </Card>
+    <div className="space-y-6">
+      {/* Header */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold text-white">Strategic Test Center</h1>
+          <p className="text-gray-300">Test version of Strategic Enhancement Engine</p>
+        </div>
+      </div>
 
       {/* Executive Overview */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
