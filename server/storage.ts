@@ -36,6 +36,7 @@ export interface IStorage {
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(insertUser: InsertUser): Promise<User>;
   updateUser(id: number, updates: Partial<User>): Promise<User>;
+  upsertUser(userData: { id: string; email: string; firstName?: string; lastName?: string; profileImageUrl?: string }): Promise<User>;
 
   // Bookmaker management
   getBookmaker(id: number): Promise<Bookmaker | undefined>;
@@ -139,7 +140,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getUserByExternalId(externalId: string): Promise<User | undefined> {
-    const [user] = await db.select().from(users).where(eq(users.id, parseInt(externalId)));
+    const [user] = await db.select().from(users).where(eq(users.externalId, externalId));
     return user || undefined;
   }
 
@@ -160,6 +161,29 @@ export class DatabaseStorage implements IStorage {
       .where(eq(users.id, id))
       .returning();
     return user;
+  }
+
+  async upsertUser(userData: { id: string; email: string; firstName?: string; lastName?: string; profileImageUrl?: string }): Promise<User> {
+    const existingUser = await this.getUserByExternalId(userData.id);
+    
+    if (existingUser) {
+      // Update existing user
+      return this.updateUser(existingUser.id, {
+        email: userData.email,
+        firstName: userData.firstName || existingUser.firstName,
+        lastName: userData.lastName || existingUser.lastName,
+        avatar: userData.profileImageUrl || existingUser.avatar,
+      });
+    } else {
+      // Create new user
+      return this.createUser({
+        externalId: userData.id,
+        email: userData.email,
+        firstName: userData.firstName,
+        lastName: userData.lastName,
+        avatar: userData.profileImageUrl,
+      });
+    }
   }
 
   // Bookmaker management
@@ -183,7 +207,7 @@ export class DatabaseStorage implements IStorage {
       query = query.where(and(...conditions));
     }
     
-    return query.orderBy(desc(bookmakers.trustScore));
+    return await query.orderBy(desc(bookmakers.trustScore));
   }
 
   async createBookmaker(insertBookmaker: InsertBookmaker): Promise<Bookmaker> {
@@ -464,7 +488,7 @@ export class DatabaseStorage implements IStorage {
     
     // Calculate Sharpe ratio (simplified)
     const sharpeRatio = parseFloat(stats.avgReturn || '0') > 0 ? 
-      (parseFloat(stats.avgReturn) / 100).toFixed(2) : '0.00';
+      (parseFloat(stats.avgReturn || '0') / 100).toFixed(2) : '0.00';
 
     return {
       totalBets: stats.totalBets,
@@ -546,10 +570,10 @@ export class DatabaseStorage implements IStorage {
 
     return {
       portfolio: {
-        totalBalance: mainPortfolio.totalBalance,
-        totalReturn: mainPortfolio.totalReturn,
-        winRate: mainPortfolio.winRate,
-        sharpeRatio: mainPortfolio.sharpeRatio
+        totalBalance: mainPortfolio.totalBalance || '0.00',
+        totalReturn: mainPortfolio.totalReturn || '0.00',
+        winRate: mainPortfolio.winRate || '0.00',
+        sharpeRatio: mainPortfolio.sharpeRatio || '0.00'
       },
       opportunities: {
         live: arbitrageCount.count + valueBetCount.count + scalpingCount.count,
