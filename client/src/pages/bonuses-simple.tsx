@@ -66,9 +66,10 @@ const getCommissionRate = (name: string): string => {
 export default function BonusesPage() {
   const [search, setSearch] = useState('');
   const [sortBy, setSortBy] = useState('bonus'); // bonus, commission, name
+  const [selectedCountry, setSelectedCountry] = useState('');
 
   const { data, isLoading, error } = useQuery({
-    queryKey: ['/api/bookmakers?limit=100&page=1'],
+    queryKey: ['/api/bookmakers?limit=300&page=1'],
     retry: 1,
   });
 
@@ -83,8 +84,11 @@ export default function BonusesPage() {
       // Filter first
       let filtered = bookmakers.filter((bookmaker: any) => {
         if (!bookmaker?.name) return false;
-        if (!search) return true;
-        return bookmaker.name.toLowerCase().includes(search.toLowerCase());
+        
+        const matchesSearch = !search || bookmaker.name.toLowerCase().includes(search.toLowerCase());
+        const matchesCountry = !selectedCountry || bookmaker.country === selectedCountry;
+        
+        return matchesSearch && matchesCountry;
       });
 
       // Then sort - SAFE version
@@ -113,7 +117,24 @@ export default function BonusesPage() {
       console.error('Error in filteredAndSortedBookmakers:', e);
       return bookmakers.filter((bm: any) => bm?.name);
     }
-  }, [bookmakers, search, sortBy]);
+  }, [bookmakers, search, sortBy, selectedCountry]);
+
+  // Get unique countries for button filters
+  const uniqueCountries = useMemo(() => {
+    try {
+      if (!Array.isArray(bookmakers) || bookmakers.length === 0) return [];
+      
+      const countriesArray = bookmakers
+        .map((bm: any) => bm?.country)
+        .filter((country): country is string => Boolean(country) && typeof country === 'string');
+      
+      const countriesSet = new Set(countriesArray);
+      return Array.from(countriesSet).sort();
+    } catch (e) {
+      console.error('Error getting unique countries:', e);
+      return [];
+    }
+  }, [bookmakers]);
 
   if (isLoading) {
     return (
@@ -229,41 +250,82 @@ export default function BonusesPage() {
                 <span>{filteredAndSortedBookmakers?.length || 0} verified partners</span>
               </div>
               
-              {/* Simple button-based sorting - NO SELECT */}
-              <div className="flex items-center space-x-2">
-                <span className="text-sm text-gray-400">Sort:</span>
-                <Button
-                  variant={sortBy === 'bonus' ? 'default' : 'ghost'}
-                  size="sm"
-                  onClick={() => setSortBy('bonus')}
-                  className={sortBy === 'bonus' ? 'bg-[#00d4aa] text-black' : 'text-gray-300 hover:text-white'}
-                >
-                  <DollarSign className="w-3 h-3 mr-1" />
-                  Bonus
-                </Button>
-                <Button
-                  variant={sortBy === 'commission' ? 'default' : 'ghost'}
-                  size="sm"
-                  onClick={() => setSortBy('commission')}
-                  className={sortBy === 'commission' ? 'bg-[#00d4aa] text-black' : 'text-gray-300 hover:text-white'}
-                >
-                  <Percent className="w-3 h-3 mr-1" />
-                  Commission
-                </Button>
-                <Button
-                  variant={sortBy === 'name' ? 'default' : 'ghost'}
-                  size="sm"
-                  onClick={() => setSortBy('name')}
-                  className={sortBy === 'name' ? 'bg-[#00d4aa] text-black' : 'text-gray-300 hover:text-white'}
-                >
-                  <ArrowUpDown className="w-3 h-3 mr-1" />
-                  Name
-                </Button>
+              {/* Simple button-based sorting and filtering - NO SELECT */}
+              <div className="flex items-center space-x-4">
+                <div className="flex items-center space-x-2">
+                  <span className="text-sm text-gray-400">Sort:</span>
+                  <Button
+                    variant={sortBy === 'bonus' ? 'default' : 'ghost'}
+                    size="sm"
+                    onClick={() => setSortBy('bonus')}
+                    className={sortBy === 'bonus' ? 'bg-[#00d4aa] text-black' : 'text-gray-300 hover:text-white'}
+                  >
+                    <DollarSign className="w-3 h-3 mr-1" />
+                    Bonus
+                  </Button>
+                  <Button
+                    variant={sortBy === 'commission' ? 'default' : 'ghost'}
+                    size="sm"
+                    onClick={() => setSortBy('commission')}
+                    className={sortBy === 'commission' ? 'bg-[#00d4aa] text-black' : 'text-gray-300 hover:text-white'}
+                  >
+                    <Percent className="w-3 h-3 mr-1" />
+                    Commission
+                  </Button>
+                  <Button
+                    variant={sortBy === 'name' ? 'default' : 'ghost'}
+                    size="sm"
+                    onClick={() => setSortBy('name')}
+                    className={sortBy === 'name' ? 'bg-[#00d4aa] text-black' : 'text-gray-300 hover:text-white'}
+                  >
+                    <ArrowUpDown className="w-3 h-3 mr-1" />
+                    Name
+                  </Button>
+                </div>
               </div>
             </div>
           </div>
         </CardContent>
       </Card>
+
+      {/* Country Filter Buttons - Alternative to Select */}
+      {uniqueCountries.length > 0 && (
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-4">
+            <div className="flex flex-wrap gap-2">
+              <Button
+                variant={!selectedCountry ? 'default' : 'ghost'}
+                size="sm"
+                onClick={() => setSelectedCountry('')}
+                className={!selectedCountry ? 'bg-[#00d4aa] text-black' : 'text-gray-300 hover:text-white'}
+              >
+                All Countries ({bookmakers.length})
+              </Button>
+              {uniqueCountries.slice(0, 12).map(country => {
+                const countryCount = bookmakers.filter((bm: any) => bm.country === country).length;
+                const flag = COUNTRY_FLAGS[country] || '🌍';
+                
+                return (
+                  <Button
+                    key={country}
+                    variant={selectedCountry === country ? 'default' : 'ghost'}
+                    size="sm"
+                    onClick={() => setSelectedCountry(country)}
+                    className={selectedCountry === country ? 'bg-[#00d4aa] text-black' : 'text-gray-300 hover:text-white'}
+                  >
+                    {flag} {country} ({countryCount})
+                  </Button>
+                );
+              })}
+              {uniqueCountries.length > 12 && (
+                <span className="text-sm text-gray-400 self-center">
+                  +{uniqueCountries.length - 12} more countries
+                </span>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       {/* Bookmakers List */}
       <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
@@ -293,7 +355,7 @@ export default function BonusesPage() {
               </div>
 
               {/* Bookmakers List with enhanced data */}
-              <div className="max-h-96 overflow-y-auto">
+              <div className="max-h-[600px] overflow-y-auto">
                 {filteredAndSortedBookmakers.map((bookmaker: any, index: number) => {
                   const name = bookmaker?.name || 'Unknown';
                   const country = bookmaker?.country || '';
