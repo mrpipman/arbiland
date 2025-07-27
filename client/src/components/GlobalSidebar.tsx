@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/hooks/useAuth';
+import { usePlanSimulation } from '@/hooks/usePlanSimulation';
 import { Button } from '@/components/ui/button';
 import {
   BarChart3,
@@ -28,6 +29,7 @@ import { NotificationBell } from '@/components/NotificationBell';
 export function GlobalSidebar() {
   const { t, i18n } = useTranslation();
   const { user } = useAuth();
+  const { effectivePlan, hasAccess, getPlanDisplayName, isAdmin } = usePlanSimulation();
 
   const navigation = [
     { name: t('navigation.dashboard'), href: '/', icon: BarChart3 },
@@ -81,7 +83,22 @@ export function GlobalSidebar() {
         {/* Navigation */}
         <nav className="flex-1 py-4 overflow-y-auto">
           <div className="px-4 space-y-1">
-            {navigation.map((item, index) => {
+            {navigation.filter(item => {
+              // Apply plan-based filtering to hide features not available in current plan
+              if (item.premium) {
+                return isAdmin || hasAccess('hasAdminAccess');
+              }
+              
+              // Filter specific features based on plan capabilities
+              if (item.href === '/predictions') {
+                return hasAccess('hasMLPredictions');
+              }
+              if (item.href === '/opportunities' && hasAccess('hasLiveBetting') === false) {
+                return false; // Hide live opportunities for basics plan
+              }
+              
+              return true;
+            }).map((item, index) => {
               if (item.divider) {
                 return (
                   <div 
@@ -134,7 +151,7 @@ export function GlobalSidebar() {
               <p className="text-sm font-medium text-white">
                 {(user as any)?.name || 'User'}
               </p>
-              <p className="text-xs text-gray-300">Premium Plan</p>
+              <p className="text-xs text-gray-300">{getPlanDisplayName()}</p>
             </div>
             <NotificationBell />
           </div>

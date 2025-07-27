@@ -48,11 +48,13 @@ import DebugMinimal from "@/pages/debug-minimal";
 import AuthTest from "@/pages/auth-test";
 import DebugWorking from "@/pages/debug-working";
 import DebugUltraSimple from "@/pages/debug-ultra-simple";
+import PlanDemo from "@/pages/plan-demo";
 
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { GlobalSidebar } from "@/components/GlobalSidebar";
 import "./i18n";
+import { PlanSimulationBanner } from "@/components/PlanSimulationBanner";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -72,6 +74,7 @@ function Router() {
   // Se autenticato, mostra la dashboard con sidebar
   return (
     <>
+      <PlanSimulationBanner />
       <GlobalSidebar />
       
       <div className="ml-64 min-h-screen" style={{ backgroundColor: '#0B193D' }}>
@@ -118,6 +121,7 @@ function Router() {
           <Route path="/auth-test" component={AuthTest} />
           <Route path="/debug-working" component={DebugWorking} />
           <Route path="/debug-ultra-simple" component={DebugUltraSimple} />
+          <Route path="/plan-demo" component={PlanDemo} />
           <Route component={NotFound} />
         </Switch>
       </div>
