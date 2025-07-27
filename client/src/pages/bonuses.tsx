@@ -179,15 +179,16 @@ export default function BonusesPage() {
   const [country, setCountry] = useState('');
   const [sortBy, setSortBy] = useState('bonus');
 
-  const { data = { bookmakers: [], total: 0 }, isLoading } = useQuery({
+  const { data = { bookmakers: [], total: 0 }, isLoading, error } = useQuery({
     queryKey: ['/api/bookmakers?limit=1000&page=1'],
     retry: false,
-  }) as { data: { bookmakers: any[]; total: number }, isLoading: boolean };
+  }) as { data: { bookmakers: any[]; total: number }, isLoading: boolean, error: any };
 
   // Get unique countries from bookmakers for filter dropdown
   const uniqueCountries = useMemo(() => {
     if (!data.bookmakers) return [];
-    const countries = [...new Set(data.bookmakers.map((bm: any) => bm.country).filter(Boolean))];
+    const countriesSet = new Set(data.bookmakers.map((bm: any) => bm.country).filter(Boolean));
+    const countries = Array.from(countriesSet);
     return countries.sort();
   }, [data.bookmakers]);
 
@@ -225,17 +226,41 @@ export default function BonusesPage() {
       <div className="min-h-screen bg-[#0B193D] p-6">
         <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
           <CardContent className="p-6">
-            <div className="animate-pulse space-y-4">
-              {[...Array(10)].map((_, i) => (
+            <div className="text-white text-center">
+              <p>Loading bookmakers...</p>
+            </div>
+            <div className="animate-pulse space-y-4 mt-4">
+              {[...Array(5)].map((_, i) => (
                 <div key={i} className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-gray-200 rounded-lg"></div>
+                  <div className="w-12 h-12 bg-gray-600 rounded-lg"></div>
                   <div className="flex-1">
-                    <div className="h-4 bg-gray-200 rounded w-1/4 mb-2"></div>
-                    <div className="h-3 bg-gray-200 rounded w-1/6"></div>
+                    <div className="h-4 bg-gray-600 rounded w-1/4 mb-2"></div>
+                    <div className="h-3 bg-gray-600 rounded w-1/6"></div>
                   </div>
-                  <div className="w-20 h-8 bg-gray-200 rounded"></div>
+                  <div className="w-20 h-8 bg-gray-600 rounded"></div>
                 </div>
               ))}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen bg-[#0B193D] p-6">
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-6">
+            <div className="text-white text-center">
+              <h2 className="text-xl font-bold mb-2">Error Loading Bookmakers</h2>
+              <p className="text-gray-300">Error: {error?.message || 'Unknown error'}</p>
+              <Button 
+                onClick={() => window.location.reload()} 
+                className="mt-4 bg-[#00d4aa] text-white"
+              >
+                Retry
+              </Button>
             </div>
           </CardContent>
         </Card>
