@@ -5,56 +5,17 @@ import { db } from './db';
 import { setupAuth, isAuthenticated } from './replitAuth';
 import { setupVite, serveStatic } from './vite';
 
-// Safe imports with fallbacks
-let cors: any;
-let helmet: any;
-let rateLimit: any;
+// Import dependencies directly since they exist
+import cors from 'cors';
+import helmet from 'helmet';
+import rateLimit from 'express-rate-limit';
+
 let routes: any;
 let monitoringRoutes: any;
 
-try {
-  cors = require('cors');
-} catch (e) {
-  console.warn('cors not available, using basic CORS');
-  cors = () => (req: any, res: any, next: any) => {
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Methods', 'GET,PUT,POST,DELETE,OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
-    if (req.method === 'OPTIONS') {
-      res.sendStatus(200);
-    } else {
-      next();
-    }
-  };
-}
-
-try {
-  helmet = require('helmet');
-} catch (e) {
-  console.warn('helmet not available, using basic security');
-  helmet = () => (req: any, res: any, next: any) => next();
-}
-
-try {
-  rateLimit = require('express-rate-limit');
-} catch (e) {
-  console.warn('express-rate-limit not available, using basic rate limiting');
-  rateLimit = () => (req: any, res: any, next: any) => next();
-}
-
-try {
-  routes = require('./routes').default;
-} catch (e) {
-  console.warn('routes not available, using fallback');
-  routes = express.Router();
-}
-
-try {
-  monitoringRoutes = require('./monitoring').monitoringRoutes;
-} catch (e) {
-  console.warn('monitoring routes not available');
-  monitoringRoutes = express.Router();
-}
+// Import routes
+import { registerRoutes } from './routes-minimal.js';
+routes = registerRoutes;
 
 const app = express();
 const server = createServer(app);
@@ -73,7 +34,8 @@ process.on('unhandledRejection', (reason, promise) => {
   console.error('Unhandled Rejection at:', promise, 'reason:', reason);
 });
 
-// Basic middleware
+// Middleware setup
+// Security middleware
 app.use(helmet({
   contentSecurityPolicy: false,
   crossOriginEmbedderPolicy: false
@@ -100,16 +62,6 @@ app.use(limiter);
 // Initialize server setup
 async function startServer() {
   try {
-    // Setup Vite for development or serve static files for production FIRST
-    // This needs to be before authentication to serve frontend assets
-    if (process.env.NODE_ENV === 'production') {
-      console.log('📦 Setting up static file serving for production');
-      serveStatic(app);
-    } else {
-      console.log('⚡ Setting up Vite development server');
-      await setupVite(app, server);
-    }
-
     // Public endpoints that don't require authentication
     app.get('/health', (req, res) => {
       res.json({ 
@@ -119,12 +71,31 @@ async function startServer() {
       });
     });
 
-    // Temporarily disable authentication to isolate frontend issues
-    console.log('⚠️ Authentication temporarily disabled for debugging');
+    // Setup authentication for API routes only
+    try {
+      await setupAuth(app);
+      console.log('✓ Authentication setup complete');
+    } catch (error) {
+      console.error('❌ Authentication setup failed:', error);
+      console.log('⚠️ Continuing without authentication...');
+    }
 
-    // API routes (these will use authentication middleware)
-    app.use('/api', routes);
-    app.use('/monitoring', monitoringRoutes);
+    // Setup API routes BEFORE Vite setup
+    if (typeof routes === 'function') {
+      await routes(app);
+      console.log('✓ API routes registered');
+    } else {
+      app.use('/api', routes);
+    }
+
+    // Setup Vite for development or serve static files for production AFTER API routes
+    if (process.env.NODE_ENV === 'production') {
+      console.log('📦 Setting up static file serving for production');
+      serveStatic(app);
+    } else {
+      console.log('⚡ Setting up Vite development server');
+      await setupVite(app, server);
+    }
 
     // WebSocket connection handling
     wss.on('connection', (ws, req) => {

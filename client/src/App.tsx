@@ -54,6 +54,8 @@ import RecoverySimple from "@/pages/recovery-simple";
 import EmergencyFix from "@/pages/emergency-fix";
 import SystemRecovery from "@/pages/system-recovery";
 import BlankFix from "@/pages/blank-fix";
+import DebugTest from "@/pages/debug-test";
+import UltraMinimal from "@/pages/ultra-minimal";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 
 import { useEffect } from "react";
@@ -63,6 +65,11 @@ import "./i18n";
 // import { PlanSimulationBanner } from "@/components/PlanSimulationBanner";
 
 function Router() {
+  console.log("🚀 Router component rendering");
+  
+  // For debugging: force show ultra minimal component
+  return <UltraMinimal />;
+  
   // const { isAuthenticated, isLoading } = useAuth();
   const { i18n } = useTranslation();
 
@@ -148,6 +155,7 @@ function Router() {
           <Route path="/emergency-fix" component={EmergencyFix} />
           <Route path="/system-recovery" component={SystemRecovery} />
           <Route path="/blank-fix" component={BlankFix} />
+          <Route path="/debug-test" component={DebugTest} />
           <Route component={NotFound} />
         </Switch>
       </div>
@@ -156,6 +164,8 @@ function Router() {
 }
 
 function App() {
+  console.log("🔥 App component rendering");
+  
   return (
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
