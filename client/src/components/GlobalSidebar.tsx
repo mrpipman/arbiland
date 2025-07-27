@@ -16,7 +16,10 @@ import {
   Target,
   User,
   Power,
-  ChevronRight
+  ChevronRight,
+  Radar,
+  GraduationCap,
+  Users
 } from 'lucide-react';
 
 export function GlobalSidebar() {
@@ -26,14 +29,14 @@ export function GlobalSidebar() {
   const navigation = [
     { name: t('navigation.dashboard'), href: '/', icon: BarChart3 },
     { name: t('navigation.opportunities'), href: '/opportunities', icon: Search, badge: '47' },
-    { name: t('navigation.scanner'), href: '/scanner', icon: Search, badge: 'NEW' },
+    { name: t('navigation.scanner'), href: '/scanner', icon: Radar, badge: 'NEW' },
     { name: 'Dutch Matcher', href: '/matcher', icon: Calculator, premium: true },
     { name: t('navigation.bookmakers'), href: '/bookmakers', icon: Building },
     { name: t('navigation.analytics'), href: '/analytics', icon: BarChart3 },
     { name: t('navigation.predictions'), href: '/predictions', icon: TrendingUp, premium: true },
-    { name: t('navigation.learning'), href: '/learning', icon: TrendingUp, badge: 'NEW' },
+    { name: t('navigation.learning'), href: '/learning', icon: GraduationCap, badge: 'NEW' },
     { name: t('navigation.achievements'), href: '/achievements', icon: Crown, badge: 'NEW' },
-    { name: t('navigation.community'), href: '/community', icon: Globe, badge: 'NEW' },
+    { name: t('navigation.community'), href: '/community', icon: Users, badge: 'NEW' },
     { name: t('navigation.events'), href: '/events', icon: Clock, badge: 'NEW' },
     { name: t('navigation.plans'), href: '/plans', icon: Crown },
     { name: t('navigation.kycVerification'), href: '/kyc', icon: Building, premium: true },
