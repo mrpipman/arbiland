@@ -51,6 +51,7 @@ import DebugUltraSimple from "@/pages/debug-ultra-simple";
 import PlanDemo from "@/pages/plan-demo";
 import RecoveryTest from "@/pages/recovery-test";
 import RecoverySimple from "@/pages/recovery-simple";
+import EmergencyFix from "@/pages/emergency-fix";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 
 import { useEffect } from "react";
@@ -142,6 +143,7 @@ function Router() {
           <Route path="/plan-demo" component={PlanDemo} />
           <Route path="/recovery-test" component={RecoveryTest} />
           <Route path="/recovery-simple" component={RecoverySimple} />
+          <Route path="/emergency-fix" component={EmergencyFix} />
           <Route component={NotFound} />
         </Switch>
       </div>
