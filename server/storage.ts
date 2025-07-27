@@ -97,6 +97,23 @@ export class DatabaseStorage implements IStorage {
     return user;
   }
 
+  // Seed demo user if not exists
+  async ensureDemoUser(): Promise<void> {
+    const existingDemo = await this.getUserByEmail('demo@arbiboard.com');
+    if (!existingDemo) {
+      const bcrypt = require('bcrypt');
+      const hashedPassword = await bcrypt.hash('demo123', 10);
+      await this.createUser({
+        email: 'demo@arbiboard.com',
+        password: hashedPassword,
+        firstName: 'Demo',
+        lastName: 'User',
+        provider: 'local',
+      });
+      console.log('Demo user created: demo@arbiboard.com / demo123');
+    }
+  }
+
   async updateUser(id: string, updates: Partial<UpsertUser>): Promise<User> {
     const [user] = await db
       .update(users)

@@ -75,21 +75,32 @@ export default function Landing() {
 
           {/* Quick Auth Options */}
           <div className="max-w-lg mx-auto mb-16">
-            <p className="text-white/60 text-center mb-4">Quick Access:</p>
+            <div className="bg-[#00d4aa]/10 border border-[#00d4aa]/30 rounded-lg p-4 mb-4">
+              <p className="text-[#00d4aa] text-center mb-2 font-medium">Quick Demo Access</p>
+              <p className="text-white/70 text-center text-sm mb-3">
+                Try instantly: <span className="text-[#00d4aa] font-mono">demo@arbiboard.com</span> / <span className="text-[#00d4aa] font-mono">demo123</span>
+              </p>
+              <Button
+                onClick={() => window.location.href = "/auth"}
+                className="w-full bg-[#00d4aa] text-[#0B193D] hover:bg-[#00d4aa]/90 transition-all duration-200"
+              >
+                Try Demo Now
+              </Button>
+            </div>
             <div className="flex justify-center space-x-4">
               <Button
                 onClick={() => window.location.href = "/auth"}
                 variant="outline"
-                className="border-[#00d4aa] text-[#00d4aa] hover:bg-[#00d4aa] hover:text-[#0B193D] transition-all duration-200"
+                className="border-white/30 text-white hover:bg-white/10"
               >
-                Login with Replit
+                Create Account
               </Button>
               <Button
                 onClick={() => window.location.href = "/auth"}
                 variant="outline"
                 className="border-white/30 text-white hover:bg-white/10"
               >
-                Email Login
+                Sign In
               </Button>
             </div>
           </div>

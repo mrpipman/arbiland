@@ -33,6 +33,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Auth middleware
   await setupAuth(app);
+  
+  // Ensure demo user exists
+  await storage.ensureDemoUser();
 
   // Auth routes - using standard authentication
   app.get('/api/auth/user', (req, res) => {

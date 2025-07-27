@@ -284,24 +284,39 @@ export default function AuthPage() {
                 </div>
               </div>
 
-              {/* Primary Replit Login - Most Reliable */}
-              <Button
-                variant="outline"
-                onClick={() => handleSocialLogin('replit')}
-                className="w-full mb-4 border-[#00d4aa] bg-[#00d4aa]/10 text-[#00d4aa] hover:bg-[#00d4aa] hover:text-[#0B193D] transition-all duration-200 font-medium"
-              >
-                <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 2.4c5.302 0 9.6 4.298 9.6 9.6s-4.298 9.6-9.6 9.6S2.4 17.302 2.4 12 6.698 2.4 12 2.4zm-1.2 4.8v9.6h2.4V7.2h-2.4zm4.8 2.4v4.8h2.4V9.6h-2.4z"/>
-                </svg>
-                Continue with Replit (Recommended)
-              </Button>
+              {/* Quick Demo Access */}
+              <div className="mb-6 p-4 bg-[#00d4aa]/10 border border-[#00d4aa]/30 rounded-lg">
+                <h3 className="text-[#00d4aa] font-medium mb-2">Quick Demo Access</h3>
+                <p className="text-white/70 text-sm mb-3">
+                  Try the platform instantly with these demo credentials:
+                </p>
+                <div className="bg-[#0B193D]/50 p-3 rounded border border-white/10 text-sm font-mono">
+                  <div className="text-white/80">Email: <span className="text-[#00d4aa]">demo@arbiboard.com</span></div>
+                  <div className="text-white/80">Password: <span className="text-[#00d4aa]">demo123</span></div>
+                </div>
+                <Button
+                  onClick={() => {
+                    const emailInput = document.querySelector('input[type="email"]') as HTMLInputElement;
+                    const passwordInput = document.querySelector('input[type="password"]') as HTMLInputElement;
+                    if (emailInput && passwordInput) {
+                      emailInput.value = 'demo@arbiboard.com';
+                      passwordInput.value = 'demo123';
+                      emailInput.dispatchEvent(new Event('input', { bubbles: true }));
+                      passwordInput.dispatchEvent(new Event('input', { bubbles: true }));
+                    }
+                  }}
+                  className="w-full mt-3 bg-[#00d4aa] text-[#0B193D] hover:bg-[#00d4aa]/90"
+                >
+                  Fill Demo Credentials
+                </Button>
+              </div>
 
               <div className="relative my-6">
                 <div className="absolute inset-0 flex items-center">
                   <div className="w-full border-t border-white/20"></div>
                 </div>
                 <div className="relative flex justify-center text-sm">
-                  <span className="bg-[#0B193D] px-2 text-white/50">Or try other providers</span>
+                  <span className="bg-[#0B193D] px-2 text-white/50">Social Login Options</span>
                 </div>
               </div>
 
@@ -340,9 +355,9 @@ export default function AuthPage() {
                 </Button>
               </div>
 
-              <div className="mt-4 p-3 bg-[#00d4aa]/10 border border-[#00d4aa]/30 rounded-lg">
-                <p className="text-xs text-[#00d4aa] text-center">
-                  💡 <strong>Replit login</strong> is the most reliable option and works instantly!
+              <div className="mt-4 p-3 bg-yellow-500/10 border border-yellow-500/30 rounded-lg">
+                <p className="text-xs text-yellow-300 text-center">
+                  ⚠️ Social login requires provider configuration. Use email/password or demo credentials for now.
                 </p>
               </div>
             </div>
