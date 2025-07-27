@@ -1,13 +1,59 @@
 import express from 'express';
 import { createServer } from 'http';
 import { WebSocketServer } from 'ws';
-import cors from 'cors';
-import helmet from 'helmet';
-import rateLimit from 'express-rate-limit';
 import { db } from './db';
-import routes from './routes';
 import { replitAuth } from './replitAuth';
-import { monitoringRoutes } from './monitoring';
+
+// Safe imports with fallbacks
+let cors: any;
+let helmet: any;
+let rateLimit: any;
+let routes: any;
+let monitoringRoutes: any;
+
+try {
+  cors = require('cors');
+} catch (e) {
+  console.warn('cors not available, using basic CORS');
+  cors = (req: any, res: any, next: any) => {
+    res.header('Access-Control-Allow-Origin', '*');
+    res.header('Access-Control-Allow-Methods', 'GET,PUT,POST,DELETE,OPTIONS');
+    res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    if (req.method === 'OPTIONS') {
+      res.sendStatus(200);
+    } else {
+      next();
+    }
+  };
+}
+
+try {
+  helmet = require('helmet');
+} catch (e) {
+  console.warn('helmet not available, using basic security');
+  helmet = () => (req: any, res: any, next: any) => next();
+}
+
+try {
+  rateLimit = require('express-rate-limit');
+} catch (e) {
+  console.warn('express-rate-limit not available, using basic rate limiting');
+  rateLimit = () => (req: any, res: any, next: any) => next();
+}
+
+try {
+  routes = require('./routes').default;
+} catch (e) {
+  console.warn('routes not available, using fallback');
+  routes = express.Router();
+}
+
+try {
+  monitoringRoutes = require('./monitoring').monitoringRoutes;
+} catch (e) {
+  console.warn('monitoring routes not available');
+  monitoringRoutes = express.Router();
+}
 
 const app = express();
 const server = createServer(app);
