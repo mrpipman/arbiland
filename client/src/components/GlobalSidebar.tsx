@@ -20,7 +20,8 @@ import {
   Radar,
   GraduationCap,
   Users,
-  Shield
+  Shield,
+  Gift
 } from 'lucide-react';
 import { NotificationBell } from '@/components/NotificationBell';
 
@@ -34,6 +35,7 @@ export function GlobalSidebar() {
     { name: t('navigation.scanner'), href: '/scanner', icon: Radar, badge: 'NEW' },
     { name: 'Dutch Matcher', href: '/matcher', icon: Calculator, premium: true },
     { name: t('navigation.bookmakers'), href: '/bookmakers', icon: Building },
+    { name: 'Bonus Bookmaker', href: '/bonuses', icon: Gift, badge: 'HOT' },
     { name: t('navigation.analytics'), href: '/analytics', icon: BarChart3 },
     { name: t('navigation.portfolio'), href: '/portfolio', icon: Target, premium: true },
     { name: t('navigation.predictions'), href: '/predictions', icon: TrendingUp, premium: true },
