@@ -85,7 +85,7 @@ function Router() {
       
       <div className="ml-64 min-h-screen" style={{ backgroundColor: '#0B193D' }}>
         <Switch>
-          <Route path="/" component={DashboardUltraMinimal} />
+          <Route path="/" component={Dashboard} />
           <Route path="/bookmakers" component={Bookmakers} />
           <Route path="/bonuses" component={Bonuses} />
           <Route path="/debug-bonuses" component={DebugBonuses} />
