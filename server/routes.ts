@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
-import { setupAuth } from "./auth";
+import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertBetSchema, insertBookmakerSchema, insertSportSchema } from "@shared/schema";
 import { z } from "zod";
 import { CacheManager, generateCacheKey } from "./cache";
@@ -34,20 +34,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
   await setupAuth(app);
   
-  // Ensure demo user exists
-  await storage.ensureDemoUser();
+  // Demo user not needed for Replit Auth
 
-  // Auth routes - using standard authentication
-  app.get('/api/auth/user', (req, res) => {
-    if (!req.isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
-    res.json({ ...req.user, password: undefined });
+  // Auth routes - using Replit authentication
+  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      res.json(user);
+    } catch (error) {
+      console.error("Error fetching user:", error);
+      res.status(500).json({ message: "Failed to fetch user" });
+    }
   });
 
-  // Dashboard metrics - using standard auth check
-  app.get('/api/dashboard/metrics', async (req: any, res) => {
-    if (!req.isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
+  // Dashboard metrics - using Replit auth check
+  app.get('/api/dashboard/metrics', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.id;
+      const userId = req.user.claims.sub;
       const metrics = await storage.getDashboardMetrics(userId);
       res.json(metrics);
     } catch (error) {
@@ -59,11 +63,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Enhanced surebet routes with caching (removed duplicate)
 
   // Stripe checkout session endpoint
-  app.post("/api/create-checkout-session", async (req: any, res) => {
-    if (!req.isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
+  app.post("/api/create-checkout-session", isAuthenticated, async (req: any, res) => {
     try {
       const { planId, planName, amount } = req.body;
-      const user = req.user;
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
 
       if (!user) {
         return res.status(401).json({ message: "User not authenticated" });

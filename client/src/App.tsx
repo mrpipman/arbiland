@@ -35,7 +35,7 @@ import RiskManagement from "@/pages/risk-management";
 import CompetitiveIntelligence from "@/pages/competitive-intelligence";
 import Profile from "@/pages/profile";
 import Billing from "@/pages/billing";
-import AuthPage from "@/pages/auth-page";
+import AuthSimple from "@/pages/auth-simple";
 
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -65,7 +65,7 @@ function Router() {
           {isLoading || !user ? (
             <>
               <Route path="/" component={Landing} />
-              <Route path="/auth" component={AuthPage} />
+              <Route path="/auth" component={AuthSimple} />
             </>
           ) : (
             <>
