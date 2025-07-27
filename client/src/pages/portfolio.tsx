@@ -85,25 +85,25 @@ export default function Portfolio() {
   return (
     <div className="min-h-screen bg-[#0B193D] text-white ml-64">
       {/* Header */}
-      <div className="bg-[#0B193D] border-b border-white/10 p-6">
-        <div className="max-w-7xl mx-auto">
+      <div className="bg-[#0B193D] border-b border-white/10 px-8 py-8">
+        <div className="max-w-[1400px] mx-auto">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-2xl font-bold text-white">Portfolio Management</h1>
-              <p className="text-gray-300 mt-1">Strategic asset allocation and risk management</p>
+              <h1 className="text-3xl font-bold text-white mb-2">Portfolio Management</h1>
+              <p className="text-gray-300 text-lg">Strategic asset allocation and risk management</p>
             </div>
-            <div className="flex space-x-3">
+            <div className="flex space-x-4">
               <Button 
                 variant="outline" 
-                className="border-white/20 text-white hover:bg-white/10"
+                className="border-white/20 text-white hover:bg-white/10 px-6 py-3 text-base"
                 onClick={handleRebalance}
                 disabled={isRebalancing}
               >
-                <RefreshCw className={`w-4 h-4 mr-2 ${isRebalancing ? 'animate-spin' : ''}`} />
+                <RefreshCw className={`w-5 h-5 mr-2 ${isRebalancing ? 'animate-spin' : ''}`} />
                 {isRebalancing ? 'Rebalancing...' : 'Rebalance'}
               </Button>
-              <Button className="bg-[#00d4aa] hover:bg-[#00d4aa]/80 text-white">
-                <Plus className="w-4 h-4 mr-2" />
+              <Button className="bg-[#00d4aa] hover:bg-[#00d4aa]/80 text-white px-6 py-3 text-base">
+                <Plus className="w-5 h-5 mr-2" />
                 New Portfolio
               </Button>
             </div>
@@ -111,109 +111,117 @@ export default function Portfolio() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto p-6 space-y-6">
+      <div className="max-w-[1400px] mx-auto px-8 py-8 space-y-8">
         {/* Overview Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           <Card className="bg-white/5 border-white/10 backdrop-blur-sm">
-            <CardContent className="p-6">
+            <CardContent className="p-8">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-gray-400 text-sm">Total Balance</p>
-                  <p className="text-2xl font-bold text-white">
+                  <p className="text-gray-400 text-base mb-2">Total Balance</p>
+                  <p className="text-3xl font-bold text-white mb-3">
                     €{portfolioData.totalBalance.toLocaleString()}
                   </p>
-                  <div className="flex items-center mt-2">
+                  <div className="flex items-center">
                     {portfolioData.todayPnLPercentage >= 0 ? (
-                      <TrendingUp className="w-4 h-4 text-green-400 mr-1" />
+                      <TrendingUp className="w-5 h-5 text-green-400 mr-2" />
                     ) : (
-                      <TrendingDown className="w-4 h-4 text-red-400 mr-1" />
+                      <TrendingDown className="w-5 h-5 text-red-400 mr-2" />
                     )}
-                    <span className={portfolioData.todayPnLPercentage >= 0 ? 'text-green-400' : 'text-red-400'}>
+                    <span className={`text-base font-medium ${portfolioData.todayPnLPercentage >= 0 ? 'text-green-400' : 'text-red-400'}`}>
                       {portfolioData.todayPnLPercentage > 0 ? '+' : ''}{portfolioData.todayPnLPercentage}%
                     </span>
                   </div>
                 </div>
-                <DollarSign className="w-8 h-8 text-[#00d4aa]" />
+                <div className="w-16 h-16 bg-[#00d4aa]/20 rounded-full flex items-center justify-center">
+                  <DollarSign className="w-8 h-8 text-[#00d4aa]" />
+                </div>
               </div>
             </CardContent>
           </Card>
 
           <Card className="bg-white/5 border-white/10 backdrop-blur-sm">
-            <CardContent className="p-6">
+            <CardContent className="p-8">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-gray-400 text-sm">Available Cash</p>
-                  <p className="text-2xl font-bold text-white">
+                  <p className="text-gray-400 text-base mb-2">Available Cash</p>
+                  <p className="text-3xl font-bold text-white mb-3">
                     €{portfolioData.availableBalance.toLocaleString()}
                   </p>
-                  <p className="text-gray-400 text-sm mt-2">
+                  <p className="text-gray-400 text-base">
                     {((portfolioData.availableBalance / portfolioData.totalBalance) * 100).toFixed(1)}% of total
                   </p>
                 </div>
-                <Target className="w-8 h-8 text-blue-400" />
+                <div className="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center">
+                  <Target className="w-8 h-8 text-blue-400" />
+                </div>
               </div>
             </CardContent>
           </Card>
 
           <Card className="bg-white/5 border-white/10 backdrop-blur-sm">
-            <CardContent className="p-6">
+            <CardContent className="p-8">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-gray-400 text-sm">Risk Score</p>
-                  <p className="text-2xl font-bold text-white">{portfolioData.riskScore}</p>
-                  <Badge variant="secondary" className={`mt-2 ${riskColor} bg-transparent border-current`}>
+                  <p className="text-gray-400 text-base mb-2">Risk Score</p>
+                  <p className="text-3xl font-bold text-white mb-3">{portfolioData.riskScore}</p>
+                  <Badge variant="secondary" className={`${riskColor} bg-transparent border-current text-base px-3 py-1`}>
                     {riskLevel} Risk
                   </Badge>
                 </div>
-                <Shield className="w-8 h-8 text-yellow-400" />
+                <div className="w-16 h-16 bg-yellow-500/20 rounded-full flex items-center justify-center">
+                  <Shield className="w-8 h-8 text-yellow-400" />
+                </div>
               </div>
             </CardContent>
           </Card>
 
           <Card className="bg-white/5 border-white/10 backdrop-blur-sm">
-            <CardContent className="p-6">
+            <CardContent className="p-8">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-gray-400 text-sm">Win Rate</p>
-                  <p className="text-2xl font-bold text-white">{portfolioData.winRate}%</p>
-                  <p className="text-gray-400 text-sm mt-2">
+                  <p className="text-gray-400 text-base mb-2">Win Rate</p>
+                  <p className="text-3xl font-bold text-white mb-3">{portfolioData.winRate}%</p>
+                  <p className="text-gray-400 text-base">
                     {portfolioData.positions} active positions
                   </p>
                 </div>
-                <Activity className="w-8 h-8 text-green-400" />
+                <div className="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center">
+                  <Activity className="w-8 h-8 text-green-400" />
+                </div>
               </div>
             </CardContent>
           </Card>
         </div>
 
         {/* Main Content */}
-        <Tabs defaultValue="overview" className="space-y-6">
-          <TabsList className="bg-white/5 border-white/10">
-            <TabsTrigger value="overview" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-white">
+        <Tabs defaultValue="overview" className="space-y-8">
+          <TabsList className="bg-white/5 border-white/10 p-2">
+            <TabsTrigger value="overview" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-white px-6 py-3 text-base">
               Overview
             </TabsTrigger>
-            <TabsTrigger value="allocation" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-white">
+            <TabsTrigger value="allocation" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-white px-6 py-3 text-base">
               Asset Allocation
             </TabsTrigger>
-            <TabsTrigger value="risk" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-white">
+            <TabsTrigger value="risk" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-white px-6 py-3 text-base">
               Risk Analysis
             </TabsTrigger>
-            <TabsTrigger value="performance" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-white">
+            <TabsTrigger value="performance" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-white px-6 py-3 text-base">
               Performance
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="overview" className="space-y-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <TabsContent value="overview" className="space-y-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {/* Allocation Chart */}
               <Card className="bg-white/5 border-white/10 backdrop-blur-sm">
-                <CardHeader>
-                  <CardTitle className="text-white flex items-center">
-                    <PieChart className="w-5 h-5 mr-2" />
+                <CardHeader className="p-8">
+                  <CardTitle className="text-white flex items-center text-xl">
+                    <PieChart className="w-6 h-6 mr-3" />
                     Current Allocation
                   </CardTitle>
                 </CardHeader>
-                <CardContent>
+                <CardContent className="px-8 pb-8">
                   <div className="space-y-4">
                     {allocations.map((allocation) => (
                       <div key={allocation.category} className="space-y-2">
@@ -250,31 +258,31 @@ export default function Portfolio() {
 
               {/* Portfolio Metrics */}
               <Card className="bg-white/5 border-white/10 backdrop-blur-sm">
-                <CardHeader>
-                  <CardTitle className="text-white flex items-center">
-                    <BarChart3 className="w-5 h-5 mr-2" />
+                <CardHeader className="p-8">
+                  <CardTitle className="text-white flex items-center text-xl">
+                    <BarChart3 className="w-6 h-6 mr-3" />
                     Key Metrics
                   </CardTitle>
                 </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="text-center p-4 bg-white/5 rounded-lg">
-                      <p className="text-2xl font-bold text-white">{portfolioMetrics.sharpeRatio}</p>
-                      <p className="text-gray-400 text-sm">Sharpe Ratio</p>
+                <CardContent className="px-8 pb-8">
+                  <div className="grid grid-cols-2 gap-6">
+                    <div className="text-center p-6 bg-white/5 rounded-lg">
+                      <p className="text-3xl font-bold text-white mb-2">{portfolioMetrics.sharpeRatio}</p>
+                      <p className="text-gray-400 text-base">Sharpe Ratio</p>
                     </div>
-                    <div className="text-center p-4 bg-white/5 rounded-lg">
-                      <p className="text-2xl font-bold text-green-400">
+                    <div className="text-center p-6 bg-white/5 rounded-lg">
+                      <p className="text-3xl font-bold text-green-400 mb-2">
                         +€{portfolioData.todayPnL.toLocaleString()}
                       </p>
-                      <p className="text-gray-400 text-sm">Today's P&L</p>
+                      <p className="text-gray-400 text-base">Today's P&L</p>
                     </div>
-                    <div className="text-center p-4 bg-white/5 rounded-lg">
-                      <p className="text-2xl font-bold text-white">{portfolioMetrics.winRate}%</p>
-                      <p className="text-gray-400 text-sm">Win Rate</p>
+                    <div className="text-center p-6 bg-white/5 rounded-lg">
+                      <p className="text-3xl font-bold text-white mb-2">{portfolioMetrics.winRate}%</p>
+                      <p className="text-gray-400 text-base">Win Rate</p>
                     </div>
-                    <div className="text-center p-4 bg-white/5 rounded-lg">
-                      <p className="text-2xl font-bold text-white">{portfolioData.activePositions}</p>
-                      <p className="text-gray-400 text-sm">Active Positions</p>
+                    <div className="text-center p-6 bg-white/5 rounded-lg">
+                      <p className="text-3xl font-bold text-white mb-2">{portfolioData.activePositions}</p>
+                      <p className="text-gray-400 text-base">Active Positions</p>
                     </div>
                   </div>
                 </CardContent>
