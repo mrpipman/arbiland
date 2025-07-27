@@ -18,7 +18,7 @@ const formatRelativeTime = (timestamp: string) => {
   const now = new Date();
   const time = new Date(timestamp);
   const diffInSeconds = Math.floor((now.getTime() - time.getTime()) / 1000);
-  
+
   if (diffInSeconds < 60) return `${diffInSeconds}s ago`;
   if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)}m ago`;
   if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)}h ago`;
@@ -402,9 +402,9 @@ function LiveArbitrageOpportunities() {
       const num = parseFloat(odd.replace('+', ''));
       return num > 0 ? (num / 100) + 1 : (100 / Math.abs(num)) + 1;
     });
-    
+
     const totalInverseOdds = decimalOdds.reduce((sum, odd) => sum + (1 / odd), 0);
-    
+
     return decimalOdds.map(odd => {
       const stake = totalAmount / (odd * totalInverseOdds);
       return Math.round(stake * 100) / 100;
@@ -491,7 +491,7 @@ function LiveArbitrageOpportunities() {
               const stakes = calculateStakes(opp.odds, totalStake);
               const isExpanded = expandedOpp === opp.id;
               const expectedProfit = parseFloat(opp.percent.replace('%', '')) * totalStake / 100;
-              
+
               return (
                 <div key={opp.id} className="border-b border-gray-600 last:border-b-0">
                   <div className="flex items-center justify-between p-4 hover:bg-gray-700/30 transition-colors">
@@ -718,6 +718,95 @@ import { BettingTypeTabs } from '@/components/BettingTypeTabs';
 export default function Dashboard() {
   const { isAuthenticated, isLoading } = useAuth();
   const { toast } = useToast();
+  const [isConnected, setIsConnected] = useState(false);
+  const [realtimeData, setRealtimeData] = useState<any[]>([]);
+  const { queryClient } = useQuery();
+
+  // WebSocket connection for real-time updates
+  useEffect(() => {
+    let ws: WebSocket | null = null;
+    let reconnectTimeout: NodeJS.Timeout | null = null;
+
+    const connect = () => {
+      try {
+        const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+        const wsUrl = `${protocol}//${window.location.host}/ws`;
+
+        ws = new WebSocket(wsUrl);
+
+        ws.onopen = () => {
+          setIsConnected(true);
+          console.log('[Dashboard] Connected to WebSocket');
+
+          // Send subscription message
+          ws?.send(JSON.stringify({
+            type: 'subscribe',
+            channel: 'dashboard'
+          }));
+        };
+
+        ws.onmessage = (event) => {
+          try {
+            const message = JSON.parse(event.data);
+
+            switch (message.type) {
+              case 'connected':
+                console.log('[Dashboard] WebSocketconnected:', message.message);
+                break;
+              case 'heartbeat':
+                console.log('[Dashboard] Heartbeat received, clients:', message.clients);
+                break;
+              case 'odds_update':
+                setRealtimeData(prev => [...prev.slice(-20), message.data]);
+                break;
+              case 'surebet_found':
+                queryClient.invalidateQueries({ queryKey: ['/api/surebets'] });
+                toast({
+                  title: "New SureBet Found!",
+                  description: `${message.data?.sureBet?.eventName || 'Unknown event'}: ${message.data?.profitMargin || '0'}% profit`,
+                });
+                break;
+              default:
+                console.log('[Dashboard] Unknown message type:', message.type);
+            }
+          } catch (error) {
+            console.error('[Dashboard] WebSocket message error:', error);
+          }
+        };
+
+        ws.onclose = (event) => {
+          setIsConnected(false);
+          console.log(`[Dashboard] WebSocket closed: ${event.code} - ${event.reason}`);
+
+          // Attempt to reconnect after 3 seconds
+          reconnectTimeout = setTimeout(() => {
+            console.log('[Dashboard] Attempting to reconnect...');
+            connect();
+          }, 3000);
+        };
+
+        ws.onerror = (error) => {
+          console.error('[Dashboard] WebSocket error:', error);
+          setIsConnected(false);
+        };
+
+      } catch (error) {
+        console.error('[Dashboard] Error creating WebSocket:', error);
+        setIsConnected(false);
+      }
+    };
+
+    connect();
+
+    return () => {
+      if (reconnectTimeout) {
+        clearTimeout(reconnectTimeout);
+      }
+      if (ws) {
+        ws.close();
+      }
+    };
+  }, [queryClient, toast]);
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {

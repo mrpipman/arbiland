@@ -115,45 +115,93 @@ export default function ScannerPage() {
 
   // WebSocket connection for real-time updates
   useEffect(() => {
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const wsUrl = `${protocol}//${window.location.host}/ws/scanner`;
-    
-    const ws = new WebSocket(wsUrl);
+    let ws: WebSocket | null = null;
+    let reconnectTimeout: NodeJS.Timeout | null = null;
 
-    ws.onopen = () => {
-      setIsConnected(true);
-      console.log('[Scanner] Connected to real-time feed');
-    };
-
-    ws.onmessage = (event) => {
+    const connect = () => {
       try {
-        const message = JSON.parse(event.data);
+        const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+        const wsUrl = `${protocol}//${window.location.host}/ws`;
         
-        if (message.type === 'odds_update') {
-          setRealtimeData(prev => [...prev.slice(-20), message.data]); // Keep last 20 updates
-        } else if (message.type === 'surebet_found') {
-          // Refresh SureBets when new ones are found
-          queryClient.invalidateQueries({ queryKey: ['/api/surebets'] });
+        ws = new WebSocket(wsUrl);
+
+        ws.onopen = () => {
+          setIsConnected(true);
+          console.log('[Scanner] Connected to WebSocket');
           
-          toast({
-            title: "New SureBet Found!",
-            description: `${message.data.sureBet?.eventName || 'Unknown event'}: ${message.data.profitMargin || '0'}% profit`,
-          });
-        }
+          // Send subscription message
+          ws?.send(JSON.stringify({
+            type: 'subscribe',
+            channel: 'scanner'
+          }));
+        };
+
+        ws.onmessage = (event) => {
+          try {
+            const message = JSON.parse(event.data);
+            
+            switch (message.type) {
+              case 'connected':
+                console.log('[Scanner] WebSocket connected:', message.message);
+                break;
+              case 'heartbeat':
+                console.log('[Scanner] Heartbeat received');
+                break;
+              case 'odds_update':
+                setRealtimeData(prev => [...prev.slice(-20), {
+                  provider: message.data?.provider || 'Unknown',
+                  timestamp: message.timestamp || new Date().toISOString(),
+                  odds: message.data?.odds || []
+                }]);
+                break;
+              case 'surebet_found':
+                queryClient.invalidateQueries({ queryKey: ['/api/surebets'] });
+                toast({
+                  title: "New SureBet Found!",
+                  description: `${message.data?.sureBet?.eventName || 'Unknown event'}: ${message.data?.profitMargin || '0'}% profit`,
+                });
+                break;
+              default:
+                console.log('[Scanner] Unknown message type:', message.type);
+            }
+          } catch (error) {
+            console.error('[Scanner] WebSocket message error:', error);
+          }
+        };
+
+        ws.onclose = (event) => {
+          setIsConnected(false);
+          console.log(`[Scanner] WebSocket closed: ${event.code} - ${event.reason}`);
+          
+          // Attempt to reconnect after 3 seconds
+          reconnectTimeout = setTimeout(() => {
+            console.log('[Scanner] Attempting to reconnect...');
+            connect();
+          }, 3000);
+        };
+
+        ws.onerror = (error) => {
+          console.error('[Scanner] WebSocket error:', error);
+          setIsConnected(false);
+        };
+
       } catch (error) {
-        console.error('[Scanner] WebSocket message error:', error);
+        console.error('[Scanner] Error creating WebSocket:', error);
+        setIsConnected(false);
       }
     };
 
-    ws.onclose = () => {
-      setIsConnected(false);
-      console.log('[Scanner] Disconnected from real-time feed');
-    };
+    connect();
 
     return () => {
-      ws.close();
+      if (reconnectTimeout) {
+        clearTimeout(reconnectTimeout);
+      }
+      if (ws) {
+        ws.close();
+      }
     };
-  }, [queryClient]);
+  }, [queryClient, toast]);
 
   const sureBets = sureBetsData?.sureBets || [];
   const calculation = calculateStakesMutation.data as DutchCalculation | undefined;

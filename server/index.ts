@@ -1,86 +1,179 @@
-import express, { type Request, Response, NextFunction } from "express";
-import { registerRoutes } from "./routes";
-import { setupVite, serveStatic, log } from "./vite";
+import express from 'express';
+import { createServer } from 'http';
+import { WebSocketServer } from 'ws';
+import cors from 'cors';
+import helmet from 'helmet';
+import rateLimit from 'express-rate-limit';
+import { db } from './db';
+import routes from './routes';
+import { replitAuth } from './replitAuth';
+import { monitoringRoutes } from './monitoring';
 
 const app = express();
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
+const server = createServer(app);
+const wss = new WebSocketServer({ 
+  server,
+  path: '/ws',
+  perMessageDeflate: false
+});
 
-// Initialize Redis connection and start schedulers (temporarily disabled)
-// import { connectRedis } from "./cache";
-// import { startSchedulers } from "./scheduler";
+// Global error handlers
+process.on('uncaughtException', (error) => {
+  console.error('Uncaught Exception:', error);
+});
 
-// Initialize infrastructure on startup (temporarily disabled for testing)
-// (async () => {
-//   try {
-//     await connectRedis();
-//     startSchedulers();
-//     console.log('✅ Infrastructure initialized: Redis cache and schedulers started');
-//   } catch (error) {
-//     console.warn('⚠️ Infrastructure initialization failed:', error);
-//   }
-// })();
+process.on('unhandledRejection', (reason, promise) => {
+  console.error('Unhandled Rejection at:', promise, 'reason:', reason);
+});
 
-app.use((req, res, next) => {
-  const start = Date.now();
-  const path = req.path;
-  let capturedJsonResponse: Record<string, any> | undefined = undefined;
+// Basic middleware
+app.use(helmet({
+  contentSecurityPolicy: false,
+  crossOriginEmbedderPolicy: false
+}));
 
-  const originalResJson = res.json;
-  res.json = function (bodyJson, ...args) {
-    capturedJsonResponse = bodyJson;
-    return originalResJson.apply(res, [bodyJson, ...args]);
-  };
+app.use(cors({
+  origin: true,
+  credentials: true
+}));
 
-  res.on("finish", () => {
-    const duration = Date.now() - start;
-    if (path.startsWith("/api")) {
-      let logLine = `${req.method} ${path} ${res.statusCode} in ${duration}ms`;
-      if (capturedJsonResponse) {
-        logLine += ` :: ${JSON.stringify(capturedJsonResponse)}`;
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true }));
+
+// Rate limiting
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 1000, // limit each IP to 1000 requests per windowMs
+  message: 'Too many requests from this IP, please try again later.',
+  standardHeaders: true,
+  legacyHeaders: false,
+});
+app.use(limiter);
+
+// Authentication middleware
+app.use(replitAuth);
+
+// API routes
+app.use('/api', routes);
+app.use('/monitoring', monitoringRoutes);
+
+// Health check endpoint
+app.get('/health', (req, res) => {
+  res.json({ 
+    status: 'ok', 
+    timestamp: new Date().toISOString(),
+    websocket: wss.clients.size + ' clients'
+  });
+});
+
+// WebSocket connection handling
+wss.on('connection', (ws, req) => {
+  console.log('[WebSocket] New connection from:', req.socket.remoteAddress);
+
+  // Send initial connection message
+  try {
+    ws.send(JSON.stringify({
+      type: 'connected',
+      timestamp: new Date().toISOString(),
+      message: 'WebSocket connection established'
+    }));
+  } catch (error) {
+    console.error('[WebSocket] Error sending initial message:', error);
+  }
+
+  // Handle incoming messages
+  ws.on('message', (message) => {
+    try {
+      const data = JSON.parse(message.toString());
+      console.log('[WebSocket] Received:', data);
+
+      // Handle different message types
+      switch (data.type) {
+        case 'ping':
+          ws.send(JSON.stringify({ type: 'pong', timestamp: new Date().toISOString() }));
+          break;
+        case 'subscribe':
+          // Handle subscription to specific channels
+          ws.send(JSON.stringify({ 
+            type: 'subscribed', 
+            channel: data.channel || 'default',
+            timestamp: new Date().toISOString() 
+          }));
+          break;
+        default:
+          ws.send(JSON.stringify({
+            type: 'response',
+            data: 'Message received',
+            timestamp: new Date().toISOString()
+          }));
       }
-
-      if (logLine.length > 80) {
-        logLine = logLine.slice(0, 79) + "…";
+    } catch (error) {
+      console.error('[WebSocket] Error parsing message:', error);
+      try {
+        ws.send(JSON.stringify({
+          type: 'error',
+          message: 'Invalid message format',
+          timestamp: new Date().toISOString()
+        }));
+      } catch (sendError) {
+        console.error('[WebSocket] Error sending error message:', sendError);
       }
-
-      log(logLine);
     }
   });
 
-  next();
+  ws.on('close', (code, reason) => {
+    console.log(`[WebSocket] Connection closed: ${code} - ${reason}`);
+  });
+
+  ws.on('error', (error) => {
+    console.error('[WebSocket] Connection error:', error);
+  });
+
+  // Keep connection alive
+  const pingInterval = setInterval(() => {
+    if (ws.readyState === ws.OPEN) {
+      try {
+        ws.ping();
+      } catch (error) {
+        console.error('[WebSocket] Error sending ping:', error);
+        clearInterval(pingInterval);
+      }
+    } else {
+      clearInterval(pingInterval);
+    }
+  }, 30000);
+
+  ws.on('close', () => {
+    clearInterval(pingInterval);
+  });
 });
 
-(async () => {
-  const server = await registerRoutes(app);
+// Broadcast to all connected clients
+setInterval(() => {
+  if (wss.clients.size > 0) {
+    const message = JSON.stringify({
+      type: 'heartbeat',
+      timestamp: new Date().toISOString(),
+      clients: wss.clients.size
+    });
 
-  app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
-    const status = err.status || err.statusCode || 500;
-    const message = err.message || "Internal Server Error";
-
-    res.status(status).json({ message });
-    throw err;
-  });
-
-  // importantly only setup vite in development and after
-  // setting up all the other routes so the catch-all route
-  // doesn't interfere with the other routes
-  if (app.get("env") === "development") {
-    await setupVite(app, server);
-  } else {
-    serveStatic(app);
+    wss.clients.forEach((client) => {
+      if (client.readyState === client.OPEN) {
+        try {
+          client.send(message);
+        } catch (error) {
+          console.error('[WebSocket] Error broadcasting heartbeat:', error);
+        }
+      }
+    });
   }
+}, 10000);
 
-  // ALWAYS serve the app on the port specified in the environment variable PORT
-  // Other ports are firewalled. Default to 5000 if not specified.
-  // this serves both the API and the client.
-  // It is the only port that is not firewalled.
-  const port = parseInt(process.env.PORT || '5000', 10);
-  server.listen({
-    port,
-    host: "0.0.0.0",
-    reusePort: true,
-  }, () => {
-    log(`serving on port ${port}`);
-  });
-})();
+const PORT = process.env.PORT || 5000;
+
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`🚀 Server running on port ${PORT}`);
+  console.log(`📊 Dashboard: http://localhost:${PORT}`);
+  console.log(`🔌 WebSocket: ws://localhost:${PORT}/ws`);
+  console.log(`💚 Health check: http://localhost:${PORT}/health`);
+});
