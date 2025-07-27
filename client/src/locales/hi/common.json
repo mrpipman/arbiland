@@ -9,7 +9,19 @@
     "learning": "शिक्षा केंद्र",
     "affiliate": "एफिलिएट",
     "plans": "योजनाएं",
-    "settings": "सेटिंग्स"
+    "settings": "सेटिंग्स",
+    "achievements": "उपलब्धियां",
+    "community": "समुदाय",
+    "events": "घटनाएं",
+    "kycVerification": "KYC सत्यापन",
+    "adminDashboard": "एडमिन डैशबोर्ड",
+    "abTesting": "A/B परीक्षण",
+    "geoCompliance": "भौगोलिक अनुपालन",
+    "supportPanel": "सहायता पैनल",
+    "notifications": "सूचनाएं",
+    "riskManagement": "जोखिम प्रबंधन",
+    "competitiveIntelligence": "प्रतिस्पर्धी बुद्धिमत्ता",
+    "apiDocs": "API दस्तावेज़"
   },
   "dashboard": {
     "title": "रणनीतिक कमांड सेंटर",

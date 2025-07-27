@@ -9,7 +9,19 @@
     "learning": "Ile-ẹkọ",
     "affiliate": "Alaṣepọ",
     "plans": "Awọn ero",
-    "settings": "Awọn eto"
+    "settings": "Awọn eto",
+    "achievements": "Awọn aṣeyọri",
+    "community": "Awujọ",
+    "events": "Awọn iṣẹlẹ",
+    "kycVerification": "Iṣeduro KYC",
+    "adminDashboard": "Pẹpẹ Admin",
+    "abTesting": "Idanwo A/B",
+    "geoCompliance": "Ibamu Agbegbe",
+    "supportPanel": "Pẹpẹ Atilẹyin",
+    "notifications": "Awọn iwifunni",
+    "riskManagement": "Iṣakoso Ewu",
+    "competitiveIntelligence": "Ọgbọn Idije",
+    "apiDocs": "Iwe API"
   },
   "dashboard": {
     "title": "Ile-iṣẹ Pipaṣẹ Ọgbọn",

@@ -9,7 +9,19 @@
     "learning": "Центр обучения",
     "affiliate": "Партнёрство",
     "plans": "Планы",
-    "settings": "Настройки"
+    "settings": "Настройки",
+    "achievements": "Достижения",
+    "community": "Сообщество",
+    "events": "События",
+    "kycVerification": "KYC Верификация",
+    "adminDashboard": "Админ Панель",
+    "abTesting": "A/B Тестирование",
+    "geoCompliance": "Гео Соответствие",
+    "supportPanel": "Панель Поддержки",
+    "notifications": "Уведомления",
+    "riskManagement": "Управление Рисками",
+    "competitiveIntelligence": "Конкурентная Разведка",
+    "apiDocs": "API Документация"
   },
   "dashboard": {
     "title": "Стратегический командный центр",

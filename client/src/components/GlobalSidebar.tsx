@@ -26,29 +26,29 @@ export function GlobalSidebar() {
   const navigation = [
     { name: t('dashboard'), href: '/', icon: BarChart3 },
     { name: t('liveOpportunities'), href: '/opportunities', icon: Search, badge: '47' },
-    { name: 'Scanner', href: '/scanner', icon: Search, badge: 'NEW' },
+    { name: t('scanner'), href: '/scanner', icon: Search, badge: 'NEW' },
     { name: t('dutchMatcher'), href: '/matcher', icon: Calculator, premium: true },
     { name: t('bookmakers'), href: '/bookmakers', icon: Building },
     { name: t('analytics'), href: '/analytics', icon: BarChart3 },
     { name: t('mlPredictions'), href: '/predictions', icon: TrendingUp, premium: true },
-    { name: 'Learning Hub', href: '/learning', icon: TrendingUp, badge: 'NEW' },
-    { name: 'Achievements', href: '/achievements', icon: Crown, badge: 'NEW' },
-    { name: 'Community', href: '/community', icon: Globe, badge: 'NEW' },
-    { name: 'Events', href: '/events', icon: Clock, badge: 'NEW' },
-    { name: 'Plans', href: '/plans', icon: Crown },
-    { name: 'KYC Verification', href: '/kyc', icon: Building, premium: true },
+    { name: t('learningHub'), href: '/learning', icon: TrendingUp, badge: 'NEW' },
+    { name: t('achievements'), href: '/achievements', icon: Crown, badge: 'NEW' },
+    { name: t('community'), href: '/community', icon: Globe, badge: 'NEW' },
+    { name: t('events'), href: '/events', icon: Clock, badge: 'NEW' },
+    { name: t('plans'), href: '/plans', icon: Crown },
+    { name: t('kycVerification'), href: '/kyc', icon: Building, premium: true },
     { name: t('referrals'), href: '/affiliate', icon: Globe },
     { name: '--- ADMIN ---', href: '#admin', icon: null, divider: true },
-    { name: 'Admin Dashboard', href: '/admin/dashboard', icon: BarChart3, premium: true },
-    { name: 'A/B Testing', href: '/admin/ab-testing', icon: Settings, premium: true },
-    { name: 'Geo Compliance', href: '/admin/geo-compliance', icon: Globe, premium: true },
-    { name: 'Support Panel', href: '/admin/support', icon: Bell, premium: true },
+    { name: t('adminDashboard'), href: '/admin/dashboard', icon: BarChart3, premium: true },
+    { name: t('abTesting'), href: '/admin/ab-testing', icon: Settings, premium: true },
+    { name: t('geoCompliance'), href: '/admin/geo-compliance', icon: Globe, premium: true },
+    { name: t('supportPanel'), href: '/admin/support', icon: Bell, premium: true },
     { name: '--- TOOLS ---', href: '#tools', icon: null, divider: true },
-    { name: 'Notifications', href: '/notifications-center', icon: Bell, badge: '3' },
-    { name: 'Risk Management', href: '/risk-management', icon: BarChart3, premium: true },
+    { name: t('notifications'), href: '/notifications-center', icon: Bell, badge: '3' },
+    { name: t('riskManagement'), href: '/risk-management', icon: BarChart3, premium: true },
     { name: '--- SYSTEM ---', href: '#system', icon: null, divider: true },
-    { name: 'Competitive Intelligence', href: '/competitive-intelligence', icon: Target, badge: 'INTEL' },
-    { name: 'API Docs', href: '/api-docs', icon: Settings },
+    { name: t('competitiveIntelligence'), href: '/competitive-intelligence', icon: Target, badge: 'INTEL' },
+    { name: t('apiDocs'), href: '/api-docs', icon: Settings },
     { name: t('settings'), href: '/settings', icon: Settings },
   ];
 
@@ -118,12 +118,12 @@ export function GlobalSidebar() {
           <div className="flex items-center space-x-3 mb-3">
             <div className="w-8 h-8 bg-[#00d4aa] rounded-full flex items-center justify-center">
               <span className="text-white text-sm font-semibold">
-                {user?.name?.charAt(0) || 'U'}
+                {(user as any)?.name?.charAt(0) || 'U'}
               </span>
             </div>
             <div className="flex-1">
               <p className="text-sm font-medium text-white">
-                {user?.name || 'User'}
+                {(user as any)?.name || 'User'}
               </p>
               <p className="text-xs text-gray-300">Premium Plan</p>
             </div>

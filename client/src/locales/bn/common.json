@@ -9,7 +9,19 @@
     "learning": "শিক্ষা কেন্দ্র",
     "affiliate": "অ্যাফিলিয়েট",
     "plans": "পরিকল্পনা",
-    "settings": "সেটিংস"
+    "settings": "সেটিংস",
+    "achievements": "অর্জন",
+    "community": "সম্প্রদায়",
+    "events": "ইভেন্ট",
+    "kycVerification": "KYC যাচাইকরণ",
+    "adminDashboard": "অ্যাডমিন ড্যাশবোর্ড",
+    "abTesting": "A/B পরীক্ষা",
+    "geoCompliance": "ভৌগোলিক সম্মতি",
+    "supportPanel": "সাপোর্ট প্যানেল",
+    "notifications": "বিজ্ঞপ্তি",
+    "riskManagement": "ঝুঁকি ব্যবস্থাপনা",
+    "competitiveIntelligence": "প্রতিযোগিতামূলক বুদ্ধিমত্তা",
+    "apiDocs": "API ডকুমেন্টেশন"
   },
   "dashboard": {
     "title": "কৌশলগত কমান্ড সেন্টার",

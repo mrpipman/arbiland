@@ -9,7 +9,19 @@
     "learning": "مركز التعلم",
     "affiliate": "الشراكة",
     "plans": "الخطط",
-    "settings": "الإعدادات"
+    "settings": "الإعدادات",
+    "achievements": "الإنجازات",
+    "community": "المجتمع",
+    "events": "الأحداث",
+    "kycVerification": "التحقق من الهوية",
+    "adminDashboard": "لوحة الإدارة",
+    "abTesting": "اختبار A/B",
+    "geoCompliance": "الامتثال الجغرافي",
+    "supportPanel": "لوحة الدعم",
+    "notifications": "الإشعارات",
+    "riskManagement": "إدارة المخاطر",
+    "competitiveIntelligence": "الاستخبارات التنافسية",
+    "apiDocs": "وثائق API"
   },
   "dashboard": {
     "title": "مركز القيادة الاستراتيجية",

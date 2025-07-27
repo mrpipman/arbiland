@@ -9,7 +9,19 @@
     "learning": "学习中心",
     "affiliate": "推广",
     "plans": "套餐",
-    "settings": "设置"
+    "settings": "设置",
+    "achievements": "成就",
+    "community": "社区",
+    "events": "事件",
+    "kycVerification": "KYC验证",
+    "adminDashboard": "管理仪表板",
+    "abTesting": "A/B测试",
+    "geoCompliance": "地理合规",
+    "supportPanel": "支持面板",
+    "notifications": "通知",
+    "riskManagement": "风险管理",
+    "competitiveIntelligence": "竞争情报",
+    "apiDocs": "API文档"
   },
   "dashboard": {
     "title": "战略指挥中心",

@@ -9,7 +9,19 @@
     "learning": "Learning Hub",
     "affiliate": "Affiliate",
     "plans": "Plans",
-    "settings": "Settings"
+    "settings": "Settings",
+    "achievements": "Achievements",
+    "community": "Community", 
+    "events": "Events",
+    "kycVerification": "KYC Verification",
+    "adminDashboard": "Admin Dashboard",
+    "abTesting": "A/B Testing",
+    "geoCompliance": "Geo Compliance",
+    "supportPanel": "Support Panel",
+    "notifications": "Notifications",
+    "riskManagement": "Risk Management",
+    "competitiveIntelligence": "Competitive Intelligence",
+    "apiDocs": "API Docs"
   },
   "dashboard": {
     "title": "Strategic Command Center",

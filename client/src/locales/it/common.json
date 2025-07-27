@@ -9,7 +9,19 @@
     "learning": "Centro Formativo",
     "affiliate": "Affiliazione",
     "plans": "Piani",
-    "settings": "Impostazioni"
+    "settings": "Impostazioni",
+    "achievements": "Risultati",
+    "community": "Comunità",
+    "events": "Eventi",
+    "kycVerification": "Verifica KYC",
+    "adminDashboard": "Dashboard Admin",
+    "abTesting": "Test A/B",
+    "geoCompliance": "Conformità Geografica",
+    "supportPanel": "Pannello Supporto",
+    "notifications": "Notifiche",
+    "riskManagement": "Gestione Rischio",
+    "competitiveIntelligence": "Intelligence Competitiva",
+    "apiDocs": "Documentazione API"
   },
   "dashboard": {
     "title": "Centro di Comando Strategico",
