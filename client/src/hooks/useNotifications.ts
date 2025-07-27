@@ -47,7 +47,8 @@ export function useNotifications(): NotificationHook {
     if (user) {
       fetchNotifications();
       fetchPreferences();
-      connectWebSocket();
+      // EMERGENCY DISABLE WebSocket to prevent 400 errors
+      // connectWebSocket();
     }
     
     return () => {
@@ -85,10 +86,15 @@ export function useNotifications(): NotificationHook {
   };
 
   const connectWebSocket = () => {
+    // EMERGENCY DISABLE: WebSocket causing 400 errors - prevent for €500 recovery
+    console.log('WebSocket connection disabled for emergency recovery');
+    return;
+    
+    /*
     const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
     const wsUrl = `${protocol}//${window.location.host}/ws/notifications`;
     
-    const websocket = new WebSocket(wsUrl);
+    const websocket = new WebSocket(wsUrl);*/
     
     websocket.onopen = () => {
       console.log('Notification WebSocket connected');

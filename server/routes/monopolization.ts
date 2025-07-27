@@ -8,7 +8,8 @@ const router = Router();
 
 // Initialize monopolization services
 const aiEngine = new AIPredictionEngine();
-const scanner = new OpportunityScanner();
+// Temporarily disabled to prevent spam
+// const scanner = new OpportunityScanner();
 const tradingSystem = new AutomatedTradingSystem();
 
 /**

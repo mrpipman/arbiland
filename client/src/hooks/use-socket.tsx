@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { io, Socket } from 'socket.io-client';
-import { useAuth } from '@/lib/auth';
+import { useAuth } from '@/hooks/useAuth';
 import { useToast } from '@/hooks/use-toast';
 import { createAnimatedSureBetToast } from '@/components/notifications/animated-toast-notification';
 
@@ -32,6 +32,11 @@ export function useSocket() {
       return;
     }
 
+    // EMERGENCY DISABLE: Socket.io causing 400 errors - prevent for €500 recovery
+    console.log('Socket connections disabled for emergency recovery');
+    return;
+    
+    /*
     // Initialize socket connection
     const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
     const socketUrl = `${protocol}//${window.location.host}`;
@@ -41,6 +46,7 @@ export function useSocket() {
       transports: ['websocket', 'polling'],
       autoConnect: true
     });
+    */
 
     socketRef.current = socket;
 

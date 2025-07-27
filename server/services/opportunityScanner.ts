@@ -18,7 +18,8 @@ export class OpportunityScanner {
 
   constructor() {
     this.initializeBookmakers();
-    this.startRealTimeScanning();
+    // TEMPORARILY DISABLED to prevent spam logging
+    // this.startRealTimeScanning();
   }
 
   private initializeBookmakers() {
@@ -542,7 +543,8 @@ export class OpportunityScanner {
     this.alerts.push(alert);
     
     // In production, this would trigger WebSocket notifications
-    console.log(`🚨 CRITICAL OPPORTUNITY: ${opportunity.type} - ${opportunity.profitMargin}% profit`);
+    // Temporarily disabled spam logging
+    // console.log(`🚨 CRITICAL OPPORTUNITY: ${opportunity.type} - ${opportunity.profitMargin}% profit`);
   }
 
   /**
