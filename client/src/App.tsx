@@ -49,9 +49,6 @@ import AuthTest from "@/pages/auth-test";
 import DebugWorking from "@/pages/debug-working";
 import DebugUltraSimple from "@/pages/debug-ultra-simple";
 import PlanDemo from "@/pages/plan-demo";
-import AdminPartnerStats from "@/pages/admin/partner-stats";
-import AdminNotificationAnalytics from "@/pages/admin/notification-analytics";
-import AdminBookmakers from "@/pages/admin/bookmakers";
 
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -109,9 +106,6 @@ function Router() {
           <Route path="/admin/support" component={AdminSupport} />
           <Route path="/admin/ab-testing" component={AbTesting} />
           <Route path="/admin/geo-compliance" component={GeoCompliance} />
-          <Route path="/admin/partner-stats" component={AdminPartnerStats} />
-          <Route path="/admin/notification-analytics" component={AdminNotificationAnalytics} />
-          <Route path="/admin/bookmakers" component={AdminBookmakers} />
           <Route path="/notifications-center" component={NotificationsCenter} />
           <Route path="/risk-management" component={RiskManagement} />
           <Route path="/competitive-intelligence" component={CompetitiveIntelligence} />
@@ -128,9 +122,6 @@ function Router() {
           <Route path="/debug-working" component={DebugWorking} />
           <Route path="/debug-ultra-simple" component={DebugUltraSimple} />
           <Route path="/plan-demo" component={PlanDemo} />
-          <Route path="/admin/partner-stats" component={AdminPartnerStats} />
-          <Route path="/admin/notification-analytics" component={AdminNotificationAnalytics} />
-          <Route path="/admin/bookmakers" component={AdminBookmakers} />
           <Route component={NotFound} />
         </Switch>
       </div>

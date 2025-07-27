@@ -11,6 +11,8 @@ import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { formatCurrency, formatPercentage, formatDate } from '@/utils/format';
 import { useLocation } from 'wouter';
+import { PortfolioIntelligence, StrategicInsights, QuickAccessDashboard } from '@/components/StrategicDashboard';
+
 // Simple formatRelativeTime function
 const formatRelativeTime = (timestamp: string) => {
   const now = new Date();
@@ -22,6 +24,7 @@ const formatRelativeTime = (timestamp: string) => {
   if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)}h ago`;
   return `${Math.floor(diffInSeconds / 86400)}d ago`;
 };
+import { QuickAnalytics } from '@/components/AnalyticsWidget';
 import { useTranslation } from 'react-i18next';
 import { 
   TrendingUp, 
@@ -774,8 +777,17 @@ export default function Dashboard() {
           {/* Arbitrage Opportunities - subito dopo i tab */}
           <LiveArbitrageOpportunities />
 
-          {/* Statistics Chart */}
-          <StatisticsChart />
+          {/* Strategic Portfolio Overview */}
+          <PortfolioIntelligence />
+
+          {/* Strategic Content Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <StrategicInsights />
+            <div className="space-y-6">
+              <QuickAccessDashboard />
+              <StatisticsChart />
+            </div>
+          </div>
         </div>
     </div>
   );
