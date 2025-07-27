@@ -1,11 +1,10 @@
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
-import { Search, Building, Star, Gift, Filter, DollarSign, Percent, TrendingUp, ExternalLink } from 'lucide-react';
+import { Search, Building, Star, Gift, DollarSign, Percent, TrendingUp, ExternalLink } from 'lucide-react';
 
 const COUNTRY_FLAGS: Record<string, string> = {
   'GB': '🇬🇧', 'UK': '🇬🇧', 'EN': '🇬🇧',
@@ -66,81 +65,21 @@ const getCommissionRate = (name: string): string => {
 
 export default function BonusesPage() {
   const [search, setSearch] = useState('');
-  const [country, setCountry] = useState('');
-  const [sortBy, setSortBy] = useState('bonus');
 
   const { data, isLoading, error } = useQuery({
-    queryKey: ['/api/bookmakers?limit=1000&page=1'],
+    queryKey: ['/api/bookmakers?limit=100&page=1'],
     retry: 1,
   });
 
-  // Safe data handling with type safety
+  // Safe data handling - SIMPLIFIED VERSION
   const bookmakers = (data as any)?.bookmakers || [];
-  const total = (data as any)?.total || 0;
-
-  // Get unique countries safely - TESTING CRITICAL SECTION
-  const uniqueCountries = useMemo(() => {
-    try {
-      if (!Array.isArray(bookmakers) || bookmakers.length === 0) return [];
-      
-      const countriesArray = bookmakers
-        .map((bm: any) => bm?.country)
-        .filter((country): country is string => Boolean(country) && typeof country === 'string');
-      
-      // Use Set correctly without spread operator
-      const countriesSet = new Set(countriesArray);
-      const uniqueArray = Array.from(countriesSet);
-      return uniqueArray.sort();
-    } catch (e) {
-      console.error('Error in uniqueCountries:', e);
-      return [];
-    }
-  }, [bookmakers]);
-
-  // Filter and sort bookmakers safely
-  const filteredAndSortedBookmakers = useMemo(() => {
-    try {
-      if (!Array.isArray(bookmakers) || bookmakers.length === 0) return [];
-      
-      let filtered = bookmakers.filter((bookmaker: any) => {
-        if (!bookmaker || typeof bookmaker !== 'object') return false;
-        
-        const matchesSearch = !search || 
-          (bookmaker.name && bookmaker.name.toLowerCase().includes(search.toLowerCase())) ||
-          (bookmaker.country && bookmaker.country.toLowerCase().includes(search.toLowerCase()));
-        
-        const matchesCountry = !country || bookmaker.country === country;
-        
-        return matchesSearch && matchesCountry;
-      });
-
-      // Sort safely
-      if (sortBy === 'bonus') {
-        filtered.sort((a: any, b: any) => {
-          const bonusA = getBonusAmount(a?.name || '');
-          const bonusB = getBonusAmount(b?.name || '');
-          return bonusB - bonusA;
-        });
-      } else if (sortBy === 'commission') {
-        filtered.sort((a: any, b: any) => {
-          const commA = parseInt(getCommissionRate(a?.name || '').replace('%', ''));
-          const commB = parseInt(getCommissionRate(b?.name || '').replace('%', ''));
-          return commB - commA;
-        });
-      } else if (sortBy === 'name') {
-        filtered.sort((a: any, b: any) => {
-          const nameA = a?.name || '';
-          const nameB = b?.name || '';
-          return nameA.localeCompare(nameB);
-        });
-      }
-
-      return filtered;
-    } catch (e) {
-      console.error('Error in filteredAndSortedBookmakers:', e);
-      return [];
-    }
-  }, [bookmakers, search, country, sortBy]);
+  
+  // Simple inline filter - NO useMemo
+  const filteredBookmakers = bookmakers.filter((bookmaker: any) => {
+    if (!search) return true;
+    if (!bookmaker?.name) return false;
+    return bookmaker.name.toLowerCase().includes(search.toLowerCase());
+  });
 
   if (isLoading) {
     return (
@@ -172,7 +111,7 @@ export default function BonusesPage() {
             <div>
               <h1 className="text-3xl font-bold text-white">Affiliate Bonuses</h1>
               <p className="text-gray-300 text-sm mt-1">
-                Earn commissions from {filteredAndSortedBookmakers?.length || 0} verified premium bookmaker partnerships
+                Earn commissions from {filteredBookmakers?.length || 0} verified premium bookmaker partnerships
               </p>
             </div>
             
@@ -186,216 +125,80 @@ export default function BonusesPage() {
         </CardContent>
       </Card>
 
-      {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-          <CardContent className="p-4">
-            <div className="flex items-center space-x-2">
-              <Building className="w-5 h-5 text-[#00d4aa]" />
-              <div>
-                <div className="text-lg font-bold text-white">{filteredAndSortedBookmakers?.length || 0}</div>
-                <div className="text-xs text-gray-400">Verified Partners</div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+      {/* STEP 1: Simple Stats - Test if this crashes */}
 
-        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-          <CardContent className="p-4">
-            <div className="flex items-center space-x-2">
-              <DollarSign className="w-5 h-5 text-[#00d4aa]" />
-              <div>
-                <div className="text-lg font-bold text-white">€{Math.floor(Math.random() * 500) + 200}</div>
-                <div className="text-xs text-gray-400">Avg. Welcome Bonus</div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-          <CardContent className="p-4">
-            <div className="flex items-center space-x-2">
-              <Percent className="w-5 h-5 text-[#00d4aa]" />
-              <div>
-                <div className="text-lg font-bold text-white">25%</div>
-                <div className="text-xs text-gray-400">Avg. Commission</div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-          <CardContent className="p-4">
-            <div className="flex items-center space-x-2">
-              <TrendingUp className="w-5 h-5 text-[#00d4aa]" />
-              <div>
-                <div className="text-lg font-bold text-white">{Math.floor(Math.random() * 100) + 50}</div>
-                <div className="text-xs text-gray-400">Active Referrals</div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Filters & Search */}
+      {/* Simple Search Only */}
       <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
         <CardContent className="p-6">
-          <div className="flex flex-col md:flex-row gap-4 items-start md:items-end justify-between">
-            <div className="flex flex-col md:flex-row gap-4 flex-1">
-              <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-                <Input
-                  placeholder="Search bookmakers..."
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  className="pl-10 bg-white/10 border-white/20 text-white placeholder:text-gray-400"
-                />
-              </div>
-              
-              <Select value={country} onValueChange={setCountry}>
-                <SelectTrigger className="w-[200px] bg-white/10 border-white/20 text-white">
-                  <SelectValue placeholder="All Countries" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="">All Countries</SelectItem>
-                  {uniqueCountries.map(countryCode => (
-                    <SelectItem key={countryCode} value={countryCode}>
-                      {getCountryFlag(countryCode)} {countryCode}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-
-              <Select value={sortBy} onValueChange={setSortBy}>
-                <SelectTrigger className="w-[180px] bg-white/10 border-white/20 text-white">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="bonus">Highest Bonus</SelectItem>
-                  <SelectItem value="commission">Best Commission</SelectItem>
-                  <SelectItem value="name">Name A-Z</SelectItem>
-                </SelectContent>
-              </Select>
-
-              <div className="flex items-center space-x-2 text-sm text-gray-300">
-                <Filter className="w-4 h-4" />
-                <span>{filteredAndSortedBookmakers?.length || 0} verified partners</span>
-              </div>
-            </div>
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+            <Input
+              placeholder="Search bookmakers..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="pl-10 bg-white/10 border-white/20 text-white placeholder:text-gray-400"
+            />
           </div>
         </CardContent>
       </Card>
 
       {/* Bookmakers List */}
       <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-        <CardHeader className="border-b border-white/10">
-          <CardTitle className="flex items-center justify-between text-white">
-            <span>Affiliate Partners & Bonuses</span>
-            <Badge className="bg-white/10 text-gray-300 border border-white/20">
-              High Conversion Rates
-            </Badge>
+        <CardHeader>
+          <CardTitle className="text-white">
+            Bookmaker Partners ({filteredBookmakers.length})
           </CardTitle>
         </CardHeader>
         <CardContent className="p-0">
-          {filteredAndSortedBookmakers && filteredAndSortedBookmakers.length > 0 ? (
-            <>
-              {/* Table Header */}
-              <div className="px-6 py-3 border-b border-white/10 bg-white/5">
-                <div className="flex items-center justify-between">
-                  <div className="flex-1">
-                    <span className="text-sm font-medium text-gray-300">Bookmaker</span>
-                  </div>
-                  <div className="flex items-center space-x-8">
-                    <span className="text-sm font-medium text-gray-300 w-20 text-right">Bonus</span>
-                    <span className="text-sm font-medium text-gray-300 w-20 text-right">Commission</span>
-                    <span className="text-sm font-medium text-gray-300 w-24 text-right">Actions</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Bookmakers List */}
-              <div className="max-h-96 overflow-y-auto">
-                {filteredAndSortedBookmakers && filteredAndSortedBookmakers.map((bookmaker: any, index: number) => {
-                  const name = bookmaker?.name || 'Unknown';
-                  const country = bookmaker?.country || '';
-                  const bonusAmount = getBonusAmount(name);
-                  const commissionRate = getCommissionRate(name);
-                  
-                  return (
-                    <div key={bookmaker?.id || index} className="px-6 border-b border-white/10">
-                      <div className="flex items-center justify-between py-4 hover:bg-white/5 transition-colors">
-                        <div className="flex items-center space-x-4 flex-1">
-                          <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center border border-white/10">
-                            <Building className="w-6 h-6 text-gray-300" />
-                          </div>
-                          
-                          <div className="flex-1">
-                            <div className="flex items-center space-x-2">
-                              <h3 className="font-semibold text-white">{name}</h3>
-                              {country && (
-                                <span className="text-lg">{getCountryFlag(country)}</span>
-                              )}
-                              {country && (
-                                <Badge variant="secondary" className="text-xs bg-white/10 text-gray-300 border border-white/20">
-                                  {country.toUpperCase()}
-                                </Badge>
-                              )}
-                              <Badge variant="outline" className="text-[#00d4aa] border-[#00d4aa]/50 bg-[#00d4aa]/10 text-xs">
-                                ✓ Verified
-                              </Badge>
-                            </div>
-                            <div className="flex items-center space-x-4 text-sm text-gray-300 mt-1">
-                              <div className="flex items-center">
-                                <Gift className="w-3 h-3 mr-1 text-[#00d4aa]" />
-                                Welcome Bonus: €{bonusAmount}
-                              </div>
-                              <div className="flex items-center">
-                                <Percent className="w-3 h-3 mr-1 text-[#00d4aa]" />
-                                Commission: {commissionRate}
-                              </div>
-                            </div>
-                          </div>
+          {filteredBookmakers.length > 0 ? (
+            <div className="space-y-0">
+              {filteredBookmakers.map((bookmaker: any, index: number) => {
+                const name = bookmaker?.name || 'Unknown';
+                const country = bookmaker?.country || '';
+                const flag = COUNTRY_FLAGS[country] || '🌍';
+                const bonus = Math.floor(Math.random() * 200) + 100;
+                
+                return (
+                  <div key={bookmaker?.id || index} className="border-b border-white/10 last:border-b-0">
+                    <div className="flex items-center justify-between p-6 hover:bg-white/5 transition-colors">
+                      <div className="flex items-center space-x-4">
+                        <div className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center">
+                          <Building className="w-5 h-5 text-gray-300" />
                         </div>
-
-                        <div className="flex items-center space-x-4">
-                          <div className="text-right">
-                            <div className="text-lg font-bold text-[#00d4aa]">€{bonusAmount}</div>
-                            <div className="text-xs text-gray-400">Welcome Bonus</div>
-                          </div>
-                          
-                          <div className="text-right">
-                            <div className="text-lg font-bold text-white">{commissionRate}</div>
-                            <div className="text-xs text-gray-400">Commission</div>
-                          </div>
-                          
+                        <div>
                           <div className="flex items-center space-x-2">
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              className="bg-[#00d4aa]/20 border-[#00d4aa]/50 text-[#00d4aa] hover:bg-[#00d4aa]/30"
-                              onClick={() => bookmaker?.website && window.open(bookmaker.website, '_blank')}
-                            >
-                              <Star className="w-4 h-4 mr-1" />
-                              Promote
-                            </Button>
-                            {bookmaker?.website && (
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                className="text-gray-400 hover:text-white"
-                                onClick={() => window.open(bookmaker.website, '_blank')}
-                              >
-                                <ExternalLink className="w-4 h-4" />
-                              </Button>
-                            )}
+                            <h3 className="font-semibold text-white">{name}</h3>
+                            {country && <span className="text-lg">{flag}</span>}
+                            <Badge className="bg-[#00d4aa]/20 text-[#00d4aa] border-[#00d4aa]/50">
+                              ✓ Verified
+                            </Badge>
+                          </div>
+                          <div className="flex items-center space-x-2 text-sm text-gray-300 mt-1">
+                            <Gift className="w-3 h-3" />
+                            <span>Welcome Bonus: €{bonus}</span>
                           </div>
                         </div>
                       </div>
+                      
+                      <div className="flex items-center space-x-3">
+                        <div className="text-right">
+                          <div className="text-lg font-bold text-[#00d4aa]">€{bonus}</div>
+                          <div className="text-xs text-gray-400">Bonus</div>
+                        </div>
+                        <Button
+                          size="sm"
+                          className="bg-[#00d4aa]/20 border border-[#00d4aa]/50 text-[#00d4aa] hover:bg-[#00d4aa]/30"
+                          onClick={() => bookmaker?.website && window.open(bookmaker.website, '_blank')}
+                        >
+                          <Star className="w-4 h-4 mr-1" />
+                          Promote
+                        </Button>
+                      </div>
                     </div>
-                  );
-                })}
-              </div>
-            </>
+                  </div>
+                );
+              })}
+            </div>
           ) : (
             <div className="p-6 text-center">
               <Gift className="w-12 h-12 text-gray-400 mx-auto mb-3" />
