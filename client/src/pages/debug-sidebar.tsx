@@ -3,8 +3,8 @@ import { useAuth } from '@/hooks/useAuth';
 import { usePlanSimulation } from '@/hooks/usePlanSimulation';
 
 export default function DebugSidebar() {
-  const { user, isAdmin } = useAuth();
-  const { selectedPlan, hasAccess, isSimulating } = usePlanSimulation();
+  const { user } = useAuth();
+  const { hasAccess, isSimulating, isAdmin } = usePlanSimulation();
 
   return (
     <div className="min-h-screen bg-[#0B193D] text-white p-8">
@@ -25,7 +25,7 @@ export default function DebugSidebar() {
           <div className="bg-white/10 rounded-lg p-6">
             <h2 className="text-xl font-semibold mb-4">Plan Simulation</h2>
             <div className="space-y-2">
-              <p><strong>Selected Plan:</strong> {selectedPlan || 'None'}</p>
+              <p><strong>Effective Plan:</strong> {localStorage.getItem('selectedPlan') || 'Default (from user data)'}</p>
               <p><strong>Is Simulating:</strong> {isSimulating ? 'Yes' : 'No'}</p>
               <p><strong>Has Admin Access:</strong> {hasAccess('hasAdminAccess') ? 'Yes' : 'No'}</p>
               <p><strong>Has ML Predictions:</strong> {hasAccess('hasMLPredictions') ? 'Yes' : 'No'}</p>
@@ -59,7 +59,16 @@ export default function DebugSidebar() {
           <h2 className="text-xl font-semibold mb-4">Error Console Test</h2>
           <p className="mb-4">Controlla la console del browser (F12) per eventuali errori JavaScript.</p>
           <button 
-            onClick={() => console.log('Test console log from debug page')}
+            onClick={() => {
+              console.log('Test console log from debug page');
+              console.log('User:', user);
+              console.log('Is Admin:', isAdmin);
+              console.log('Has Access:', { 
+                hasAdminAccess: hasAccess('hasAdminAccess'),
+                hasMLPredictions: hasAccess('hasMLPredictions'),
+                hasLiveBetting: hasAccess('hasLiveBetting')
+              });
+            }}
             className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded"
           >
             Test Console Log
@@ -67,18 +76,19 @@ export default function DebugSidebar() {
           <button 
             onClick={() => {
               try {
-                // Test potential error source
-                const testNavigation = [
-                  { name: 'Test', href: '/test', icon: null }
-                ];
-                console.log('Navigation test:', testNavigation);
+                // Test dashboard navigation issue
+                console.log('Testing dashboard access...');
+                const dashboardPath = '/';
+                console.log('Dashboard path:', dashboardPath);
+                console.log('Current location:', window.location.href);
+                window.location.href = dashboardPath;
               } catch (error) {
-                console.error('Navigation error:', error);
+                console.error('Dashboard navigation error:', error);
               }
             }}
             className="bg-green-600 hover:bg-green-700 px-4 py-2 rounded ml-4"
           >
-            Test Navigation Logic
+            Test Dashboard Access
           </button>
         </div>
 
