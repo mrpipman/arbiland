@@ -44,6 +44,8 @@ import { StrategicDashboard } from "@/pages/StrategicDashboard";
 import { StrategicTest } from "@/pages/strategic-test";
 import DebugAccess from "@/pages/debug-access";
 import DebugSimple from "@/pages/debug-simple";
+import DebugMinimal from "@/pages/debug-minimal";
+import AuthTest from "@/pages/auth-test";
 
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -110,6 +112,8 @@ function Router() {
           <Route path="/strategic-test" component={StrategicTest} />
           <Route path="/debug-access" component={DebugAccess} />
           <Route path="/debug-simple" component={DebugSimple} />
+          <Route path="/debug-minimal" component={DebugMinimal} />
+          <Route path="/auth-test" component={AuthTest} />
           <Route component={NotFound} />
         </Switch>
       </div>
