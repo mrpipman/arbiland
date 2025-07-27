@@ -22,7 +22,6 @@ import {
   PieChart,
   Activity
 } from 'lucide-react';
-import { PageHeader } from '@/components/PageHeader';
 import {
   LineChart,
   Line,
@@ -564,10 +563,7 @@ export default function AnalyticsPage() {
   return (
     <div className="min-h-screen bg-[#0B193D] p-6">
       <div className="max-w-7xl mx-auto space-y-8">
-        <PageHeader 
-          title="Performance Analytics" 
-          subtitle="Detailed insights into your arbitrage trading performance" 
-        />
+        <AnalyticsHeader dateRange={dateRange} onDateRangeChange={setDateRange} />
         
         <MetricsOverview metrics={metrics} isLoading={metricsLoading} />
         

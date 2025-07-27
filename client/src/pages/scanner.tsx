@@ -13,7 +13,6 @@ import { AlertCircle, Calculator, TrendingUp, Zap, Activity, Clock } from 'lucid
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { apiRequest } from '@/lib/queryClient';
 import { toast } from '@/hooks/use-toast';
-import { PageHeader } from '@/components/PageHeader';
 
 interface SureBet {
   id: number;
@@ -170,18 +169,23 @@ export default function ScannerPage() {
   return (
     <div className="min-h-screen bg-[#0B193D] p-6">
       <div className="max-w-7xl mx-auto space-y-6">
-        <PageHeader 
-          title="SureBet Scanner" 
-          subtitle="Real-time arbitrage opportunities with Dutch betting calculations" 
-        />
-        
-        {/* Connection Status */}
-        <div className="flex items-center gap-2 mb-4">
-          <div className={`w-3 h-3 rounded-full ${isConnected ? 'bg-green-500' : 'bg-red-500'}`} />
-          <span className="text-sm text-gray-300">
-            {isConnected ? 'Connected' : 'Disconnected'}
-          </span>
-        </div>
+        {/* Page Header Card */}
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h1 className="text-3xl font-bold text-white">SureBet Scanner</h1>
+                <p className="text-gray-300 text-sm mt-1">Real-time arbitrage opportunities with Dutch betting calculations</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <div className={`w-3 h-3 rounded-full ${isConnected ? 'bg-green-500' : 'bg-red-500'}`} />
+                <span className="text-sm text-gray-300">
+                  {isConnected ? 'Connected' : 'Disconnected'}
+                </span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
         <Tabs defaultValue="surebets" className="space-y-6">
           <TabsList className="bg-white/10 border-white/20 grid w-full grid-cols-3">

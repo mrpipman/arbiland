@@ -13,21 +13,12 @@ import {
   Clock,
   Bell,
   Settings,
-  Target,
-  LogOut,
-  Wallet,
-  ChevronUp,
-  User
+  Target
 } from 'lucide-react';
 
 export function GlobalSidebar() {
   const { t, i18n } = useTranslation();
   const { user } = useAuth();
-  const [showUserMenu, setShowUserMenu] = useState(false);
-
-  // Dati utente mock per demo (da sostituire con dati reali)
-  const userBudget = '€2,450.00';
-  const userPlan = 'Premium Plan';
 
   const navigation = [
     { name: t('dashboard'), href: '/', icon: BarChart3 },
@@ -120,70 +111,19 @@ export function GlobalSidebar() {
         </nav>
 
         {/* User section */}
-        <div className="p-4 border-t border-white/10 bg-white/5 backdrop-blur-sm">
-          {/* Budget Quick View */}
-          <div className="mb-4 p-3 bg-white/5 rounded-xl border border-white/10">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-2">
-                <Wallet className="w-4 h-4 text-[#00d4aa]" />
-                <span className="text-xs text-gray-300">Budget</span>
-              </div>
-              <span className="text-sm font-semibold text-white">{userBudget}</span>
+        <div className="p-4 border-t border-border">
+          <div className="flex items-center space-x-3">
+            <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
+              <span className="text-primary-foreground text-sm font-semibold">
+                {user?.name?.charAt(0) || 'U'}
+              </span>
             </div>
-          </div>
-
-          {/* User Profile */}
-          <div className="relative">
-            <button
-              onClick={() => setShowUserMenu(!showUserMenu)}
-              className="w-full flex items-center space-x-3 p-2 rounded-xl hover:bg-white/5 transition-colors"
-            >
-              <div className="w-8 h-8 bg-[#00d4aa] rounded-full flex items-center justify-center">
-                <span className="text-white text-sm font-semibold">
-                  {user?.name?.charAt(0) || 'U'}
-                </span>
-              </div>
-              <div className="flex-1 text-left">
-                <p className="text-sm font-medium text-white truncate">
-                  {user?.name || 'User'}
-                </p>
-                <p className="text-xs text-gray-300">{userPlan}</p>
-              </div>
-              <ChevronUp className={`w-4 h-4 text-gray-300 transition-transform ${showUserMenu ? 'rotate-180' : ''}`} />
-            </button>
-
-            {/* User Menu Dropdown */}
-            {showUserMenu && (
-              <div className="absolute bottom-full left-0 right-0 mb-2 bg-[#0B193D] border border-white/10 rounded-xl shadow-xl backdrop-blur-sm">
-                <div className="p-2 space-y-1">
-                  <a
-                    href="/profile"
-                    className="flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-white/5 text-gray-300 hover:text-white transition-colors"
-                  >
-                    <User className="w-4 h-4" />
-                    <span className="text-sm">Profile Settings</span>
-                  </a>
-                  <a
-                    href="/billing"
-                    className="flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-white/5 text-gray-300 hover:text-white transition-colors"
-                  >
-                    <Wallet className="w-4 h-4" />
-                    <span className="text-sm">Billing & Budget</span>
-                  </a>
-                  <div className="border-t border-white/10 my-1"></div>
-                  <button
-                    onClick={() => {
-                      // Logout logic here
-                      window.location.href = '/api/logout';
-                    }}
-                    className="w-full flex items-center space-x-3 px-3 py-2 rounded-lg hover:bg-red-500/10 text-gray-300 hover:text-red-400 transition-colors"
-                  >
-                    <LogOut className="w-4 h-4" />
-                    <span className="text-sm">Logout</span>
-                  </button>
-                </div>
-              </div>
-            )}
+            <div className="flex-1">
+              <p className="text-sm font-medium text-foreground">
+                {user?.name || 'User'}
+              </p>
+              <p className="text-xs text-muted-foreground">Premium Plan</p>
+            </div>
           </div>
         </div>
       </aside>

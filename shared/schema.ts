@@ -26,16 +26,13 @@ export const sessions = pgTable(
   (table) => [index("IDX_session_expire").on(table.expire)],
 );
 
-// User storage table - supports multiple auth providers
+// User storage table for Replit Auth
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  email: varchar("email").unique().notNull(),
-  password: varchar("password"), // For local auth (hashed)
+  email: varchar("email").unique(),
   firstName: varchar("first_name"),
   lastName: varchar("last_name"),
   profileImageUrl: varchar("profile_image_url"),
-  provider: varchar("provider").default("local"), // 'local', 'google', 'github', etc.
-  providerId: varchar("provider_id"), // ID from OAuth provider
   plan: varchar("plan").default("free"), // free, pro, enterprise
   balance: decimal("balance", { precision: 10, scale: 2 }).default("0.00"),
   features: jsonb("features").default([]), // array of feature names
@@ -224,25 +221,12 @@ export const betsRelations = relations(bets, ({ one }) => ({
 }));
 
 // Insert schemas
-export const insertUserSchema = createInsertSchema(users).omit({
+export const insertUserSchema = createInsertSchema(users).pick({
   id: true,
-  createdAt: true,
-  updatedAt: true,
-});
-
-export const insertLocalUserSchema = createInsertSchema(users).omit({
-  id: true,
-  createdAt: true,
-  updatedAt: true,
-  provider: true,
-  providerId: true,
-});
-
-export const insertOAuthUserSchema = createInsertSchema(users).omit({
-  id: true,
-  createdAt: true,
-  updatedAt: true,
-  password: true,
+  email: true,
+  firstName: true,
+  lastName: true,
+  profileImageUrl: true,
 });
 
 export const insertSportSchema = createInsertSchema(sports).omit({

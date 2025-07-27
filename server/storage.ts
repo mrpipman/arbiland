@@ -28,11 +28,8 @@ import { db } from "./db";
 import { eq, desc, and, sql, ilike, count } from "drizzle-orm";
 
 export interface IStorage {
-  // User operations - supporting multiple auth providers
+  // User operations (mandatory for Replit Auth)
   getUser(id: string): Promise<User | undefined>;
-  getUserByEmail(email: string): Promise<User | undefined>;
-  createUser(user: UpsertUser): Promise<User>;
-  updateUser(id: string, updates: Partial<UpsertUser>): Promise<User>;
   upsertUser(user: UpsertUser): Promise<User>;
 
   // Bookmaker operations
@@ -81,76 +78,6 @@ export class DatabaseStorage implements IStorage {
   // User operations (mandatory for Replit Auth)
   async getUser(id: string): Promise<User | undefined> {
     const [user] = await db.select().from(users).where(eq(users.id, id));
-    return user;
-  }
-
-  async getUserByEmail(email: string): Promise<User | undefined> {
-    const [user] = await db.select().from(users).where(eq(users.email, email));
-    return user;
-  }
-
-  async getUser(id: string): Promise<User | undefined> {
-    const [user] = await db.select().from(users).where(eq(users.id, id));
-    return user;
-  }
-
-  async upsertUser(userData: any): Promise<User> {
-    const [user] = await db
-      .insert(users)
-      .values({
-        id: userData.id,
-        email: userData.email || '',
-        firstName: userData.firstName || '',
-        lastName: userData.lastName || '',
-        profileImageUrl: userData.profileImageUrl || '',
-        provider: 'replit',
-        providerId: userData.id,
-      })
-      .onConflictDoUpdate({
-        target: users.id,
-        set: {
-          email: userData.email || '',
-          firstName: userData.firstName || '',
-          lastName: userData.lastName || '',
-          profileImageUrl: userData.profileImageUrl || '',
-          updatedAt: new Date(),
-        },
-      })
-      .returning();
-    return user;
-  }
-
-  async createUser(userData: UpsertUser): Promise<User> {
-    const [user] = await db
-      .insert(users)
-      .values(userData)
-      .returning();
-    return user;
-  }
-
-  // Seed demo user if not exists
-  async ensureDemoUser(): Promise<void> {
-    const existingDemo = await this.getUserByEmail('demo@arbiboard.com');
-    if (!existingDemo) {
-      const bcrypt = require('bcrypt');
-      const hashedPassword = await bcrypt.hash('demo123', 10);
-      await this.createUser({
-        email: 'demo@arbiboard.com',
-        password: hashedPassword,
-        firstName: 'Demo',
-        lastName: 'User',
-        provider: 'local',
-      });
-      console.log('Demo user created: demo@arbiboard.com / demo123');
-    }
-  }
-
-  async updateUser(id: string, updates: Partial<UpsertUser>): Promise<User> {
-    const [user] = await db
-      .update(users)
-      .set({ ...updates, updatedAt: new Date() })
-      .where(eq(users.id, id))
-      .returning();
     return user;
   }
 

@@ -17,7 +17,6 @@ import { insertBookmakerSchema } from '@shared/schema';
 import { apiRequest } from '@/lib/queryClient';
 import { formatRelativeTime } from '@/utils/format';
 import { useTranslation } from 'react-i18next';
-import { PageHeader } from '@/components/PageHeader';
 import { 
   Search, 
   Filter, 
@@ -383,19 +382,27 @@ export default function BookmakersAdmin() {
   return (
     <div className="min-h-screen bg-[#0B193D] p-6">
       <div className="max-w-7xl mx-auto space-y-6">
-        <PageHeader 
-          title={`${t('bookmakers')} Management`} 
-          subtitle={`Manage ${data?.total || 0} bookmakers with virtualized performance`} 
-        />
-
-        {/* Action Buttons */}
-        <div className="flex items-center space-x-3 mb-4">
-          <Button variant="outline" onClick={handleRefresh} className="bg-white/10 border-white/20 text-white hover:bg-white/20">
-            <RefreshCw className="w-4 h-4 mr-2" />
-            {t('refresh')}
-          </Button>
-          <AddBookmakerDialog onSuccess={handleSuccess} />
-        </div>
+        {/* Page Header Card */}
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h1 className="text-3xl font-bold text-white">{t('bookmakers')} Management</h1>
+                <p className="text-gray-300 text-sm mt-1">
+                  Manage {data?.total || 0} bookmakers with virtualized performance
+                </p>
+              </div>
+              
+              <div className="flex items-center space-x-3">
+                <Button variant="outline" onClick={handleRefresh} className="bg-white/10 border-white/20 text-white hover:bg-white/20">
+                  <RefreshCw className="w-4 h-4 mr-2" />
+                  {t('refresh')}
+                </Button>
+                <AddBookmakerDialog onSuccess={handleSuccess} />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Filters */}
         <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">

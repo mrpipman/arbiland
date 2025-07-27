@@ -33,10 +33,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Auth middleware
   await setupAuth(app);
-  
-  // Demo user not needed for Replit Auth
 
-  // Auth routes - using Replit authentication
+  // Auth routes
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
@@ -48,7 +46,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Dashboard metrics - using Replit auth check
+  // Dashboard metrics
   app.get('/api/dashboard/metrics', isAuthenticated, async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
@@ -66,8 +64,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/create-checkout-session", isAuthenticated, async (req: any, res) => {
     try {
       const { planId, planName, amount } = req.body;
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
+      const user = req.user;
 
       if (!user) {
         return res.status(401).json({ message: "User not authenticated" });
@@ -82,8 +79,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         metadata: {
           planId,
           planName,
-          userId: user.id,
-          userEmail: user.email || '',
+          userId: user.claims.sub,
+          userEmail: user.claims.email || '',
         },
       });
 
@@ -100,8 +97,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Stripe subscription endpoint for recurring payments
-  app.post('/api/create-subscription', async (req: any, res) => {
-    if (!req.isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
+  app.post('/api/create-subscription', isAuthenticated, async (req: any, res) => {
     try {
       const { planId } = req.body;
       const user = req.user;
@@ -111,7 +107,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       // Get user from database
-      let dbUser = await storage.getUser(user.id);
+      let dbUser = await storage.getUser(user.claims.sub);
       if (!dbUser) {
         return res.status(404).json({ message: 'User not found' });
       }
@@ -131,14 +127,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Create customer if doesn't exist
       if (!dbUser.stripeCustomerId) {
         const customer = await stripe.customers.create({
-          email: user.email || '',
+          email: user.claims.email || '',
           name: user.claims.name || `${dbUser.firstName || ''} ${dbUser.lastName || ''}`.trim(),
           metadata: {
-            userId: user.id,
+            userId: user.claims.sub,
           },
         });
 
-        await storage.updateUserStripeInfo(user.id, {
+        await storage.updateUserStripeInfo(user.claims.sub, {
           stripeCustomerId: customer.id,
           stripeSubscriptionId: null
         });
@@ -153,7 +149,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         usage: 'off_session',
         metadata: {
           planId,
-          userId: user.id,
+          userId: user.claims.sub,
         },
       });
 
@@ -171,7 +167,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Dutch Matcher with advanced parameters
-  app.post('/api/matcher/calculate',  async (req, res) => {
+  app.post('/api/matcher/calculate', isAuthenticated, async (req, res) => {
     try {
       const { selections, bankroll, commission = 0.01, slippage = 0.005, riskLevel = 'balanced' } = req.body;
 
@@ -247,8 +243,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/bookmakers',  async (req, res) => {
-    if (!req.isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
+  app.post('/api/bookmakers', isAuthenticated, async (req, res) => {
     try {
       const validatedData = insertBookmakerSchema.parse(req.body);
       const bookmaker = await storage.createBookmaker(validatedData);
@@ -270,8 +265,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/sports',  async (req, res) => {
-    if (!req.isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
+  app.post('/api/sports', isAuthenticated, async (req, res) => {
     try {
       const validatedData = insertSportSchema.parse(req.body);
       const sport = await storage.createSport(validatedData);
@@ -307,8 +301,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Dutch Matcher Calculator
-  app.post('/api/matcher/calculate',  async (req, res) => {
-    if (!req.isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
+  app.post('/api/matcher/calculate', isAuthenticated, async (req, res) => {
     try {
       const { market, bankroll, commission = 0, slippage = 0, riskLevel = 1 } = req.body;
 
@@ -332,8 +325,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // ML Predictions API
-  app.post('/api/predict-probability',  async (req, res) => {
-    if (!req.isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
+  app.post('/api/predict-probability', isAuthenticated, async (req, res) => {
     try {
       const { eventIds } = req.body;
 
@@ -364,10 +356,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Bet placement
-  app.post('/api/place-bet',  async (req: any, res) => {
-    if (!req.isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
+  app.post('/api/place-bet', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user?.id;
+      const userId = req.user?.claims?.sub;
       const validatedData = insertBetSchema.parse({ ...req.body, userId });
 
       const bet = await storage.createBet(validatedData);
@@ -379,10 +370,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // User bets history
-  app.get('/api/bets',  async (req: any, res) => {
-    if (!req.isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
+  app.get('/api/bets', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.id;
+      const userId = req.user.claims.sub;
       const limit = parseInt(req.query.limit as string) || 50;
 
       const bets = await storage.getUserBets(userId, limit);
@@ -394,10 +384,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Referral system
-  app.get('/api/referrals',  async (req: any, res) => {
-    if (!req.isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
+  app.get('/api/referrals', isAuthenticated, async (req: any, res) => {
     try {
-      const userId = req.user.id;
+      const userId = req.user.claims.sub;
       const referrals = await storage.getUserReferrals(userId);
       res.json(referrals);
     } catch (error) {

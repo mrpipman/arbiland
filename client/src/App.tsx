@@ -3,7 +3,7 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { useAuth, AuthProvider } from "@/hooks/use-auth";
+import { useAuth } from "@/hooks/useAuth";
 import NotFound from "@/pages/not-found";
 import Landing from "@/pages/landing";
 import Dashboard from "@/pages/dashboard";
@@ -33,9 +33,6 @@ import GeoCompliance from "@/pages/admin/geo-compliance";
 import NotificationsCenter from "@/pages/notifications-center";
 import RiskManagement from "@/pages/risk-management";
 import CompetitiveIntelligence from "@/pages/competitive-intelligence";
-import Profile from "@/pages/profile";
-import Billing from "@/pages/billing";
-import AuthSimple from "@/pages/auth-simple";
 
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -43,11 +40,8 @@ import { GlobalSidebar } from "@/components/GlobalSidebar";
 import "./i18n";
 
 function Router() {
-  const { user, isLoading } = useAuth();
+  const { isAuthenticated, isLoading } = useAuth();
   const { i18n } = useTranslation();
-  
-  // Debug logging
-  console.log('Router state:', { user, isLoading, isAuthenticated: !!user });
 
   useEffect(() => {
     // Set document direction based on language
@@ -58,15 +52,12 @@ function Router() {
   return (
     <>
       {/* Global Sidebar - Only show when authenticated */}
-      {!isLoading && user && <GlobalSidebar />}
+      {!isLoading && isAuthenticated && <GlobalSidebar />}
       
-      <div className={`${!isLoading && user ? 'ml-64' : ''} min-h-screen`} style={{ backgroundColor: '#0B193D' }}>
+      <div className={`${!isLoading && isAuthenticated ? 'ml-64' : ''} min-h-screen`} style={{ backgroundColor: '#0B193D' }}>
         <Switch>
-          {isLoading || !user ? (
-            <>
-              <Route path="/" component={Landing} />
-              <Route path="/auth" component={AuthSimple} />
-            </>
+          {isLoading || !isAuthenticated ? (
+            <Route path="/" component={Landing} />
           ) : (
             <>
               <Route path="/" component={Dashboard} />
@@ -96,8 +87,6 @@ function Router() {
               <Route path="/notifications-center" component={NotificationsCenter} />
               <Route path="/risk-management" component={RiskManagement} />
               <Route path="/competitive-intelligence" component={CompetitiveIntelligence} />
-              <Route path="/profile" component={Profile} />
-              <Route path="/billing" component={Billing} />
 
             </>
           )}
@@ -111,12 +100,10 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-        </TooltipProvider>
-      </AuthProvider>
+      <TooltipProvider>
+        <Toaster />
+        <Router />
+      </TooltipProvider>
     </QueryClientProvider>
   );
 }
