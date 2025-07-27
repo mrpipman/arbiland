@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import { Search, Building, Star, Gift, DollarSign, Percent, TrendingUp, ExternalLink, Filter } from 'lucide-react';
+import { Search, Building, Star, Gift, DollarSign, Percent, TrendingUp, ExternalLink, Filter, ArrowUpDown } from 'lucide-react';
 
 const COUNTRY_FLAGS: Record<string, string> = {
   'GB': '🇬🇧', 'UK': '🇬🇧', 'EN': '🇬🇧',
@@ -65,6 +65,7 @@ const getCommissionRate = (name: string): string => {
 
 export default function BonusesPage() {
   const [search, setSearch] = useState('');
+  const [sortBy, setSortBy] = useState('bonus'); // bonus, commission, name
 
   const { data, isLoading, error } = useQuery({
     queryKey: ['/api/bookmakers?limit=100&page=1'],
@@ -74,12 +75,45 @@ export default function BonusesPage() {
   // Safe data handling - SIMPLIFIED VERSION
   const bookmakers = (data as any)?.bookmakers || [];
   
-  // Simple inline filter - NO Select components
-  const filteredBookmakers = bookmakers.filter((bookmaker: any) => {
-    if (!search) return true;
-    if (!bookmaker?.name) return false;
-    return bookmaker.name.toLowerCase().includes(search.toLowerCase());
-  });
+  // Filter and sort bookmakers - with useMemo (SAFE now that Select is removed)
+  const filteredAndSortedBookmakers = useMemo(() => {
+    try {
+      if (!Array.isArray(bookmakers) || bookmakers.length === 0) return [];
+      
+      // Filter first
+      let filtered = bookmakers.filter((bookmaker: any) => {
+        if (!bookmaker?.name) return false;
+        if (!search) return true;
+        return bookmaker.name.toLowerCase().includes(search.toLowerCase());
+      });
+
+      // Then sort - SAFE version
+      if (sortBy === 'bonus') {
+        filtered.sort((a: any, b: any) => {
+          const bonusA = getBonusAmount(a?.name || '');
+          const bonusB = getBonusAmount(b?.name || '');
+          return bonusB - bonusA;
+        });
+      } else if (sortBy === 'commission') {
+        filtered.sort((a: any, b: any) => {
+          const commA = parseInt(getCommissionRate(a?.name || '').replace('%', ''));
+          const commB = parseInt(getCommissionRate(b?.name || '').replace('%', ''));
+          return commB - commA;
+        });
+      } else if (sortBy === 'name') {
+        filtered.sort((a: any, b: any) => {
+          const nameA = a?.name || '';
+          const nameB = b?.name || '';
+          return nameA.localeCompare(nameB);
+        });
+      }
+
+      return filtered;
+    } catch (e) {
+      console.error('Error in filteredAndSortedBookmakers:', e);
+      return bookmakers.filter((bm: any) => bm?.name);
+    }
+  }, [bookmakers, search, sortBy]);
 
   if (isLoading) {
     return (
@@ -111,7 +145,7 @@ export default function BonusesPage() {
             <div>
               <h1 className="text-3xl font-bold text-white">Affiliate Bonuses</h1>
               <p className="text-gray-300 text-sm mt-1">
-                Earn commissions from {filteredBookmakers?.length || 0} verified premium bookmaker partnerships
+                Earn commissions from {filteredAndSortedBookmakers?.length || 0} verified premium bookmaker partnerships
               </p>
             </div>
             
@@ -132,7 +166,7 @@ export default function BonusesPage() {
             <div className="flex items-center space-x-2">
               <Building className="w-5 h-5 text-[#00d4aa]" />
               <div>
-                <div className="text-lg font-bold text-white">{filteredBookmakers?.length || 0}</div>
+                <div className="text-lg font-bold text-white">{filteredAndSortedBookmakers?.length || 0}</div>
                 <div className="text-xs text-gray-400">Verified Partners</div>
               </div>
             </div>
@@ -189,9 +223,43 @@ export default function BonusesPage() {
                 className="pl-10 bg-white/10 border-white/20 text-white placeholder:text-gray-400"
               />
             </div>
-            <div className="flex items-center space-x-2 text-sm text-gray-300">
-              <Filter className="w-4 h-4" />
-              <span>{filteredBookmakers?.length || 0} verified partners</span>
+            <div className="flex items-center space-x-4">
+              <div className="flex items-center space-x-2 text-sm text-gray-300">
+                <Filter className="w-4 h-4" />
+                <span>{filteredAndSortedBookmakers?.length || 0} verified partners</span>
+              </div>
+              
+              {/* Simple button-based sorting - NO SELECT */}
+              <div className="flex items-center space-x-2">
+                <span className="text-sm text-gray-400">Sort:</span>
+                <Button
+                  variant={sortBy === 'bonus' ? 'default' : 'ghost'}
+                  size="sm"
+                  onClick={() => setSortBy('bonus')}
+                  className={sortBy === 'bonus' ? 'bg-[#00d4aa] text-black' : 'text-gray-300 hover:text-white'}
+                >
+                  <DollarSign className="w-3 h-3 mr-1" />
+                  Bonus
+                </Button>
+                <Button
+                  variant={sortBy === 'commission' ? 'default' : 'ghost'}
+                  size="sm"
+                  onClick={() => setSortBy('commission')}
+                  className={sortBy === 'commission' ? 'bg-[#00d4aa] text-black' : 'text-gray-300 hover:text-white'}
+                >
+                  <Percent className="w-3 h-3 mr-1" />
+                  Commission
+                </Button>
+                <Button
+                  variant={sortBy === 'name' ? 'default' : 'ghost'}
+                  size="sm"
+                  onClick={() => setSortBy('name')}
+                  className={sortBy === 'name' ? 'bg-[#00d4aa] text-black' : 'text-gray-300 hover:text-white'}
+                >
+                  <ArrowUpDown className="w-3 h-3 mr-1" />
+                  Name
+                </Button>
+              </div>
             </div>
           </div>
         </CardContent>
@@ -199,61 +267,113 @@ export default function BonusesPage() {
 
       {/* Bookmakers List */}
       <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-        <CardHeader>
-          <CardTitle className="text-white">
-            Bookmaker Partners ({filteredBookmakers.length})
+        <CardHeader className="border-b border-white/10">
+          <CardTitle className="flex items-center justify-between text-white">
+            <span>Affiliate Partners & Bonuses</span>
+            <Badge className="bg-white/10 text-gray-300 border border-white/20">
+              High Conversion Rates
+            </Badge>
           </CardTitle>
         </CardHeader>
         <CardContent className="p-0">
-          {filteredBookmakers.length > 0 ? (
-            <div className="space-y-0">
-              {filteredBookmakers.map((bookmaker: any, index: number) => {
-                const name = bookmaker?.name || 'Unknown';
-                const country = bookmaker?.country || '';
-                const flag = COUNTRY_FLAGS[country] || '🌍';
-                const bonus = Math.floor(Math.random() * 200) + 100;
+          {filteredAndSortedBookmakers && filteredAndSortedBookmakers.length > 0 ? (
+            <>
+              {/* Table Header */}
+              <div className="px-6 py-3 border-b border-white/10 bg-white/5">
+                <div className="flex items-center justify-between">
+                  <div className="flex-1">
+                    <span className="text-sm font-medium text-gray-300">Bookmaker</span>
+                  </div>
+                  <div className="flex items-center space-x-8">
+                    <span className="text-sm font-medium text-gray-300 w-20 text-right">Bonus</span>
+                    <span className="text-sm font-medium text-gray-300 w-20 text-right">Commission</span>
+                    <span className="text-sm font-medium text-gray-300 w-24 text-right">Actions</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Bookmakers List with enhanced data */}
+              <div className="max-h-96 overflow-y-auto">
+                {filteredAndSortedBookmakers.map((bookmaker: any, index: number) => {
+                  const name = bookmaker?.name || 'Unknown';
+                  const country = bookmaker?.country || '';
+                  const flag = COUNTRY_FLAGS[country] || '🌍';
+                  const bonusAmount = getBonusAmount(name);
+                  const commissionRate = getCommissionRate(name);
                 
-                return (
-                  <div key={bookmaker?.id || index} className="border-b border-white/10 last:border-b-0">
-                    <div className="flex items-center justify-between p-6 hover:bg-white/5 transition-colors">
-                      <div className="flex items-center space-x-4">
-                        <div className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center">
-                          <Building className="w-5 h-5 text-gray-300" />
+                  return (
+                    <div key={bookmaker?.id || index} className="px-6 border-b border-white/10">
+                      <div className="flex items-center justify-between py-4 hover:bg-white/5 transition-colors">
+                        <div className="flex items-center space-x-4 flex-1">
+                          <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center border border-white/10">
+                            <Building className="w-6 h-6 text-gray-300" />
+                          </div>
+                          
+                          <div className="flex-1">
+                            <div className="flex items-center space-x-2">
+                              <h3 className="font-semibold text-white">{name}</h3>
+                              {country && <span className="text-lg">{flag}</span>}
+                              {country && (
+                                <Badge variant="secondary" className="text-xs bg-white/10 text-gray-300 border border-white/20">
+                                  {country.toUpperCase()}
+                                </Badge>
+                              )}
+                              <Badge variant="outline" className="text-[#00d4aa] border-[#00d4aa]/50 bg-[#00d4aa]/10 text-xs">
+                                ✓ Verified
+                              </Badge>
+                            </div>
+                            <div className="flex items-center space-x-4 text-sm text-gray-300 mt-1">
+                              <div className="flex items-center">
+                                <Gift className="w-3 h-3 mr-1 text-[#00d4aa]" />
+                                Welcome Bonus: €{bonusAmount}
+                              </div>
+                              <div className="flex items-center">
+                                <Percent className="w-3 h-3 mr-1 text-[#00d4aa]" />
+                                Commission: {commissionRate}
+                              </div>
+                            </div>
+                          </div>
                         </div>
-                        <div>
+
+                        <div className="flex items-center space-x-4">
+                          <div className="text-right">
+                            <div className="text-lg font-bold text-[#00d4aa]">€{bonusAmount}</div>
+                            <div className="text-xs text-gray-400">Welcome Bonus</div>
+                          </div>
+                          
+                          <div className="text-right">
+                            <div className="text-lg font-bold text-white">{commissionRate}</div>
+                            <div className="text-xs text-gray-400">Commission</div>
+                          </div>
+                          
                           <div className="flex items-center space-x-2">
-                            <h3 className="font-semibold text-white">{name}</h3>
-                            {country && <span className="text-lg">{flag}</span>}
-                            <Badge className="bg-[#00d4aa]/20 text-[#00d4aa] border-[#00d4aa]/50">
-                              ✓ Verified
-                            </Badge>
-                          </div>
-                          <div className="flex items-center space-x-2 text-sm text-gray-300 mt-1">
-                            <Gift className="w-3 h-3" />
-                            <span>Welcome Bonus: €{bonus}</span>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              className="bg-[#00d4aa]/20 border-[#00d4aa]/50 text-[#00d4aa] hover:bg-[#00d4aa]/30"
+                              onClick={() => bookmaker?.website && window.open(bookmaker.website, '_blank')}
+                            >
+                              <Star className="w-4 h-4 mr-1" />
+                              Promote
+                            </Button>
+                            {bookmaker?.website && (
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                className="text-gray-400 hover:text-white"
+                                onClick={() => window.open(bookmaker.website, '_blank')}
+                              >
+                                <ExternalLink className="w-4 h-4" />
+                              </Button>
+                            )}
                           </div>
                         </div>
-                      </div>
-                      
-                      <div className="flex items-center space-x-3">
-                        <div className="text-right">
-                          <div className="text-lg font-bold text-[#00d4aa]">€{bonus}</div>
-                          <div className="text-xs text-gray-400">Bonus</div>
-                        </div>
-                        <Button
-                          size="sm"
-                          className="bg-[#00d4aa]/20 border border-[#00d4aa]/50 text-[#00d4aa] hover:bg-[#00d4aa]/30"
-                          onClick={() => bookmaker?.website && window.open(bookmaker.website, '_blank')}
-                        >
-                          <Star className="w-4 h-4 mr-1" />
-                          Promote
-                        </Button>
                       </div>
                     </div>
-                  </div>
-                );
-              })}
-            </div>
+                  );
+                })}
+              </div>
+            </>
           ) : (
             <div className="p-6 text-center">
               <Gift className="w-12 h-12 text-gray-400 mx-auto mb-3" />
