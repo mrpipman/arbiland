@@ -14,6 +14,18 @@ export default function DebugAccess() {
   // Simula la sessione per il debug
   const session = { user };
   
+  // Se non autenticato, mostra messaggio
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-[#0B193D] text-white flex items-center justify-center">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold mb-4">Accesso Richiesto</h1>
+          <p>Devi essere autenticato per accedere a questa pagina.</p>
+        </div>
+      </div>
+    );
+  }
+  
   // Test all access levels
   const basicsAccess = usePaidAccess('basics');
   const standardAccess = usePaidAccess('standard');
@@ -67,15 +79,15 @@ export default function DebugAccess() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
                 <label className="text-sm font-medium text-gray-400">Email</label>
-                <p className="text-white">{session?.user?.email || 'Non autenticato'}</p>
+                <p className="text-white">{user?.email || 'Non autenticato'}</p>
               </div>
               <div>
                 <label className="text-sm font-medium text-gray-400">Ruolo</label>
-                <p className="text-white">{session?.user?.role || 'nessuno'}</p>
+                <p className="text-white">{user?.role || 'nessuno'}</p>
               </div>
               <div>
                 <label className="text-sm font-medium text-gray-400">Piano</label>
-                <p className="text-white">{session?.user?.plan || 'trial'}</p>
+                <p className="text-white">{user?.plan || 'trial'}</p>
               </div>
             </div>
             
@@ -346,7 +358,8 @@ export default function DebugAccess() {
           <CardContent>
             <pre className="text-xs bg-gray-900 p-4 rounded overflow-x-auto">
               {JSON.stringify({
-                session: session,
+                user: user,
+                isAuthenticated: isAuthenticated,
                 isAdmin: isAdmin,
                 basicsAccess: {
                   hasAccess: basicsAccess.hasAccess,
