@@ -50,48 +50,46 @@ function Router() {
     document.documentElement.setAttribute('dir', isRTL ? 'rtl' : 'ltr');
   }, [i18n.language]);
 
+  // Se non autenticato (incluso durante il loading iniziale), mostra SOLO la landing page
+  if (!isAuthenticated) {
+    return <Landing />;
+  }
+
+  // Se autenticato, mostra la dashboard con sidebar
   return (
     <>
-      {/* Global Sidebar - Only show when authenticated */}
-      {!isLoading && isAuthenticated && <GlobalSidebar />}
+      <GlobalSidebar />
       
-      <div className={`${!isLoading && isAuthenticated ? 'ml-64' : ''} min-h-screen`} style={{ backgroundColor: '#0B193D' }}>
+      <div className="ml-64 min-h-screen" style={{ backgroundColor: '#0B193D' }}>
         <Switch>
-          {isLoading || !isAuthenticated ? (
-            <Route path="/" component={Landing} />
-          ) : (
-            <>
-              <Route path="/" component={Dashboard} />
-              <Route path="/bookmakers" component={Bookmakers} />
-              <Route path="/matcher" component={Matcher} />
-              <Route path="/affiliate" component={Affiliate} />
-              <Route path="/docs" component={Docs} />
-              <Route path="/analytics" component={Analytics} />
-              <Route path="/opportunities" component={LiveOpportunities} />
-              <Route path="/predictions" component={MLPredictions} />
-              <Route path="/trading" component={Scanner} />
-              <Route path="/settings" component={Settings} />
-              <Route path="/achievements" component={Achievements} />
-              <Route path="/community" component={Community} />
-              <Route path="/learning" component={Learning} />
-              <Route path="/plans" component={Plans} />
-              <Route path="/upgrade" component={Upgrade} />
-              <Route path="/scanner" component={Scanner} />
-              <Route path="/api-docs" component={ApiDocs} />
-              <Route path="/events" component={Events} />
-              <Route path="/checkout" component={Checkout} />
-              <Route path="/kyc" component={KYC} />
-              <Route path="/admin/dashboard" component={AdminDashboard} />
-              <Route path="/admin/support" component={AdminSupport} />
-              <Route path="/admin/ab-testing" component={AbTesting} />
-              <Route path="/admin/geo-compliance" component={GeoCompliance} />
-              <Route path="/notifications-center" component={NotificationsCenter} />
-              <Route path="/risk-management" component={RiskManagement} />
-              <Route path="/competitive-intelligence" component={CompetitiveIntelligence} />
-              <Route path="/profile" component={Profile} />
-
-            </>
-          )}
+          <Route path="/" component={Dashboard} />
+          <Route path="/bookmakers" component={Bookmakers} />
+          <Route path="/matcher" component={Matcher} />
+          <Route path="/affiliate" component={Affiliate} />
+          <Route path="/docs" component={Docs} />
+          <Route path="/analytics" component={Analytics} />
+          <Route path="/opportunities" component={LiveOpportunities} />
+          <Route path="/predictions" component={MLPredictions} />
+          <Route path="/trading" component={Scanner} />
+          <Route path="/settings" component={Settings} />
+          <Route path="/achievements" component={Achievements} />
+          <Route path="/community" component={Community} />
+          <Route path="/learning" component={Learning} />
+          <Route path="/plans" component={Plans} />
+          <Route path="/upgrade" component={Upgrade} />
+          <Route path="/scanner" component={Scanner} />
+          <Route path="/api-docs" component={ApiDocs} />
+          <Route path="/events" component={Events} />
+          <Route path="/checkout" component={Checkout} />
+          <Route path="/kyc" component={KYC} />
+          <Route path="/admin/dashboard" component={AdminDashboard} />
+          <Route path="/admin/support" component={AdminSupport} />
+          <Route path="/admin/ab-testing" component={AbTesting} />
+          <Route path="/admin/geo-compliance" component={GeoCompliance} />
+          <Route path="/notifications-center" component={NotificationsCenter} />
+          <Route path="/risk-management" component={RiskManagement} />
+          <Route path="/competitive-intelligence" component={CompetitiveIntelligence} />
+          <Route path="/profile" component={Profile} />
           <Route component={NotFound} />
         </Switch>
       </div>
