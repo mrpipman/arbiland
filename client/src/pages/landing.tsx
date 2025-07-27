@@ -1,7 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { TrendingUp, Zap, Shield, Globe, BarChart3, Brain } from "lucide-react";
+import { TrendingUp, Zap, Shield, Globe, BarChart3, Brain, Crown, Check, Sparkles } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 export default function Landing() {
@@ -178,6 +178,156 @@ export default function Landing() {
                     <p className="text-gray-300">
                       Sophisticated Dutch betting calculator with commission handling and optimal stake distribution.
                     </p>
+                  </CardContent>
+                </Card>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Subscription Plans Section */}
+          <Card className="bg-white/5 border border-white/10 rounded-lg backdrop-blur-sm mb-6">
+            <CardContent className="p-8">
+              <div className="text-center mb-8">
+                <h2 className="text-3xl font-bold text-white mb-4">
+                  Choose Your Plan
+                </h2>
+                <p className="text-xl text-gray-300">
+                  Start with a 7-day free trial, then select the plan that fits your trading needs
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {/* Basics Plan */}
+                <Card className="bg-white/5 border border-white/10 rounded-lg backdrop-blur-sm">
+                  <CardContent className="p-6">
+                    <div className="text-center mb-6">
+                      <div className="w-12 h-12 bg-[#00d4aa]/20 rounded-lg flex items-center justify-center mx-auto mb-4 border border-white/10">
+                        <Shield className="w-6 h-6 text-[#00d4aa]" />
+                      </div>
+                      <h3 className="text-xl font-bold text-white mb-2">Basics Plan</h3>
+                      <div className="text-3xl font-bold text-[#00d4aa] mb-2">€99<span className="text-lg text-gray-300">/month</span></div>
+                      <p className="text-gray-300 text-sm">Essential arbitrage tools for beginners</p>
+                      <Badge className="bg-[#00d4aa]/20 text-[#00d4aa] border border-[#00d4aa]/30 mt-2">
+                        20% referral commission
+                      </Badge>
+                    </div>
+                    
+                    <div className="space-y-3 mb-6">
+                      <div className="flex items-center space-x-3">
+                        <Check className="w-4 h-4 text-[#00d4aa]" />
+                        <span className="text-gray-300 text-sm">Up to 50 arbitrage opportunities/day</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <Check className="w-4 h-4 text-[#00d4aa]" />
+                        <span className="text-gray-300 text-sm">Basic Dutch calculator</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <Check className="w-4 h-4 text-[#00d4aa]" />
+                        <span className="text-gray-300 text-sm">Email support</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <Check className="w-4 h-4 text-[#00d4aa]" />
+                        <span className="text-gray-300 text-sm">Mobile app access</span>
+                      </div>
+                    </div>
+                    
+                    <Button onClick={handleLogin} className="w-full bg-[#00d4aa] hover:bg-[#00c199] text-white">
+                      Start Free Trial
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                {/* Standard Plan - Most Popular */}
+                <Card className="bg-white/5 border-2 border-[#00d4aa] rounded-lg backdrop-blur-sm relative">
+                  <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                    <Badge className="bg-[#00d4aa] text-white px-4 py-1">
+                      <Sparkles className="w-3 h-3 mr-1" />
+                      Most Popular
+                    </Badge>
+                  </div>
+                  <CardContent className="p-6">
+                    <div className="text-center mb-6">
+                      <div className="w-12 h-12 bg-[#00d4aa]/20 rounded-lg flex items-center justify-center mx-auto mb-4 border border-white/10">
+                        <TrendingUp className="w-6 h-6 text-[#00d4aa]" />
+                      </div>
+                      <h3 className="text-xl font-bold text-white mb-2">Standard Plan</h3>
+                      <div className="text-3xl font-bold text-[#00d4aa] mb-2">€299<span className="text-lg text-gray-300">/month</span></div>
+                      <p className="text-gray-300 text-sm">Advanced tools for serious traders</p>
+                      <Badge className="bg-[#00d4aa]/20 text-[#00d4aa] border border-[#00d4aa]/30 mt-2">
+                        15% referral commission
+                      </Badge>
+                    </div>
+                    
+                    <div className="space-y-3 mb-6">
+                      <div className="flex items-center space-x-3">
+                        <Check className="w-4 h-4 text-[#00d4aa]" />
+                        <span className="text-gray-300 text-sm">Unlimited arbitrage opportunities</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <Check className="w-4 h-4 text-[#00d4aa]" />
+                        <span className="text-gray-300 text-sm">Advanced Dutch calculator</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <Check className="w-4 h-4 text-[#00d4aa]" />
+                        <span className="text-gray-300 text-sm">Live betting opportunities</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <Check className="w-4 h-4 text-[#00d4aa]" />
+                        <span className="text-gray-300 text-sm">ML predictions</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <Check className="w-4 h-4 text-[#00d4aa]" />
+                        <span className="text-gray-300 text-sm">Priority support</span>
+                      </div>
+                    </div>
+                    
+                    <Button onClick={handleLogin} className="w-full bg-[#00d4aa] hover:bg-[#00c199] text-white">
+                      Start Free Trial
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                {/* Premium Plan */}
+                <Card className="bg-white/5 border border-white/10 rounded-lg backdrop-blur-sm">
+                  <CardContent className="p-6">
+                    <div className="text-center mb-6">
+                      <div className="w-12 h-12 bg-[#00d4aa]/20 rounded-lg flex items-center justify-center mx-auto mb-4 border border-white/10">
+                        <Crown className="w-6 h-6 text-[#00d4aa]" />
+                      </div>
+                      <h3 className="text-xl font-bold text-white mb-2">Premium Plan</h3>
+                      <div className="text-3xl font-bold text-[#00d4aa] mb-2">€599<span className="text-lg text-gray-300">/month</span></div>
+                      <p className="text-gray-300 text-sm">Complete professional trading suite</p>
+                      <Badge className="bg-[#00d4aa]/20 text-[#00d4aa] border border-[#00d4aa]/30 mt-2">
+                        10% referral commission
+                      </Badge>
+                    </div>
+                    
+                    <div className="space-y-3 mb-6">
+                      <div className="flex items-center space-x-3">
+                        <Check className="w-4 h-4 text-[#00d4aa]" />
+                        <span className="text-gray-300 text-sm">Everything in Standard</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <Check className="w-4 h-4 text-[#00d4aa]" />
+                        <span className="text-gray-300 text-sm">Advanced analytics</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <Check className="w-4 h-4 text-[#00d4aa]" />
+                        <span className="text-gray-300 text-sm">API access</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <Check className="w-4 h-4 text-[#00d4aa]" />
+                        <span className="text-gray-300 text-sm">White-label solutions</span>
+                      </div>
+                      <div className="flex items-center space-x-3">
+                        <Check className="w-4 h-4 text-[#00d4aa]" />
+                        <span className="text-gray-300 text-sm">Dedicated account manager</span>
+                      </div>
+                    </div>
+                    
+                    <Button onClick={handleLogin} className="w-full bg-[#00d4aa] hover:bg-[#00c199] text-white">
+                      Start Free Trial
+                    </Button>
                   </CardContent>
                 </Card>
               </div>
