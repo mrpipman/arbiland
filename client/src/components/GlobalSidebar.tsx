@@ -46,14 +46,12 @@ export function GlobalSidebar() {
     { name: t('navigation.kycVerification'), href: '/kyc', icon: Building, premium: true },
     { name: t('navigation.affiliate'), href: '/affiliate', icon: Globe },
     { name: '--- ADMIN ---', href: '#admin', icon: null, divider: true },
-    { name: 'Strategic Command Center', href: '/strategic-dashboard', icon: Target, premium: true },
-    { name: 'Strategic Test', href: '/strategic-test', icon: Target, badge: 'TEST' },
     { name: t('navigation.adminDashboard'), href: '/admin/dashboard', icon: BarChart3, premium: true },
+    { name: 'Strategic Command Center', href: '/strategic-dashboard', icon: Target, premium: true },
     { name: t('navigation.abTesting'), href: '/admin/ab-testing', icon: Settings, premium: true },
     { name: t('navigation.geoCompliance'), href: '/admin/geo-compliance', icon: Globe, premium: true },
     { name: t('navigation.supportPanel'), href: '/admin/support', icon: Bell, premium: true },
     { name: '--- TOOLS ---', href: '#tools', icon: null, divider: true },
-    { name: t('navigation.notifications'), href: '/notifications-center', icon: Bell, badge: '3' },
     { name: t('navigation.riskManagement'), href: '/risk-management', icon: BarChart3, premium: true },
     { name: '--- SYSTEM ---', href: '#system', icon: null, divider: true },
     { name: t('navigation.competitiveIntelligence'), href: '/competitive-intelligence', icon: Target, badge: 'INTEL' },
@@ -138,7 +136,6 @@ export function GlobalSidebar() {
             </div>
             <NotificationCenter />
           </div>
-          <NotificationBell />
           
           {/* Profile and Logout buttons */}
           <div className="space-y-1">
