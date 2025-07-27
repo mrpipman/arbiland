@@ -57,7 +57,7 @@ import "./i18n";
 import { PlanSimulationBanner } from "@/components/PlanSimulationBanner";
 
 function Router() {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { user, isLoading, isAuthenticated } = useAuth();
   const { i18n } = useTranslation();
 
   useEffect(() => {
