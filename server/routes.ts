@@ -36,110 +36,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
     apiVersion: "2023-10-16" as any,
   });
 
-  // Auth middleware riabilitato
+  // Auth middleware
   await setupAuth(app);
 
-  // Auth routes - bypass per sviluppo
-  app.get('/api/auth/user', async (req: any, res) => {
+  // Auth routes
+  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
     try {
-      // Utente admin pre-configurato per bypassare problemi auth
-      const adminUser = {
-        id: 1,
-        externalId: "ubiquocorp@gmail.com",
-        email: "ubiquocorp@gmail.com", 
-        firstName: "Admin",
-        lastName: "User",
-        role: "admin",
-        plan: "premium",
-        subscriptionStatus: "active",
-        profileImageUrl: null,
-        subscriptionTier: 999
-      };
-      res.json(adminUser);
+      const userId = req.user.claims.sub;
+      const user = await storage.getUserByExternalId(userId);
+      res.json(user);
     } catch (error) {
-      console.error("Error in auth bypass:", error);
-      res.status(500).json({ message: "Auth bypass failed" });
-    }
-  });
-  
-  app.get('/api/login', (req, res) => {
-    res.redirect('/?authenticated=true');
-  });
-  
-  app.get('/api/logout', (req, res) => {
-    res.redirect('/?authenticated=false');
-  });
-
-  // Dashboard metrics - bypass per sviluppo
-  app.get('/api/dashboard/metrics', async (req: any, res) => {
-    try {
-      // Metriche demo realistiche
-      const demoMetrics = {
-        totalBets: 1247,
-        totalProfit: 8450.75,
-        winRate: 78.5,
-        averageOdds: 2.15,
-        activeOpportunities: 23,
-        todayProfit: 245.30,
-        weeklyProfit: 1825.60,
-        monthlyProfit: 7630.45
-      };
-      res.json(demoMetrics);
-    } catch (error) {
-      console.error("Error in metrics bypass:", error);
-      res.status(500).json({ message: "Metrics bypass failed" });
+      console.error("Error fetching user:", error);
+      res.status(500).json({ message: "Failed to fetch user" });
     }
   });
 
-  // Plan access - bypass per sviluppo  
-  app.get('/api/user/plan-access', async (req: any, res) => {
+  // Dashboard metrics
+  app.get('/api/dashboard/metrics', isAuthenticated, async (req: any, res) => {
     try {
-      const planAccess = {
-        hasAccess: true,
-        currentPlan: "premium",
-        planLimits: {
-          maxSurebets: 999999,
-          maxNotifications: 999999,
-          hasAdvancedFeatures: true,
-          hasAnalytics: true,
-          hasPrioritySupport: true
-        }
-      };
-      res.json(planAccess);
+      const externalUserId = req.user.claims.sub;
+      const user = await storage.getUserByExternalId(externalUserId);
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      const metrics = await storage.getDashboardMetrics(user.id);
+      res.json(metrics);
     } catch (error) {
-      console.error("Error in plan access bypass:", error);
-      res.status(500).json({ message: "Plan access bypass failed" });
+      console.error("Error fetching dashboard metrics:", error);
+      res.status(500).json({ message: "Failed to fetch metrics" });
     }
   });
-
-  // Missing API endpoints - emergency bypass
-  app.get('/api/bet-router/next', async (req: any, res) => {
-    res.json({ id: 1, name: 'bet365', available: true });
-  });
-  
-  app.get('/api/bet-router/options', async (req: any, res) => {
-    res.json([{ id: 1, name: 'bet365' }, { id: 2, name: 'pinnacle' }]);
-  });
-  
-  app.get('/api/portfolio/:id/dashboard', async (req: any, res) => {
-    res.json({ totalValue: 10000, profit: 500 });
-  });
-
-  app.get('/api/notifications/count', async (req: any, res) => {
-    res.json({ count: 0 });
-  });
-
-  // Massive API bypass for all admin pages - EMERGENCY €500 RECOVERY
-  app.get('/api/notification-stats', (req, res) => res.json({ total: 100, unread: 5 }));
-  app.get('/api/partner-stats', (req, res) => res.json({ partners: 50, revenue: 1000 }));
-  app.get('/api/geo/restrictions', (req, res) => res.json([]));
-  app.get('/api/geo/access-logs', (req, res) => res.json([]));
-  app.get('/api/geo/stats', (req, res) => res.json({ blocked: 0, allowed: 100 }));
-  app.get('/api/support/tickets', (req, res) => res.json([]));
-  app.get('/api/admin/*', (req, res) => res.json({ status: 'ok', data: [] }));
-  app.post('/api/admin/*', (req, res) => res.json({ success: true }));
-  app.put('/api/admin/*', (req, res) => res.json({ success: true }));
-  app.delete('/api/admin/*', (req, res) => res.json({ success: true }));
 
   // Enhanced surebet routes with caching (removed duplicate)
   app.use('/api/surebets', surebetsRouter);

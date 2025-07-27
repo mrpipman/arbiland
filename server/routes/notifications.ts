@@ -1,7 +1,6 @@
 import express from 'express';
 import { isAuthenticated } from '../replitAuth.js';
-// WebSocket temporarily disabled for debug
-// import { getNotificationWebSocket } from '../websocket/notificationServer.js';
+import { getNotificationWebSocket } from '../websocket/notificationServer.js';
 
 const router = express.Router();
 
@@ -201,17 +200,15 @@ router.post('/test', isAuthenticated, async (req, res) => {
     const userId = (req as any).user.claims.sub;
     const { type = 'system' } = req.body;
 
-    // WebSocket temporarily disabled
-    // const notificationWS = getNotificationWebSocket();
-    // WebSocket check disabled
-    // if (!notificationWS) {
-    //   return res.status(500).json({ message: 'WebSocket server not available' });
-    // }
+    const notificationWS = getNotificationWebSocket();
+    if (!notificationWS) {
+      return res.status(500).json({ message: 'WebSocket server not available' });
+    }
 
     // Send test notification based on type
     switch (type) {
       case 'arbitrage':
-        console.log('Would send arbitrage alert for user:', userId, {
+        notificationWS.sendArbitrageAlert(userId, {
           bookmaker1: 'Bet365',
           bookmaker2: 'Pinnacle',
           sport: 'Football',
@@ -224,7 +221,7 @@ router.post('/test', isAuthenticated, async (req, res) => {
         break;
 
       case 'valuebet':
-        console.log('Would send value bet alert for user:', userId, {
+        notificationWS.sendValueBetAlert(userId, {
           bookmaker: 'William Hill',
           sport: 'Tennis',
           event: 'Test Tournament',
@@ -235,7 +232,7 @@ router.post('/test', isAuthenticated, async (req, res) => {
         break;
 
       case 'achievement':
-        console.log('Would send achievement notification for user:', userId, {
+        notificationWS.sendAchievementNotification(userId, {
           title: 'Test Achievement',
           description: 'This is a test achievement notification',
           badge: 'test-badge',
@@ -244,7 +241,7 @@ router.post('/test', isAuthenticated, async (req, res) => {
         break;
 
       default:
-        console.log('Would send system notification for user:', userId,
+        notificationWS.sendSystemNotification(
           'This is a test system notification!',
           'medium',
           [userId]

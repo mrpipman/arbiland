@@ -50,50 +50,35 @@ import DebugWorking from "@/pages/debug-working";
 import DebugUltraSimple from "@/pages/debug-ultra-simple";
 import PlanDemo from "@/pages/plan-demo";
 
-// import { useEffect } from "react";
-// import { useTranslation } from "react-i18next";
-// import { GlobalSidebar } from "@/components/GlobalSidebar";
-// import "./i18n";
-// import { PlanSimulationBanner } from "@/components/PlanSimulationBanner";
+import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
+import { GlobalSidebar } from "@/components/GlobalSidebar";
+import "./i18n";
+import { PlanSimulationBanner } from "@/components/PlanSimulationBanner";
 
 function Router() {
-  const { user, isLoading, isAuthenticated } = useAuth();
-  // const { i18n } = useTranslation();
+  const { isAuthenticated, isLoading } = useAuth();
+  const { i18n } = useTranslation();
 
-  // useEffect(() => {
-  //   // Set document direction based on language
-  //   const isRTL = i18n.language === 'ar';
-  //   document.documentElement.setAttribute('dir', isRTL ? 'rtl' : 'ltr');
-  // }, [i18n.language]);
+  useEffect(() => {
+    // Set document direction based on language
+    const isRTL = i18n.language === 'ar';
+    document.documentElement.setAttribute('dir', isRTL ? 'rtl' : 'ltr');
+  }, [i18n.language]);
 
   // Se non autenticato (incluso durante il loading iniziale), mostra SOLO la landing page
-  if (!isAuthenticated && !isLoading) {
+  if (!isAuthenticated) {
     return <Landing />;
-  }
-
-  // Se caricando, mostra loading
-  if (isLoading) {
-    return (
-      <div style={{ 
-        minHeight: '100vh', 
-        backgroundColor: '#0B193D', 
-        color: 'white', 
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center'
-      }}>
-        <h1>ArbiBoard Loading...</h1>
-      </div>
-    ); 
   }
 
   // Se autenticato, mostra la dashboard con sidebar
   return (
-    <div className="min-h-screen" style={{ backgroundColor: '#0B193D', color: 'white', padding: '20px' }}>
-      <h1>AUTHENTICATED DASHBOARD</h1>
-      <p>Welcome back! You are logged in.</p>
-      <p>User: {JSON.stringify(user)}</p>
-      <Switch>
+    <>
+      <PlanSimulationBanner />
+      <GlobalSidebar />
+      
+      <div className="ml-64 min-h-screen" style={{ backgroundColor: '#0B193D' }}>
+        <Switch>
           <Route path="/" component={Dashboard} />
           <Route path="/bookmakers" component={Bookmakers} />
           <Route path="/bonuses" component={Bonuses} />
@@ -139,7 +124,8 @@ function Router() {
           <Route path="/plan-demo" component={PlanDemo} />
           <Route component={NotFound} />
         </Switch>
-    </div>
+      </div>
+    </>
   );
 }
 

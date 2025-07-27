@@ -64,16 +64,6 @@ export function usePlanSimulation() {
       setIsSimulating(false);
       setSimulatedPlan(null);
     }
-
-    // Also check URL parameters on page load (in case redirect happens)
-    const urlParams = new URLSearchParams(window.location.search);
-    const planFromURL = urlParams.get('plan') as PlanType;
-    if (planFromURL && ['basics', 'standard', 'premium'].includes(planFromURL)) {
-      localStorage.setItem('selectedPlan', planFromURL);
-      localStorage.setItem('simulateUserExperience', 'true');
-      setIsSimulating(true);
-      setSimulatedPlan(planFromURL);
-    }
   }, []);
 
   // Determine effective plan

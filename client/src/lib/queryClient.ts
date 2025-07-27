@@ -12,10 +12,7 @@ export async function apiRequest(
   url: string,
   data?: unknown | undefined,
 ): Promise<Response> {
-  // Fix: Ensure API calls go to correct port/base URL  
-  const baseUrl = import.meta.env.DEV ? "http://localhost:5000" : "";
-  const fullUrl = baseUrl + url;
-  const res = await fetch(fullUrl, {
+  const res = await fetch(url, {
     method,
     headers: data ? { "Content-Type": "application/json" } : {},
     body: data ? JSON.stringify(data) : undefined,
@@ -32,10 +29,7 @@ export const getQueryFn: <T>(options: {
 }) => QueryFunction<T> =
   ({ on401: unauthorizedBehavior }) =>
   async ({ queryKey }) => {
-    // Fix: Ensure API calls go to correct port/base URL
-    const baseUrl = import.meta.env.DEV ? "http://localhost:5000" : "";
-    const url = baseUrl + queryKey.join("/");
-    const res = await fetch(url, {
+    const res = await fetch(queryKey.join("/") as string, {
       credentials: "include",
     });
 

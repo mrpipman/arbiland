@@ -11,19 +11,6 @@ export default function Landing() {
     window.location.href = "/api/login";
   };
 
-  const handlePlanSelection = (planId: string) => {
-    // Store selected plan in localStorage to simulate plan-based experience
-    localStorage.setItem('selectedPlan', planId);
-    localStorage.setItem('simulateUserExperience', 'true');
-    
-    // Then redirect to login with plan context
-    const params = new URLSearchParams({
-      plan: planId,
-      trial: 'true'
-    });
-    window.location.href = `/api/login?redirect=${encodeURIComponent('/?' + params.toString())}`;
-  };
-
   return (
     <div className="min-h-screen bg-[#0B193D]">
       {/* Main Content - Full width without sidebar */}
@@ -244,8 +231,8 @@ export default function Landing() {
                       </div>
                     </div>
                     
-                    <Button onClick={() => handlePlanSelection('basics')} className="w-full bg-[#00d4aa] hover:bg-[#00c199] text-white">
-                      Try Basics Plan - Free
+                    <Button onClick={handleLogin} className="w-full bg-[#00d4aa] hover:bg-[#00c199] text-white">
+                      Start Free Trial
                     </Button>
                   </CardContent>
                 </Card>
@@ -294,8 +281,8 @@ export default function Landing() {
                       </div>
                     </div>
                     
-                    <Button onClick={() => handlePlanSelection('standard')} className="w-full bg-[#00d4aa] hover:bg-[#00c199] text-white">
-                      Try Standard Plan - Free
+                    <Button onClick={handleLogin} className="w-full bg-[#00d4aa] hover:bg-[#00c199] text-white">
+                      Start Free Trial
                     </Button>
                   </CardContent>
                 </Card>
@@ -338,8 +325,8 @@ export default function Landing() {
                       </div>
                     </div>
                     
-                    <Button onClick={() => handlePlanSelection('premium')} className="w-full bg-[#00d4aa] hover:bg-[#00c199] text-white">
-                      Try Premium Plan - Free
+                    <Button onClick={handleLogin} className="w-full bg-[#00d4aa] hover:bg-[#00c199] text-white">
+                      Start Free Trial
                     </Button>
                   </CardContent>
                 </Card>
