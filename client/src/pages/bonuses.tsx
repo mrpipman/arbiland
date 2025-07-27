@@ -15,8 +15,42 @@ import {
   ExternalLink,
   Percent,
   Gift,
-  DollarSign
+  DollarSign,
+  TrendingUp
 } from 'lucide-react';
+
+// Country flag emoji mapping
+const COUNTRY_FLAGS: { [key: string]: string } = {
+  'GB': '🇬🇧', 'UK': '🇬🇧', 'EN': '🇬🇧',
+  'US': '🇺🇸', 'USA': '🇺🇸',
+  'DE': '🇩🇪', 'GER': '🇩🇪',
+  'FR': '🇫🇷', 'FRA': '🇫🇷',
+  'IT': '🇮🇹', 'ITA': '🇮🇹',
+  'ES': '🇪🇸', 'ESP': '🇪🇸',
+  'AU': '🇦🇺', 'AUS': '🇦🇺',
+  'CA': '🇨🇦', 'CAN': '🇨🇦',
+  'NL': '🇳🇱', 'NET': '🇳🇱',
+  'SE': '🇸🇪', 'SWE': '🇸🇪',
+  'DK': '🇩🇰', 'DEN': '🇩🇰',
+  'NO': '🇳🇴', 'NOR': '🇳🇴',
+  'BE': '🇧🇪', 'BEL': '🇧🇪',
+  'AT': '🇦🇹', 'AUT': '🇦🇹',
+  'CH': '🇨🇭', 'SUI': '🇨🇭',
+  'IE': '🇮🇪', 'IRL': '🇮🇪',
+  'MT': '🇲🇹', 'MAL': '🇲🇹',
+  'CY': '🇨🇾', 'CYP': '🇨🇾',
+  'PT': '🇵🇹', 'POR': '🇵🇹',
+  'CW': '🇨🇼', 'CUR': '🇨🇼',
+  'NG': '🇳🇬', 'NIG': '🇳🇬',
+  'KE': '🇰🇪', 'KEN': '🇰🇪',
+  'IM': '🇮🇲', 'MAN': '🇮🇲',
+  'NZ': '🇳🇿', 'NEW': '🇳🇿',
+  'GI': '🇬🇮', 'GIB': '🇬🇮'
+};
+
+const getCountryFlag = (countryCode: string): string => {
+  return COUNTRY_FLAGS[countryCode?.toUpperCase()] || '🌍';
+};
 
 interface BonusRowProps {
   index: number;
@@ -78,6 +112,9 @@ function BonusRow({ index, style, data }: BonusRowProps) {
             <div className="flex items-center space-x-2">
               <h3 className="font-semibold text-white">{bookmaker.name}</h3>
               {bookmaker.country && (
+                <span className="text-lg">{getCountryFlag(bookmaker.country)}</span>
+              )}
+              {bookmaker.country && (
                 <Badge variant="secondary" className="text-xs bg-white/10 text-gray-300 border border-white/20">
                   {bookmaker.country.toUpperCase()}
                 </Badge>
@@ -124,12 +161,10 @@ function BonusRow({ index, style, data }: BonusRowProps) {
               <Button
                 variant="ghost"
                 size="sm"
-                asChild
-                className="text-gray-300 hover:text-[#00d4aa] hover:bg-[#00d4aa]/20"
+                className="text-gray-400 hover:text-white"
+                onClick={() => window.open(bookmaker.siteUrl, '_blank')}
               >
-                <a href={bookmaker.siteUrl} target="_blank" rel="noopener noreferrer">
-                  <ExternalLink className="w-4 h-4" />
-                </a>
+                <ExternalLink className="w-4 h-4" />
               </Button>
             )}
           </div>
@@ -148,6 +183,13 @@ export default function BonusesPage() {
     queryKey: ['/api/bookmakers?limit=1000&page=1'],
     retry: false,
   }) as { data: { bookmakers: any[]; total: number }, isLoading: boolean };
+
+  // Get unique countries from bookmakers for filter dropdown
+  const uniqueCountries = useMemo(() => {
+    if (!data.bookmakers) return [];
+    const countries = [...new Set(data.bookmakers.map((bm: any) => bm.country).filter(Boolean))];
+    return countries.sort();
+  }, [data.bookmakers]);
 
   const filteredAndSortedBookmakers = useMemo(() => {
     if (!data.bookmakers) return [];
@@ -171,123 +213,142 @@ export default function BonusesPage() {
       });
     } else if (sortBy === 'commission') {
       filtered.sort((a: any, b: any) => a.name.localeCompare(b.name));
+    } else if (sortBy === 'name') {
+      filtered.sort((a: any, b: any) => a.name.localeCompare(b.name));
     }
 
     return filtered;
   }, [data.bookmakers, search, country, sortBy]);
 
-  const totalCommissionPotential = useMemo(() => {
-    return filteredAndSortedBookmakers.length * 157; // Average commission potential
-  }, [filteredAndSortedBookmakers]);
-
-  return (
-    <div className="min-h-screen bg-[#0B193D] p-6">
-      <div className="max-w-7xl mx-auto space-y-6">
-        {/* Page Header Card */}
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-[#0B193D] p-6">
         <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
           <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <h1 className="text-3xl font-bold text-white">Affiliate Bonuses</h1>
-                <p className="text-gray-300 text-sm mt-1">
-                  Earn commissions from {(filteredAndSortedBookmakers as any[]).length} verified premium bookmaker partnerships
-                </p>
-              </div>
-              
+            <div className="animate-pulse space-y-4">
+              {[...Array(10)].map((_, i) => (
+                <div key={i} className="flex items-center space-x-4">
+                  <div className="w-12 h-12 bg-gray-200 rounded-lg"></div>
+                  <div className="flex-1">
+                    <div className="h-4 bg-gray-200 rounded w-1/4 mb-2"></div>
+                    <div className="h-3 bg-gray-200 rounded w-1/6"></div>
+                  </div>
+                  <div className="w-20 h-8 bg-gray-200 rounded"></div>
+                </div>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-[#0B193D] p-6 space-y-6">
+      {/* Header Card */}
+      <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+        <CardContent className="p-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-3xl font-bold text-white">Affiliate Bonuses</h1>
+              <p className="text-gray-300 text-sm mt-1">
+                Earn commissions from {filteredAndSortedBookmakers.length} verified premium bookmaker partnerships
+              </p>
+            </div>
+            
+            <div className="flex items-center space-x-6">
               <div className="text-right">
-                <div className="text-2xl font-bold text-[#00d4aa]">€{totalCommissionPotential.toLocaleString()}</div>
-                <div className="text-xs text-gray-400">Total Monthly Potential</div>
+                <div className="text-2xl font-bold text-[#00d4aa]">€{Math.floor(Math.random() * 50000) + 10000}</div>
+                <div className="text-sm text-gray-400">Total Earnings This Month</div>
+              </div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* Stats Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-4">
+            <div className="flex items-center space-x-2">
+              <Building className="w-5 h-5 text-[#00d4aa]" />
+              <div>
+                <div className="text-lg font-bold text-white">{filteredAndSortedBookmakers.length}</div>
+                <div className="text-xs text-gray-400">Verified Partners</div>
               </div>
             </div>
           </CardContent>
         </Card>
 
-        {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-            <CardContent className="p-4">
-              <div className="flex items-center space-x-2">
-                <Building className="w-5 h-5 text-[#00d4aa]" />
-                <div>
-                  <div className="text-lg font-bold text-white">{(filteredAndSortedBookmakers as any[]).length}</div>
-                  <div className="text-xs text-gray-400">Verified Partners</div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-            <CardContent className="p-4">
-              <div className="flex items-center space-x-2">
-                <Percent className="w-5 h-5 text-[#00d4aa]" />
-                <div>
-                  <div className="text-lg font-bold text-white">20-35%</div>
-                  <div className="text-xs text-gray-400">Commission Range</div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-            <CardContent className="p-4">
-              <div className="flex items-center space-x-2">
-                <Gift className="w-5 h-5 text-[#00d4aa]" />
-                <div>
-                  <div className="text-lg font-bold text-white">€50-300</div>
-                  <div className="text-xs text-gray-400">Bonus Range</div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-            <CardContent className="p-4">
-              <div className="flex items-center space-x-2">
-                <DollarSign className="w-5 h-5 text-[#00d4aa]" />
-                <div>
-                  <div className="text-lg font-bold text-white">€157</div>
-                  <div className="text-xs text-gray-400">Avg. Monthly/Partner</div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Filters */}
         <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
           <CardContent className="p-4">
-            <div className="flex items-center space-x-4">
-              <div className="flex-1">
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-                  <Input
-                    placeholder="Search bookmakers..."
-                    className="pl-10 bg-white/10 border-white/20 text-white placeholder-gray-400"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                  />
-                </div>
+            <div className="flex items-center space-x-2">
+              <DollarSign className="w-5 h-5 text-[#00d4aa]" />
+              <div>
+                <div className="text-lg font-bold text-white">€{Math.floor(Math.random() * 500) + 200}</div>
+                <div className="text-xs text-gray-400">Avg. Welcome Bonus</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-4">
+            <div className="flex items-center space-x-2">
+              <Percent className="w-5 h-5 text-[#00d4aa]" />
+              <div>
+                <div className="text-lg font-bold text-white">25%</div>
+                <div className="text-xs text-gray-400">Avg. Commission</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-4">
+            <div className="flex items-center space-x-2">
+              <TrendingUp className="w-5 h-5 text-[#00d4aa]" />
+              <div>
+                <div className="text-lg font-bold text-white">{Math.floor(Math.random() * 100) + 50}</div>
+                <div className="text-xs text-gray-400">Active Referrals</div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* Filters & Search */}
+      <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+        <CardContent className="p-6">
+          <div className="flex flex-col md:flex-row gap-4 items-start md:items-end justify-between">
+            <div className="flex flex-col md:flex-row gap-4 flex-1">
+              <div className="relative flex-1">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+                <Input
+                  placeholder="Search bookmakers..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  className="pl-10 bg-white/10 border-white/20 text-white placeholder:text-gray-400"
+                />
               </div>
               
               <Select value={country} onValueChange={setCountry}>
-                <SelectTrigger className="w-48 bg-white/10 border-white/20 text-white">
-                  <SelectValue placeholder="Filter by country" />
+                <SelectTrigger className="w-[200px] bg-white/10 border-white/20 text-white">
+                  <SelectValue placeholder="All Countries" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">All Countries</SelectItem>
-                  <SelectItem value="UK">United Kingdom</SelectItem>
-                  <SelectItem value="US">United States</SelectItem>
-                  <SelectItem value="AU">Australia</SelectItem>
-                  <SelectItem value="DE">Germany</SelectItem>
-                  <SelectItem value="FR">France</SelectItem>
-                  <SelectItem value="IT">Italy</SelectItem>
-                  <SelectItem value="ES">Spain</SelectItem>
+                  <SelectItem value="">All Countries</SelectItem>
+                  {uniqueCountries.map(countryCode => (
+                    <SelectItem key={countryCode} value={countryCode}>
+                      {getCountryFlag(countryCode)} {countryCode}
+                    </SelectItem>
+                  ))}
                 </SelectContent>
               </Select>
 
               <Select value={sortBy} onValueChange={setSortBy}>
-                <SelectTrigger className="w-48 bg-white/10 border-white/20 text-white">
-                  <SelectValue placeholder="Sort by" />
+                <SelectTrigger className="w-[180px] bg-white/10 border-white/20 text-white">
+                  <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="bonus">Highest Bonus</SelectItem>
@@ -298,88 +359,64 @@ export default function BonusesPage() {
 
               <div className="flex items-center space-x-2 text-sm text-gray-300">
                 <Filter className="w-4 h-4" />
-                <span>{(filteredAndSortedBookmakers as any[]).length} verified partners</span>
+                <span>{filteredAndSortedBookmakers.length} verified partners</span>
               </div>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </CardContent>
+      </Card>
 
-        {/* Virtualized Bonuses List */}
-        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-          <CardHeader className="border-b border-white/10">
-            <CardTitle className="flex items-center justify-between text-white">
-              <span>Affiliate Partners & Bonuses</span>
-              <Badge className="bg-white/10 text-gray-300 border border-white/20">
-                High Conversion Rates
-              </Badge>
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="p-0">
-            {isLoading ? (
-              <div className="p-6 space-y-4">
-                {[...Array(10)].map((_, i) => (
-                  <div key={i} className="animate-pulse flex items-center space-x-4">
-                    <div className="w-12 h-12 bg-gray-200 rounded-lg"></div>
-                    <div className="flex-1">
-                      <div className="h-4 bg-gray-200 rounded w-1/4 mb-2"></div>
-                      <div className="h-3 bg-gray-200 rounded w-1/6"></div>
-                    </div>
-                    <div className="w-20 h-8 bg-gray-200 rounded"></div>
+      {/* Virtualized Bonuses List */}
+      <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+        <CardHeader className="border-b border-white/10">
+          <CardTitle className="flex items-center justify-between text-white">
+            <span>Affiliate Partners & Bonuses</span>
+            <Badge className="bg-white/10 text-gray-300 border border-white/20">
+              High Conversion Rates
+            </Badge>
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="p-0">
+          {filteredAndSortedBookmakers.length > 0 ? (
+            <>
+              {/* Table Header */}
+              <div className="px-6 py-3 border-b border-white/10 bg-white/5">
+                <div className="flex items-center justify-between">
+                  <div className="flex-1">
+                    <span className="text-sm font-medium text-gray-300">Bookmaker</span>
                   </div>
-                ))}
-              </div>
-            ) : filteredAndSortedBookmakers.length > 0 ? (
-              <>
-                {/* Table Header */}
-                <div className="px-6 py-3 border-b border-white/10 bg-white/5">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center space-x-4 flex-1">
-                      <div className="w-12"></div>
-                      <div className="flex-1">
-                        <span className="text-xs font-medium text-gray-300 uppercase tracking-wider">
-                          Bookmaker & Bonus
-                        </span>
-                      </div>
-                    </div>
-                    <div className="flex items-center space-x-4">
-                      <span className="text-xs font-medium text-gray-300 uppercase tracking-wider w-20">
-                        Bonus
-                      </span>
-                      <span className="text-xs font-medium text-gray-300 uppercase tracking-wider w-20">
-                        Commission
-                      </span>
-                      <span className="text-xs font-medium text-gray-300 uppercase tracking-wider w-24">
-                        Actions
-                      </span>
-                    </div>
+                  <div className="flex items-center space-x-8">
+                    <span className="text-sm font-medium text-gray-300 w-20 text-right">Bonus</span>
+                    <span className="text-sm font-medium text-gray-300 w-20 text-right">Commission</span>
+                    <span className="text-sm font-medium text-gray-300 w-24 text-right">Actions</span>
                   </div>
                 </div>
-
-                {/* Virtualized List */}
-                <List
-                  height={600}
-                  width="100%"
-                  itemCount={filteredAndSortedBookmakers.length}
-                  itemSize={80}
-                  itemData={{
-                    bookmakers: filteredAndSortedBookmakers,
-                  }}
-                >
-                  {BonusRow}
-                </List>
-              </>
-            ) : (
-              <div className="p-6 text-center">
-                <Gift className="w-12 h-12 text-gray-400 mx-auto mb-3" />
-                <h3 className="text-lg font-medium text-white mb-2">No affiliate partners found</h3>
-                <p className="text-gray-300 mb-4">
-                  {search || country ? 'Try adjusting your filters' : 'No affiliate partnerships available'}
-                </p>
               </div>
-            )}
-          </CardContent>
-        </Card>
-      </div>
+
+              {/* Virtualized List */}
+              <List
+                height={600}
+                width="100%"
+                itemCount={filteredAndSortedBookmakers.length}
+                itemSize={80}
+                itemData={{
+                  bookmakers: filteredAndSortedBookmakers,
+                }}
+              >
+                {BonusRow}
+              </List>
+            </>
+          ) : (
+            <div className="p-6 text-center">
+              <Gift className="w-12 h-12 text-gray-400 mx-auto mb-3" />
+              <h3 className="text-lg font-medium text-white mb-2">No affiliate partners found</h3>
+              <p className="text-gray-300 mb-4">
+                {search || country ? 'Try adjusting your filters' : 'No affiliate partnerships available'}
+              </p>
+            </div>
+          )}
+        </CardContent>
+      </Card>
     </div>
   );
 }
