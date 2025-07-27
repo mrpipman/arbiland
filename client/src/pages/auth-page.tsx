@@ -53,6 +53,7 @@ export default function AuthPage() {
   });
 
   const handleLogin = (data: z.infer<typeof loginSchema>) => {
+    console.log('Attempting login with:', data.email);
     loginMutation.mutate(data);
   };
 

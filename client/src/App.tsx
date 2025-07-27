@@ -43,8 +43,11 @@ import { GlobalSidebar } from "@/components/GlobalSidebar";
 import "./i18n";
 
 function Router() {
-  const { isAuthenticated, isLoading } = useAuth();
+  const { user, isLoading } = useAuth();
   const { i18n } = useTranslation();
+  
+  // Debug logging
+  console.log('Router state:', { user, isLoading, isAuthenticated: !!user });
 
   useEffect(() => {
     // Set document direction based on language
@@ -55,11 +58,11 @@ function Router() {
   return (
     <>
       {/* Global Sidebar - Only show when authenticated */}
-      {!isLoading && isAuthenticated && <GlobalSidebar />}
+      {!isLoading && user && <GlobalSidebar />}
       
-      <div className={`${!isLoading && isAuthenticated ? 'ml-64' : ''} min-h-screen`} style={{ backgroundColor: '#0B193D' }}>
+      <div className={`${!isLoading && user ? 'ml-64' : ''} min-h-screen`} style={{ backgroundColor: '#0B193D' }}>
         <Switch>
-          {isLoading || !isAuthenticated ? (
+          {isLoading || !user ? (
             <>
               <Route path="/" component={Landing} />
               <Route path="/auth" component={AuthPage} />

@@ -46,11 +46,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return data.user;
     },
     onSuccess: (user: User) => {
+      console.log('Login successful, setting user data:', user);
       queryClient.setQueryData(["/api/auth/user"], user);
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
       toast({
         title: "Welcome back!",
         description: "You have successfully signed in.",
       });
+      // Force redirect to dashboard
+      window.location.href = "/";
     },
     onError: (error: Error) => {
       toast({
@@ -68,11 +72,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return data.user;
     },
     onSuccess: (user: User) => {
+      console.log('Signup successful, setting user data:', user);
       queryClient.setQueryData(["/api/auth/user"], user);
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
       toast({
         title: "Account created!",
         description: "Welcome to ArbiBoard. Your account has been created successfully.",
       });
+      // Force redirect to dashboard
+      window.location.href = "/";
     },
     onError: (error: Error) => {
       toast({
@@ -124,5 +132,9 @@ export function useAuth() {
   if (!context) {
     throw new Error("useAuth must be used within an AuthProvider");
   }
-  return context;
+  
+  return {
+    ...context,
+    isAuthenticated: !!context.user && !context.isLoading,
+  };
 }
