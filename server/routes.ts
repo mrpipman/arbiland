@@ -464,6 +464,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   const notificationRoutes = await import('./routes/notifications.js');
   app.use('/api/notifications', notificationRoutes.default);
   
+  // Portfolio routes
+  const portfolioRoutes = await import('./routes/portfolio.js');
+  app.use('/api/portfolio', portfolioRoutes.default);
+  
   // Advanced feature routes (temporarily disabled pending schema updates)
   // app.use('/api/affiliate', affiliateRouter);
   // app.use('/api/compliance', complianceRouter);

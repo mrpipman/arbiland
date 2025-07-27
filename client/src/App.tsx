@@ -34,6 +34,7 @@ import NotificationsCenter from "@/pages/notifications-center";
 import RiskManagement from "@/pages/risk-management";
 import CompetitiveIntelligence from "@/pages/competitive-intelligence";
 import Profile from "@/pages/profile";
+import Portfolio from "@/pages/portfolio";
 
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -90,6 +91,7 @@ function Router() {
           <Route path="/risk-management" component={RiskManagement} />
           <Route path="/competitive-intelligence" component={CompetitiveIntelligence} />
           <Route path="/profile" component={Profile} />
+          <Route path="/portfolio" component={Portfolio} />
           <Route component={NotFound} />
         </Switch>
       </div>

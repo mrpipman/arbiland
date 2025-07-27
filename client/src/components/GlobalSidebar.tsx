@@ -34,6 +34,7 @@ export function GlobalSidebar() {
     { name: 'Dutch Matcher', href: '/matcher', icon: Calculator, premium: true },
     { name: t('navigation.bookmakers'), href: '/bookmakers', icon: Building },
     { name: t('navigation.analytics'), href: '/analytics', icon: BarChart3 },
+    { name: t('navigation.portfolio'), href: '/portfolio', icon: Target, premium: true },
     { name: t('navigation.predictions'), href: '/predictions', icon: TrendingUp, premium: true },
     { name: t('navigation.learning'), href: '/learning', icon: GraduationCap, badge: 'NEW' },
     { name: t('navigation.achievements'), href: '/achievements', icon: Crown, badge: 'NEW' },
