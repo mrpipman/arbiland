@@ -26,9 +26,6 @@ const formatRelativeTime = (timestamp: string) => {
 };
 import { QuickAnalytics } from '@/components/AnalyticsWidget';
 import { useTranslation } from 'react-i18next';
-import { VoiceCommands } from '@/components/VoiceCommands';
-import { ExportManager } from '@/components/ExportManager';
-import { MobileGestures, useCommonGestures } from '@/components/MobileGestures';
 import { 
   TrendingUp, 
   Search, 
@@ -724,7 +721,6 @@ import { BettingTypeTabs } from '@/components/BettingTypeTabs';
 export default function Dashboard() {
   const { isAuthenticated, isLoading } = useAuth();
   const { toast } = useToast();
-  const { navigationGestures } = useCommonGestures();
 
   useEffect(() => {
     if (!isLoading && !isAuthenticated) {
@@ -752,9 +748,8 @@ export default function Dashboard() {
   }
 
   return (
-    <MobileGestures handlers={navigationGestures}>
-      <div className="min-h-screen bg-[#0B193D] p-6">
-        <div className="max-w-7xl mx-auto space-y-6">
+    <div className="min-h-screen bg-[#0B193D] p-6">
+      <div className="max-w-7xl mx-auto space-y-6">
         {/* Page Header Card */}
         <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
           <CardContent className="p-6">
@@ -764,21 +759,6 @@ export default function Dashboard() {
                 <p className="text-gray-300 text-sm mt-1">Executive overview • Portfolio analytics • Strategic planning</p>
               </div>
               <div className="flex items-center gap-3">
-                <VoiceCommands />
-                <ExportManager 
-                  data={{
-                    opportunities: [
-                      { id: '1', event: 'Sample Match', profit: '2.8%', stake: 100 },
-                      { id: '2', event: 'Sample Match 2', profit: '2.1%', stake: 150 }
-                    ],
-                    analytics: [
-                      { date: '2025-01-27', profit: 245.50, roi: 12.3 },
-                      { date: '2025-01-26', profit: 189.25, roi: 9.8 }
-                    ]
-                  }}
-                  title="Dashboard Export"
-                  filename="arbiboard_dashboard"
-                />
                 <Button className="bg-gray-700 text-white border border-white/20 hover:bg-gray-600">
                   <Search className="w-4 h-4 mr-2" />
                   Filters
@@ -812,7 +792,6 @@ export default function Dashboard() {
             </div>
           </div>
         </div>
-      </div>
-    </MobileGestures>
+    </div>
   );
 }
