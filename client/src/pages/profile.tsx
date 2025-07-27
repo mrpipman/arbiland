@@ -16,17 +16,17 @@ export default function Profile() {
       {/* Main Content */}
       <div className="flex-1 flex flex-col">
         {/* Header Card - Separated from sidebar */}
-        <div className="border-b border-white/10 bg-[#0B193D] ml-64">
-          <div className="p-6">
+        <div className="border-b border-white/10 bg-[#0B193D] pl-80 pr-12">
+          <div className="py-12">
             <Card className="bg-white/5 border border-white/10 rounded-lg backdrop-blur-sm">
-              <CardContent className="p-6">
-                <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-[#00d4aa] rounded-xl flex items-center justify-center shadow-lg">
-                    <User className="text-white w-7 h-7" />
+              <CardContent className="p-10">
+                <div className="flex items-center space-x-6">
+                  <div className="w-16 h-16 bg-[#00d4aa] rounded-xl flex items-center justify-center shadow-lg">
+                    <User className="text-white w-9 h-9" />
                   </div>
                   <div>
-                    <h1 className="text-2xl font-bold text-white">Profile Settings</h1>
-                    <p className="text-gray-300">Manage your account and preferences</p>
+                    <h1 className="text-4xl font-bold text-white mb-2">Profile Settings</h1>
+                    <p className="text-gray-300 text-xl">Manage your account and preferences</p>
                   </div>
                 </div>
               </CardContent>
@@ -35,19 +35,19 @@ export default function Profile() {
         </div>
 
         {/* Content Area */}
-        <div className="flex-1 ml-64 p-6">
-          <div className="max-w-5xl mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="flex-1 pl-80 pr-12 py-12">
+          <div className="max-w-none">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             {/* Profile Information */}
             <div className="lg:col-span-2">
               <Card className="bg-white/5 border border-white/10 rounded-lg backdrop-blur-sm">
-                <CardHeader>
-                  <CardTitle className="text-white flex items-center">
-                    <User className="w-5 h-5 mr-2" />
+                <CardHeader className="p-10">
+                  <CardTitle className="text-white flex items-center text-2xl">
+                    <User className="w-7 h-7 mr-4" />
                     Personal Information
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-8 px-10 pb-10">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                       <Label htmlFor="name" className="text-gray-300">Full Name</Label>
