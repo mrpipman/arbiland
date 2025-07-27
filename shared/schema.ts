@@ -1,275 +1,384 @@
-import { sql } from 'drizzle-orm';
-import {
-  index,
-  jsonb,
-  pgTable,
-  timestamp,
-  varchar,
-  text,
-  decimal,
-  integer,
-  boolean,
-  uuid,
-} from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, decimal, timestamp, boolean, json, uuid, varchar, index } from 'drizzle-orm/pg-core';
 import { relations } from 'drizzle-orm';
-import { createInsertSchema } from "drizzle-zod";
-import { z } from "zod";
+import { createInsertSchema } from 'drizzle-zod';
+import { z } from 'zod';
 
-// Session storage table for Replit Auth
-export const sessions = pgTable(
-  "sessions",
-  {
-    sid: varchar("sid").primaryKey(),
-    sess: jsonb("sess").notNull(),
-    expire: timestamp("expire").notNull(),
-  },
-  (table) => [index("IDX_session_expire").on(table.expire)],
-);
-
-// User storage table for Replit Auth
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  email: varchar("email").unique(),
-  firstName: varchar("first_name"),
-  lastName: varchar("last_name"),
-  profileImageUrl: varchar("profile_image_url"),
-  plan: varchar("plan").default("free"), // free, pro, enterprise
-  balance: decimal("balance", { precision: 10, scale: 2 }).default("0.00"),
-  features: jsonb("features").default([]), // array of feature names
-  stripeCustomerId: varchar("stripe_customer_id"),
-  stripeSubscriptionId: varchar("stripe_subscription_id"),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow(),
+// Users table with advanced profile data
+export const users = pgTable('users', {
+  id: serial('id').primaryKey(),
+  externalId: text('external_id').unique().notNull(),
+  email: text('email').unique().notNull(),
+  username: text('username').unique(),
+  firstName: text('first_name'),
+  lastName: text('last_name'),
+  avatar: text('avatar'),
+  plan: text('plan').default('free'), // free, basics, standard, premium
+  subscriptionId: text('subscription_id'),
+  trialEndsAt: timestamp('trial_ends_at'),
+  subscriptionExpiresAt: timestamp('subscription_expires_at'),
+  isActive: boolean('is_active').default(true),
+  riskProfile: text('risk_profile').default('moderate'), // conservative, moderate, aggressive
+  preferredCurrency: text('preferred_currency').default('EUR'),
+  timezone: text('timezone').default('UTC'),
+  language: text('language').default('en'),
+  kycStatus: text('kyc_status').default('pending'), // pending, verified, rejected
+  totalDeposited: decimal('total_deposited', { precision: 15, scale: 2 }).default('0'),
+  totalWithdrawn: decimal('total_withdrawn', { precision: 15, scale: 2 }).default('0'),
+  totalProfit: decimal('total_profit', { precision: 15, scale: 2 }).default('0'),
+  winRate: decimal('win_rate', { precision: 5, scale: 2 }).default('0'),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow()
 });
 
-// Sports table
-export const sports = pgTable("sports", {
-  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
-  name: varchar("name", { length: 100 }).notNull(),
-  icon: varchar("icon", { length: 50 }),
-  isActive: boolean("is_active").default(true),
-  createdAt: timestamp("created_at").defaultNow(),
-});
+// Advanced bookmaker management with ML scoring
+export const bookmakers = pgTable('bookmakers', {
+  id: serial('id').primaryKey(),
+  name: text('name').notNull(),
+  displayName: text('display_name').notNull(),
+  website: text('website'),
+  country: text('country'),
+  license: text('license'),
+  currency: text('currency').array(),
+  languages: text('languages').array(),
+  sports: text('sports').array(),
+  markets: text('markets').array(),
+  isActive: boolean('is_active').default(true),
+  trustScore: decimal('trust_score', { precision: 3, scale: 2 }).default('0'),
+  liquidityScore: decimal('liquidity_score', { precision: 3, scale: 2 }).default('0'),
+  speedScore: decimal('speed_score', { precision: 3, scale: 2 }).default('0'),
+  restrictionLevel: text('restriction_level').default('low'), // low, medium, high
+  maxStake: decimal('max_stake', { precision: 15, scale: 2 }),
+  minStake: decimal('min_stake', { precision: 15, scale: 2 }),
+  avgResponseTime: integer('avg_response_time'), // in milliseconds
+  apiEndpoint: text('api_endpoint'),
+  apiKey: text('api_key'),
+  oddsFormat: text('odds_format').default('decimal'), // decimal, fractional, american
+  marginAverage: decimal('margin_average', { precision: 5, scale: 2 }),
+  payoutSpeed: integer('payout_speed'), // hours
+  kycRequired: boolean('kyc_required').default(true),
+  geoRestrictions: text('geo_restrictions').array(),
+  bonusTypes: text('bonus_types').array(),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow()
+}, (table) => ({
+  nameIdx: index('bookmaker_name_idx').on(table.name),
+  countryIdx: index('bookmaker_country_idx').on(table.country),
+  activeIdx: index('bookmaker_active_idx').on(table.isActive)
+}));
 
-// Bookmakers table
-export const bookmakers = pgTable("bookmakers", {
-  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
-  name: varchar("name", { length: 100 }).notNull(),
-  siteUrl: varchar("site_url"),
-  betUrlTemplate: text("bet_url_template"),
-  logoUrl: varchar("logo_url"),
-  country: varchar("country", { length: 2 }),
-  isActive: boolean("is_active").default(true),
-  apiStatus: varchar("api_status").default("online"), // online, offline, slow
-  lastUpdate: timestamp("last_update").defaultNow(),
-  createdAt: timestamp("created_at").defaultNow(),
-});
+// Real-time odds tracking with advanced analytics
+export const odds = pgTable('odds', {
+  id: serial('id').primaryKey(),
+  eventId: text('event_id').notNull(),
+  bookmakerId: integer('bookmaker_id').references(() => bookmakers.id),
+  market: text('market').notNull(),
+  selection: text('selection').notNull(),
+  odds: decimal('odds', { precision: 10, scale: 3 }).notNull(),
+  previousOdds: decimal('previous_odds', { precision: 10, scale: 3 }),
+  oddsMovement: text('odds_movement'), // up, down, stable
+  volume: decimal('volume', { precision: 15, scale: 2 }),
+  liquidity: decimal('liquidity', { precision: 15, scale: 2 }),
+  maxStake: decimal('max_stake', { precision: 15, scale: 2 }),
+  isActive: boolean('is_active').default(true),
+  confidence: decimal('confidence', { precision: 3, scale: 2 }).default('100'),
+  lastUpdated: timestamp('last_updated').defaultNow(),
+  createdAt: timestamp('created_at').defaultNow()
+}, (table) => ({
+  eventMarketIdx: index('odds_event_market_idx').on(table.eventId, table.market),
+  bookmakerIdx: index('odds_bookmaker_idx').on(table.bookmakerId),
+  activeIdx: index('odds_active_idx').on(table.isActive),
+  timestampIdx: index('odds_timestamp_idx').on(table.lastUpdated)
+}));
 
-// Bookmaker Sports relationship
-export const bookmakerSports = pgTable("bookmaker_sports", {
-  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
-  bookmakerId: uuid("bookmaker_id").notNull(),
-  sportId: uuid("sport_id").notNull(),
-  isActive: boolean("is_active").default(true),
-});
+// Advanced arbitrage opportunities with ML predictions
+export const opportunities = pgTable('opportunities', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  eventId: text('event_id').notNull(),
+  sport: text('sport').notNull(),
+  league: text('league'),
+  homeTeam: text('home_team').notNull(),
+  awayTeam: text('away_team').notNull(),
+  market: text('market').notNull(),
+  type: text('type').notNull(), // arbitrage, value_bet, middle_bet, scalping
+  profitMargin: decimal('profit_margin', { precision: 5, scale: 2 }).notNull(),
+  totalStake: decimal('total_stake', { precision: 15, scale: 2 }).notNull(),
+  expectedProfit: decimal('expected_profit', { precision: 15, scale: 2 }).notNull(),
+  roi: decimal('roi', { precision: 5, scale: 2 }).notNull(),
+  variance: decimal('variance', { precision: 5, scale: 2 }),
+  sharpeRatio: decimal('sharpe_ratio', { precision: 5, scale: 2 }),
+  kellyFraction: decimal('kelly_fraction', { precision: 5, scale: 4 }),
+  confidenceScore: decimal('confidence_score', { precision: 3, scale: 2 }).default('100'),
+  riskScore: decimal('risk_score', { precision: 3, scale: 2 }),
+  liquidityScore: decimal('liquidity_score', { precision: 3, scale: 2 }),
+  timeDecay: decimal('time_decay', { precision: 5, scale: 4 }),
+  legs: json('legs').$type<Array<{
+    bookmakerId: number;
+    bookmakerName: string;
+    selection: string;
+    odds: number;
+    stake: number;
+    maxStake: number;
+  }>>(),
+  eventStartTime: timestamp('event_start_time'),
+  expiresAt: timestamp('expires_at'),
+  isActive: boolean('is_active').default(true),
+  priority: text('priority').default('medium'), // low, medium, high, critical
+  tags: text('tags').array(),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow()
+}, (table) => ({
+  sportIdx: index('opportunities_sport_idx').on(table.sport),
+  typeIdx: index('opportunities_type_idx').on(table.type),
+  profitIdx: index('opportunities_profit_idx').on(table.profitMargin),
+  activeIdx: index('opportunities_active_idx').on(table.isActive),
+  priorityIdx: index('opportunities_priority_idx').on(table.priority),
+  expiresIdx: index('opportunities_expires_idx').on(table.expiresAt)
+}));
 
-// Events table
-export const events = pgTable("events", {
-  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
-  sportId: uuid("sport_id").notNull(),
-  homeTeam: varchar("home_team").notNull(),
-  awayTeam: varchar("away_team").notNull(),
-  league: varchar("league"),
-  startTime: timestamp("start_time").notNull(),
-  isLive: boolean("is_live").default(false),
-  status: varchar("status").default("scheduled"), // scheduled, live, finished
-  createdAt: timestamp("created_at").defaultNow(),
-});
+// Advanced bet tracking with performance analytics
+export const bets = pgTable('bets', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: integer('user_id').references(() => users.id),
+  opportunityId: uuid('opportunity_id').references(() => opportunities.id),
+  bookmakerId: integer('bookmaker_id').references(() => bookmakers.id),
+  eventId: text('event_id'),
+  betType: text('bet_type').notNull(), // single, arbitrage, value_bet, system
+  selection: text('selection').notNull(),
+  odds: decimal('odds', { precision: 10, scale: 3 }).notNull(),
+  stake: decimal('stake', { precision: 15, scale: 2 }).notNull(),
+  potentialWin: decimal('potential_win', { precision: 15, scale: 2 }),
+  actualWin: decimal('actual_win', { precision: 15, scale: 2 }),
+  profit: decimal('profit', { precision: 15, scale: 2 }),
+  status: text('status').default('pending'), // pending, won, lost, void, cashed_out
+  placedAt: timestamp('placed_at').defaultNow(),
+  settledAt: timestamp('settled_at'),
+  cashoutAt: timestamp('cashout_at'),
+  cashoutValue: decimal('cashout_value', { precision: 15, scale: 2 }),
+  betReference: text('bet_reference'),
+  marketType: text('market_type'),
+  sport: text('sport'),
+  league: text('league'),
+  homeTeam: text('home_team'),
+  awayTeam: text('away_team'),
+  expectedValue: decimal('expected_value', { precision: 5, scale: 2 }),
+  actualValue: decimal('actual_value', { precision: 5, scale: 2 }),
+  variance: decimal('variance', { precision: 5, scale: 2 }),
+  tags: text('tags').array(),
+  notes: text('notes'),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow()
+}, (table) => ({
+  userIdx: index('bets_user_idx').on(table.userId),
+  statusIdx: index('bets_status_idx').on(table.status),
+  placedIdx: index('bets_placed_idx').on(table.placedAt),
+  sportIdx: index('bets_sport_idx').on(table.sport),
+  profitIdx: index('bets_profit_idx').on(table.profit)
+}));
 
-// Odds table
-export const odds = pgTable("odds", {
-  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
-  eventId: uuid("event_id").notNull(),
-  bookmakerId: uuid("bookmaker_id").notNull(),
-  market: varchar("market").notNull(), // match_winner, over_under, etc.
-  selection: varchar("selection").notNull(), // home, away, over, under, etc.
-  odds: decimal("odds", { precision: 8, scale: 3 }).notNull(),
-  isActive: boolean("is_active").default(true),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow(),
-});
+// AI model predictions and performance tracking
+export const predictions = pgTable('predictions', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  eventId: text('event_id').notNull(),
+  modelVersion: text('model_version').notNull(),
+  sport: text('sport').notNull(),
+  market: text('market').notNull(),
+  homeTeam: text('home_team'),
+  awayTeam: text('away_team'),
+  predictedOutcome: text('predicted_outcome'),
+  trueProbability: decimal('true_probability', { precision: 5, scale: 4 }),
+  bookmakerOdds: decimal('bookmaker_odds', { precision: 10, scale: 3 }),
+  impliedProbability: decimal('implied_probability', { precision: 5, scale: 4 }),
+  edge: decimal('edge', { precision: 5, scale: 4 }),
+  confidence: decimal('confidence', { precision: 3, scale: 2 }),
+  expectedValue: decimal('expected_value', { precision: 5, scale: 2 }),
+  kellyStake: decimal('kelly_stake', { precision: 5, scale: 4 }),
+  actualOutcome: text('actual_outcome'),
+  isCorrect: boolean('is_correct'),
+  profit: decimal('profit', { precision: 15, scale: 2 }),
+  features: json('features').$type<Record<string, any>>(),
+  eventStartTime: timestamp('event_start_time'),
+  predictionMadeAt: timestamp('prediction_made_at').defaultNow(),
+  resultRecordedAt: timestamp('result_recorded_at'),
+  createdAt: timestamp('created_at').defaultNow()
+}, (table) => ({
+  eventIdx: index('predictions_event_idx').on(table.eventId),
+  modelIdx: index('predictions_model_idx').on(table.modelVersion),
+  sportIdx: index('predictions_sport_idx').on(table.sport),
+  edgeIdx: index('predictions_edge_idx').on(table.edge),
+  accuracyIdx: index('predictions_accuracy_idx').on(table.isCorrect)
+}));
 
-// Arbitrage opportunities table
-export const opportunities = pgTable("opportunities", {
-  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
-  eventId: uuid("event_id").notNull(),
-  market: varchar("market").notNull(),
-  profit: decimal("profit", { precision: 5, scale: 3 }).notNull(), // profit percentage
-  stakes: jsonb("stakes").notNull(), // stake distribution across bookmakers
-  expiresAt: timestamp("expires_at"),
-  isActive: boolean("is_active").default(true),
-  createdAt: timestamp("created_at").defaultNow(),
-});
+// Advanced portfolio management
+export const portfolios = pgTable('portfolios', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: integer('user_id').references(() => users.id),
+  name: text('name').notNull(),
+  description: text('description'),
+  strategy: text('strategy').default('balanced'), // conservative, balanced, aggressive, custom
+  totalBalance: decimal('total_balance', { precision: 15, scale: 2 }).default('0'),
+  availableBalance: decimal('available_balance', { precision: 15, scale: 2 }).default('0'),
+  allocatedBalance: decimal('allocated_balance', { precision: 15, scale: 2 }).default('0'),
+  totalReturn: decimal('total_return', { precision: 15, scale: 2 }).default('0'),
+  totalReturnPct: decimal('total_return_pct', { precision: 5, scale: 2 }).default('0'),
+  maxDrawdown: decimal('max_drawdown', { precision: 5, scale: 2 }).default('0'),
+  sharpeRatio: decimal('sharpe_ratio', { precision: 5, scale: 2 }).default('0'),
+  sortinoRatio: decimal('sortino_ratio', { precision: 5, scale: 2 }).default('0'),
+  calmarRatio: decimal('calmar_ratio', { precision: 5, scale: 2 }).default('0'),
+  volatility: decimal('volatility', { precision: 5, scale: 2 }).default('0'),
+  winRate: decimal('win_rate', { precision: 5, scale: 2 }).default('0'),
+  profitFactor: decimal('profit_factor', { precision: 5, scale: 2 }).default('0'),
+  riskScore: decimal('risk_score', { precision: 3, scale: 2 }).default('50'),
+  diversificationScore: decimal('diversification_score', { precision: 3, scale: 2 }).default('50'),
+  autoRebalance: boolean('auto_rebalance').default(false),
+  rebalanceThreshold: decimal('rebalance_threshold', { precision: 3, scale: 2 }).default('5'),
+  maxPositionSize: decimal('max_position_size', { precision: 3, scale: 2 }).default('10'),
+  stopLossEnabled: boolean('stop_loss_enabled').default(false),
+  stopLossThreshold: decimal('stop_loss_threshold', { precision: 3, scale: 2 }).default('5'),
+  isActive: boolean('is_active').default(true),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow()
+}, (table) => ({
+  userIdx: index('portfolios_user_idx').on(table.userId),
+  strategyIdx: index('portfolios_strategy_idx').on(table.strategy),
+  activeIdx: index('portfolios_active_idx').on(table.isActive)
+}));
 
-// Bets table
-export const bets = pgTable("bets", {
-  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
-  userId: varchar("user_id").notNull(),
-  opportunityId: uuid("opportunity_id"),
-  eventId: uuid("event_id").notNull(),
-  bookmakerId: uuid("bookmaker_id").notNull(),
-  market: varchar("market").notNull(),
-  selection: varchar("selection").notNull(),
-  odds: decimal("odds", { precision: 8, scale: 3 }).notNull(),
-  stake: decimal("stake", { precision: 10, scale: 2 }).notNull(),
-  potentialReturn: decimal("potential_return", { precision: 10, scale: 2 }).notNull(),
-  status: varchar("status").default("pending"), // pending, won, lost, void
-  placedAt: timestamp("placed_at").defaultNow(),
-  settledAt: timestamp("settled_at"),
-});
+// Real-time market data and analytics
+export const marketData = pgTable('market_data', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  eventId: text('event_id').notNull(),
+  sport: text('sport').notNull(),
+  market: text('market').notNull(),
+  totalVolume: decimal('total_volume', { precision: 15, scale: 2 }),
+  totalLiquidity: decimal('total_liquidity', { precision: 15, scale: 2 }),
+  avgMargin: decimal('avg_margin', { precision: 5, scale: 2 }),
+  priceMovement: decimal('price_movement', { precision: 5, scale: 2 }),
+  volatilityIndex: decimal('volatility_index', { precision: 5, scale: 2 }),
+  arbitrageOpportunities: integer('arbitrage_opportunities').default(0),
+  valueOpportunities: integer('value_opportunities').default(0),
+  bookmakerCount: integer('bookmaker_count'),
+  lastArbitrageTime: timestamp('last_arbitrage_time'),
+  peakArbitrageMargin: decimal('peak_arbitrage_margin', { precision: 5, scale: 2 }),
+  sustainabilityScore: decimal('sustainability_score', { precision: 3, scale: 2 }),
+  inefficiencyScore: decimal('inefficiency_score', { precision: 3, scale: 2 }),
+  timestamp: timestamp('timestamp').defaultNow(),
+  createdAt: timestamp('created_at').defaultNow()
+}, (table) => ({
+  eventMarketIdx: index('market_data_event_market_idx').on(table.eventId, table.market),
+  sportIdx: index('market_data_sport_idx').on(table.sport),
+  timestampIdx: index('market_data_timestamp_idx').on(table.timestamp),
+  volumeIdx: index('market_data_volume_idx').on(table.totalVolume)
+}));
 
-// ML Predictions table
-export const trueProbabilities = pgTable("true_probabilities", {
-  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
-  eventId: uuid("event_id").notNull(),
-  market: varchar("market").notNull(),
-  selection: varchar("selection").notNull(),
-  probability: decimal("probability", { precision: 5, scale: 4 }).notNull(),
-  confidence: decimal("confidence", { precision: 5, scale: 4 }),
-  isValueBet: boolean("is_value_bet").default(false),
-  createdAt: timestamp("created_at").defaultNow(),
-});
+// Advanced user analytics and behavior tracking
+export const userAnalytics = pgTable('user_analytics', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: integer('user_id').references(() => users.id),
+  sessionId: text('session_id'),
+  eventType: text('event_type').notNull(), // page_view, bet_placed, opportunity_viewed, etc.
+  eventData: json('event_data').$type<Record<string, any>>(),
+  userAgent: text('user_agent'),
+  ipAddress: text('ip_address'),
+  country: text('country'),
+  device: text('device'),
+  browser: text('browser'),
+  referrer: text('referrer'),
+  timestamp: timestamp('timestamp').defaultNow(),
+  createdAt: timestamp('created_at').defaultNow()
+}, (table) => ({
+  userIdx: index('user_analytics_user_idx').on(table.userId),
+  eventIdx: index('user_analytics_event_idx').on(table.eventType),
+  timestampIdx: index('user_analytics_timestamp_idx').on(table.timestamp)
+}));
 
-// Referrals table
-export const referrals = pgTable("referrals", {
-  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
-  referrerId: varchar("referrer_id").notNull(),
-  referredUserId: varchar("referred_user_id"),
-  referralCode: varchar("referral_code").unique().notNull(),
-  clicks: integer("clicks").default(0),
-  conversions: integer("conversions").default(0),
-  totalEarnings: decimal("total_earnings", { precision: 10, scale: 2 }).default("0.00"),
-  status: varchar("status").default("active"), // active, paused, completed
-  createdAt: timestamp("created_at").defaultNow(),
-});
+// Automated trading rules and strategies
+export const tradingRules = pgTable('trading_rules', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  userId: integer('user_id').references(() => users.id),
+  portfolioId: uuid('portfolio_id').references(() => portfolios.id),
+  name: text('name').notNull(),
+  description: text('description'),
+  ruleType: text('rule_type').notNull(), // arbitrage, value_bet, kelly, martingale, etc.
+  conditions: json('conditions').$type<Record<string, any>>(),
+  actions: json('actions').$type<Record<string, any>>(),
+  minProfitMargin: decimal('min_profit_margin', { precision: 5, scale: 2 }),
+  maxStakePercent: decimal('max_stake_percent', { precision: 3, scale: 2 }),
+  minOdds: decimal('min_odds', { precision: 10, scale: 3 }),
+  maxOdds: decimal('max_odds', { precision: 10, scale: 3 }),
+  sportsFilter: text('sports_filter').array(),
+  bookmakersFilter: text('bookmakers_filter').array(),
+  timeWindows: json('time_windows').$type<Array<{ start: string; end: string; enabled: boolean }>>(),
+  dailyLimit: decimal('daily_limit', { precision: 15, scale: 2 }),
+  weeklyLimit: decimal('weekly_limit', { precision: 15, scale: 2 }),
+  isEnabled: boolean('is_enabled').default(true),
+  priority: integer('priority').default(5),
+  lastExecuted: timestamp('last_executed'),
+  executionCount: integer('execution_count').default(0),
+  successRate: decimal('success_rate', { precision: 5, scale: 2 }).default('0'),
+  totalProfit: decimal('total_profit', { precision: 15, scale: 2 }).default('0'),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow()
+}, (table) => ({
+  userIdx: index('trading_rules_user_idx').on(table.userId),
+  portfolioIdx: index('trading_rules_portfolio_idx').on(table.portfolioId),
+  typeIdx: index('trading_rules_type_idx').on(table.ruleType),
+  enabledIdx: index('trading_rules_enabled_idx').on(table.isEnabled)
+}));
 
 // Relations
 export const usersRelations = relations(users, ({ many }) => ({
   bets: many(bets),
-  referrals: many(referrals, { relationName: "referrer" }),
-  referredBy: many(referrals, { relationName: "referred" }),
-}));
-
-export const sportsRelations = relations(sports, ({ many }) => ({
-  events: many(events),
-  bookmakerSports: many(bookmakerSports),
+  portfolios: many(portfolios),
+  tradingRules: many(tradingRules),
+  analytics: many(userAnalytics)
 }));
 
 export const bookmakersRelations = relations(bookmakers, ({ many }) => ({
   odds: many(odds),
-  bets: many(bets),
-  bookmakerSports: many(bookmakerSports),
+  bets: many(bets)
 }));
 
-export const eventsRelations = relations(events, ({ one, many }) => ({
-  sport: one(sports, {
-    fields: [events.sportId],
-    references: [sports.id],
-  }),
-  odds: many(odds),
-  opportunities: many(opportunities),
-  bets: many(bets),
-  trueProbabilities: many(trueProbabilities),
-}));
-
-export const oddsRelations = relations(odds, ({ one }) => ({
-  event: one(events, {
-    fields: [odds.eventId],
-    references: [events.id],
-  }),
-  bookmaker: one(bookmakers, {
-    fields: [odds.bookmakerId],
-    references: [bookmakers.id],
-  }),
-}));
-
-export const opportunitiesRelations = relations(opportunities, ({ one, many }) => ({
-  event: one(events, {
-    fields: [opportunities.eventId],
-    references: [events.id],
-  }),
-  bets: many(bets),
+export const opportunitiesRelations = relations(opportunities, ({ many }) => ({
+  bets: many(bets)
 }));
 
 export const betsRelations = relations(bets, ({ one }) => ({
-  user: one(users, {
-    fields: [bets.userId],
-    references: [users.id],
-  }),
-  event: one(events, {
-    fields: [bets.eventId],
-    references: [events.id],
-  }),
-  bookmaker: one(bookmakers, {
-    fields: [bets.bookmakerId],
-    references: [bookmakers.id],
-  }),
-  opportunity: one(opportunities, {
-    fields: [bets.opportunityId],
-    references: [opportunities.id],
-  }),
+  user: one(users, { fields: [bets.userId], references: [users.id] }),
+  bookmaker: one(bookmakers, { fields: [bets.bookmakerId], references: [bookmakers.id] }),
+  opportunity: one(opportunities, { fields: [bets.opportunityId], references: [opportunities.id] })
+}));
+
+export const portfoliosRelations = relations(portfolios, ({ one, many }) => ({
+  user: one(users, { fields: [portfolios.userId], references: [users.id] }),
+  tradingRules: many(tradingRules)
+}));
+
+export const tradingRulesRelations = relations(tradingRules, ({ one }) => ({
+  user: one(users, { fields: [tradingRules.userId], references: [users.id] }),
+  portfolio: one(portfolios, { fields: [tradingRules.portfolioId], references: [portfolios.id] })
 }));
 
 // Insert schemas
-export const insertUserSchema = createInsertSchema(users).pick({
-  id: true,
-  email: true,
-  firstName: true,
-  lastName: true,
-  profileImageUrl: true,
-});
-
-export const insertSportSchema = createInsertSchema(sports).omit({
-  id: true,
-  createdAt: true,
-});
-
-export const insertBookmakerSchema = createInsertSchema(bookmakers).omit({
-  id: true,
-  createdAt: true,
-  lastUpdate: true,
-});
-
-export const insertEventSchema = createInsertSchema(events).omit({
-  id: true,
-  createdAt: true,
-});
-
-export const insertOddsSchema = createInsertSchema(odds).omit({
-  id: true,
-  createdAt: true,
-  updatedAt: true,
-});
-
-export const insertBetSchema = createInsertSchema(bets).omit({
-  id: true,
-  placedAt: true,
-  settledAt: true,
-});
+export const insertUserSchema = createInsertSchema(users);
+export const insertBookmakerSchema = createInsertSchema(bookmakers);
+export const insertOpportunitySchema = createInsertSchema(opportunities);
+export const insertBetSchema = createInsertSchema(bets);
+export const insertPredictionSchema = createInsertSchema(predictions);
+export const insertPortfolioSchema = createInsertSchema(portfolios);
+export const insertTradingRuleSchema = createInsertSchema(tradingRules);
 
 // Types
-export type UpsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
-export type Sport = typeof sports.$inferSelect;
-export type InsertSport = z.infer<typeof insertSportSchema>;
+export type InsertUser = z.infer<typeof insertUserSchema>;
 export type Bookmaker = typeof bookmakers.$inferSelect;
 export type InsertBookmaker = z.infer<typeof insertBookmakerSchema>;
-export type Event = typeof events.$inferSelect;
-export type InsertEvent = z.infer<typeof insertEventSchema>;
-export type Odds = typeof odds.$inferSelect;
-export type InsertOdds = z.infer<typeof insertOddsSchema>;
 export type Opportunity = typeof opportunities.$inferSelect;
+export type InsertOpportunity = z.infer<typeof insertOpportunitySchema>;
 export type Bet = typeof bets.$inferSelect;
 export type InsertBet = z.infer<typeof insertBetSchema>;
-export type TrueProbability = typeof trueProbabilities.$inferSelect;
-export type Referral = typeof referrals.$inferSelect;
+export type Prediction = typeof predictions.$inferSelect;
+export type InsertPrediction = z.infer<typeof insertPredictionSchema>;
+export type Portfolio = typeof portfolios.$inferSelect;
+export type InsertPortfolio = z.infer<typeof insertPortfolioSchema>;
+export type TradingRule = typeof tradingRules.$inferSelect;
+export type InsertTradingRule = z.infer<typeof insertTradingRuleSchema>;

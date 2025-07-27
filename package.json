@@ -11,6 +11,7 @@
     "db:push": "drizzle-kit push"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.37.0",
     "@axe-core/playwright": "^4.10.2",
     "@capacitor/app": "^7.0.1",
     "@capacitor/core": "^7.4.2",

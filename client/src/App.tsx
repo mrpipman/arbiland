@@ -35,6 +35,7 @@ import RiskManagement from "@/pages/risk-management";
 import CompetitiveIntelligence from "@/pages/competitive-intelligence";
 import Profile from "@/pages/profile";
 import Portfolio from "@/pages/portfolio";
+import Monopolization from "@/pages/monopolization";
 
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -92,6 +93,7 @@ function Router() {
           <Route path="/competitive-intelligence" component={CompetitiveIntelligence} />
           <Route path="/profile" component={Profile} />
           <Route path="/portfolio" component={Portfolio} />
+          <Route path="/monopolization" component={Monopolization} />
           <Route component={NotFound} />
         </Switch>
       </div>

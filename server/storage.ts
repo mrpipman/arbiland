@@ -1,448 +1,565 @@
-import {
-  users,
-  bookmakers,
-  sports,
-  events,
-  odds,
-  opportunities,
-  bets,
-  trueProbabilities,
-  referrals,
-  type User,
-  type UpsertUser,
-  type Bookmaker,
+import { 
+  users, 
+  bookmakers, 
+  opportunities, 
+  bets, 
+  predictions, 
+  portfolios, 
+  tradingRules,
+  marketData,
+  userAnalytics,
+  type User, 
+  type InsertUser, 
+  type Bookmaker, 
   type InsertBookmaker,
-  type Sport,
-  type InsertSport,
-  type Event,
-  type InsertEvent,
-  type Odds,
-  type InsertOdds,
   type Opportunity,
+  type InsertOpportunity,
   type Bet,
   type InsertBet,
-  type TrueProbability,
-  type Referral,
-} from "@shared/schema";
-import { db } from "./db";
-import { eq, desc, and, sql, ilike, count } from "drizzle-orm";
+  type Prediction,
+  type InsertPrediction,
+  type Portfolio,
+  type InsertPortfolio,
+  type TradingRule,
+  type InsertTradingRule
+} from '@shared/schema';
+import { db } from './db';
+import { eq, and, gte, lte, desc, asc, sql, count, sum, avg } from 'drizzle-orm';
 
+/**
+ * Advanced Storage Interface for Market Monopolization Platform
+ */
 export interface IStorage {
-  // User operations (mandatory for Replit Auth)
-  getUser(id: string): Promise<User | undefined>;
-  upsertUser(user: UpsertUser): Promise<User>;
+  // User management
+  getUser(id: number): Promise<User | undefined>;
+  getUserByExternalId(externalId: string): Promise<User | undefined>;
+  getUserByUsername(username: string): Promise<User | undefined>;
+  createUser(insertUser: InsertUser): Promise<User>;
+  updateUser(id: number, updates: Partial<User>): Promise<User>;
 
-  // Bookmaker operations
-  getBookmakers(limit?: number, offset?: number, search?: string, country?: string): Promise<{ bookmakers: Bookmaker[]; total: number }>;
-  getBookmaker(id: string): Promise<Bookmaker | undefined>;
-  createBookmaker(bookmaker: InsertBookmaker): Promise<Bookmaker>;
-  updateBookmakerStatus(id: string, status: string, lastUpdate?: Date): Promise<void>;
+  // Bookmaker management
+  getBookmaker(id: number): Promise<Bookmaker | undefined>;
+  getBookmakers(filters?: { isActive?: boolean; country?: string }): Promise<Bookmaker[]>;
+  createBookmaker(insertBookmaker: InsertBookmaker): Promise<Bookmaker>;
+  updateBookmaker(id: number, updates: Partial<Bookmaker>): Promise<Bookmaker>;
 
-  // Sports operations
-  getSports(): Promise<Sport[]>;
-  createSport(sport: InsertSport): Promise<Sport>;
+  // Opportunity management
+  getOpportunity(id: string): Promise<Opportunity | undefined>;
+  getOpportunities(filters?: { 
+    sport?: string; 
+    type?: string; 
+    isActive?: boolean;
+    minProfitMargin?: number;
+    limit?: number;
+  }): Promise<Opportunity[]>;
+  createOpportunity(insertOpportunity: InsertOpportunity): Promise<Opportunity>;
+  updateOpportunity(id: string, updates: Partial<Opportunity>): Promise<Opportunity>;
+  deleteOpportunity(id: string): Promise<void>;
 
-  // Events operations
-  getEvents(sportId?: string, isLive?: boolean): Promise<Event[]>;
-  createEvent(event: InsertEvent): Promise<Event>;
+  // Bet management
+  getBet(id: string): Promise<Bet | undefined>;
+  getBets(filters?: { 
+    userId?: number; 
+    status?: string; 
+    sport?: string;
+    dateFrom?: Date;
+    dateTo?: Date;
+    limit?: number;
+  }): Promise<Bet[]>;
+  createBet(insertBet: InsertBet): Promise<Bet>;
+  updateBet(id: string, updates: Partial<Bet>): Promise<Bet>;
 
-  // Odds operations
-  getOddsForEvent(eventId: string): Promise<Odds[]>;
-  upsertOdds(odds: InsertOdds): Promise<Odds>;
+  // Prediction management
+  getPrediction(id: string): Promise<Prediction | undefined>;
+  getPredictions(filters?: { 
+    sport?: string; 
+    modelVersion?: string;
+    minEdge?: number;
+    limit?: number;
+  }): Promise<Prediction[]>;
+  createPrediction(insertPrediction: InsertPrediction): Promise<Prediction>;
+  updatePrediction(id: string, updates: Partial<Prediction>): Promise<Prediction>;
 
-  // Opportunities operations
-  getActiveOpportunities(limit?: number, offset?: number, sport?: string, minProfit?: number): Promise<{ opportunities: any[]; total: number }>;
-  getOpportunities(params: any): Promise<any[]>;
-  getOpportunity(id: string): Promise<any>;
-  createOpportunity(opportunity: any): Promise<Opportunity>;
+  // Portfolio management
+  getPortfolio(id: string): Promise<Portfolio | undefined>;
+  getPortfolios(userId: number): Promise<Portfolio[]>;
+  createPortfolio(insertPortfolio: InsertPortfolio): Promise<Portfolio>;
+  updatePortfolio(id: string, updates: Partial<Portfolio>): Promise<Portfolio>;
 
-  // Bets operations
-  getUserBets(userId: string, limit?: number): Promise<Bet[]>;
-  createBet(bet: InsertBet): Promise<Bet>;
+  // Trading rules management
+  getTradingRule(id: string): Promise<TradingRule | undefined>;
+  getTradingRules(filters?: { 
+    userId?: number; 
+    portfolioId?: string;
+    isEnabled?: boolean;
+  }): Promise<TradingRule[]>;
+  createTradingRule(insertTradingRule: InsertTradingRule): Promise<TradingRule>;
+  updateTradingRule(id: string, updates: Partial<TradingRule>): Promise<TradingRule>;
 
-  // ML Predictions operations
-  getTrueProbabilities(eventIds: string[]): Promise<TrueProbability[]>;
-  saveTrueProbability(prediction: any): Promise<TrueProbability>;
-
-  // Referrals operations
-  getUserReferrals(userId: string): Promise<Referral[]>;
-  createReferral(referral: any): Promise<Referral>;
-
-  // Analytics operations
-  getStatsLive(): Promise<any>;
-  getStatsPrematch(): Promise<any>;
-  getDashboardMetrics(userId: string): Promise<any>;
+  // Analytics and statistics
+  getUserStats(userId: number): Promise<{
+    totalBets: number;
+    totalProfit: string;
+    winRate: string;
+    avgReturn: string;
+    sharpeRatio: string;
+  }>;
+  getMarketStats(): Promise<{
+    totalOpportunities: number;
+    avgProfitMargin: string;
+    totalVolume: string;
+    bookmakerCount: number;
+  }>;
+  getDashboardMetrics(userId: number): Promise<{
+    portfolio: {
+      totalBalance: string;
+      totalReturn: string;
+      winRate: string;
+      sharpeRatio: string;
+    };
+    opportunities: {
+      live: number;
+      arbitrage: number;
+      valueBets: number;
+      scalping: number;
+    };
+    recentBets: Bet[];
+    topOpportunities: Opportunity[];
+  }>;
 }
 
+/**
+ * Database-backed storage implementation
+ */
 export class DatabaseStorage implements IStorage {
-  // User operations (mandatory for Replit Auth)
-  async getUser(id: string): Promise<User | undefined> {
+  // User management
+  async getUser(id: number): Promise<User | undefined> {
     const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user || undefined;
+  }
+
+  async getUserByExternalId(externalId: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, parseInt(externalId)));
+    return user || undefined;
+  }
+
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user || undefined;
+  }
+
+  async createUser(insertUser: InsertUser): Promise<User> {
+    const [user] = await db.insert(users).values(insertUser).returning();
     return user;
   }
 
-  async upsertUser(userData: UpsertUser): Promise<User> {
+  async updateUser(id: number, updates: Partial<User>): Promise<User> {
     const [user] = await db
-      .insert(users)
-      .values(userData)
-      .onConflictDoUpdate({
-        target: users.id,
-        set: {
-          ...userData,
-          updatedAt: new Date(),
-        },
-      })
+      .update(users)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(users.id, id))
       .returning();
     return user;
   }
 
-  // Bookmaker operations
-  async getBookmakers(limit = 100, offset = 0, search?: string, country?: string): Promise<{ bookmakers: Bookmaker[]; total: number }> {
-    let query = db.select().from(bookmakers);
-    let countQuery = db.select({ count: count() }).from(bookmakers);
-
-    const conditions = [];
-    if (search) {
-      conditions.push(ilike(bookmakers.name, `%${search}%`));
-    }
-    if (country) {
-      conditions.push(eq(bookmakers.country, country));
-    }
-
-    if (conditions.length > 0) {
-      const whereCondition = and(...conditions);
-      query = query.where(whereCondition);
-      countQuery = countQuery.where(whereCondition);
-    }
-
-    const bookmakerResults = await query.limit(limit).offset(offset).orderBy(bookmakers.name);
-    const totalResults = await countQuery;
-
-    return {
-      bookmakers: bookmakerResults,
-      total: totalResults[0]?.count || 0,
-    };
+  // Bookmaker management
+  async getBookmaker(id: number): Promise<Bookmaker | undefined> {
+    const [bookmaker] = await db.select().from(bookmakers).where(eq(bookmakers.id, id));
+    return bookmaker || undefined;
   }
 
-  async getBookmaker(id: string): Promise<Bookmaker | undefined> {
-    const [bookmaker] = await db.select().from(bookmakers).where(eq(bookmakers.id, id));
+  async getBookmakers(filters: { isActive?: boolean; country?: string } = {}): Promise<Bookmaker[]> {
+    let query = db.select().from(bookmakers);
+    
+    const conditions = [];
+    if (filters.isActive !== undefined) {
+      conditions.push(eq(bookmakers.isActive, filters.isActive));
+    }
+    if (filters.country) {
+      conditions.push(eq(bookmakers.country, filters.country));
+    }
+    
+    if (conditions.length > 0) {
+      query = query.where(and(...conditions));
+    }
+    
+    return query.orderBy(desc(bookmakers.trustScore));
+  }
+
+  async createBookmaker(insertBookmaker: InsertBookmaker): Promise<Bookmaker> {
+    const [bookmaker] = await db.insert(bookmakers).values(insertBookmaker).returning();
     return bookmaker;
   }
 
-  async createBookmaker(bookmaker: InsertBookmaker): Promise<Bookmaker> {
-    const [created] = await db.insert(bookmakers).values(bookmaker).returning();
-    return created;
-  }
-
-  async updateBookmakerStatus(id: string, status: string, lastUpdate = new Date()): Promise<void> {
-    await db
+  async updateBookmaker(id: number, updates: Partial<Bookmaker>): Promise<Bookmaker> {
+    const [bookmaker] = await db
       .update(bookmakers)
-      .set({ apiStatus: status, lastUpdate })
-      .where(eq(bookmakers.id, id));
-  }
-
-  // Sports operations
-  async getSports(): Promise<Sport[]> {
-    return await db.select().from(sports).where(eq(sports.isActive, true)).orderBy(sports.name);
-  }
-
-  async createSport(sport: InsertSport): Promise<Sport> {
-    const [created] = await db.insert(sports).values(sport).returning();
-    return created;
-  }
-
-  // Events operations
-  async getEvents(sportId?: string, isLive?: boolean): Promise<Event[]> {
-    let query = db.select().from(events);
-    
-    const conditions = [];
-    if (sportId) {
-      conditions.push(eq(events.sportId, sportId));
-    }
-    if (isLive !== undefined) {
-      conditions.push(eq(events.isLive, isLive));
-    }
-
-    if (conditions.length > 0) {
-      query = query.where(and(...conditions));
-    }
-
-    return await query.orderBy(events.startTime);
-  }
-
-  async createEvent(event: InsertEvent): Promise<Event> {
-    const [created] = await db.insert(events).values(event).returning();
-    return created;
-  }
-
-  // Odds operations
-  async getOddsForEvent(eventId: string): Promise<Odds[]> {
-    return await db
-      .select()
-      .from(odds)
-      .where(and(eq(odds.eventId, eventId), eq(odds.isActive, true)))
-      .orderBy(odds.market, odds.selection);
-  }
-
-  async upsertOdds(oddsData: InsertOdds): Promise<Odds> {
-    const [odds_] = await db
-      .insert(odds)
-      .values({ ...oddsData, updatedAt: new Date() })
-      .onConflictDoUpdate({
-        target: [odds.eventId, odds.bookmakerId, odds.market, odds.selection],
-        set: {
-          odds: oddsData.odds,
-          updatedAt: new Date(),
-        },
-      })
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(bookmakers.id, id))
       .returning();
-    return odds_;
+    return bookmaker;
   }
 
-  // Opportunities operations
-  async getActiveOpportunities(limit = 50, offset = 0, sport?: string, minProfit?: number): Promise<{ opportunities: any[]; total: number }> {
-    const query = sql`
-      SELECT 
-        o.*,
-        e.home_team,
-        e.away_team,
-        e.league,
-        e.start_time,
-        e.is_live,
-        s.name as sport_name,
-        s.icon as sport_icon
-      FROM opportunities o
-      JOIN events e ON o.event_id = e.id
-      JOIN sports s ON e.sport_id = s.id
-      WHERE o.is_active = true
-        AND o.expires_at > NOW()
-        ${sport ? sql`AND s.name = ${sport}` : sql``}
-        ${minProfit ? sql`AND o.profit >= ${minProfit}` : sql``}
-      ORDER BY o.profit DESC, o.created_at DESC
-      LIMIT ${limit} OFFSET ${offset}
-    `;
-
-    const countQuery = sql`
-      SELECT COUNT(*) as total
-      FROM opportunities o
-      JOIN events e ON o.event_id = e.id
-      JOIN sports s ON e.sport_id = s.id
-      WHERE o.is_active = true
-        AND o.expires_at > NOW()
-        ${sport ? sql`AND s.name = ${sport}` : sql``}
-        ${minProfit ? sql`AND o.profit >= ${minProfit}` : sql``}
-    `;
-
-    const [opportunityResults, totalResults] = await Promise.all([
-      db.execute(query),
-      db.execute(countQuery),
-    ]);
-
-    return {
-      opportunities: opportunityResults.rows as any[],
-      total: (totalResults.rows[0] as any).total,
-    };
-  }
-
-  async getOpportunities(params: any): Promise<any[]> {
-    let query = db.select().from(opportunities);
-    const conditions = [];
-    
-    if (params.sport) {
-      conditions.push(sql`EXISTS (
-        SELECT 1 FROM events e 
-        JOIN sports s ON e.sport_id = s.id 
-        WHERE e.id = opportunities.event_id AND s.name = ${params.sport}
-      )`);
-    }
-    
-    if (params.country) {
-      conditions.push(sql`country = ${params.country}`);
-    }
-    
-    if (params.minROI) {
-      conditions.push(sql`roi >= ${params.minROI}`);
-    }
-    
-    if (params.maxROI) {
-      conditions.push(sql`roi <= ${params.maxROI}`);
-    }
-    
-    if (params.isLive !== undefined) {
-      conditions.push(sql`EXISTS (
-        SELECT 1 FROM events e 
-        WHERE e.id = opportunities.event_id AND e.is_live = ${params.isLive}
-      )`);
-    }
-    
-    if (conditions.length > 0) {
-      query = query.where(and(...conditions));
-    }
-    
-    if (params.limit) {
-      query = query.limit(params.limit);
-    }
-    
-    if (params.offset) {
-      query = query.offset(params.offset);
-    }
-    
-    const results = await query.orderBy(desc(opportunities.createdAt));
-    return results as any[];
-  }
-
-  async getOpportunity(id: string): Promise<any> {
+  // Opportunity management
+  async getOpportunity(id: string): Promise<Opportunity | undefined> {
     const [opportunity] = await db.select().from(opportunities).where(eq(opportunities.id, id));
-    return opportunity || {};
+    return opportunity || undefined;
   }
 
-  async createOpportunity(opportunity: any): Promise<Opportunity> {
-    const [created] = await db.insert(opportunities).values(opportunity).returning();
-    return created;
+  async getOpportunities(filters: {
+    sport?: string;
+    type?: string;
+    isActive?: boolean;
+    minProfitMargin?: number;
+    limit?: number;
+  } = {}): Promise<Opportunity[]> {
+    let query = db.select().from(opportunities);
+    
+    const conditions = [];
+    if (filters.sport) {
+      conditions.push(eq(opportunities.sport, filters.sport));
+    }
+    if (filters.type) {
+      conditions.push(eq(opportunities.type, filters.type));
+    }
+    if (filters.isActive !== undefined) {
+      conditions.push(eq(opportunities.isActive, filters.isActive));
+    }
+    if (filters.minProfitMargin) {
+      conditions.push(gte(opportunities.profitMargin, filters.minProfitMargin.toString()));
+    }
+    
+    if (conditions.length > 0) {
+      query = query.where(and(...conditions));
+    }
+    
+    query = query.orderBy(desc(opportunities.profitMargin));
+    
+    if (filters.limit) {
+      query = query.limit(filters.limit);
+    }
+    
+    return query;
   }
 
-  // Bets operations
-  async getUserBets(userId: string, limit = 50): Promise<Bet[]> {
-    return await db
-      .select()
-      .from(bets)
-      .where(eq(bets.userId, userId))
-      .orderBy(desc(bets.placedAt))
-      .limit(limit);
+  async createOpportunity(insertOpportunity: InsertOpportunity): Promise<Opportunity> {
+    const [opportunity] = await db.insert(opportunities).values(insertOpportunity).returning();
+    return opportunity;
   }
 
-  async createBet(bet: InsertBet): Promise<Bet> {
-    const [created] = await db.insert(bets).values(bet).returning();
-    return created;
+  async updateOpportunity(id: string, updates: Partial<Opportunity>): Promise<Opportunity> {
+    const [opportunity] = await db
+      .update(opportunities)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(opportunities.id, id))
+      .returning();
+    return opportunity;
   }
 
-  // ML Predictions operations
-  async getTrueProbabilities(eventIds: string[]): Promise<TrueProbability[]> {
-    return await db
-      .select()
-      .from(trueProbabilities)
-      .where(sql`event_id = ANY(${eventIds})`);
+  async deleteOpportunity(id: string): Promise<void> {
+    await db.delete(opportunities).where(eq(opportunities.id, id));
   }
 
-  async saveTrueProbability(prediction: any): Promise<TrueProbability> {
-    const [created] = await db.insert(trueProbabilities).values(prediction).returning();
-    return created;
+  // Bet management
+  async getBet(id: string): Promise<Bet | undefined> {
+    const [bet] = await db.select().from(bets).where(eq(bets.id, id));
+    return bet || undefined;
   }
 
-  // Referrals operations
-  async getUserReferrals(userId: string): Promise<Referral[]> {
-    return await db
-      .select()
-      .from(referrals)
-      .where(eq(referrals.referrerId, userId))
-      .orderBy(desc(referrals.createdAt));
+  async getBets(filters: {
+    userId?: number;
+    status?: string;
+    sport?: string;
+    dateFrom?: Date;
+    dateTo?: Date;
+    limit?: number;
+  } = {}): Promise<Bet[]> {
+    let query = db.select().from(bets);
+    
+    const conditions = [];
+    if (filters.userId) {
+      conditions.push(eq(bets.userId, filters.userId));
+    }
+    if (filters.status) {
+      conditions.push(eq(bets.status, filters.status));
+    }
+    if (filters.sport) {
+      conditions.push(eq(bets.sport, filters.sport));
+    }
+    if (filters.dateFrom) {
+      conditions.push(gte(bets.placedAt, filters.dateFrom));
+    }
+    if (filters.dateTo) {
+      conditions.push(lte(bets.placedAt, filters.dateTo));
+    }
+    
+    if (conditions.length > 0) {
+      query = query.where(and(...conditions));
+    }
+    
+    query = query.orderBy(desc(bets.placedAt));
+    
+    if (filters.limit) {
+      query = query.limit(filters.limit);
+    }
+    
+    return query;
   }
 
-  async createReferral(referral: any): Promise<Referral> {
-    const [created] = await db.insert(referrals).values(referral).returning();
-    return created;
+  async createBet(insertBet: InsertBet): Promise<Bet> {
+    const [bet] = await db.insert(bets).values(insertBet).returning();
+    return bet;
   }
 
-  // Analytics operations
-  async getStatsLive(): Promise<any> {
-    const query = sql`
-      SELECT 
-        COUNT(*) as total_opportunities,
-        AVG(profit) as avg_profit,
-        SUM(CASE WHEN b.status = 'won' THEN b.potential_return - b.stake ELSE 0 END) as total_profit
-      FROM opportunities o
-      LEFT JOIN bets b ON o.id = b.opportunity_id
-      JOIN events e ON o.event_id = e.id
-      WHERE e.is_live = true
-        AND o.created_at >= NOW() - INTERVAL '24 hours'
-    `;
-
-    const result = await db.execute(query);
-    return result.rows[0];
+  async updateBet(id: string, updates: Partial<Bet>): Promise<Bet> {
+    const [bet] = await db
+      .update(bets)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(bets.id, id))
+      .returning();
+    return bet;
   }
 
-  async getStatsPrematch(): Promise<any> {
-    const query = sql`
-      SELECT 
-        COUNT(*) as total_opportunities,
-        AVG(profit) as avg_profit,
-        SUM(CASE WHEN b.status = 'won' THEN b.potential_return - b.stake ELSE 0 END) as total_profit
-      FROM opportunities o
-      LEFT JOIN bets b ON o.id = b.opportunity_id
-      JOIN events e ON o.event_id = e.id
-      WHERE e.is_live = false
-        AND o.created_at >= NOW() - INTERVAL '24 hours'
-    `;
-
-    const result = await db.execute(query);
-    return result.rows[0];
+  // Prediction management
+  async getPrediction(id: string): Promise<Prediction | undefined> {
+    const [prediction] = await db.select().from(predictions).where(eq(predictions.id, id));
+    return prediction || undefined;
   }
 
-  async getDashboardMetrics(userId: string): Promise<any> {
-    const todayProfitQuery = sql`
-      SELECT COALESCE(SUM(potential_return - stake), 0) as today_profit
-      FROM bets 
-      WHERE user_id = ${userId} 
-        AND status = 'won' 
-        AND placed_at >= CURRENT_DATE
-    `;
+  async getPredictions(filters: {
+    sport?: string;
+    modelVersion?: string;
+    minEdge?: number;
+    limit?: number;
+  } = {}): Promise<Prediction[]> {
+    let query = db.select().from(predictions);
+    
+    const conditions = [];
+    if (filters.sport) {
+      conditions.push(eq(predictions.sport, filters.sport));
+    }
+    if (filters.modelVersion) {
+      conditions.push(eq(predictions.modelVersion, filters.modelVersion));
+    }
+    if (filters.minEdge) {
+      conditions.push(gte(predictions.edge, filters.minEdge.toString()));
+    }
+    
+    if (conditions.length > 0) {
+      query = query.where(and(...conditions));
+    }
+    
+    query = query.orderBy(desc(predictions.edge));
+    
+    if (filters.limit) {
+      query = query.limit(filters.limit);
+    }
+    
+    return query;
+  }
 
-    const liveOpportunitiesQuery = sql`
-      SELECT COUNT(*) as live_opportunities
-      FROM opportunities o
-      JOIN events e ON o.event_id = e.id
-      WHERE o.is_active = true 
-        AND o.expires_at > NOW()
-    `;
+  async createPrediction(insertPrediction: InsertPrediction): Promise<Prediction> {
+    const [prediction] = await db.insert(predictions).values(insertPrediction).returning();
+    return prediction;
+  }
 
-    const monthlyROIQuery = sql`
-      SELECT 
-        CASE 
-          WHEN SUM(stake) > 0 
-          THEN (SUM(CASE WHEN status = 'won' THEN potential_return ELSE 0 END) - SUM(stake)) / SUM(stake) * 100
-          ELSE 0 
-        END as monthly_roi
-      FROM bets 
-      WHERE user_id = ${userId} 
-        AND placed_at >= DATE_TRUNC('month', CURRENT_DATE)
-    `;
+  async updatePrediction(id: string, updates: Partial<Prediction>): Promise<Prediction> {
+    const [prediction] = await db
+      .update(predictions)
+      .set(updates)
+      .where(eq(predictions.id, id))
+      .returning();
+    return prediction;
+  }
 
-    const activeBookmakersQuery = sql`
-      SELECT COUNT(*) as active_bookmakers
-      FROM bookmakers 
-      WHERE api_status = 'online'
-    `;
+  // Portfolio management
+  async getPortfolio(id: string): Promise<Portfolio | undefined> {
+    const [portfolio] = await db.select().from(portfolios).where(eq(portfolios.id, id));
+    return portfolio || undefined;
+  }
 
-    const [todayProfit, liveOpportunities, monthlyROI, activeBookmakers] = await Promise.all([
-      db.execute(todayProfitQuery),
-      db.execute(liveOpportunitiesQuery),
-      db.execute(monthlyROIQuery),
-      db.execute(activeBookmakersQuery),
-    ]);
+  async getPortfolios(userId: number): Promise<Portfolio[]> {
+    return db.select().from(portfolios).where(eq(portfolios.userId, userId)).orderBy(desc(portfolios.totalReturn));
+  }
+
+  async createPortfolio(insertPortfolio: InsertPortfolio): Promise<Portfolio> {
+    const [portfolio] = await db.insert(portfolios).values(insertPortfolio).returning();
+    return portfolio;
+  }
+
+  async updatePortfolio(id: string, updates: Partial<Portfolio>): Promise<Portfolio> {
+    const [portfolio] = await db
+      .update(portfolios)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(portfolios.id, id))
+      .returning();
+    return portfolio;
+  }
+
+  // Trading rules management
+  async getTradingRule(id: string): Promise<TradingRule | undefined> {
+    const [rule] = await db.select().from(tradingRules).where(eq(tradingRules.id, id));
+    return rule || undefined;
+  }
+
+  async getTradingRules(filters: {
+    userId?: number;
+    portfolioId?: string;
+    isEnabled?: boolean;
+  } = {}): Promise<TradingRule[]> {
+    let query = db.select().from(tradingRules);
+    
+    const conditions = [];
+    if (filters.userId) {
+      conditions.push(eq(tradingRules.userId, filters.userId));
+    }
+    if (filters.portfolioId) {
+      conditions.push(eq(tradingRules.portfolioId, filters.portfolioId));
+    }
+    if (filters.isEnabled !== undefined) {
+      conditions.push(eq(tradingRules.isEnabled, filters.isEnabled));
+    }
+    
+    if (conditions.length > 0) {
+      query = query.where(and(...conditions));
+    }
+    
+    return query.orderBy(desc(tradingRules.priority));
+  }
+
+  async createTradingRule(insertTradingRule: InsertTradingRule): Promise<TradingRule> {
+    const [rule] = await db.insert(tradingRules).values(insertTradingRule).returning();
+    return rule;
+  }
+
+  async updateTradingRule(id: string, updates: Partial<TradingRule>): Promise<TradingRule> {
+    const [rule] = await db
+      .update(tradingRules)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(tradingRules.id, id))
+      .returning();
+    return rule;
+  }
+
+  // Analytics and statistics
+  async getUserStats(userId: number): Promise<{
+    totalBets: number;
+    totalProfit: string;
+    winRate: string;
+    avgReturn: string;
+    sharpeRatio: string;
+  }> {
+    const userBets = await db.select({
+      totalBets: count(),
+      totalProfit: sum(bets.profit),
+      avgReturn: avg(bets.profit),
+    }).from(bets).where(eq(bets.userId, userId));
+
+    const wonBets = await db.select({
+      wonCount: count(),
+    }).from(bets).where(and(eq(bets.userId, userId), eq(bets.status, 'won')));
+
+    const stats = userBets[0];
+    const winRate = stats.totalBets > 0 ? (wonBets[0].wonCount / stats.totalBets * 100).toFixed(2) : '0.00';
+    
+    // Calculate Sharpe ratio (simplified)
+    const sharpeRatio = parseFloat(stats.avgReturn || '0') > 0 ? 
+      (parseFloat(stats.avgReturn) / 100).toFixed(2) : '0.00';
 
     return {
-      todayProfit: (todayProfit.rows[0] as any).today_profit,
-      liveOpportunities: (liveOpportunities.rows[0] as any).live_opportunities,
-      monthlyROI: (monthlyROI.rows[0] as any).monthly_roi,
-      activeBookmakers: (activeBookmakers.rows[0] as any).active_bookmakers,
+      totalBets: stats.totalBets,
+      totalProfit: stats.totalProfit || '0.00',
+      winRate,
+      avgReturn: stats.avgReturn || '0.00',
+      sharpeRatio
     };
   }
 
-  // Stripe-related methods
-  async updateUserStripeInfo(userId: string, stripeInfo: { stripeCustomerId: string; stripeSubscriptionId: string | null }): Promise<typeof users.$inferSelect> {
-    const [user] = await db.update(users)
-      .set({
-        stripeCustomerId: stripeInfo.stripeCustomerId,
-        stripeSubscriptionId: stripeInfo.stripeSubscriptionId,
-      })
-      .where(eq(users.id, userId))
-      .returning();
+  async getMarketStats(): Promise<{
+    totalOpportunities: number;
+    avgProfitMargin: string;
+    totalVolume: string;
+    bookmakerCount: number;
+  }> {
+    const opportunityStats = await db.select({
+      totalOpportunities: count(),
+      avgProfitMargin: avg(opportunities.profitMargin),
+    }).from(opportunities).where(eq(opportunities.isActive, true));
+
+    const bookmakerCount = await db.select({
+      count: count(),
+    }).from(bookmakers).where(eq(bookmakers.isActive, true));
+
+    const stats = opportunityStats[0];
     
-    if (!user) {
-      throw new Error('User not found');
-    }
+    return {
+      totalOpportunities: stats.totalOpportunities,
+      avgProfitMargin: stats.avgProfitMargin || '0.00',
+      totalVolume: '0.00', // Would calculate from actual volume data
+      bookmakerCount: bookmakerCount[0].count
+    };
+  }
+
+  async getDashboardMetrics(userId: number): Promise<{
+    portfolio: {
+      totalBalance: string;
+      totalReturn: string;
+      winRate: string;
+      sharpeRatio: string;
+    };
+    opportunities: {
+      live: number;
+      arbitrage: number;
+      valueBets: number;
+      scalping: number;
+    };
+    recentBets: Bet[];
+    topOpportunities: Opportunity[];
+  }> {
+    // Get user's main portfolio
+    const userPortfolios = await this.getPortfolios(userId);
+    const mainPortfolio = userPortfolios[0] || {
+      totalBalance: '0.00',
+      totalReturn: '0.00',
+      winRate: '0.00',
+      sharpeRatio: '0.00'
+    };
+
+    // Get opportunity counts by type
+    const [arbitrageCount] = await db.select({ count: count() }).from(opportunities)
+      .where(and(eq(opportunities.type, 'arbitrage'), eq(opportunities.isActive, true)));
     
-    return user;
+    const [valueBetCount] = await db.select({ count: count() }).from(opportunities)
+      .where(and(eq(opportunities.type, 'value_bet'), eq(opportunities.isActive, true)));
+    
+    const [scalpingCount] = await db.select({ count: count() }).from(opportunities)
+      .where(and(eq(opportunities.type, 'scalping'), eq(opportunities.isActive, true)));
+
+    // Get recent bets
+    const recentBets = await this.getBets({ userId, limit: 10 });
+
+    // Get top opportunities
+    const topOpportunities = await this.getOpportunities({ 
+      isActive: true, 
+      limit: 20 
+    });
+
+    return {
+      portfolio: {
+        totalBalance: mainPortfolio.totalBalance,
+        totalReturn: mainPortfolio.totalReturn,
+        winRate: mainPortfolio.winRate,
+        sharpeRatio: mainPortfolio.sharpeRatio
+      },
+      opportunities: {
+        live: arbitrageCount.count + valueBetCount.count + scalpingCount.count,
+        arbitrage: arbitrageCount.count,
+        valueBets: valueBetCount.count,
+        scalping: scalpingCount.count
+      },
+      recentBets,
+      topOpportunities
+    };
   }
 }
 

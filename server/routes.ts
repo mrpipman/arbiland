@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
-import { insertBetSchema, insertBookmakerSchema, insertSportSchema } from "@shared/schema";
+import { insertBetSchema, insertBookmakerSchema } from "@shared/schema";
 import { z } from "zod";
 import { CacheManager, generateCacheKey } from "./cache";
 import { PredictiveDeliveryOptimizer } from "./predictive-delivery-optimizer";
@@ -11,6 +11,7 @@ import { surebetsRouter } from './routes/surebets';
 import { betExecutorRoutes } from './routes/betExecutor';
 import analyticsRouter from './routes/analytics';
 import analyticsQuickRouter from './routes/analytics-quick';
+import monopolizationRouter from './routes/monopolization';
 import Stripe from "stripe";
 // Temporarily disabled pending schema updates
 // import affiliateRouter from './routes/affiliate';
@@ -59,6 +60,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Enhanced surebet routes with caching (removed duplicate)
+  app.use('/api/surebets', surebetsRouter);
+  app.use('/api/bet-executor', betExecutorRoutes);
+  app.use('/api/analytics', analyticsRouter);
+  app.use('/api/analytics-quick', analyticsQuickRouter);
+  app.use('/api/monopolization', monopolizationRouter);
 
   // Stripe checkout session endpoint
   app.post("/api/create-checkout-session", isAuthenticated, async (req: any, res) => {
