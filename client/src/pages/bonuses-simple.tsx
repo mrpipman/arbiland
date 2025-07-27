@@ -63,10 +63,14 @@ const getCommissionRate = (name: string): string => {
   return Math.floor(Math.random() * 15) + 20 + '%'; // 20-35%
 };
 
+// Popular countries for better UX (ordered by betting market size)
+const POPULAR_COUNTRIES = ['GB', 'US', 'CA', 'AU', 'DE', 'FR', 'IT', 'ES', 'NL', 'BE'];
+
 export default function BonusesPage() {
   const [search, setSearch] = useState('');
   const [sortBy, setSortBy] = useState('bonus'); // bonus, commission, name
   const [selectedCountry, setSelectedCountry] = useState('');
+  const [showAllCountries, setShowAllCountries] = useState(false);
 
   const { data, isLoading, error } = useQuery({
     queryKey: ['/api/bookmakers?limit=300&page=1'],
@@ -119,22 +123,38 @@ export default function BonusesPage() {
     }
   }, [bookmakers, search, sortBy, selectedCountry]);
 
-  // Get unique countries for button filters
-  const uniqueCountries = useMemo(() => {
+  // Get unique countries organized by popularity
+  const { popularCountries, otherCountries, allCountries } = useMemo(() => {
     try {
-      if (!Array.isArray(bookmakers) || bookmakers.length === 0) return [];
+      if (!Array.isArray(bookmakers) || bookmakers.length === 0) {
+        return { popularCountries: [], otherCountries: [], allCountries: [] };
+      }
       
       const countriesArray = bookmakers
         .map((bm: any) => bm?.country)
         .filter((country): country is string => Boolean(country) && typeof country === 'string');
       
       const countriesSet = new Set(countriesArray);
-      return Array.from(countriesSet).sort();
+      const allCountries = Array.from(countriesSet).sort();
+      
+      // Separate popular vs other countries
+      const popularCountries = POPULAR_COUNTRIES.filter(country => countriesSet.has(country));
+      const otherCountries = allCountries.filter(country => !POPULAR_COUNTRIES.includes(country));
+      
+      return { popularCountries, otherCountries, allCountries };
     } catch (e) {
       console.error('Error getting unique countries:', e);
-      return [];
+      return { popularCountries: [], otherCountries: [], allCountries: [] };
     }
   }, [bookmakers]);
+
+  // User's suggested country (simple geolocation simulation)
+  const suggestedCountry = useMemo(() => {
+    // In a real app, this would use navigator.geolocation or IP detection
+    // For demo, suggest based on common locations
+    const suggestions = ['GB', 'US', 'DE', 'FR', 'IT'];
+    return suggestions.find(country => allCountries.includes(country)) || allCountries[0];
+  }, [allCountries]);
 
   if (isLoading) {
     return (
@@ -299,52 +319,115 @@ export default function BonusesPage() {
         </CardContent>
       </Card>
 
-      {/* Professional Country Filter */}
-      {uniqueCountries.length > 0 && (
+      {/* Smart Country Filter with Suggested Location */}
+      {allCountries.length > 0 && (
         <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
           <CardContent className="p-4">
-            <div className="flex flex-wrap gap-2">
-              {/* All Countries Button */}
-              <Button
-                variant={!selectedCountry ? 'default' : 'ghost'}
-                size="sm"
-                onClick={() => setSelectedCountry('')}
-                className={!selectedCountry 
-                  ? 'bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 h-8 px-3 font-medium' 
-                  : 'text-gray-300 hover:text-white hover:bg-white/10 h-8 px-3 border border-white/20'
-                }
-              >
-                All Countries ({bookmakers.length})
-              </Button>
+            <div className="space-y-3">
               
-              {/* Country Buttons with Flags */}
-              {uniqueCountries.slice(0, 12).map(country => {
-                const countryCount = bookmakers.filter((bm: any) => bm.country === country).length;
-                const flag = COUNTRY_FLAGS[country] || '🌍';
-                const isSelected = selectedCountry === country;
-                
-                return (
-                  <Button
-                    key={country}
-                    variant={isSelected ? 'default' : 'ghost'}
-                    size="sm"
-                    onClick={() => setSelectedCountry(country)}
-                    className={isSelected 
-                      ? 'bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 h-8 px-3 font-medium' 
-                      : 'text-gray-300 hover:text-white hover:bg-white/10 h-8 px-3 border border-white/20'
-                    }
-                  >
-                    <span className="text-base mr-1.5">{flag}</span>
-                    <span className="uppercase text-xs font-medium">{country}</span>
-                    <span className="ml-1.5 text-xs opacity-75">({countryCount})</span>
-                  </Button>
-                );
-              })}
-              
-              {/* More Countries Indicator */}
-              {uniqueCountries.length > 12 && (
-                <div className="flex items-center px-3 h-8 text-sm text-gray-400 bg-white/5 border border-white/10 rounded-md">
-                  <span className="text-xs">+{uniqueCountries.length - 12} more</span>
+              {/* Header with suggestion */}
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-2">
+                  <span className="text-sm text-gray-300 font-medium">Filter by Country:</span>
+                  {suggestedCountry && !selectedCountry && (
+                    <Badge 
+                      variant="outline" 
+                      className="text-[#00d4aa] border-[#00d4aa]/50 bg-[#00d4aa]/10 cursor-pointer hover:bg-[#00d4aa]/20"
+                      onClick={() => setSelectedCountry(suggestedCountry)}
+                    >
+                      {getCountryFlag(suggestedCountry)} Suggested: {suggestedCountry}
+                    </Badge>
+                  )}
+                </div>
+                <Button
+                  variant={!selectedCountry ? 'default' : 'ghost'}
+                  size="sm"
+                  onClick={() => setSelectedCountry('')}
+                  className={!selectedCountry 
+                    ? 'bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 h-7 px-2.5 text-xs font-medium' 
+                    : 'text-gray-300 hover:text-white hover:bg-white/10 h-7 px-2.5 text-xs'
+                  }
+                >
+                  All ({bookmakers.length})
+                </Button>
+              </div>
+
+              {/* Popular Countries Row */}
+              {popularCountries.length > 0 && (
+                <div className="space-y-2">
+                  <span className="text-xs text-gray-400 uppercase tracking-wide">Popular Markets</span>
+                  <div className="flex flex-wrap gap-2">
+                    {popularCountries.map(country => {
+                      const countryCount = bookmakers.filter((bm: any) => bm.country === country).length;
+                      const flag = getCountryFlag(country);
+                      const isSelected = selectedCountry === country;
+                      
+                      return (
+                        <Button
+                          key={country}
+                          variant={isSelected ? 'default' : 'ghost'}
+                          size="sm"
+                          onClick={() => setSelectedCountry(country)}
+                          className={isSelected 
+                            ? 'bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 h-8 px-3 font-medium' 
+                            : 'text-gray-300 hover:text-white hover:bg-white/10 h-8 px-3 border border-white/20'
+                          }
+                        >
+                          <span className="text-sm mr-1.5">{flag}</span>
+                          <span className="uppercase text-xs font-medium">{country}</span>
+                          <span className="ml-1.5 text-xs opacity-75">({countryCount})</span>
+                        </Button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Other Countries (expandable) */}
+              {otherCountries.length > 0 && (
+                <div className="space-y-2">
+                  <div className="flex items-center space-x-2">
+                    <span className="text-xs text-gray-400 uppercase tracking-wide">Other Markets</span>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setShowAllCountries(!showAllCountries)}
+                      className="text-gray-400 hover:text-[#00d4aa] h-6 px-2 text-xs"
+                    >
+                      {showAllCountries ? 'Show Less' : `Show All (${otherCountries.length})`}
+                    </Button>
+                  </div>
+                  
+                  <div className="flex flex-wrap gap-2">
+                    {(showAllCountries ? otherCountries : otherCountries.slice(0, 8)).map(country => {
+                      const countryCount = bookmakers.filter((bm: any) => bm.country === country).length;
+                      const flag = getCountryFlag(country);
+                      const isSelected = selectedCountry === country;
+                      
+                      return (
+                        <Button
+                          key={country}
+                          variant={isSelected ? 'default' : 'ghost'}
+                          size="sm"
+                          onClick={() => setSelectedCountry(country)}
+                          className={isSelected 
+                            ? 'bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 h-7 px-2.5 font-medium' 
+                            : 'text-gray-300 hover:text-white hover:bg-white/10 h-7 px-2.5 border border-white/20'
+                          }
+                        >
+                          <span className="text-sm mr-1">{flag}</span>
+                          <span className="uppercase text-xs">{country}</span>
+                          <span className="ml-1 text-xs opacity-60">({countryCount})</span>
+                        </Button>
+                      );
+                    })}
+                    
+                    {!showAllCountries && otherCountries.length > 8 && (
+                      <div className="flex items-center px-2.5 h-7 text-xs text-gray-400 bg-white/5 border border-white/10 rounded-md">
+                        +{otherCountries.length - 8} more
+                      </div>
+                    )}
+                  </div>
                 </div>
               )}
             </div>
