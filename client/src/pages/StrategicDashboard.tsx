@@ -147,13 +147,14 @@ export function StrategicDashboard() {
     }
   };
 
-  if (isDashboardLoading || isMetricsLoading || isStrategiesLoading) {
+  // Show error state if queries fail
+  if (isDashboardLoading && isMetricsLoading && isStrategiesLoading) {
     return (
       <div className="p-6 space-y-6">
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-3xl font-bold text-white">Strategic Command Center</h1>
-            <p className="text-gray-300">Real-time strategic intelligence and enhancement roadmap</p>
+            <p className="text-gray-300">Loading strategic intelligence...</p>
           </div>
         </div>
         <div className="grid gap-6">
@@ -165,6 +166,28 @@ export function StrategicDashboard() {
             </Card>
           ))}
         </div>
+      </div>
+    );
+  }
+
+  // Show partial data if some queries succeed
+  if (!dashboardData && !strategicMetrics && !strategies) {
+    return (
+      <div className="p-6 space-y-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-bold text-white">Strategic Command Center</h1>
+            <p className="text-red-300">Unable to load strategic data. Please check authentication.</p>
+          </div>
+        </div>
+        <Card className="oddsjam-card">
+          <CardContent className="p-6 text-center">
+            <p className="text-gray-300">Strategic intelligence temporarily unavailable</p>
+            <Button className="mt-4" onClick={() => window.location.reload()}>
+              Reload Dashboard
+            </Button>
+          </CardContent>
+        </Card>
       </div>
     );
   }

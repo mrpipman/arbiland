@@ -5,11 +5,12 @@
 
 import { Router } from 'express';
 import { strategicEngine } from '../strategic-enhancement.js';
+import { isAuthenticated } from '../replitAuth.js';
 
 const router = Router();
 
 // Get current strategic metrics
-router.get('/metrics', async (req, res) => {
+router.get('/metrics', isAuthenticated, async (req, res) => {
   try {
     const metrics = await strategicEngine.generateStrategicMetrics();
     res.json(metrics);
@@ -20,7 +21,7 @@ router.get('/metrics', async (req, res) => {
 });
 
 // Get prioritized enhancement strategies
-router.get('/strategies', async (req, res) => {
+router.get('/strategies', isAuthenticated, async (req, res) => {
   try {
     const strategies = await strategicEngine.prioritizeStrategies();
     res.json(strategies);
@@ -31,7 +32,7 @@ router.get('/strategies', async (req, res) => {
 });
 
 // Get comprehensive strategic report
-router.get('/report', async (req, res) => {
+router.get('/report', isAuthenticated, async (req, res) => {
   try {
     const report = await strategicEngine.generateStrategicReport();
     res.json(report);
@@ -42,7 +43,7 @@ router.get('/report', async (req, res) => {
 });
 
 // Strategic dashboard data for executives
-router.get('/dashboard', async (req, res) => {
+router.get('/dashboard', isAuthenticated, async (req, res) => {
   try {
     const [metrics, strategies, report] = await Promise.all([
       strategicEngine.generateStrategicMetrics(),
