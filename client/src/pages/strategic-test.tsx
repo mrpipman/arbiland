@@ -8,12 +8,16 @@ export function StrategicTest() {
   return (
     <div className="p-6 space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold text-white">Strategic Test Center</h1>
-          <p className="text-gray-300">Test version of Strategic Enhancement Engine</p>
-        </div>
-      </div>
+      <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+        <CardContent className="p-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-3xl font-bold text-white">Strategic Test Center</h1>
+              <p className="text-gray-300">Test version of Strategic Enhancement Engine</p>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Executive Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -147,24 +151,50 @@ export function StrategicTest() {
         </CardContent>
       </Card>
 
-      {/* Test Status */}
-      <Card className="oddsjam-card">
-        <CardContent className="p-6 text-center">
-          <h3 className="text-xl font-semibold text-white mb-4">Strategic Enhancement Engine Status</h3>
-          <div className="space-y-2 mb-4">
-            <div className="flex justify-between text-sm">
-              <span className="text-gray-300">System Performance</span>
-              <span className="text-white">87.5%</span>
+      {/* Strategic Enhancement Engine Status */}
+      <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+        <CardHeader className="border-b border-white/10">
+          <CardTitle className="text-white flex items-center">
+            <Activity className="w-5 h-5 mr-2 text-[#00d4aa]" />
+            Strategic Enhancement Engine Status
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-gray-300">Market Intelligence</span>
+                <span className="text-sm font-medium text-white">92.5%</span>
+              </div>
+              <Progress value={92.5} className="h-2" />
             </div>
-            <Progress value={87.5} className="h-2" />
+            
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-gray-300">User Behavior Analytics</span>
+                <span className="text-sm font-medium text-white">87.8%</span>
+              </div>
+              <Progress value={87.8} className="h-2" />
+            </div>
+            
+            <div className="space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-gray-300">Platform Optimization</span>
+                <span className="text-sm font-medium text-white">95.2%</span>
+              </div>
+              <Progress value={95.2} className="h-2" />
+            </div>
           </div>
-          <p className="text-[#00d4aa] font-medium">✅ Strategic Enhancement Engine is fully operational</p>
-          <Button 
-            className="mt-4 bg-[#00d4aa] hover:bg-[#00b8a0] text-black font-medium"
-            onClick={() => window.location.href = '/strategic-dashboard'}
-          >
-            Access Full Dashboard
-          </Button>
+          
+          <div className="mt-6 text-center border-t border-white/10 pt-6">
+            <p className="text-[#00d4aa] font-medium mb-4">✅ Strategic Enhancement Engine is fully operational</p>
+            <Button 
+              className="bg-[#00d4aa] hover:bg-[#00b8a0] text-black font-medium"
+              onClick={() => window.location.href = '/strategic-dashboard'}
+            >
+              Access Full Dashboard
+            </Button>
+          </div>
         </CardContent>
       </Card>
     </div>

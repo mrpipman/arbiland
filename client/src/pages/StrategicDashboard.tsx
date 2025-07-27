@@ -195,35 +195,39 @@ export function StrategicDashboard() {
   return (
     <div className="p-6 space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-3xl font-bold text-white">Strategic Command Center</h1>
-          <p className="text-gray-300">Real-time strategic intelligence and enhancement roadmap</p>
-        </div>
-        <div className="flex space-x-2">
-          <Button 
-            variant={selectedTimeframe === 'monthly' ? 'default' : 'outline'}
-            onClick={() => setSelectedTimeframe('monthly')}
-            className="text-sm"
-          >
-            Monthly
-          </Button>
-          <Button 
-            variant={selectedTimeframe === 'quarterly' ? 'default' : 'outline'}
-            onClick={() => setSelectedTimeframe('quarterly')}
-            className="text-sm"
-          >
-            Quarterly
-          </Button>
-          <Button 
-            variant={selectedTimeframe === 'yearly' ? 'default' : 'outline'}
-            onClick={() => setSelectedTimeframe('yearly')}
-            className="text-sm"
-          >
-            Yearly
-          </Button>
-        </div>
-      </div>
+      <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+        <CardContent className="p-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-3xl font-bold text-white">Strategic Command Center</h1>
+              <p className="text-gray-300">Real-time strategic intelligence and enhancement roadmap</p>
+            </div>
+            <div className="flex space-x-2">
+              <Button 
+                variant={selectedTimeframe === 'monthly' ? 'default' : 'outline'}
+                onClick={() => setSelectedTimeframe('monthly')}
+                className="text-sm"
+              >
+                Monthly
+              </Button>
+              <Button 
+                variant={selectedTimeframe === 'quarterly' ? 'default' : 'outline'}
+                onClick={() => setSelectedTimeframe('quarterly')}
+                className="text-sm"
+              >
+                Quarterly
+              </Button>
+              <Button 
+                variant={selectedTimeframe === 'yearly' ? 'default' : 'outline'}
+                onClick={() => setSelectedTimeframe('yearly')}
+                className="text-sm"
+              >
+                Yearly
+              </Button>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Executive Overview */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
