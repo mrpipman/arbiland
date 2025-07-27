@@ -12,6 +12,7 @@ import { betExecutorRoutes } from './routes/betExecutor';
 import analyticsRouter from './routes/analytics';
 import analyticsQuickRouter from './routes/analytics-quick';
 import monopolizationRouter from './routes/monopolization';
+import auth2faRouter from './routes/auth2fa';
 import Stripe from "stripe";
 // Temporarily disabled pending schema updates
 // import affiliateRouter from './routes/affiliate';
@@ -473,6 +474,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Notifications routes
   const notificationRoutes = await import('./routes/notifications.js');
   app.use('/api/notifications', notificationRoutes.default);
+
+  // 2FA authentication routes
+  app.use('/api/auth/2fa', auth2faRouter);
   
   // Portfolio routes
   const portfolioRoutes = await import('./routes/portfolio.js');

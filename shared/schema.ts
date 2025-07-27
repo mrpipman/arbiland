@@ -26,6 +26,11 @@ export const users = pgTable('users', {
   totalWithdrawn: decimal('total_withdrawn', { precision: 15, scale: 2 }).default('0'),
   totalProfit: decimal('total_profit', { precision: 15, scale: 2 }).default('0'),
   winRate: decimal('win_rate', { precision: 5, scale: 2 }).default('0'),
+  // 2FA Fields
+  twoFactorEnabled: boolean('two_factor_enabled').default(false),
+  twoFactorSecret: text('two_factor_secret'), // encrypted TOTP secret
+  backupCodes: text('backup_codes').array(), // encrypted backup codes
+  lastTwoFactorAt: timestamp('last_two_factor_at'),
   createdAt: timestamp('created_at').defaultNow(),
   updatedAt: timestamp('updated_at').defaultNow()
 });

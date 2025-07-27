@@ -19,7 +19,8 @@ import {
   ChevronRight,
   Radar,
   GraduationCap,
-  Users
+  Users,
+  Shield
 } from 'lucide-react';
 import { NotificationBell } from '@/components/NotificationBell';
 
@@ -143,6 +144,15 @@ export function GlobalSidebar() {
             >
               <User className="w-4 h-4" />
               <span className="ml-3">Profile</span>
+              <ChevronRight className="w-4 h-4 ml-auto" />
+            </a>
+            
+            <a
+              href="/security"
+              className="flex items-center px-3 py-2 rounded-xl font-medium transition-all duration-200 text-gray-300 hover:bg-white/10 hover:text-white"
+            >
+              <Shield className="w-4 h-4" />
+              <span className="ml-3">Security</span>
               <ChevronRight className="w-4 h-4 ml-auto" />
             </a>
             
