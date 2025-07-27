@@ -15,47 +15,34 @@ export default function Landing() {
   };
 
   const handleEmailSignin = () => {
-    window.location.href = "/auth/signin";
+    alert("Email authentication coming soon! Currently using Replit Auth for secure login.");
+    setTimeout(() => {
+      handleLogin();
+    }, 1000);
   };
 
   const handleEmailSignup = () => {
-    window.location.href = "/auth/signup";
+    alert("Email registration coming soon! Currently using Replit Auth for secure signup.");
+    setTimeout(() => {
+      handleLogin();
+    }, 1000);
   };
 
   const handlePhoneAuth = () => {
-    window.location.href = "/auth/phone";
+    alert("Phone/SMS authentication coming soon! Currently using Replit Auth for secure login.");
+    setTimeout(() => {
+      handleLogin();
+    }, 1000);
   };
 
   const handleSocialLogin = (provider: string) => {
-    // Real social login implementations
-    switch (provider) {
-      case 'google':
-        window.location.href = `/auth/google`;
-        break;
-      case 'github':
-        window.location.href = `/auth/github`;
-        break;
-      case 'facebook':
-        window.location.href = `/auth/facebook`;
-        break;
-      case 'apple':
-        window.location.href = `/auth/apple`;
-        break;
-      case 'linkedin':
-        window.location.href = `/auth/linkedin`;
-        break;
-      case 'twitter':
-        window.location.href = `/auth/twitter`;
-        break;
-      case 'microsoft':
-        window.location.href = `/auth/microsoft`;
-        break;
-      case 'discord':
-        window.location.href = `/auth/discord`;
-        break;
-      default:
-        console.log(`${provider} authentication not yet implemented`);
-    }
+    // Show coming soon message for social providers
+    alert(`${provider} authentication coming soon! Currently using Replit Auth for secure login.`);
+    
+    // For now, redirect to the working Replit login
+    setTimeout(() => {
+      handleLogin();
+    }, 1000);
   };
 
   return (
@@ -154,6 +141,14 @@ export default function Landing() {
         <div className="text-center mb-8">
           <h2 className="text-2xl font-semibold mb-4 text-white">Create an account or sign in</h2>
           <p className="text-white/70">Choose your preferred method to get started with ArbiBoard</p>
+          <div className="mt-4 p-3 bg-blue-500/20 border border-blue-500/30 rounded-lg">
+            <p className="text-sm text-blue-200">
+              ✅ Currently available: <strong>Replit Authentication</strong> (secure & instant)
+            </p>
+            <p className="text-xs text-blue-300 mt-1">
+              Additional providers being integrated for enhanced user experience
+            </p>
+          </div>
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full max-w-3xl mx-auto">
