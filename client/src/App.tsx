@@ -50,6 +50,7 @@ import DebugWorking from "@/pages/debug-working";
 import DebugUltraSimple from "@/pages/debug-ultra-simple";
 import PlanDemo from "@/pages/plan-demo";
 import DebugSidebar from "@/pages/debug-sidebar";
+import DashboardSimple from "@/pages/dashboard-simple";
 // import AdminPartnerStats from "@/pages/admin/partner-stats";
 // import AdminNotificationAnalytics from "@/pages/admin/notification-analytics";
 // import AdminBookmakers from "@/pages/admin/bookmakers";
@@ -83,7 +84,7 @@ function Router() {
       
       <div className="ml-64 min-h-screen" style={{ backgroundColor: '#0B193D' }}>
         <Switch>
-          <Route path="/" component={Dashboard} />
+          <Route path="/" component={DashboardSimple} />
           <Route path="/bookmakers" component={Bookmakers} />
           <Route path="/bonuses" component={Bonuses} />
           <Route path="/debug-bonuses" component={DebugBonuses} />
@@ -127,6 +128,7 @@ function Router() {
           <Route path="/debug-ultra-simple" component={DebugUltraSimple} />
           <Route path="/plan-demo" component={PlanDemo} />
           <Route path="/debug-sidebar" component={DebugSidebar} />
+          <Route path="/dashboard-simple" component={DashboardSimple} />
           {/* <Route path="/admin/partner-stats" component={AdminPartnerStats} />
           <Route path="/admin/notification-analytics" component={AdminNotificationAnalytics} />
           <Route path="/admin/bookmakers" component={AdminBookmakers} /> */}
