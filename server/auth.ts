@@ -236,21 +236,39 @@ export function setupAuth(app: Express) {
     res.json({ user: { ...req.user, password: undefined } });
   });
 
-  // Social Auth Routes
-  app.get("/auth/google", passport.authenticate("google", { scope: ["profile", "email"] }));
-  app.get("/auth/google/callback", passport.authenticate("google", { failureRedirect: "/" }), (req, res) => {
-    res.redirect("/");
-  });
+  // Social Auth Routes - Only enable if credentials are provided
+  if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
+    app.get("/auth/google", passport.authenticate("google", { scope: ["profile", "email"] }));
+    app.get("/auth/google/callback", passport.authenticate("google", { failureRedirect: "/auth" }), (req, res) => {
+      res.redirect("/");
+    });
+  } else {
+    app.get("/auth/google", (req, res) => {
+      res.status(503).json({ error: "Google authentication not configured" });
+    });
+  }
 
-  app.get("/auth/github", passport.authenticate("github", { scope: ["user:email"] }));
-  app.get("/auth/github/callback", passport.authenticate("github", { failureRedirect: "/" }), (req, res) => {
-    res.redirect("/");
-  });
+  if (process.env.GITHUB_CLIENT_ID && process.env.GITHUB_CLIENT_SECRET) {
+    app.get("/auth/github", passport.authenticate("github", { scope: ["user:email"] }));
+    app.get("/auth/github/callback", passport.authenticate("github", { failureRedirect: "/auth" }), (req, res) => {
+      res.redirect("/");
+    });
+  } else {
+    app.get("/auth/github", (req, res) => {
+      res.status(503).json({ error: "GitHub authentication not configured" });
+    });
+  }
 
-  app.get("/auth/facebook", passport.authenticate("facebook", { scope: ["email"] }));
-  app.get("/auth/facebook/callback", passport.authenticate("facebook", { failureRedirect: "/" }), (req, res) => {
-    res.redirect("/");
-  });
+  if (process.env.FACEBOOK_APP_ID && process.env.FACEBOOK_APP_SECRET) {
+    app.get("/auth/facebook", passport.authenticate("facebook", { scope: ["email"] }));
+    app.get("/auth/facebook/callback", passport.authenticate("facebook", { failureRedirect: "/auth" }), (req, res) => {
+      res.redirect("/");
+    });
+  } else {
+    app.get("/auth/facebook", (req, res) => {
+      res.status(503).json({ error: "Facebook authentication not configured" });
+    });
+  }
 
   // Legacy routes for compatibility
   app.post("/api/login", passport.authenticate("local"), (req, res) => {

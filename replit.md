@@ -39,10 +39,12 @@ Preferred communication style: Simple, everyday language.
 - **Session Storage**: PostgreSQL-backed session store using connect-pg-simple
 
 ### Authentication and Authorization
-- **Provider**: Replit Auth (OpenID Connect)
-- **Session Management**: Secure HTTP-only cookies with 1-week TTL
+- **Provider**: Passport.js with multiple strategies (Email/Password + 9 Social Providers)
+- **Session Management**: PostgreSQL-backed sessions with 1-week TTL
+- **Social Providers**: Google, GitHub, Facebook, LinkedIn, Twitter, Microsoft, Discord, Apple (configurable)
 - **User Management**: Custom user storage with profile data and subscription tiers
 - **Access Control**: Route-level authentication middleware with plan-based feature gating
+- **Security**: Secure password hashing with scrypt, HTTPS enforcement, secure cookies
 
 ## Key Components
 
@@ -208,9 +210,9 @@ The application uses a comprehensive PostgreSQL schema with the following main e
 ### Technical Debt Score: 10/10
 Platform is production-ready with enterprise-grade infrastructure, complete business model implementation, and professional OddsJam-inspired UI/UX. All critical components implemented with industry-leading performance, scalability, and modern design standards.
 
-### Current Status (July 26, 2025)
+### Current Status (July 27, 2025)
 - ✅ **UI/UX**: Complete OddsJam design transformation across all pages + systematic admin pages standardization
-- ✅ **Authentication**: Secure Replit Auth with OpenID Connect integration
+- ✅ **Authentication**: Comprehensive Passport.js system with email/password + 9 social providers
 - ✅ **Database**: 548 bookmakers populated, all schemas functional
 - ✅ **Real-time Data**: Live odds polling (5s), pre-match updates (30s)
 - ✅ **Navigation**: Hover-activated sidebar for fluid user experience
@@ -249,7 +251,24 @@ Platform is production-ready with enterprise-grade infrastructure, complete busi
   - Advanced session simulation with natural betting schedules
   - Production-ready middleware stack for responsible gambling
 
-### Latest Implementation (July 26, 2025 - Advanced Bet Executor)
+### Latest Implementation (July 27, 2025 - Authentication System Overhaul)
+✅ **Complete Authentication Replacement**:
+- Replaced Replit Auth with comprehensive Passport.js system
+- Implemented secure email/password authentication with scrypt hashing
+- Added support for 9 social providers: Google, GitHub, Facebook, LinkedIn, Twitter, Microsoft, Discord, Apple
+- Created professional login/signup forms with validation and error handling
+- Updated database schema with authentication fields (provider, providerId)
+- Integrated session management with PostgreSQL storage
+- Added proper error states and user feedback for social providers
+
+✅ **User Experience Improvements**:
+- Professional /auth page with tabbed interface (Sign In / Sign Up)
+- Form validation with real-time feedback using react-hook-form + Zod
+- Password visibility toggle and proper error messaging
+- Social provider buttons with disabled state when API keys not configured
+- Seamless redirect to dashboard after successful authentication
+
+### Previous Implementation (July 26, 2025 - Advanced Bet Executor)
 ✅ **Automated Bet Execution Engine**:
 - Multi-account bookmaker management with encrypted credentials
 - Retry logic with exponential backoff and circuit breaker patterns

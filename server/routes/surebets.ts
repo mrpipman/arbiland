@@ -1,7 +1,13 @@
 import { Router } from 'express';
 import { CacheManager, generateCacheKey } from '../cache';
 import { storage } from '../storage';
-import { isAuthenticated } from '../replitAuth';
+// Authentication middleware - check if user is authenticated
+const isAuthenticated = (req: any, res: any, next: any) => {
+  if (req.isAuthenticated()) {
+    return next();
+  }
+  return res.status(401).json({ message: "Unauthorized" });
+};
 
 const router = Router();
 
