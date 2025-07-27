@@ -61,7 +61,12 @@ export default function AuthPage() {
   };
 
   const handleSocialLogin = (provider: string) => {
-    window.location.href = `/auth/${provider}`;
+    if (provider === 'replit') {
+      // Direct to Replit Auth route
+      window.location.href = `/auth/replit`;
+    } else {
+      window.location.href = `/auth/${provider}`;
+    }
   };
 
   return (

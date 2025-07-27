@@ -225,8 +225,10 @@ export async function setupAuth(app: Express) {
   // Replit OAuth Strategy
   if (process.env.REPL_ID && process.env.REPLIT_DOMAINS) {
     try {
+      console.log('Setting up Replit auth with REPL_ID:', process.env.REPL_ID);
       const config = await getOidcConfig();
       const baseURL = `https://${process.env.REPLIT_DOMAINS.split(',')[0]}`;
+      console.log('Replit baseURL:', baseURL);
       
       passport.use('replit', new OpenIDStrategy(
         {
@@ -264,9 +266,14 @@ export async function setupAuth(app: Express) {
           }
         }
       ));
+      console.log('Replit auth strategy registered successfully');
     } catch (error) {
       console.error('Failed to setup Replit auth:', error);
+      console.error('REPL_ID:', process.env.REPL_ID);
+      console.error('REPLIT_DOMAINS:', process.env.REPLIT_DOMAINS);
     }
+  } else {
+    console.log('Replit auth not configured - missing REPL_ID or REPLIT_DOMAINS');
   }
 
   // Routes
@@ -310,12 +317,21 @@ export async function setupAuth(app: Express) {
 
   // Replit Auth Routes
   if (process.env.REPL_ID && process.env.REPLIT_DOMAINS) {
-    app.get("/auth/replit", passport.authenticate("replit", { 
-      prompt: "login consent",
-      scope: ["openid", "email", "profile", "offline_access"] 
-    }));
+    app.get("/auth/replit", (req, res, next) => {
+      console.log('Replit auth route hit');
+      passport.authenticate("replit", { 
+        prompt: "login consent",
+        scope: ["openid", "email", "profile", "offline_access"] 
+      })(req, res, next);
+    });
     app.get("/auth/replit/callback", passport.authenticate("replit", { failureRedirect: "/auth" }), (req, res) => {
+      console.log('Replit callback successful, user:', req.user);
       res.redirect("/");
+    });
+  } else {
+    app.get("/auth/replit", (req, res) => {
+      console.log('Replit auth not configured');
+      res.status(503).json({ error: "Replit authentication not configured" });
     });
   }
 
