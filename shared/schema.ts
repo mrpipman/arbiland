@@ -13,6 +13,8 @@ export const users = pgTable('users', {
   lastName: text('last_name'),
   avatar: text('avatar'),
   plan: text('plan').default('free'), // free, basics, standard, premium
+  role: text('role').default('user'), // admin, user  
+  subscriptionStatus: text('subscription_status').default('trial'), // trial, active, expired
   subscriptionId: text('subscription_id'),
   trialEndsAt: timestamp('trial_ends_at'),
   subscriptionExpiresAt: timestamp('subscription_expires_at'),
