@@ -1,0 +1,101 @@
+{
+  "navigation": {
+    "dashboard": "Panel",
+    "scanner": "Escáner", 
+    "bookmakers": "Casas de Apuestas",
+    "opportunities": "Oportunidades en Vivo",
+    "predictions": "Predicciones ML",
+    "analytics": "Análisis",
+    "learning": "Centro de Aprendizaje",
+    "affiliate": "Afiliados",
+    "plans": "Planes",
+    "settings": "Configuración"
+  },
+  "dashboard": {
+    "title": "Centro de Comando Estratégico",
+    "subtitle": "Plataforma avanzada de inteligencia de arbitraje y optimización de cartera",
+    "todayProfit": "Beneficio de Hoy",
+    "liveOpportunities": "Oportunidades en Vivo",
+    "totalBets": "Total de Apuestas",
+    "profitMargin": "Margen de Beneficio",
+    "aiInsights": "Perspectivas IA",
+    "portfolioIntelligence": "Inteligencia de Cartera",
+    "executiveAnalytics": "Análisis Ejecutivo"
+  },
+  "scanner": {
+    "title": "Escáner",
+    "subtitle": "Detección de oportunidades de arbitraje en tiempo real en más de 400 casas de apuestas"
+  },
+  "bookmakers": {
+    "title": "Gestión de Casas de Apuestas",
+    "subtitle": "Directorio completo de 548 casas de apuestas con seguimiento de estado"
+  },
+  "opportunities": {
+    "title": "Oportunidades en Vivo",
+    "subtitle": "Sala de Trading Rápido - Arbitraje de alta frecuencia con ejecución en milisegundos"
+  },
+  "predictions": {
+    "title": "Predicciones ML", 
+    "subtitle": "Centro de Inteligencia - Predicciones IA, rendimiento del modelo y laboratorio de investigación"
+  },
+  "analytics": {
+    "title": "Análisis",
+    "subtitle": "Análisis integral de rendimiento y perspectivas estratégicas"
+  },
+  "learning": {
+    "title": "Centro de Aprendizaje",
+    "subtitle": "Domina las apuestas de arbitraje con cursos de expertos y tutoriales interactivos"
+  },
+  "affiliate": {
+    "title": "Programa de Afiliados",
+    "subtitle": "Gana comisiones refiriendo nuevos usuarios a ArbiBoard"
+  },
+  "plans": {
+    "title": "Planes de Suscripción", 
+    "subtitle": "Elige el plan perfecto para tus necesidades de trading de arbitraje",
+    "basic": "Plan Básico",
+    "standard": "Plan Estándar", 
+    "premium": "Plan Premium",
+    "monthly": "por mes",
+    "startTrial": "Iniciar Prueba Gratuita de 7 Días",
+    "currentPlan": "Plan Actual"
+  },
+  "settings": {
+    "title": "Configuración",
+    "subtitle": "Configura tus preferencias de plataforma y ajustes de cuenta",
+    "profile": "Perfil",
+    "notifications": "Notificaciones",
+    "security": "Seguridad", 
+    "preferences": "Preferencias",
+    "profileInfo": "Información del Perfil",
+    "notificationSettings": "Configuración de Notificaciones",
+    "securitySettings": "Configuración de Seguridad",
+    "platformPreferences": "Preferencias de Plataforma"
+  },
+  "auth": {
+    "signIn": "Iniciar Sesión",
+    "signOut": "Cerrar Sesión",
+    "welcome": "Bienvenido a ArbiBoard",
+    "unauthorized": "No Autorizado",
+    "loginRequired": "Por favor inicia sesión para acceder a esta función"
+  },
+  "common": {
+    "loading": "Cargando...",
+    "error": "Error",
+    "success": "Éxito",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "search": "Buscar",
+    "filter": "Filtrar",
+    "sort": "Ordenar",
+    "refresh": "Actualizar",
+    "close": "Cerrar",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "previous": "Anterior",
+    "submit": "Enviar",
+    "reset": "Restablecer"
+  }
+}

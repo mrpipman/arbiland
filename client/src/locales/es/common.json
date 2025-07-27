@@ -1,88 +1,111 @@
 {
-  "nav": {
+  "navigation": {
     "dashboard": "Panel",
+    "scanner": "Escáner", 
+    "bookmakers": "Casas de Apuestas",
+    "opportunities": "Oportunidades en Vivo",
+    "predictions": "Predicciones ML",
     "analytics": "Análisis",
-    "community": "Comunidad",
-    "settings": "Configuración",
-    "admin": "Admin",
-    "learning": "Aprendizaje",
-    "achievements": "Logros",
-    "scanner": "Escáner",
-    "matcher": "Matcher",
+    "learning": "Centro de Aprendizaje",
+    "affiliate": "Afiliados",
     "plans": "Planes",
-    "logout": "Cerrar Sesión"
+    "settings": "Configuración"
   },
   "dashboard": {
-    "title": "Panel",
-    "welcome": "Bienvenido de vuelta",
-    "surebets": "SureBets",
-    "live_tab": "En Vivo",
-    "value_bets": "Apuestas de Valor",
-    "statistics": "Estadísticas",
+    "title": "Centro de Comando Estratégico",
+    "subtitle": "Plataforma avanzada de inteligencia de arbitraje y optimización de cartera",
+    "todayProfit": "Beneficio de Hoy",
+    "liveOpportunities": "Oportunidades en Vivo",
+    "totalBets": "Total de Apuestas",
+    "profitMargin": "Margen de Beneficio",
+    "aiInsights": "Perspectivas IA",
+    "portfolioIntelligence": "Inteligencia de Cartera",
+    "executiveAnalytics": "Análisis Ejecutivo"
+  },
+  "scanner": {
+    "title": "Escáner",
+    "subtitle": "Detección de oportunidades de arbitraje en tiempo real en más de 400 casas de apuestas"
+  },
+  "bookmakers": {
+    "title": "Gestión de Casas de Apuestas",
+    "subtitle": "Directorio completo de 548 casas de apuestas con seguimiento de estado"
+  },
+  "opportunities": {
+    "title": "Oportunidades en Vivo",
+    "subtitle": "Sala de Trading Rápido - Arbitraje de alta frecuencia con ejecución en milisegundos"
+  },
+  "predictions": {
+    "title": "Predicciones ML", 
+    "subtitle": "Centro de Inteligencia - Predicciones IA, rendimiento del modelo y laboratorio de investigación"
+  },
+  "analytics": {
+    "title": "Análisis",
+    "subtitle": "Análisis integral de rendimiento y perspectivas estratégicas"
+  },
+  "learning": {
+    "title": "Centro de Aprendizaje",
+    "subtitle": "Domina las apuestas de arbitraje con cursos de expertos y tutoriales interactivos"
+  },
+  "affiliate": {
+    "title": "Programa de Afiliados",
+    "subtitle": "Gana comisiones refiriendo nuevos usuarios a ArbiBoard"
+  },
+  "plans": {
+    "title": "Planes de Suscripción", 
+    "subtitle": "Elige el plan perfecto para tus necesidades de trading de arbitraje",
+    "basic": "Plan Básico",
+    "standard": "Plan Estándar", 
+    "premium": "Plan Premium",
+    "monthly": "por mes",
+    "startTrial": "Iniciar Prueba Gratuita de 7 Días",
+    "currentPlan": "Plan Actual"
+  },
+  "settings": {
+    "title": "Configuración",
+    "subtitle": "Configura tus preferencias de plataforma y ajustes de cuenta",
+    "profile": "Perfil",
     "notifications": "Notificaciones",
-    "exclusive_deals": "Ofertas Exclusivas"
+    "security": "Seguridad", 
+    "preferences": "Preferencias",
+    "profileInfo": "Información del Perfil",
+    "notificationSettings": "Configuración de Notificaciones",
+    "securitySettings": "Configuración de Seguridad",
+    "platformPreferences": "Preferencias de Plataforma"
   },
-  "paywall": {
-    "upgrade_required": "Actualización Requerida",
-    "upgrade_to_pro": "Actualizar a Pro",
-    "feature_locked": "Esta función solo está disponible para usuarios Pro",
-    "upgrade_now": "Actualizar Ahora",
-    "view_plans": "Ver Planes",
-    "pro_features": "Funciones Pro",
-    "live_streaming": "Transmisión en Vivo",
-    "unlimited_access": "Acceso Ilimitado",
-    "advanced_analytics": "Análisis Avanzados"
-  },
-  "partner_stats": {
-    "title": "Estadísticas de Socios",
-    "total_partners": "Socios Totales",
-    "total_invites": "Invitaciones Totales",
-    "total_erc20": "Bonus ERC-20 Total",
-    "total_transactions": "Transacciones Mint Totales",
-    "partner_name": "Nombre del Socio",
-    "email": "Email",
-    "invites": "Invitaciones",
-    "active_refs": "Referencias Activas",
-    "erc20_bonus": "Bonus ERC-20",
-    "mint_txns": "Transacciones Mint",
-    "referral_url": "URL de Referencia",
-    "joined_date": "Fecha de Registro",
-    "last_activity": "Última Actividad",
-    "conversion_rate": "Tasa de Conversión",
-    "status": "Estado",
-    "actions": "Acciones",
-    "copy": "Copiar",
-    "open": "Abrir",
-    "active": "Activo",
-    "inactive": "Inactivo",
-    "suspended": "Suspendido",
-    "copied": "¡Copiado!",
-    "copy_error": "No se puede copiar al portapapeles"
+  "auth": {
+    "signIn": "Iniciar Sesión",
+    "signOut": "Cerrar Sesión",
+    "welcome": "Bienvenido a ArbiBoard",
+    "unauthorized": "No Autorizado",
+    "loginRequired": "Por favor inicia sesión para acceder a esta función"
   },
   "common": {
     "loading": "Cargando...",
     "error": "Error",
     "success": "Éxito",
-    "cancel": "Cancelar",
-    "confirm": "Confirmar",
     "save": "Guardar",
-    "delete": "Eliminar",
+    "cancel": "Cancelar",
     "edit": "Editar",
-    "view": "Ver",
+    "delete": "Eliminar",
     "search": "Buscar",
     "filter": "Filtrar",
     "sort": "Ordenar",
     "refresh": "Actualizar",
-    "close": "Cerrar"
+  "settings": {
+    "title": "Configuración",
+    "subtitle": "Configura tus preferencias de plataforma y ajustes de cuenta",
+    "profile": "Perfil",
+    "notifications": "Notificaciones",
+    "language": "Idioma", 
+    "security": "Seguridad",
+    "preferences": "Preferencias",
+    "languageDescription": "Elige tu idioma preferido para la interfaz de la plataforma. Esto actualizará todos los textos y elementos de navegación."
   },
-  "language": {
-    "english": "English",
-    "italian": "Italiano",
-    "spanish": "Español",
-    "french": "Français",
-    "german": "Deutsch",
-    "portuguese": "Português",
-    "chinese": "中文",
-    "arabic": "العربية"
+    "close": "Cerrar",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "previous": "Anterior",
+    "submit": "Enviar",
+    "reset": "Restablecer"
   }
 }

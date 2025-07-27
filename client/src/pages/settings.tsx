@@ -3,6 +3,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Settings, Bell, User, Shield, Zap, Smartphone, Brain } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/hooks/useAuth";
+import LanguageSelector from "@/components/LanguageSelector";
 
 export default function SettingsPage() {
   const { t } = useTranslation();
@@ -15,9 +16,9 @@ export default function SettingsPage() {
         <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
           <CardContent className="p-8 text-center">
             <Settings className="w-12 h-12 text-[#00d4aa] mx-auto mb-4" />
-            <h1 className="text-4xl font-bold text-white mb-4">Settings</h1>
+            <h1 className="text-4xl font-bold text-white mb-4">{t('settings.title')}</h1>
             <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-              Configure your platform preferences and account settings.
+              {t('settings.subtitle')}
             </p>
           </CardContent>
         </Card>
@@ -25,22 +26,26 @@ export default function SettingsPage() {
 
       <div className="max-w-6xl mx-auto space-y-8">
         <Tabs defaultValue="profile" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-4 bg-white/10 border-white/20">
+          <TabsList className="grid w-full grid-cols-5 bg-white/10 border-white/20">
             <TabsTrigger value="profile" className="flex items-center gap-2 text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
               <User className="w-4 h-4" />
-              Profile
+              {t('settings.profile')}
             </TabsTrigger>
             <TabsTrigger value="notifications" className="flex items-center gap-2 text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
               <Bell className="w-4 h-4" />
-              Notifications
+              {t('settings.notifications')}
+            </TabsTrigger>
+            <TabsTrigger value="language" className="flex items-center gap-2 text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
+              <Brain className="w-4 h-4" />
+              Language
             </TabsTrigger>
             <TabsTrigger value="security" className="flex items-center gap-2 text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
               <Shield className="w-4 h-4" />
-              Security
+              {t('settings.security')}
             </TabsTrigger>
             <TabsTrigger value="preferences" className="flex items-center gap-2 text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
               <Settings className="w-4 h-4" />
-              Preferences
+              {t('settings.preferences')}
             </TabsTrigger>
           </TabsList>
 
@@ -110,6 +115,11 @@ export default function SettingsPage() {
                 </div>
               </CardContent>
             </Card>
+          </TabsContent>
+
+          {/* Language Tab */}
+          <TabsContent value="language" className="space-y-6">
+            <LanguageSelector variant="card" showTitle={false} />
           </TabsContent>
 
           {/* Security Tab */}

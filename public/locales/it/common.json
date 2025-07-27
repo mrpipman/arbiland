@@ -1,0 +1,101 @@
+{
+  "navigation": {
+    "dashboard": "Dashboard",
+    "scanner": "Scanner", 
+    "bookmakers": "Bookmaker",
+    "opportunities": "Opportunità Live",
+    "predictions": "Previsioni ML",
+    "analytics": "Analytics",
+    "learning": "Centro Formativo",
+    "affiliate": "Affiliazione",
+    "plans": "Piani",
+    "settings": "Impostazioni"
+  },
+  "dashboard": {
+    "title": "Centro di Comando Strategico",
+    "subtitle": "Piattaforma avanzata di intelligence arbitraggio e ottimizzazione portfolio",
+    "todayProfit": "Profitto di Oggi",
+    "liveOpportunities": "Opportunità Live",
+    "totalBets": "Scommesse Totali",
+    "profitMargin": "Margine di Profitto",
+    "aiInsights": "Insights IA",
+    "portfolioIntelligence": "Intelligence Portfolio",
+    "executiveAnalytics": "Analytics Esecutive"
+  },
+  "scanner": {
+    "title": "Scanner",
+    "subtitle": "Rilevamento in tempo reale di opportunità di arbitraggio su 400+ bookmaker"
+  },
+  "bookmakers": {
+    "title": "Gestione Bookmaker",
+    "subtitle": "Directory completa di 548 bookmaker con tracking dello stato"
+  },
+  "opportunities": {
+    "title": "Opportunità Live",
+    "subtitle": "Trading Floor Veloce - Arbitraggio ad alta frequenza con esecuzione in millisecondi"
+  },
+  "predictions": {
+    "title": "Previsioni ML", 
+    "subtitle": "Centro Intelligence - Previsioni IA, performance dei modelli e laboratorio di ricerca"
+  },
+  "analytics": {
+    "title": "Analytics",
+    "subtitle": "Analisi completa delle performance e insights strategici"
+  },
+  "learning": {
+    "title": "Centro Formativo",
+    "subtitle": "Padroneggia le scommesse arbitraggio con corsi esperti e tutorial interattivi"
+  },
+  "affiliate": {
+    "title": "Programma Affiliazione",
+    "subtitle": "Guadagna commissioni riferendo nuovi utenti ad ArbiBoard"
+  },
+  "plans": {
+    "title": "Piani di Abbonamento", 
+    "subtitle": "Scegli il piano perfetto per le tue esigenze di trading arbitraggio",
+    "basic": "Piano Base",
+    "standard": "Piano Standard", 
+    "premium": "Piano Premium",
+    "monthly": "al mese",
+    "startTrial": "Inizia Prova Gratuita 7 Giorni",
+    "currentPlan": "Piano Attuale"
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "subtitle": "Configura le preferenze della piattaforma e le impostazioni dell'account",
+    "profile": "Profilo",
+    "notifications": "Notifiche",
+    "security": "Sicurezza", 
+    "preferences": "Preferenze",
+    "profileInfo": "Informazioni Profilo",
+    "notificationSettings": "Impostazioni Notifiche",
+    "securitySettings": "Impostazioni Sicurezza",
+    "platformPreferences": "Preferenze Piattaforma"
+  },
+  "auth": {
+    "signIn": "Accedi",
+    "signOut": "Esci",
+    "welcome": "Benvenuto in ArbiBoard",
+    "unauthorized": "Non Autorizzato",
+    "loginRequired": "Effettua l'accesso per utilizzare questa funzione"
+  },
+  "common": {
+    "loading": "Caricamento...",
+    "error": "Errore",
+    "success": "Successo",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "edit": "Modifica",
+    "delete": "Elimina",
+    "search": "Cerca",
+    "filter": "Filtra",
+    "sort": "Ordina",
+    "refresh": "Aggiorna",
+    "close": "Chiudi",
+    "back": "Indietro",
+    "next": "Avanti",
+    "previous": "Precedente",
+    "submit": "Invia",
+    "reset": "Resetta"
+  }
+}

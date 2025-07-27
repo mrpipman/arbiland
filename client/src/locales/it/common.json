@@ -1,108 +1,103 @@
 {
-  "nav": {
+  "navigation": {
     "dashboard": "Dashboard",
-    "analytics": "Analisi",
-    "community": "Comunità",
-    "settings": "Impostazioni",
-    "admin": "Admin",
-    "learning": "Apprendimento",
-    "achievements": "Risultati",
-    "scanner": "Scanner",
-    "matcher": "Matcher",
+    "scanner": "Scanner", 
+    "bookmakers": "Bookmaker",
+    "opportunities": "Opportunità Live",
+    "predictions": "Previsioni ML",
+    "analytics": "Analytics",
+    "learning": "Centro Formativo",
+    "affiliate": "Affiliazione",
     "plans": "Piani",
-    "logout": "Logout"
+    "settings": "Impostazioni"
   },
   "dashboard": {
-    "title": "Dashboard",
-    "welcome": "Bentornato",
-    "surebets": "SureBets",
-    "live_tab": "Live",
-    "value_bets": "Value Bets",
-    "statistics": "Statistiche",
+    "title": "Centro di Comando Strategico",
+    "subtitle": "Piattaforma avanzata di intelligence arbitraggio e ottimizzazione portfolio",
+    "todayProfit": "Profitto di Oggi",
+    "liveOpportunities": "Opportunità Live",
+    "totalBets": "Scommesse Totali",
+    "profitMargin": "Margine di Profitto",
+    "aiInsights": "Insights IA",
+    "portfolioIntelligence": "Intelligence Portfolio",
+    "executiveAnalytics": "Analytics Esecutive"
+  },
+  "scanner": {
+    "title": "Scanner",
+    "subtitle": "Rilevamento in tempo reale di opportunità di arbitraggio su 400+ bookmaker"
+  },
+  "bookmakers": {
+    "title": "Gestione Bookmaker",
+    "subtitle": "Directory completa di 548 bookmaker con tracking dello stato"
+  },
+  "opportunities": {
+    "title": "Opportunità Live",
+    "subtitle": "Trading Floor Veloce - Arbitraggio ad alta frequenza con esecuzione in millisecondi"
+  },
+  "predictions": {
+    "title": "Previsioni ML", 
+    "subtitle": "Centro Intelligence - Previsioni IA, performance dei modelli e laboratorio di ricerca"
+  },
+  "analytics": {
+    "title": "Analytics",
+    "subtitle": "Analisi completa delle performance e insights strategici"
+  },
+  "learning": {
+    "title": "Centro Formativo",
+    "subtitle": "Padroneggia le scommesse arbitraggio con corsi esperti e tutorial interattivi"
+  },
+  "affiliate": {
+    "title": "Programma Affiliazione",
+    "subtitle": "Guadagna commissioni riferendo nuovi utenti ad ArbiBoard"
+  },
+  "plans": {
+    "title": "Piani di Abbonamento", 
+    "subtitle": "Scegli il piano perfetto per le tue esigenze di trading arbitraggio",
+    "basic": "Piano Base",
+    "standard": "Piano Standard", 
+    "premium": "Piano Premium",
+    "monthly": "al mese",
+    "startTrial": "Inizia Prova Gratuita 7 Giorni",
+    "currentPlan": "Piano Attuale"
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "subtitle": "Configura le preferenze della piattaforma e le impostazioni dell'account",
+    "profile": "Profilo",
     "notifications": "Notifiche",
-    "exclusive_deals": "Offerte Esclusive"
+    "language": "Lingua",
+    "security": "Sicurezza", 
+    "preferences": "Preferenze",
+    "languageDescription": "Scegli la tua lingua preferita per l'interfaccia della piattaforma. Questo aggiornerà tutti i testi e gli elementi di navigazione.",
+    "profileInfo": "Informazioni Profilo",
+    "notificationSettings": "Impostazioni Notifiche",
+    "securitySettings": "Impostazioni Sicurezza",
+    "platformPreferences": "Preferenze Piattaforma"
   },
-  "paywall": {
-    "upgrade_required": "Upgrade Richiesto",
-    "upgrade_to_pro": "Passa a Pro",
-    "feature_locked": "Questa funzione è disponibile solo per utenti Pro",
-    "upgrade_now": "Aggiorna Ora",
-    "view_plans": "Vedi Piani",
-    "pro_features": "Funzioni Pro",
-    "live_streaming": "Streaming Live",
-    "unlimited_access": "Accesso Illimitato",
-    "advanced_analytics": "Analisi Avanzate"
-  },
-  "partner_stats": {
-    "title": "Statistiche Partner",
-    "total_partners": "Partner Totali",
-    "total_invites": "Inviti Totali",
-    "total_erc20": "Bonus ERC-20 Totale",
-    "total_transactions": "Transazioni Mint Totali",
-    "partner_name": "Nome Partner",
-    "email": "Email",
-    "invites": "Inviti",
-    "active_refs": "Referral Attivi",
-    "erc20_bonus": "Bonus ERC-20",
-    "mint_txns": "Transazioni Mint",
-    "referral_url": "URL Referral",
-    "joined_date": "Data Iscrizione",
-    "last_activity": "Ultima Attività",
-    "conversion_rate": "Tasso Conversione",
-    "status": "Stato",
-    "actions": "Azioni",
-    "copy": "Copia",
-    "open": "Apri",
-    "active": "Attivo",
-    "inactive": "Inattivo", 
-    "suspended": "Sospeso",
-    "copied": "Copiato!",
-    "copy_error": "Impossibile copiare negli appunti"
-  },
-  "accessibility": {
-    "skipToMain": "Salta al contenuto principale",
-    "siteHeader": "Intestazione del sito",
-    "openMobileMenu": "Apri menu di navigazione mobile",
-    "headerNavigation": "Navigazione intestazione",
-    "connectionStatus": "Stato connessione",
-    "online": "Online",
-    "offline": "Offline",
-    "notifications": "Notifiche",
-    "switchToLight": "Passa al tema chiaro",
-    "switchToDark": "Passa al tema scuro",
-    "userActions": "Azioni utente",
-    "currentUser": "Utente corrente",
+  "auth": {
+    "signIn": "Accedi",
     "signOut": "Esci",
-    "mainContent": "Contenuto principale",
-    "sidebarNavigation": "Navigazione laterale",
-    "loading": "Caricamento in corso",
-    "error": "Si è verificato un errore",
-    "success": "Operazione completata con successo"
+    "welcome": "Benvenuto in ArbiBoard",
+    "unauthorized": "Non Autorizzato",
+    "loginRequired": "Effettua l'accesso per utilizzare questa funzione"
   },
   "common": {
     "loading": "Caricamento...",
     "error": "Errore",
     "success": "Successo",
-    "cancel": "Annulla",
-    "confirm": "Conferma",
     "save": "Salva",
-    "delete": "Elimina",
+    "cancel": "Annulla",
     "edit": "Modifica",
-    "view": "Visualizza",
+    "delete": "Elimina",
     "search": "Cerca",
     "filter": "Filtra",
     "sort": "Ordina",
     "refresh": "Aggiorna",
-    "close": "Chiudi"
-  },
-  "language": {
-    "english": "English",
-    "italian": "Italiano",
-    "spanish": "Español",
-    "french": "Français",
-    "german": "Deutsch",
-    "portuguese": "Português",
-    "chinese": "中文",
-    "arabic": "العربية"
+    "close": "Chiudi",
+    "back": "Indietro",
+    "next": "Avanti",
+    "previous": "Precedente",
+    "submit": "Invia",
+    "reset": "Resetta"
   }
 }

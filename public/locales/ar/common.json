@@ -1,0 +1,101 @@
+{
+  "navigation": {
+    "dashboard": "لوحة القيادة",
+    "scanner": "الماسح الضوئي", 
+    "bookmakers": "وكلاء المراهنات",
+    "opportunities": "الفرص المباشرة",
+    "predictions": "توقعات التعلم الآلي",
+    "analytics": "التحليلات",
+    "learning": "مركز التعلم",
+    "affiliate": "الشراكة",
+    "plans": "الخطط",
+    "settings": "الإعدادات"
+  },
+  "dashboard": {
+    "title": "مركز القيادة الاستراتيجية",
+    "subtitle": "منصة متقدمة لذكاء المراجحة وتحسين المحفظة",
+    "todayProfit": "ربح اليوم",
+    "liveOpportunities": "الفرص المباشرة",
+    "totalBets": "إجمالي الرهانات",
+    "profitMargin": "هامش الربح",
+    "aiInsights": "رؤى الذكاء الاصطناعي",
+    "portfolioIntelligence": "ذكاء المحفظة",
+    "executiveAnalytics": "التحليلات التنفيذية"
+  },
+  "scanner": {
+    "title": "الماسح الضوئي",
+    "subtitle": "كشف فرص المراجحة في الوقت الفعلي عبر أكثر من 400 وكيل مراهنات"
+  },
+  "bookmakers": {
+    "title": "إدارة وكلاء المراهنات",
+    "subtitle": "دليل شامل لـ 548 وكيل مراهنات مع تتبع الحالة"
+  },
+  "opportunities": {
+    "title": "الفرص المباشرة",
+    "subtitle": "قاعة التداول السريع - مراجحة عالية التردد مع تنفيذ بالميلي ثانية"
+  },
+  "predictions": {
+    "title": "توقعات التعلم الآلي", 
+    "subtitle": "مركز الذكاء - توقعات الذكاء الاصطناعي وأداء النماذج ومختبر البحث"
+  },
+  "analytics": {
+    "title": "التحليلات",
+    "subtitle": "تحليل شامل للأداء ورؤى استراتيجية"
+  },
+  "learning": {
+    "title": "مركز التعلم",
+    "subtitle": "أتقن المراهنة المراجحة مع دورات الخبراء والدروس التفاعلية"
+  },
+  "affiliate": {
+    "title": "برنامج الشراكة",
+    "subtitle": "اكسب عمولات من خلال إحالة مستخدمين جدد إلى ArbiBoard"
+  },
+  "plans": {
+    "title": "خطط الاشتراك", 
+    "subtitle": "اختر الخطة المثالية لاحتياجاتك في تداول المراجحة",
+    "basic": "الخطة الأساسية",
+    "standard": "الخطة القياسية", 
+    "premium": "الخطة المميزة",
+    "monthly": "شهرياً",
+    "startTrial": "ابدأ تجربة مجانية لمدة 7 أيام",
+    "currentPlan": "الخطة الحالية"
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "subtitle": "قم بتكوين تفضيلات المنصة وإعدادات الحساب",
+    "profile": "الملف الشخصي",
+    "notifications": "الإشعارات",
+    "security": "الأمان", 
+    "preferences": "التفضيلات",
+    "profileInfo": "معلومات الملف الشخصي",
+    "notificationSettings": "إعدادات الإشعارات",
+    "securitySettings": "إعدادات الأمان",
+    "platformPreferences": "تفضيلات المنصة"
+  },
+  "auth": {
+    "signIn": "تسجيل الدخول",
+    "signOut": "تسجيل الخروج",
+    "welcome": "مرحباً بك في ArbiBoard",
+    "unauthorized": "غير مخول",
+    "loginRequired": "يرجى تسجيل الدخول للوصول إلى هذه الميزة"
+  },
+  "common": {
+    "loading": "جاري التحميل...",
+    "error": "خطأ",
+    "success": "نجح",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "edit": "تحرير",
+    "delete": "حذف",
+    "search": "بحث",
+    "filter": "تصفية",
+    "sort": "ترتيب",
+    "refresh": "تحديث",
+    "close": "إغلاق",
+    "back": "رجوع",
+    "next": "التالي",
+    "previous": "السابق",
+    "submit": "إرسال",
+    "reset": "إعادة تعيين"
+  }
+}

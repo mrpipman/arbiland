@@ -1,0 +1,101 @@
+{
+  "navigation": {
+    "dashboard": "仪表板",
+    "scanner": "扫描器", 
+    "bookmakers": "博彩公司",
+    "opportunities": "实时机会",
+    "predictions": "机器学习预测",
+    "analytics": "分析",
+    "learning": "学习中心",
+    "affiliate": "推广",
+    "plans": "套餐",
+    "settings": "设置"
+  },
+  "dashboard": {
+    "title": "战略指挥中心",
+    "subtitle": "先进的套利智能和投资组合优化平台",
+    "todayProfit": "今日利润",
+    "liveOpportunities": "实时机会",
+    "totalBets": "总投注",
+    "profitMargin": "利润率",
+    "aiInsights": "AI洞察",
+    "portfolioIntelligence": "投资组合智能",
+    "executiveAnalytics": "执行分析"
+  },
+  "scanner": {
+    "title": "扫描器",
+    "subtitle": "400+博彩公司实时套利机会检测"
+  },
+  "bookmakers": {
+    "title": "博彩公司管理",
+    "subtitle": "548家博彩公司的综合目录与状态跟踪"
+  },
+  "opportunities": {
+    "title": "实时机会",
+    "subtitle": "快速交易大厅 - 毫秒级执行的高频套利"
+  },
+  "predictions": {
+    "title": "机器学习预测", 
+    "subtitle": "智能中心 - AI预测、模型性能和研究实验室"
+  },
+  "analytics": {
+    "title": "分析",
+    "subtitle": "综合性能分析和战略洞察"
+  },
+  "learning": {
+    "title": "学习中心",
+    "subtitle": "通过专家课程和互动教程掌握套利投注"
+  },
+  "affiliate": {
+    "title": "推广计划",
+    "subtitle": "通过推荐新用户使用ArbiBoard赚取佣金"
+  },
+  "plans": {
+    "title": "订阅套餐", 
+    "subtitle": "为您的套利交易需求选择完美的计划",
+    "basic": "基础套餐",
+    "standard": "标准套餐", 
+    "premium": "高级套餐",
+    "monthly": "每月",
+    "startTrial": "开始7天免费试用",
+    "currentPlan": "当前套餐"
+  },
+  "settings": {
+    "title": "设置",
+    "subtitle": "配置您的平台偏好和账户设置",
+    "profile": "个人资料",
+    "notifications": "通知",
+    "security": "安全", 
+    "preferences": "偏好",
+    "profileInfo": "个人资料信息",
+    "notificationSettings": "通知设置",
+    "securitySettings": "安全设置",
+    "platformPreferences": "平台偏好"
+  },
+  "auth": {
+    "signIn": "登录",
+    "signOut": "退出",
+    "welcome": "欢迎来到ArbiBoard",
+    "unauthorized": "未授权",
+    "loginRequired": "请登录以访问此功能"
+  },
+  "common": {
+    "loading": "加载中...",
+    "error": "错误",
+    "success": "成功",
+    "save": "保存",
+    "cancel": "取消",
+    "edit": "编辑",
+    "delete": "删除",
+    "search": "搜索",
+    "filter": "筛选",
+    "sort": "排序",
+    "refresh": "刷新",
+    "close": "关闭",
+    "back": "返回",
+    "next": "下一个",
+    "previous": "上一个",
+    "submit": "提交",
+    "reset": "重置"
+  }
+}

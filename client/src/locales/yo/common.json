@@ -1,0 +1,103 @@
+{
+  "navigation": {
+    "dashboard": "Pẹpẹ iṣakoso",
+    "scanner": "Aṣayẹwo", 
+    "bookmakers": "Awọn onibọọlu",
+    "opportunities": "Awọn aye laaye",
+    "predictions": "Awọn asọtẹlẹ ML",
+    "analytics": "Itupalẹ",
+    "learning": "Ile-ẹkọ",
+    "affiliate": "Alaṣepọ",
+    "plans": "Awọn ero",
+    "settings": "Awọn eto"
+  },
+  "dashboard": {
+    "title": "Ile-iṣẹ Pipaṣẹ Ọgbọn",
+    "subtitle": "Ẹrọ ilọsiwaju ti arbitrage intelligence ati optimization portfolio",
+    "todayProfit": "Ere oni",
+    "liveOpportunities": "Awọn aye laaye",
+    "totalBets": "Apapọ beti",
+    "profitMargin": "Aala ere",
+    "aiInsights": "Oye AI",
+    "portfolioIntelligence": "Ọgbọn Portfolio",
+    "executiveAnalytics": "Itupalẹ Oludari"
+  },
+  "scanner": {
+    "title": "Aṣayẹwo",
+    "subtitle": "Wiwa awọn aye arbitrage ni akoko gidi lara awọn onibọọlu 400+"
+  },
+  "bookmakers": {
+    "title": "Iṣakoso Awọn Onibọọlu",
+    "subtitle": "Atọka ti o peye ti awọn onibọọlu 548 pẹlu atẹle ipo"
+  },
+  "opportunities": {
+    "title": "Awọn Aye Laaye",
+    "subtitle": "Pẹpẹ Paniyan Iyara - Arbitrage igbohunsafẹfẹ pẹlu imuṣẹ millisecond"
+  },
+  "predictions": {
+    "title": "Awọn Asọtẹlẹ ML", 
+    "subtitle": "Ile-iṣẹ Ọgbọn - Awọn asọtẹlẹ AI, iṣẹ awoṣe ati yara iwadii"
+  },
+  "analytics": {
+    "title": "Itupalẹ",
+    "subtitle": "Itupalẹ iṣẹ ni kikun ati oye ọgbọn"
+  },
+  "learning": {
+    "title": "Ile-ẹkọ",
+    "subtitle": "Kọ arbitrage betting pẹlu awọn ẹkọ alamọdaju ati awọn ẹkọ ibaraẹnisọrọ"
+  },
+  "affiliate": {
+    "title": "Eto Alaṣepọ",
+    "subtitle": "Gba awọn komisoni nipa tọka awọn olumulo tuntun si ArbiBoard"
+  },
+  "plans": {
+    "title": "Awọn Ero Iforukọsilẹ", 
+    "subtitle": "Yan ero ti o dara julọ fun awọn iwulo arbitrage trading rẹ",
+    "basic": "Ero Ipilẹ",
+    "standard": "Ero Boṣewa", 
+    "premium": "Ero Premium",
+    "monthly": "fun oṣu",
+    "startTrial": "Bẹrẹ Igbiyanju Ọfẹ Ọjọ 7",
+    "currentPlan": "Ero Lọwọlọwọ"
+  },
+  "settings": {
+    "title": "Awọn Eto",
+    "subtitle": "Ṣeto awọn aṣayan ẹrọ rẹ ati awọn eto akaun",
+    "profile": "Profaili",
+    "notifications": "Awọn iwifunni",
+    "language": "Ede",
+    "security": "Aabo", 
+    "preferences": "Awọn aṣayan",
+    "languageDescription": "Yan ede ti o fẹ fun oju ibeere ẹrọ naa. Eyi yoo ṣe imudojuiwọn gbogbo awọn ọrọ ati awọn eroja lilọ kiri.",
+    "profileInfo": "Alaye Profaili",
+    "notificationSettings": "Awọn Eto Iwifunni",
+    "securitySettings": "Awọn Eto Aabo",
+    "platformPreferences": "Awọn Aṣayan Ẹrọ"
+  },
+  "auth": {
+    "signIn": "Wọle",
+    "signOut": "Jade",
+    "welcome": "Kaabo si ArbiBoard",
+    "unauthorized": "Laisi aṣẹ",
+    "loginRequired": "Jọwọ wọle lati wọle si ẹya yii"
+  },
+  "common": {
+    "loading": "Ngbọju...",
+    "error": "Aṣiṣe",
+    "success": "Aṣeyọri",
+    "save": "Fi pamọ",
+    "cancel": "Fagilee",
+    "edit": "Ṣatunkọ",
+    "delete": "Pajẹ",
+    "search": "Wa",
+    "filter": "Asẹ",
+    "sort": "Tọ",
+    "refresh": "Sọdọtun",
+    "close": "Ti",
+    "back": "Pada",
+    "next": "Itẹle",
+    "previous": "Tẹlẹ",
+    "submit": "Fi silẹ",
+    "reset": "Tun ṣeto"
+  }
+}

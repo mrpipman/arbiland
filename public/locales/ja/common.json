@@ -1,0 +1,101 @@
+{
+  "navigation": {
+    "dashboard": "ダッシュボード",
+    "scanner": "スキャナー", 
+    "bookmakers": "ブックメーカー",
+    "opportunities": "ライブ機会",
+    "predictions": "ML予測",
+    "analytics": "分析",
+    "learning": "学習センター",
+    "affiliate": "アフィリエイト",
+    "plans": "プラン",
+    "settings": "設定"
+  },
+  "dashboard": {
+    "title": "戦略指揮センター",
+    "subtitle": "高度なアービトラージインテリジェンスとポートフォリオ最適化プラットフォーム",
+    "todayProfit": "今日の利益",
+    "liveOpportunities": "ライブ機会",
+    "totalBets": "総ベット数",
+    "profitMargin": "利益率",
+    "aiInsights": "AIインサイト",
+    "portfolioIntelligence": "ポートフォリオインテリジェンス",
+    "executiveAnalytics": "エグゼクティブ分析"
+  },
+  "scanner": {
+    "title": "スキャナー",
+    "subtitle": "400以上のブックメーカーでリアルタイムアービトラージ機会検出"
+  },
+  "bookmakers": {
+    "title": "ブックメーカー管理",
+    "subtitle": "ステータス追跡付き548ブックメーカーの包括的ディレクトリ"
+  },
+  "opportunities": {
+    "title": "ライブ機会",
+    "subtitle": "スピードトレーディングフロア - ミリ秒実行の高頻度アービトラージ"
+  },
+  "predictions": {
+    "title": "ML予測", 
+    "subtitle": "インテリジェンスセンター - AI予測、モデル性能、研究室"
+  },
+  "analytics": {
+    "title": "分析",
+    "subtitle": "包括的パフォーマンス分析と戦略的洞察"
+  },
+  "learning": {
+    "title": "学習センター",
+    "subtitle": "専門家コースとインタラクティブチュートリアルでアービトラージベッティングをマスター"
+  },
+  "affiliate": {
+    "title": "アフィリエイトプログラム",
+    "subtitle": "ArbiBoard に新規ユーザーを紹介してコミッションを獲得"
+  },
+  "plans": {
+    "title": "サブスクリプションプラン", 
+    "subtitle": "アービトラージトレーディングニーズに最適なプランを選択",
+    "basic": "ベーシックプラン",
+    "standard": "スタンダードプラン", 
+    "premium": "プレミアムプラン",
+    "monthly": "月額",
+    "startTrial": "7日間無料トライアルを開始",
+    "currentPlan": "現在のプラン"
+  },
+  "settings": {
+    "title": "設定",
+    "subtitle": "プラットフォーム設定とアカウント設定を構成",
+    "profile": "プロフィール",
+    "notifications": "通知",
+    "security": "セキュリティ", 
+    "preferences": "設定",
+    "profileInfo": "プロフィール情報",
+    "notificationSettings": "通知設定",
+    "securitySettings": "セキュリティ設定",
+    "platformPreferences": "プラットフォーム設定"
+  },
+  "auth": {
+    "signIn": "サインイン",
+    "signOut": "サインアウト",
+    "welcome": "ArbiBoard へようこそ",
+    "unauthorized": "権限がありません",
+    "loginRequired": "この機能にアクセスするにはログインしてください"
+  },
+  "common": {
+    "loading": "読み込み中...",
+    "error": "エラー",
+    "success": "成功",
+    "save": "保存",
+    "cancel": "キャンセル",
+    "edit": "編集",
+    "delete": "削除",
+    "search": "検索",
+    "filter": "フィルター",
+    "sort": "ソート",
+    "refresh": "更新",
+    "close": "閉じる",
+    "back": "戻る",
+    "next": "次へ",
+    "previous": "前へ",
+    "submit": "送信",
+    "reset": "リセット"
+  }
+}

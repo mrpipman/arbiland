@@ -1,88 +1,111 @@
 {
-  "nav": {
+  "navigation": {
     "dashboard": "Painel",
-    "analytics": "Análises",
-    "community": "Comunidade",
-    "settings": "Configurações",
-    "admin": "Admin",
-    "learning": "Aprendizagem",
-    "achievements": "Conquistas",
-    "scanner": "Scanner",
-    "matcher": "Matcher",
+    "scanner": "Scanner", 
+    "bookmakers": "Casas de Apostas",
+    "opportunities": "Oportunidades ao Vivo",
+    "predictions": "Previsões ML",
+    "analytics": "Analytics",
+    "learning": "Centro de Aprendizado",
+    "affiliate": "Afiliados",
     "plans": "Planos",
-    "logout": "Logout"
+    "settings": "Configurações"
   },
   "dashboard": {
-    "title": "Painel",
-    "welcome": "Bem-vindo de volta",
-    "surebets": "SureBets",
-    "live_tab": "Ao Vivo",
-    "value_bets": "Apostas de Valor",
-    "statistics": "Estatísticas",
+    "title": "Centro de Comando Estratégico",
+    "subtitle": "Plataforma avançada de inteligência de arbitragem e otimização de portfólio",
+    "todayProfit": "Lucro de Hoje",
+    "liveOpportunities": "Oportunidades ao Vivo",
+    "totalBets": "Total de Apostas",
+    "profitMargin": "Margem de Lucro",
+    "aiInsights": "Insights de IA",
+    "portfolioIntelligence": "Inteligência de Portfólio",
+    "executiveAnalytics": "Analytics Executivo"
+  },
+  "scanner": {
+    "title": "Scanner",
+    "subtitle": "Detecção de oportunidades de arbitragem em tempo real em mais de 400 casas de apostas"
+  },
+  "bookmakers": {
+    "title": "Gestão de Casas de Apostas",
+    "subtitle": "Diretório abrangente de 548 casas de apostas com rastreamento de status"
+  },
+  "opportunities": {
+    "title": "Oportunidades ao Vivo",
+    "subtitle": "Piso de Negociação Rápida - Arbitragem de alta frequência com execução em milissegundos"
+  },
+  "predictions": {
+    "title": "Previsões ML", 
+    "subtitle": "Centro de Inteligência - Previsões de IA, desempenho de modelos e laboratório de pesquisa"
+  },
+  "analytics": {
+    "title": "Analytics",
+    "subtitle": "Análise abrangente de desempenho e insights estratégicos"
+  },
+  "learning": {
+    "title": "Centro de Aprendizado",
+    "subtitle": "Domine apostas de arbitragem com cursos especializados e tutoriais interativos"
+  },
+  "affiliate": {
+    "title": "Programa de Afiliados",
+    "subtitle": "Ganhe comissões indicando novos usuários para o ArbiBoard"
+  },
+  "plans": {
+    "title": "Planos de Assinatura", 
+    "subtitle": "Escolha o plano perfeito para suas necessidades de trading de arbitragem",
+    "basic": "Plano Básico",
+    "standard": "Plano Padrão", 
+    "premium": "Plano Premium",
+    "monthly": "por mês",
+    "startTrial": "Iniciar Teste Gratuito de 7 Dias",
+    "currentPlan": "Plano Atual"
+  },
+  "settings": {
+    "title": "Configurações",
+    "subtitle": "Configure suas preferências da plataforma e configurações da conta",
+    "profile": "Perfil",
     "notifications": "Notificações",
-    "exclusive_deals": "Ofertas Exclusivas"
+    "security": "Segurança", 
+    "preferences": "Preferências",
+    "profileInfo": "Informações do Perfil",
+    "notificationSettings": "Configurações de Notificação",
+    "securitySettings": "Configurações de Segurança",
+    "platformPreferences": "Preferências da Plataforma"
   },
-  "paywall": {
-    "upgrade_required": "Upgrade Necessário",
-    "upgrade_to_pro": "Atualizar para Pro",
-    "feature_locked": "Esta funcionalidade está disponível apenas para utilizadores Pro",
-    "upgrade_now": "Atualizar Agora",
-    "view_plans": "Ver Planos",
-    "pro_features": "Funcionalidades Pro",
-    "live_streaming": "Transmissão ao Vivo",
-    "unlimited_access": "Acesso Ilimitado",
-    "advanced_analytics": "Análises Avançadas"
-  },
-  "partner_stats": {
-    "title": "Estatísticas de Parceiros",
-    "total_partners": "Parceiros Totais",
-    "total_invites": "Convites Totais",
-    "total_erc20": "Bónus ERC-20 Total",
-    "total_transactions": "Transações Mint Totais",
-    "partner_name": "Nome do Parceiro",
-    "email": "Email",
-    "invites": "Convites",
-    "active_refs": "Referências Ativas",
-    "erc20_bonus": "Bónus ERC-20",
-    "mint_txns": "Transações Mint",
-    "referral_url": "URL de Referência",
-    "joined_date": "Data de Registo",
-    "last_activity": "Última Atividade",
-    "conversion_rate": "Taxa de Conversão",
-    "status": "Estado",
-    "actions": "Ações",
-    "copy": "Copiar",
-    "open": "Abrir",
-    "active": "Ativo",
-    "inactive": "Inativo",
-    "suspended": "Suspenso",
-    "copied": "Copiado!",
-    "copy_error": "Não é possível copiar para a área de transferência"
+  "auth": {
+    "signIn": "Entrar",
+    "signOut": "Sair",
+    "welcome": "Bem-vindo ao ArbiBoard",
+    "unauthorized": "Não Autorizado",
+    "loginRequired": "Por favor, faça login para acessar este recurso"
   },
   "common": {
     "loading": "Carregando...",
     "error": "Erro",
     "success": "Sucesso",
-    "cancel": "Cancelar",
-    "confirm": "Confirmar",
     "save": "Salvar",
-    "delete": "Eliminar",
+    "cancel": "Cancelar",
     "edit": "Editar",
-    "view": "Ver",
-    "search": "Procurar",
+    "delete": "Excluir",
+    "search": "Pesquisar",
     "filter": "Filtrar",
-    "sort": "Ordenar",
+    "sort": "Classificar",
     "refresh": "Atualizar",
-    "close": "Fechar"
+  "settings": {
+    "title": "Configurações",
+    "subtitle": "Configure suas preferências da plataforma e configurações da conta",
+    "profile": "Perfil",
+    "notifications": "Notificações",
+    "language": "Idioma",
+    "security": "Segurança", 
+    "preferences": "Preferências",
+    "languageDescription": "Escolha seu idioma preferido para a interface da plataforma. Isso atualizará todos os textos e elementos de navegação."
   },
-  "language": {
-    "english": "English",
-    "italian": "Italiano",
-    "spanish": "Español",
-    "french": "Français",
-    "german": "Deutsch",
-    "portuguese": "Português",
-    "chinese": "中文",
-    "arabic": "العربية"
+    "close": "Fechar",
+    "back": "Voltar",
+    "next": "Próximo",
+    "previous": "Anterior",
+    "submit": "Enviar",
+    "reset": "Redefinir"
   }
 }

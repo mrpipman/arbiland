@@ -1,0 +1,101 @@
+{
+  "navigation": {
+    "dashboard": "Dashboard",
+    "scanner": "Scanner", 
+    "bookmakers": "Bookmakers",
+    "opportunities": "Live Opportunities",
+    "predictions": "ML Predictions",
+    "analytics": "Analytics",
+    "learning": "Learning Hub",
+    "affiliate": "Affiliate",
+    "plans": "Plans",
+    "settings": "Settings"
+  },
+  "dashboard": {
+    "title": "Strategic Command Center",
+    "subtitle": "Advanced arbitrage intelligence and portfolio optimization platform",
+    "todayProfit": "Today's Profit",
+    "liveOpportunities": "Live Opportunities",
+    "totalBets": "Total Bets",
+    "profitMargin": "Profit Margin",
+    "aiInsights": "AI Insights",
+    "portfolioIntelligence": "Portfolio Intelligence",
+    "executiveAnalytics": "Executive Analytics"
+  },
+  "scanner": {
+    "title": "Scanner",
+    "subtitle": "Real-time arbitrage opportunity detection across 400+ bookmakers"
+  },
+  "bookmakers": {
+    "title": "Bookmaker Management",
+    "subtitle": "Comprehensive directory of 548 bookmakers with status tracking"
+  },
+  "opportunities": {
+    "title": "Live Opportunities",
+    "subtitle": "Speed Trading Floor - High-frequency arbitrage with millisecond execution"
+  },
+  "predictions": {
+    "title": "ML Predictions", 
+    "subtitle": "Intelligence Center - AI predictions, model performance, and research lab"
+  },
+  "analytics": {
+    "title": "Analytics",
+    "subtitle": "Comprehensive performance analysis and strategic insights"
+  },
+  "learning": {
+    "title": "Learning Hub",
+    "subtitle": "Master arbitrage betting with expert courses and interactive tutorials"
+  },
+  "affiliate": {
+    "title": "Affiliate Program",
+    "subtitle": "Earn commissions by referring new users to ArbiBoard"
+  },
+  "plans": {
+    "title": "Subscription Plans", 
+    "subtitle": "Choose the perfect plan for your arbitrage trading needs",
+    "basic": "Basics Plan",
+    "standard": "Standard Plan", 
+    "premium": "Premium Plan",
+    "monthly": "per month",
+    "startTrial": "Start 7-Day Free Trial",
+    "currentPlan": "Current Plan"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Configure your platform preferences and account settings",
+    "profile": "Profile",
+    "notifications": "Notifications",
+    "security": "Security", 
+    "preferences": "Preferences",
+    "profileInfo": "Profile Information",
+    "notificationSettings": "Notification Settings",
+    "securitySettings": "Security Settings",
+    "platformPreferences": "Platform Preferences"
+  },
+  "auth": {
+    "signIn": "Sign In",
+    "signOut": "Sign Out",
+    "welcome": "Welcome to ArbiBoard",
+    "unauthorized": "Unauthorized",
+    "loginRequired": "Please log in to access this feature"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "refresh": "Refresh",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "submit": "Submit",
+    "reset": "Reset"
+  }
+}

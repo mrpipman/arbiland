@@ -1,88 +1,111 @@
 {
-  "nav": {
+  "navigation": {
     "dashboard": "Dashboard",
+    "scanner": "Scanner", 
+    "bookmakers": "Bookmakers",
+    "opportunities": "Live Opportunities",
+    "predictions": "ML Predictions",
     "analytics": "Analytics",
-    "community": "Community",
-    "settings": "Settings",
-    "admin": "Admin",
-    "learning": "Learning",
-    "achievements": "Achievements",
-    "scanner": "Scanner",
-    "matcher": "Matcher",
+    "learning": "Learning Hub",
+    "affiliate": "Affiliate",
     "plans": "Plans",
-    "logout": "Logout"
+    "settings": "Settings"
   },
   "dashboard": {
-    "title": "Dashboard",
-    "welcome": "Welcome back",
-    "surebets": "SureBets",
-    "live_tab": "Live",
-    "value_bets": "Value Bets",
-    "statistics": "Statistics",
+    "title": "Strategic Command Center",
+    "subtitle": "Advanced arbitrage intelligence and portfolio optimization platform",
+    "todayProfit": "Today's Profit",
+    "liveOpportunities": "Live Opportunities",
+    "totalBets": "Total Bets",
+    "profitMargin": "Profit Margin",
+    "aiInsights": "AI Insights",
+    "portfolioIntelligence": "Portfolio Intelligence",
+    "executiveAnalytics": "Executive Analytics"
+  },
+  "scanner": {
+    "title": "Scanner",
+    "subtitle": "Real-time arbitrage opportunity detection across 400+ bookmakers"
+  },
+  "bookmakers": {
+    "title": "Bookmaker Management",
+    "subtitle": "Comprehensive directory of 548 bookmakers with status tracking"
+  },
+  "opportunities": {
+    "title": "Live Opportunities",
+    "subtitle": "Speed Trading Floor - High-frequency arbitrage with millisecond execution"
+  },
+  "predictions": {
+    "title": "ML Predictions", 
+    "subtitle": "Intelligence Center - AI predictions, model performance, and research lab"
+  },
+  "analytics": {
+    "title": "Analytics",
+    "subtitle": "Comprehensive performance analysis and strategic insights"
+  },
+  "learning": {
+    "title": "Learning Hub",
+    "subtitle": "Master arbitrage betting with expert courses and interactive tutorials"
+  },
+  "affiliate": {
+    "title": "Affiliate Program",
+    "subtitle": "Earn commissions by referring new users to ArbiBoard"
+  },
+  "plans": {
+    "title": "Subscription Plans", 
+    "subtitle": "Choose the perfect plan for your arbitrage trading needs",
+    "basic": "Basics Plan",
+    "standard": "Standard Plan", 
+    "premium": "Premium Plan",
+    "monthly": "per month",
+    "startTrial": "Start 7-Day Free Trial",
+    "currentPlan": "Current Plan"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Configure your platform preferences and account settings",
+    "profile": "Profile",
     "notifications": "Notifications",
-    "exclusive_deals": "Exclusive Deals"
+    "security": "Security", 
+    "preferences": "Preferences",
+    "profileInfo": "Profile Information",
+    "notificationSettings": "Notification Settings",
+    "securitySettings": "Security Settings",
+    "platformPreferences": "Platform Preferences"
   },
-  "paywall": {
-    "upgrade_required": "Upgrade Required",
-    "upgrade_to_pro": "Upgrade to Pro",
-    "feature_locked": "This feature is only available for Pro users",
-    "upgrade_now": "Upgrade Now",
-    "view_plans": "View Plans",
-    "pro_features": "Pro Features",
-    "live_streaming": "Live Streaming",
-    "unlimited_access": "Unlimited Access",
-    "advanced_analytics": "Advanced Analytics"
-  },
-  "partner_stats": {
-    "title": "Partner Statistics",
-    "total_partners": "Total Partners",
-    "total_invites": "Total Invites",
-    "total_erc20": "Total ERC-20 Bonus",
-    "total_transactions": "Total Mint Transactions",
-    "partner_name": "Partner Name",
-    "email": "Email",
-    "invites": "Invites",
-    "active_refs": "Active Referrals",
-    "erc20_bonus": "ERC-20 Bonus",
-    "mint_txns": "Mint Transactions",
-    "referral_url": "Referral URL",
-    "joined_date": "Joined Date",
-    "last_activity": "Last Activity",
-    "conversion_rate": "Conversion Rate",
-    "status": "Status",
-    "actions": "Actions",
-    "copy": "Copy",
-    "open": "Open",
-    "active": "Active",
-    "inactive": "Inactive",
-    "suspended": "Suspended",
-    "copied": "Copied!",
-    "copy_error": "Cannot copy to clipboard"
+  "auth": {
+    "signIn": "Sign In",
+    "signOut": "Sign Out",
+    "welcome": "Welcome to ArbiBoard",
+    "unauthorized": "Unauthorized",
+    "loginRequired": "Please log in to access this feature"
   },
   "common": {
     "loading": "Loading...",
     "error": "Error",
     "success": "Success",
-    "cancel": "Cancel",
-    "confirm": "Confirm",
     "save": "Save",
-    "delete": "Delete",
+    "cancel": "Cancel",
     "edit": "Edit",
-    "view": "View",
+    "delete": "Delete",
     "search": "Search",
     "filter": "Filter",
     "sort": "Sort",
     "refresh": "Refresh",
-    "close": "Close"
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Configure your platform preferences and account settings",
+    "profile": "Profile",
+    "notifications": "Notifications", 
+    "language": "Language",
+    "security": "Security",
+    "preferences": "Preferences",
+    "languageDescription": "Choose your preferred language for the platform interface. This will update all text and navigation elements."
   },
-  "language": {
-    "english": "English",
-    "italian": "Italiano",
-    "spanish": "Español",
-    "french": "Français",
-    "german": "Deutsch",
-    "portuguese": "Português",
-    "chinese": "中文",
-    "arabic": "العربية"
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "submit": "Submit",
+    "reset": "Reset"
   }
 }
