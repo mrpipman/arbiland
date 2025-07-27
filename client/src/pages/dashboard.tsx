@@ -719,19 +719,8 @@ export default function Dashboard() {
   const { isAuthenticated, isLoading } = useAuth();
   const { toast } = useToast();
 
-  useEffect(() => {
-    if (!isLoading && !isAuthenticated) {
-      toast({
-        title: "Unauthorized",
-        description: "You are logged out. Logging in again...",
-        variant: "destructive",
-      });
-      setTimeout(() => {
-        window.location.href = "/api/login";
-      }, 500);
-      return;
-    }
-  }, [isAuthenticated, isLoading, toast]);
+  // Rimuovo il controllo di autenticazione problematico che causa loop
+  // L'autenticazione è già gestita da App.tsx a livello superiore
 
   if (isLoading) {
     return (
@@ -739,6 +728,17 @@ export default function Dashboard() {
         <div className="text-center">
           <RefreshCw className="w-8 h-8 animate-spin mx-auto mb-4 text-white" />
           <p className="text-white">Loading dashboard...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Se non autenticato, mostra messaggio semplice invece di redirect
+  if (!isAuthenticated) {
+    return (
+      <div className="min-h-screen bg-[#0B193D] flex items-center justify-center">
+        <div className="text-center">
+          <p className="text-white">Authentication required</p>
         </div>
       </div>
     );

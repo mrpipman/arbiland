@@ -76,7 +76,7 @@ export default function DebugSidebar() {
                 alert('Console logs written! Check browser console (F12)');
               } catch (error) {
                 console.error('Console test error:', error);
-                alert('Error in console test: ' + error.message);
+                alert('Error in console test: ' + (error as Error).message);
               }
             }}
             className="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded"
@@ -94,7 +94,7 @@ export default function DebugSidebar() {
                 window.location.href = '/dashboard-simple';
               } catch (error) {
                 console.error('Dashboard navigation error:', error);
-                alert('Navigation error: ' + error.message);
+                alert('Navigation error: ' + (error as Error).message);
               }
             }}
             className="bg-green-600 hover:bg-green-700 px-4 py-2 rounded ml-4"
