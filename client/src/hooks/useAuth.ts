@@ -6,7 +6,7 @@ export function useAuth() {
     retry: 1,
     retryDelay: 1000,
     refetchOnWindowFocus: false,
-    staleTime: 30000, // 30 secondi
+    staleTime: 30000,
   });
 
   return {

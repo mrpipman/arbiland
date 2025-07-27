@@ -36,26 +36,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
     apiVersion: "2023-10-16" as any,
   });
 
-  // Auth middleware (temporaneamente disabilitato per sviluppo)
-  // await setupAuth(app);
+  // Auth middleware
+  await setupAuth(app);
 
-  // Auth routes (demo mode per sviluppo)
-  app.get('/api/auth/user', async (req: any, res) => {
+  // Auth routes
+  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
     try {
-      // Utente admin demo per sviluppo
-      const demoUser = {
-        id: 1,
-        externalId: "demo-admin",
-        email: "ubiquocorp@gmail.com",
-        firstName: "Admin",
-        lastName: "User",
-        role: "admin",
-        plan: "premium",
-        subscriptionStatus: "active",
-        profileImageUrl: null,
-        subscriptionTier: 999
-      };
-      res.json(demoUser);
+      const userId = req.user.claims.sub;
+      const user = await storage.getUserByExternalId(userId);
+      res.json(user);
     } catch (error) {
       console.error("Error fetching user:", error);
       res.status(500).json({ message: "Failed to fetch user" });
@@ -70,19 +59,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.redirect('/?authenticated=false');
   });
 
-  // Dashboard metrics (demo mode)
-  app.get('/api/dashboard/metrics', async (req: any, res) => {
+  // Dashboard metrics
+  app.get('/api/dashboard/metrics', isAuthenticated, async (req: any, res) => {
     try {
-      // Demo metrics per sviluppo
-      const demoMetrics = {
-        totalBets: 1247,
-        totalProfit: 8450.75,
-        winRate: 78.5,
-        averageOdds: 2.15,
-        activeOpportunities: 23,
-        todayProfit: 245.30
-      };
-      res.json(demoMetrics);
+      const externalUserId = req.user.claims.sub;
+      const user = await storage.getUserByExternalId(externalUserId);
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      const metrics = await storage.getDashboardMetrics(user.id);
+      res.json(metrics);
     } catch (error) {
       console.error("Error fetching dashboard metrics:", error);
       res.status(500).json({ message: "Failed to fetch metrics" });
