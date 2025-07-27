@@ -22,7 +22,10 @@ import {
   GraduationCap,
   Users,
   Shield,
-  Gift
+  Gift,
+  DollarSign,
+  Zap,
+  PieChart
 } from 'lucide-react';
 import { NotificationBell } from '@/components/NotificationBell';
 
@@ -48,10 +51,19 @@ export function GlobalSidebar() {
     { name: t('navigation.plans'), href: '/plans', icon: Crown },
     { name: t('navigation.kycVerification'), href: '/kyc', icon: Building, premium: true },
     { name: t('navigation.affiliate'), href: '/affiliate', icon: Globe },
-    { name: '--- ADMIN ---', href: '#admin', icon: null, divider: true, adminOnly: true },
+    { name: '--- BUSINESS INTELLIGENCE ---', href: '#business', icon: null, divider: true, adminOnly: true },
+    { name: 'Strategic Command Center', href: '/strategic-dashboard', icon: Target, premium: true, adminOnly: true },
+    { name: 'Competitive Intelligence', href: '/competitive-intelligence', icon: Target, badge: 'INTEL', premium: true, adminOnly: true },
+    { name: 'Partner Revenue Dashboard', href: '/admin/partner-stats', icon: DollarSign, premium: true, adminOnly: true },
+    { name: 'Affiliate Analytics', href: '/admin/notification-analytics', icon: PieChart, premium: true, adminOnly: true },
+    { name: '--- OPERATIONS ---', href: '#operations', icon: null, divider: true, adminOnly: true },
     { name: t('navigation.adminDashboard'), href: '/admin/dashboard', icon: BarChart3, premium: true, adminOnly: true },
+    { name: 'Admin Bookmakers', href: '/admin/bookmakers', icon: Building, premium: true, adminOnly: true },
     { name: t('navigation.supportPanel'), href: '/admin/support', icon: Bell, premium: true, adminOnly: true },
-    { name: '--- TOOLS ---', href: '#tools', icon: null, divider: true },
+    { name: t('navigation.abTesting'), href: '/admin/ab-testing', icon: Settings, premium: true, adminOnly: true },
+    { name: t('navigation.geoCompliance'), href: '/admin/geo-compliance', icon: Globe, premium: true, adminOnly: true },
+    { name: t('navigation.riskManagement'), href: '/risk-management', icon: BarChart3, premium: true, adminOnly: true },
+    { name: '--- USER FEATURES ---', href: '#user', icon: null, divider: true },
     { name: t('navigation.apiDocs'), href: '/api-docs', icon: Settings },
     { name: t('navigation.settings'), href: '/settings', icon: Settings },
   ];
