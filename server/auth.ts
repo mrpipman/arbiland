@@ -3,6 +3,9 @@ import { Strategy as LocalStrategy } from "passport-local";
 import { Strategy as GoogleStrategy } from "passport-google-oauth20";
 import { Strategy as GitHubStrategy } from "passport-github2";
 import { Strategy as FacebookStrategy } from "passport-facebook";
+import * as client from "openid-client";
+import { Strategy as OpenIDStrategy } from "openid-client/passport";
+import memoize from "memoizee";
 import { Strategy as LinkedInStrategy } from "passport-linkedin-oauth2";
 import { Strategy as TwitterStrategy } from "passport-twitter";
 import { Express } from "express";
@@ -34,7 +37,7 @@ async function comparePasswords(supplied: string, stored: string) {
   return timingSafeEqual(hashedBuf, suppliedBuf);
 }
 
-export function setupAuth(app: Express) {
+export async function setupAuth(app: Express) {
   // Session configuration
   const sessionTtl = 7 * 24 * 60 * 60 * 1000; // 1 week
   const pgStore = connectPg(session);
@@ -205,6 +208,67 @@ export function setupAuth(app: Express) {
     }
   });
 
+  // Replit Auth configuration
+  const getOidcConfig = memoize(
+    async () => {
+      if (!process.env.REPL_ID) {
+        throw new Error("REPL_ID not available");
+      }
+      return await client.discovery(
+        new URL("https://replit.com/oidc"),
+        process.env.REPL_ID
+      );
+    },
+    { maxAge: 3600 * 1000 }
+  );
+
+  // Replit OAuth Strategy
+  if (process.env.REPL_ID && process.env.REPLIT_DOMAINS) {
+    try {
+      const config = await getOidcConfig();
+      const baseURL = `https://${process.env.REPLIT_DOMAINS.split(',')[0]}`;
+      
+      passport.use('replit', new OpenIDStrategy(
+        {
+          name: 'replit',
+          config,
+          scope: "openid email profile offline_access",
+          callbackURL: `${baseURL}/auth/replit/callback`,
+        },
+        async (tokens: any, verified: any) => {
+          try {
+            const claims = tokens.claims();
+            let user = await storage.getUserByEmail(claims.email || '');
+            
+            if (!user) {
+              user = await storage.createUser({
+                email: claims.email || '',
+                firstName: claims.first_name || '',
+                lastName: claims.last_name || '',
+                profileImageUrl: claims.profile_image_url || '',
+                provider: 'replit',
+                providerId: claims.sub,
+              });
+            } else {
+              // Update user info from Replit
+              user = await storage.updateUser(user.id, {
+                firstName: claims.first_name || user.firstName,
+                lastName: claims.last_name || user.lastName,
+                profileImageUrl: claims.profile_image_url || user.profileImageUrl,
+              });
+            }
+            
+            verified(null, user);
+          } catch (error) {
+            verified(error);
+          }
+        }
+      ));
+    } catch (error) {
+      console.error('Failed to setup Replit auth:', error);
+    }
+  }
+
   // Routes
   
   // Email/Password Registration
@@ -243,6 +307,17 @@ export function setupAuth(app: Express) {
   app.post("/auth/signin", passport.authenticate("local"), (req, res) => {
     res.json({ user: { ...req.user, password: undefined } });
   });
+
+  // Replit Auth Routes
+  if (process.env.REPL_ID && process.env.REPLIT_DOMAINS) {
+    app.get("/auth/replit", passport.authenticate("replit", { 
+      prompt: "login consent",
+      scope: ["openid", "email", "profile", "offline_access"] 
+    }));
+    app.get("/auth/replit/callback", passport.authenticate("replit", { failureRedirect: "/auth" }), (req, res) => {
+      res.redirect("/");
+    });
+  }
 
   // Social Auth Routes - Only enable if credentials are provided
   if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
