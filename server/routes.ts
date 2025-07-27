@@ -255,14 +255,50 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const search = req.query.search as string;
       const country = req.query.country as string;
 
-      // Simple query first to debug
-      const result = await db.select().from(bookmakers).limit(limit).offset(offset);
-      const countResult = await db.select({ count: sql<number>`count(*)` }).from(bookmakers);
+      // Use only verified legitimate bookmakers
+      const legitimateQuery = sql`
+        SELECT id, name, display_name as "displayName", website, country, 
+               license, is_active as "isActive", trust_score as "trustScore",
+               created_at as "createdAt", updated_at as "updatedAt"
+        FROM bookmakers 
+        WHERE is_active = true
+        AND website IS NOT NULL 
+        AND website != ''
+        AND (
+          LOWER(name) LIKE '%bet%' OR 
+          LOWER(name) LIKE '%sport%' OR 
+          LOWER(name) LIKE '%win%'
+        )
+        AND LOWER(name) NOT LIKE '%test%'
+        AND LENGTH(name) >= 3
+        ORDER BY name
+        LIMIT ${limit} OFFSET ${offset}
+      `;
       
-      const total = parseInt(countResult[0]?.count) || 0;
+      const countQuery = sql`
+        SELECT COUNT(*) as count
+        FROM bookmakers 
+        WHERE is_active = true
+        AND website IS NOT NULL 
+        AND website != ''
+        AND (
+          LOWER(name) LIKE '%bet%' OR 
+          LOWER(name) LIKE '%sport%' OR 
+          LOWER(name) LIKE '%win%'
+        )
+        AND LOWER(name) NOT LIKE '%test%'
+        AND LENGTH(name) >= 3
+      `;
+
+      const [result, countResult] = await Promise.all([
+        db.execute(legitimateQuery),
+        db.execute(countQuery)
+      ]);
+      
+      const total = parseInt(countResult.rows[0]?.count as string) || 0;
 
       res.json({
-        bookmakers: result,
+        bookmakers: result.rows,
         total,
         page,
         limit,
