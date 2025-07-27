@@ -140,13 +140,16 @@ export function GlobalSidebar() {
               <ChevronRight className="w-4 h-4 ml-auto" />
             </a>
             
-            <a
-              href="/api/logout"
-              className="flex items-center px-3 py-2 rounded-xl font-medium transition-all duration-200 text-red-400 hover:bg-red-500/20 hover:text-red-300"
+            <button
+              onClick={() => {
+                // Forza il logout e reindirizza alla landing page
+                window.location.href = '/api/logout';
+              }}
+              className="w-full flex items-center px-3 py-2 rounded-xl font-medium transition-all duration-200 text-red-400 hover:bg-red-500/20 hover:text-red-300"
             >
               <Power className="w-4 h-4" />
               <span className="ml-3">Logout</span>
-            </a>
+            </button>
           </div>
         </div>
       </aside>
