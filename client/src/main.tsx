@@ -1,90 +1,44 @@
-import { createRoot } from "react-dom/client";
-import { QueryClientProvider } from "@tanstack/react-query";
-import { queryClient } from "./lib/queryClient";
-import { useAuth } from "./hooks/useAuth";
+console.log("🚀 main.tsx loading...");
 
-function SimpleApp() {
-  const { user, isLoading, isAuthenticated } = useAuth();
-  
-  if (isLoading) {
-    return (
-      <div style={{ 
-        minHeight: '100vh', 
-        backgroundColor: '#0B193D', 
-        color: 'white', 
-        padding: '20px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center'
-      }}>
-        <h1>ArbiBoard Loading...</h1>
-      </div>
-    );
-  }
-  
-  if (!isAuthenticated) {
-    return (
-      <div style={{ 
-        minHeight: '100vh', 
-        backgroundColor: '#0B193D', 
-        color: 'white', 
-        padding: '20px'
-      }}>
-        <h1>ArbiBoard - Sports Betting Platform</h1>
-        <p>Please log in to access the platform.</p>
-        <button 
-          onClick={() => window.location.href = '/api/login'}
-          style={{
-            padding: '15px 30px',
-            backgroundColor: '#00d4aa',
-            color: 'white',
-            border: 'none',
-            borderRadius: '8px',
-            cursor: 'pointer',
-            fontSize: '16px',
-            marginTop: '20px'
-          }}
-        >
-          Login to ArbiBoard
+// Fallback immediato senza React per test
+document.addEventListener('DOMContentLoaded', function() {
+  const root = document.getElementById("root");
+  if (root) {
+    root.innerHTML = `
+      <div style="min-height: 100vh; background: #0B193D; color: white; padding: 20px;">
+        <h1>✅ ARBIBOARD IS WORKING!</h1>
+        <p>Time: ${new Date().toLocaleString()}</p>
+        <p>Location: ${window.location.href}</p>
+        <button onclick="loadFullApp()" style="padding: 15px 30px; background: #00d4aa; color: white; border: none; border-radius: 8px; cursor: pointer; margin-top: 20px;">
+          Load Full ArbiBoard App
         </button>
       </div>
-    );
+    `;
+    console.log("✅ Basic app loaded!");
   }
-  
-  return (
-    <div style={{ 
-      minHeight: '100vh', 
-      backgroundColor: '#0B193D', 
-      color: 'white', 
-      padding: '20px'
-    }}>
-      <h1>Welcome to ArbiBoard Dashboard!</h1>
-      <p>You are successfully logged in.</p>
-      <p>User: {JSON.stringify(user)}</p>
-      <button 
-        onClick={() => window.location.href = '/api/logout'}
-        style={{
-          padding: '10px 20px',
-          backgroundColor: '#dc2626',
-          color: 'white',
-          border: 'none',
-          borderRadius: '5px',
-          cursor: 'pointer',
-          marginTop: '20px'
-        }}
-      >
-        Logout
-      </button>
-    </div>
-  );
-}
+});
 
-function App() {
-  return (
-    <QueryClientProvider client={queryClient}>
-      <SimpleApp />
-    </QueryClientProvider>
-  );
-}
-
-createRoot(document.getElementById("root")!).render(<App />);
+window.loadFullApp = async function() {
+  try {
+    console.log("Loading full React app...");
+    const { createRoot } = await import("react-dom/client");
+    const { QueryClientProvider } = await import("@tanstack/react-query");
+    const { I18nextProvider } = await import("react-i18next");
+    const { queryClient } = await import("./lib/queryClient");
+    const { i18n } = await import("./lib/i18n");
+    const App = await import("./App");
+    
+    const root = document.getElementById("root");
+    createRoot(root).render(
+      React.createElement(QueryClientProvider, { client: queryClient },
+        React.createElement(I18nextProvider, { i18n: i18n },
+          React.createElement(App.default)
+        )
+      )
+    );
+    console.log("✅ Full app loaded!");
+  } catch (error) {
+    console.error("❌ Failed to load full app:", error);
+    document.getElementById("root").innerHTML += `<p style="color: red;">Error: ${error.message}</p>`;
+  }
+};

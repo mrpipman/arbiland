@@ -68,25 +68,23 @@ function Router() {
 
   // Se non autenticato (incluso durante il loading iniziale), mostra SOLO la landing page
   if (!isAuthenticated) {
+    return <Landing />;
+  }
+
+  // Se caricando, mostra loading
+  if (isLoading) {
     return (
-      <div className="min-h-screen" style={{ backgroundColor: '#0B193D', color: 'white', padding: '20px' }}>
-        <h1>ArbiBoard Landing (Not Authenticated)</h1>
-        <p>You are not logged in.</p>
-        <button 
-          onClick={() => window.location.href = '/api/login'}
-          style={{
-            padding: '10px 20px',
-            backgroundColor: '#00d4aa',
-            color: 'white',
-            border: 'none',
-            borderRadius: '5px',
-            cursor: 'pointer'
-          }}
-        >
-          Login
-        </button>
+      <div style={{ 
+        minHeight: '100vh', 
+        backgroundColor: '#0B193D', 
+        color: 'white', 
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center'
+      }}>
+        <h1>ArbiBoard Loading...</h1>
       </div>
-    );
+    ); 
   }
 
   // Se autenticato, mostra la dashboard con sidebar
@@ -95,7 +93,7 @@ function Router() {
       <h1>AUTHENTICATED DASHBOARD</h1>
       <p>Welcome back! You are logged in.</p>
       <p>User: {JSON.stringify(user)}</p>
-      {/* <Switch>
+      <Switch>
           <Route path="/" component={Dashboard} />
           <Route path="/bookmakers" component={Bookmakers} />
           <Route path="/bonuses" component={Bonuses} />
@@ -140,7 +138,7 @@ function Router() {
           <Route path="/debug-ultra-simple" component={DebugUltraSimple} />
           <Route path="/plan-demo" component={PlanDemo} />
           <Route component={NotFound} />
-        </Switch> */}
+        </Switch>
     </div>
   );
 }

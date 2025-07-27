@@ -39,16 +39,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware (temporaneamente disabilitato per sviluppo)
   // await setupAuth(app);
 
-  // Auth routes (temporaneamente semplificato per sviluppo)
+  // Auth routes (demo mode per sviluppo)
   app.get('/api/auth/user', async (req: any, res) => {
     try {
-      // Demo user per sviluppo - rimuovere in produzione
+      // Utente admin demo per sviluppo
       const demoUser = {
         id: 1,
-        username: "demo",
-        email: "demo@arbiboard.com",
-        role: "user",
-        plan: "premium"
+        externalId: "demo-admin",
+        email: "ubiquocorp@gmail.com",
+        firstName: "Admin",
+        lastName: "User",
+        role: "admin",
+        plan: "premium",
+        subscriptionStatus: "active",
+        profileImageUrl: null,
+        subscriptionTier: 999
       };
       res.json(demoUser);
     } catch (error) {
@@ -65,16 +70,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.redirect('/?authenticated=false');
   });
 
-  // Dashboard metrics
-  app.get('/api/dashboard/metrics', isAuthenticated, async (req: any, res) => {
+  // Dashboard metrics (demo mode)
+  app.get('/api/dashboard/metrics', async (req: any, res) => {
     try {
-      const externalUserId = req.user.claims.sub;
-      const user = await storage.getUserByExternalId(externalUserId);
-      if (!user) {
-        return res.status(404).json({ message: "User not found" });
-      }
-      const metrics = await storage.getDashboardMetrics(user.id);
-      res.json(metrics);
+      // Demo metrics per sviluppo
+      const demoMetrics = {
+        totalBets: 1247,
+        totalProfit: 8450.75,
+        winRate: 78.5,
+        averageOdds: 2.15,
+        activeOpportunities: 23,
+        todayProfit: 245.30
+      };
+      res.json(demoMetrics);
     } catch (error) {
       console.error("Error fetching dashboard metrics:", error);
       res.status(500).json({ message: "Failed to fetch metrics" });
