@@ -48,18 +48,9 @@ export default function Landing() {
                     <Zap className="w-3 h-3 mr-1" />
                     47 Live Opportunities
                   </Badge>
-                  <div className="flex space-x-2">
-                    <Button onClick={handleLogin} className="bg-[#00d4aa] hover:bg-[#00c199] text-white">
-                      Get Started
-                    </Button>
-                    <Button 
-                      onClick={handleLogin} 
-                      variant="outline" 
-                      className="border-white/20 text-white hover:bg-white/10"
-                    >
-                      Admin Login
-                    </Button>
-                  </div>
+                  <Button onClick={handleLogin} className="bg-[#00d4aa] hover:bg-[#00c199] text-white">
+                    Get Started
+                  </Button>
                 </div>
               </div>
             </CardContent>
@@ -84,15 +75,6 @@ export default function Landing() {
                   </Button>
                   <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/10 w-full sm:w-auto">
                     Watch Demo
-                  </Button>
-                  <Button 
-                    size="lg" 
-                    onClick={handleLogin}
-                    variant="outline" 
-                    className="border-[#00d4aa]/30 text-[#00d4aa] hover:bg-[#00d4aa]/10 w-full sm:w-auto"
-                  >
-                    <Shield className="w-4 h-4 mr-2" />
-                    Admin Access
                   </Button>
                 </div>
 
@@ -374,24 +356,13 @@ export default function Landing() {
               <p className="text-xl text-white/90 mb-8">
                 Join thousands of professional traders using ArbiBoard to generate consistent returns.
               </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4">
-                <Button 
-                  size="lg" 
-                  onClick={handleLogin}
-                  className="bg-white text-[#00d4aa] hover:bg-gray-100 w-full sm:w-auto"
-                >
-                  Start Your Free Trial
-                </Button>
-                <Button 
-                  size="lg" 
-                  onClick={handleLogin}
-                  variant="outline" 
-                  className="border-white/30 text-white hover:bg-white/10 w-full sm:w-auto"
-                >
-                  <Crown className="w-4 h-4 mr-2" />
-                  Admin Panel
-                </Button>
-              </div>
+              <Button 
+                size="lg" 
+                onClick={handleLogin}
+                className="bg-white text-[#00d4aa] hover:bg-gray-100"
+              >
+                Start Your Free Trial
+              </Button>
             </CardContent>
           </Card>
         </div>
