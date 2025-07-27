@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { BettingTypeTabs } from '@/components/BettingTypeTabs';
 import { AnalysisModal } from '@/components/AnalysisModal';
+import { PageHeader } from '@/components/PageHeader';
 
 interface Prediction {
   id: string;
@@ -120,30 +121,22 @@ export default function MLPredictions() {
   return (
     <div className="min-h-screen bg-oddsjam-navy p-6">
       <div className="max-w-7xl mx-auto space-y-6">
-        {/* Header Card */}
-        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              <Brain className="w-8 h-8 text-oddsjam-accent" />
-              <div>
-                <CardTitle className="text-2xl font-bold text-white">Intelligence Center</CardTitle>
-                <p className="text-gray-300">AI-powered predictions • Advanced analytics • Research laboratory</p>
-              </div>
-            </div>
-            <div className="flex items-center space-x-2">
-              <Badge variant="outline" className="border-purple-400 text-purple-400">
-                <Activity className="w-3 h-3 mr-1" />
-                4 Models Active
-              </Badge>
-              <Badge variant="outline" className="border-green-400 text-green-400">
-                <ChartLine className="w-3 h-3 mr-1" />
-                68% Accuracy
-              </Badge>
-            </div>
-          </div>
-        </CardHeader>
-      </Card>
+        <PageHeader 
+          title="Intelligence Center" 
+          subtitle="AI-powered predictions • Advanced analytics • Research laboratory" 
+        />
+
+        {/* Model Status */}
+        <div className="flex items-center space-x-2 mb-4">
+          <Badge variant="outline" className="border-purple-400 text-purple-400">
+            <Activity className="w-3 h-3 mr-1" />
+            4 Models Active
+          </Badge>
+          <Badge variant="outline" className="border-green-400 text-green-400">
+            <ChartLine className="w-3 h-3 mr-1" />
+            68% Accuracy
+          </Badge>
+        </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         {/* Tabs Navigation - Seconda sezione */}

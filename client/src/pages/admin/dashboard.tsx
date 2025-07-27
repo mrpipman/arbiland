@@ -17,6 +17,7 @@ import {
   DollarSign,
   Globe
 } from "lucide-react";
+import { PageHeader } from '@/components/PageHeader';
 
 export default function AdminDashboard() {
   const { data: stats } = useQuery({
@@ -47,19 +48,10 @@ export default function AdminDashboard() {
   return (
     <div className="min-h-screen bg-[#0B193D] p-6">
       <div className="max-w-6xl mx-auto space-y-8">
-        {/* Page Header Card */}
-        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <h1 className="text-3xl font-bold text-white">Admin Dashboard</h1>
-                <p className="text-gray-300 text-sm mt-1">
-                  Comprehensive platform management and monitoring
-                </p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+        <PageHeader 
+          title="Admin Dashboard" 
+          subtitle="Comprehensive platform management and monitoring" 
+        />
 
         {/* Overview Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">

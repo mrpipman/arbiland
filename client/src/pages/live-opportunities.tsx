@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { BettingTypeTabs } from '@/components/BettingTypeTabs';
 import { CalculatorModal } from '@/components/CalculatorModal';
+import { PageHeader } from '@/components/PageHeader';
 
 interface LiveOpportunity {
   id: string;
@@ -125,34 +126,26 @@ export default function LiveOpportunities() {
   return (
     <div className="min-h-screen bg-oddsjam-navy p-6">
       <div className="max-w-7xl mx-auto space-y-6">
-        {/* Header Card */}
-        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-3">
-              <Zap className="w-8 h-8 text-oddsjam-accent" />
-              <div>
-                <CardTitle className="text-2xl font-bold text-white">Speed Trading Floor</CardTitle>
-                <p className="text-gray-300">High-frequency arbitrage • Millisecond execution • Updated {lastUpdate.toLocaleTimeString()}</p>
-              </div>
-            </div>
-            <div className="flex items-center space-x-4">
-              <Badge variant="outline" className="border-green-400 text-green-400">
-                <div className="w-2 h-2 bg-green-400 rounded-full mr-2 animate-pulse"></div>
-                LIVE FEED
-              </Badge>
-              <Button 
-                variant={autoRefresh ? "default" : "outline"} 
-                size="sm"
-                onClick={() => setAutoRefresh(!autoRefresh)}
-                className="oddsjam-button"
-              >
-                {autoRefresh ? 'Auto ON' : 'Auto OFF'}
-              </Button>
-            </div>
-          </div>
-        </CardHeader>
-      </Card>
+        <PageHeader 
+          title="Speed Trading Floor" 
+          subtitle={`High-frequency arbitrage • Millisecond execution • Updated ${lastUpdate.toLocaleTimeString()}`} 
+        />
+
+        {/* Live Status */}
+        <div className="flex items-center space-x-4 mb-4">
+          <Badge variant="outline" className="border-green-400 text-green-400">
+            <div className="w-2 h-2 bg-green-400 rounded-full mr-2 animate-pulse"></div>
+            LIVE FEED
+          </Badge>
+          <Button 
+            variant={autoRefresh ? "default" : "outline"} 
+            size="sm"
+            onClick={() => setAutoRefresh(!autoRefresh)}
+            className="oddsjam-button"
+          >
+            {autoRefresh ? 'Auto ON' : 'Auto OFF'}
+          </Button>
+        </div>
 
         {/* Quick Filters */}
         <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
