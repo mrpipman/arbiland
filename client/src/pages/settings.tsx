@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { useAuth } from "@/lib/auth";
+import { useAuth } from "@/hooks/useAuth";
 import { motion } from "framer-motion";
 import AnimatedLayout, { getChildVariants } from "@/components/layout/animated-layout";
 import AppHeader from "@/components/layout/app-header";
@@ -114,22 +114,22 @@ export default function SettingsPage() {
                   </CardHeader>
                   <CardContent>
                     <div className="space-y-4">
-                      <div className="grid grid-cols-2 gap-4 text-sm">
+                      <div className="grid grid-cols-2 gap-4 text-sm text-white">
                         <div>
-                          <span className="font-medium">Username:</span>
-                          <span className="ml-2">{user?.username}</span>
+                          <span className="font-medium">User ID:</span>
+                          <span className="ml-2">{user?.id || 'Not available'}</span>
                         </div>
                         <div>
                           <span className="font-medium">Email:</span>
-                          <span className="ml-2">{user?.email}</span>
+                          <span className="ml-2">{user?.email || 'Not available'}</span>
                         </div>
                         <div>
-                          <span className="font-medium">Name:</span>
-                          <span className="ml-2">{user?.name || 'Not set'}</span>
+                          <span className="font-medium">Plan:</span>
+                          <span className="ml-2">{user?.plan || 'Free Trial'}</span>
                         </div>
                         <div>
-                          <span className="font-medium">Joined:</span>
-                          <span className="ml-2">Account active</span>
+                          <span className="font-medium">Status:</span>
+                          <span className="ml-2 text-[#00d4aa]">Active</span>
                         </div>
                       </div>
                       <p className="text-sm text-gray-600 dark:text-gray-400 mt-4">
