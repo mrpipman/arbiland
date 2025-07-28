@@ -56,6 +56,7 @@ function updateUserSession(
 
 async function upsertUser(
   claims: any,
+  selectedPlan?: string
 ) {
   await storage.upsertUser({
     id: claims["sub"],
@@ -63,6 +64,7 @@ async function upsertUser(
     firstName: claims["first_name"],
     lastName: claims["last_name"],
     profileImageUrl: claims["profile_image_url"],
+    plan: selectedPlan === 'admin' ? 'premium' : (selectedPlan || 'free'),
   });
 }
 
@@ -76,11 +78,17 @@ export async function setupAuth(app: Express) {
 
   const verify: VerifyFunction = async (
     tokens: client.TokenEndpointResponse & client.TokenEndpointResponseHelpers,
-    verified: passport.AuthenticateCallback
+    verified: passport.AuthenticateCallback,
+    req?: any
   ) => {
     const user = {};
     updateUserSession(user, tokens);
-    await upsertUser(tokens.claims());
+    const selectedPlan = req?.session?.selectedPlan;
+    await upsertUser(tokens.claims(), selectedPlan);
+    // Clear the selected plan from session after use
+    if (req?.session?.selectedPlan) {
+      delete req.session.selectedPlan;
+    }
     verified(null, user);
   };
 
@@ -102,6 +110,12 @@ export async function setupAuth(app: Express) {
   passport.deserializeUser((user: Express.User, cb) => cb(null, user));
 
   app.get("/api/login", (req, res, next) => {
+    // Store the plan parameter in session for later use
+    const plan = req.query.plan as string;
+    if (plan && ['basics', 'standard', 'premium', 'admin'].includes(plan)) {
+      (req.session as any).selectedPlan = plan;
+    }
+    
     passport.authenticate(`replitauth:${req.hostname}`, {
       prompt: "login consent",
       scope: ["openid", "email", "profile", "offline_access"],

@@ -7,8 +7,12 @@ import { useTranslation } from "react-i18next";
 export default function Landing() {
   const { t } = useTranslation();
 
-  const handleLogin = () => {
-    window.location.href = "/api/login";
+  const handleLogin = (plan?: string) => {
+    if (plan) {
+      window.location.href = `/api/login?plan=${plan}`;
+    } else {
+      window.location.href = "/api/login";
+    }
   };
 
   return (
@@ -35,8 +39,11 @@ export default function Landing() {
                     <Zap className="w-3 h-3 mr-1" />
                     47 Live Opportunities
                   </Badge>
-                  <Button onClick={handleLogin} className="bg-[#00d4aa] hover:bg-[#00c199] text-white">
+                  <Button onClick={() => handleLogin()} className="bg-[#00d4aa] hover:bg-[#00c199] text-white">
                     Get Started
+                  </Button>
+                  <Button onClick={() => handleLogin('admin')} variant="outline" className="border-white/20 text-white hover:bg-white/10">
+                    Admin Login
                   </Button>
                 </div>
               </div>
@@ -144,7 +151,7 @@ export default function Landing() {
                       </div>
                     </div>
                     
-                    <Button onClick={handleLogin} className="w-full bg-[#00d4aa] hover:bg-[#00c199] text-white">
+                    <Button onClick={() => handleLogin('basics')} className="w-full bg-[#00d4aa] hover:bg-[#00c199] text-white">
                       Start Free Trial
                     </Button>
                   </CardContent>
@@ -191,7 +198,7 @@ export default function Landing() {
                       </div>
                     </div>
                     
-                    <Button onClick={handleLogin} className="w-full bg-[#00d4aa] hover:bg-[#00c199] text-white">
+                    <Button onClick={() => handleLogin('standard')} className="w-full bg-[#00d4aa] hover:bg-[#00c199] text-white">
                       Start Free Trial
                     </Button>
                   </CardContent>
@@ -232,7 +239,7 @@ export default function Landing() {
                       </div>
                     </div>
                     
-                    <Button onClick={handleLogin} className="w-full bg-[#00d4aa] hover:bg-[#00c199] text-white">
+                    <Button onClick={() => handleLogin('premium')} className="w-full bg-[#00d4aa] hover:bg-[#00c199] text-white">
                       Start Free Trial
                     </Button>
                   </CardContent>

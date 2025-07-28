@@ -45,10 +45,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userId = req.user.claims.sub;
       const user = await storage.getUserByExternalId(userId);
+      console.log('User fetched:', { 
+        email: user?.email, 
+        plan: user?.plan, 
+        role: user?.role,
+        externalId: user?.externalId
+      });
       res.json(user);
     } catch (error) {
       console.error("Error fetching user:", error);
       res.status(500).json({ message: "Failed to fetch user" });
+    }
+  });
+
+  // Test endpoint to check plan access
+  app.get('/api/test/plan-access', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUserByExternalId(userId);
+      res.json({
+        email: user?.email,
+        plan: user?.plan,
+        role: user?.role,
+        externalId: user?.externalId,
+        accessLevel: user?.plan === 'basics' ? 1 : 
+                     user?.plan === 'standard' ? 2 : 
+                     user?.plan === 'premium' ? 3 : 0
+      });
+    } catch (error) {
+      console.error("Error checking plan access:", error);
+      res.status(500).json({ message: "Failed to check access" });
     }
   });
 

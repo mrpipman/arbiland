@@ -36,7 +36,7 @@ export interface IStorage {
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(insertUser: InsertUser): Promise<User>;
   updateUser(id: number, updates: Partial<User>): Promise<User>;
-  upsertUser(userData: { id: string; email: string; firstName?: string; lastName?: string; profileImageUrl?: string }): Promise<User>;
+  upsertUser(userData: { id: string; email: string; firstName?: string; lastName?: string; profileImageUrl?: string; plan?: string }): Promise<User>;
 
   // Bookmaker management
   getBookmaker(id: number): Promise<Bookmaker | undefined>;
@@ -186,25 +186,28 @@ export class DatabaseStorage implements IStorage {
     return user;
   }
 
-  async upsertUser(userData: { id: string; email: string; firstName?: string; lastName?: string; profileImageUrl?: string }): Promise<User> {
+  async upsertUser(userData: { id: string; email: string; firstName?: string; lastName?: string; profileImageUrl?: string; plan?: string }): Promise<User> {
     const existingUser = await this.getUserByExternalId(userData.id);
     
     if (existingUser) {
-      // Update existing user
+      // Update existing user, but preserve plan unless specifically provided
       return this.updateUser(existingUser.id, {
         email: userData.email,
         firstName: userData.firstName || existingUser.firstName,
         lastName: userData.lastName || existingUser.lastName,
         avatar: userData.profileImageUrl || existingUser.avatar,
+        // Only update plan if explicitly provided (new plan selection)
+        ...(userData.plan && { plan: userData.plan })
       });
     } else {
-      // Create new user
+      // Create new user with selected plan
       return this.createUser({
         externalId: userData.id,
         email: userData.email,
         firstName: userData.firstName,
         lastName: userData.lastName,
         avatar: userData.profileImageUrl,
+        plan: userData.plan || 'free',
       });
     }
   }
