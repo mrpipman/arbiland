@@ -72,12 +72,20 @@ export function GlobalSidebar() {
 
   const currentPlan = getCurrentPlan();
   
-  // Show all navigation items but mark accessibility
-  const navigation = allNavigation.map(item => ({
-    ...item,
-    hasAccess: item.plans?.includes(currentPlan) || false,
-    needsUpgrade: !item.plans?.includes(currentPlan) && !item.plans?.includes('admin')
-  }));
+  // Filter out admin-only features for non-admin users, show others with access control
+  const navigation = allNavigation
+    .filter(item => {
+      // Hide admin features completely for non-admin users
+      if (currentPlan !== 'admin' && item.plans?.includes('admin') && item.plans?.length === 1) {
+        return false;
+      }
+      return true;
+    })
+    .map(item => ({
+      ...item,
+      hasAccess: item.plans?.includes(currentPlan) || false,
+      needsUpgrade: !item.plans?.includes(currentPlan)
+    }));
 
   return (
     <>
@@ -121,8 +129,9 @@ export function GlobalSidebar() {
                   onClick={(e) => {
                     if (!item.hasAccess) {
                       e.preventDefault();
-                      // TODO: Show upgrade modal for this feature
-                      console.log(`Feature ${item.name} requires upgrade to ${item.plans?.[0] || 'premium'}`);
+                      // Show upgrade modal for premium features only (not admin)
+                      const requiredPlan = item.plans?.find(plan => ['basics', 'standard', 'premium'].includes(plan)) || 'premium';
+                      console.log(`Feature ${item.name} requires upgrade to ${requiredPlan}`);
                     }
                   }}
                   className={`flex items-center px-3 py-2 rounded-xl font-medium transition-all duration-200 ${

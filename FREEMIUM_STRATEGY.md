@@ -45,6 +45,12 @@ onClick={(e) => {
 }}
 ```
 
+### ✅ CORREZIONE ADMIN FEATURES:
+- **PRIMA**: Admin features mostrate come upgrade options ❌
+- **DOPO**: Admin features completamente nascoste per non-admin users ✅
+- **Logica**: `item.plans?.includes('admin') && item.plans?.length === 1` → nascosto
+- **Upgrade prompts**: Solo per piani pagamento (basics, standard, premium)
+
 ### 📋 PROSSIMI STEP PER COMPLETARE:
 
 #### A. **Integrazione UpgradeModal nella Sidebar**
