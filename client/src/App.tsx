@@ -18,7 +18,7 @@ import BonusesMinimal from "@/pages/bonuses-minimal";
 import Matcher from "@/pages/matcher";
 import Affiliate from "@/pages/affiliate";
 import Docs from "@/pages/docs";
-import Analytics from "@/pages/analytics";
+import AnalyticsPage from "@/pages/analytics-working";
 
 import Achievements from "@/pages/achievements";
 import Community from "@/pages/community";
@@ -91,7 +91,7 @@ function Router() {
           <Route path="/matcher" component={Matcher} />
           <Route path="/affiliate" component={Affiliate} />
           <Route path="/docs" component={Docs} />
-          <Route path="/analytics" component={Analytics} />
+          <Route path="/analytics" component={AnalyticsPage} />
           <Route path="/opportunities" component={LiveOpportunities} />
           <Route path="/predictions" component={MLPredictions} />
           <Route path="/trading" component={Scanner} />
