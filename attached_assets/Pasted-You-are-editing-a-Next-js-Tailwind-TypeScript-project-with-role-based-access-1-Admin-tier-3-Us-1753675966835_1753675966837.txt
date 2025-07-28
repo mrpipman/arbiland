@@ -1,0 +1,62 @@
+You are editing a Next.js + Tailwind + TypeScript project with role‑based access (1 Admin tier, 3 User tiers). Your task is to add a comprehensive, automated stress‑test and debugging suite that:
+
+1. **Install & configure testing tools**  
+   ```bash
+   npm install --save-dev jest ts-jest supertest autocannon
+Configure Jest with TypeScript (ts-jest) in jest.config.js.
+
+Add a test script in package.json:
+
+json
+Copia
+Modifica
+"scripts": {
+  "test": "jest --runInBand",
+  "stress-test": "node scripts/stress-test.js"
+}
+Write exhaustive endpoint tests
+
+In tests/api/, create test files that use supertest to hit every API route under:
+
+Admin (use Admin credentials)
+
+User Tier 1, Tier 2, Tier 3 (use mock tokens for each)
+
+For each route, assert correct status code, response shape, and that unauthorized roles receive 403.
+
+Add a stress‑test script
+
+Create scripts/stress-test.js using autocannon to fire high load at key endpoints (/api/bet, /api/user, etc.) under each role.
+
+Collect metrics (latency, errors, throughput) and write results to a JSON file debug-results.json.
+
+Expose a debug dashboard
+
+Create a new Next.js page at pages/debug-test.tsx that on load:
+
+Runs npm run test and npm run stress-test via a server‑side script (e.g. spawn child processes).
+
+Reads debug-results.json and the Jest test summary (jest --json output).
+
+Renders a styled report with:
+
+Test pass/fail counts per suite
+
+Stress‑test summary table (latency percentiles, error rates)
+
+Charts for throughput vs time (use a simple HTML table or a minimal chart library)
+
+If any test or stress‑scenario fails, highlight in red and show stack traces or error logs.
+
+Secure the debug page
+
+Protect /debug-test so only Admin can access (use your existing auth middleware).
+
+List all changes
+At the end of the implementation, output a summary of:
+
+New dependencies installed (jest, ts-jest, supertest, autocannon)
+
+New/modified files (jest.config.js, tests/api/*, scripts/stress-test.js, pages/debug-test.tsx)
+
+New npm scripts you added. Ensure the debug page is reachable at https://750e551b-5fd3-45b0-9347-b9b0e7e25789-00-opqmt4c9wwae.janeway.replit.dev/debug-test and provides real‑time feedback on what routes or loads are crashing the app.
