@@ -35,11 +35,12 @@ export function getSession() {
     secret: process.env.SESSION_SECRET!,
     store: sessionStore,
     resave: false,
-    saveUninitialized: false,
+    saveUninitialized: true, // Changed to true for OAuth flow
     cookie: {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       maxAge: sessionTtl,
+      sameSite: 'lax', // Added for OAuth compatibility
     },
   });
 }
@@ -128,14 +129,26 @@ export async function setupAuth(app: Express) {
     const plan = req.query.plan as string;
     if (plan && ['basics', 'standard', 'premium', 'admin'].includes(plan)) {
       (req.session as any).selectedPlan = plan;
+      // Force session save before redirect
+      req.session.save((err) => {
+        if (err) {
+          console.error('Session save error:', err);
+          return next(err);
+        }
+        console.log('Login request - plan:', plan, 'session saved with selectedPlan:', (req.session as any).selectedPlan);
+        
+        passport.authenticate(`replitauth:${req.hostname}`, {
+          prompt: "login consent",
+          scope: ["openid", "email", "profile", "offline_access"],
+        })(req, res, next);
+      });
+    } else {
+      console.log('Login request - no plan specified');
+      passport.authenticate(`replitauth:${req.hostname}`, {
+        prompt: "login consent",
+        scope: ["openid", "email", "profile", "offline_access"],
+      })(req, res, next);
     }
-    
-    console.log('Login request - plan:', plan, 'session.selectedPlan:', (req.session as any).selectedPlan);
-    
-    passport.authenticate(`replitauth:${req.hostname}`, {
-      prompt: "login consent",
-      scope: ["openid", "email", "profile", "offline_access"],
-    })(req, res, next);
   });
 
   app.get("/api/callback", (req, res, next) => {
