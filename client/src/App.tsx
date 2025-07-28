@@ -28,6 +28,10 @@ import AnalyticsIsolated from "@/pages/analytics-isolated";
 import TestAnalyticsBasics from "@/pages/test-analytics-basics";
 import TestAnalyticsStandard from "@/pages/test-analytics-standard";
 import TestAnalyticsPremium from "@/pages/test-analytics-premium";
+import DebugAnalyticsBasics from "@/pages/debug-analytics-basics";
+import DebugAnalyticsStandard from "@/pages/debug-analytics-standard";
+import DebugAnalyticsPremium from "@/pages/debug-analytics-premium";
+import Analytics from "@/pages/analytics";
 
 import Achievements from "@/pages/achievements";
 import Community from "@/pages/community";
@@ -100,7 +104,7 @@ function Router() {
           <Route path="/matcher" component={Matcher} />
           <Route path="/affiliate" component={Affiliate} />
           <Route path="/docs" component={Docs} />
-          <Route path="/analytics" component={AnalyticsIsolated} />
+          <Route path="/analytics" component={Analytics} />
           <Route path="/analytics-working" component={AnalyticsPage} />
           <Route path="/analytics-enterprise" component={AnalyticsEnterprise} />
           <Route path="/opportunities" component={LiveOpportunities} />
@@ -140,6 +144,11 @@ function Router() {
           <Route path="/test-analytics-basics" component={TestAnalyticsBasics} />
           <Route path="/test-analytics-standard" component={TestAnalyticsStandard} />
           <Route path="/test-analytics-premium" component={TestAnalyticsPremium} />
+          
+          {/* Debug Analytics Pages */}
+          <Route path="/debug-analytics-basics" component={DebugAnalyticsBasics} />
+          <Route path="/debug-analytics-standard" component={DebugAnalyticsStandard} />
+          <Route path="/debug-analytics-premium" component={DebugAnalyticsPremium} />
           <Route path="/debug-minimal" component={DebugMinimal} />
           <Route path="/auth-test" component={AuthTest} />
           <Route path="/debug-working" component={DebugWorking} />
