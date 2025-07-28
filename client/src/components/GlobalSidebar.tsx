@@ -48,6 +48,7 @@ export function GlobalSidebar() {
     { name: t('navigation.affiliate'), href: '/affiliate', icon: Globe },
     { name: '--- ADMIN ---', href: '#admin', icon: null, divider: true },
     { name: t('navigation.adminDashboard'), href: '/admin/dashboard', icon: BarChart3, premium: true },
+    { name: 'Affiliate Revenue', href: '/admin/affiliate-revenue', icon: Globe, premium: true, badge: 'NEW' },
     { name: 'Strategic Command Center', href: '/strategic-dashboard', icon: Target, premium: true },
     { name: 'Strategic Test', href: '/strategic-test', icon: Target, badge: 'TEST' },
     { name: t('navigation.abTesting'), href: '/admin/ab-testing', icon: Settings, premium: true },
