@@ -38,7 +38,7 @@ export function GlobalSidebar() {
     { name: t('navigation.bookmakers'), href: '/bookmakers', icon: Building, plans: ['basics', 'standard', 'premium', 'admin'] },
     { name: 'Bonus Bookmaker', href: '/bonuses', icon: Gift, badge: 'HOT', plans: ['standard', 'premium', 'admin'] },
     { name: t('navigation.analytics'), href: '/analytics', icon: BarChart3, plans: ['basics', 'standard', 'premium', 'admin'] },
-    { name: t('navigation.portfolio'), href: '/portfolio', icon: Target, plans: ['standard', 'premium', 'admin'] },
+    { name: t('navigation.portfolio'), href: '/portfolio', icon: Target, plans: ['premium', 'admin'] },
     { name: t('navigation.predictions'), href: '/predictions', icon: TrendingUp, plans: ['standard', 'premium', 'admin'] },
     { name: t('navigation.learning'), href: '/learning', icon: GraduationCap, badge: 'NEW', plans: ['trial', 'basics', 'standard', 'premium', 'admin'] },
     { name: t('navigation.achievements'), href: '/achievements', icon: Crown, badge: 'NEW', plans: ['standard', 'premium', 'admin'] },
@@ -47,11 +47,16 @@ export function GlobalSidebar() {
     { name: t('navigation.plans'), href: '/plans', icon: Crown, plans: ['trial', 'basics', 'standard', 'premium', 'admin'] },
     { name: t('navigation.kycVerification'), href: '/kyc', icon: Building, plans: ['trial', 'basics', 'standard', 'premium', 'admin'] },
     { name: t('navigation.affiliate'), href: '/affiliate', icon: Globe, plans: ['basics', 'standard', 'premium', 'admin'] },
+    // Premium-only sections  
+    { name: 'Automated Bet Executor', href: '/bet-executor', icon: Target, badge: 'AUTO', plans: ['premium', 'admin'] },
+    { name: 'Strategic Dashboard', href: '/strategic-dashboard', icon: BarChart3, badge: 'PRO', plans: ['premium', 'admin'] },
+    { name: 'White-label Solutions', href: '/white-label', icon: Building, plans: ['premium', 'admin'] },
+    { name: 'Custom Integrations', href: '/integrations', icon: Settings, plans: ['premium', 'admin'] },
     // Admin-only sections
     { name: '--- ADMIN ---', href: '#admin', icon: null, divider: true, plans: ['admin'] },
     { name: t('navigation.adminDashboard'), href: '/admin/dashboard', icon: BarChart3, plans: ['admin'] },
     { name: 'Affiliate Revenue', href: '/admin/affiliate-revenue', icon: Globe, badge: 'NEW', plans: ['admin'] },
-    { name: 'Strategic Command Center', href: '/strategic-dashboard', icon: Target, plans: ['admin'] },
+    { name: 'Strategic Command Center', href: '/admin/strategic-dashboard', icon: Target, plans: ['admin'] },
     { name: 'Strategic Test', href: '/strategic-test', icon: Target, badge: 'TEST', plans: ['admin'] },
     { name: t('navigation.abTesting'), href: '/admin/ab-testing', icon: Settings, plans: ['admin'] },
     { name: t('navigation.geoCompliance'), href: '/admin/geo-compliance', icon: Globe, plans: ['admin'] },
@@ -59,7 +64,7 @@ export function GlobalSidebar() {
     { name: t('navigation.supportPanel'), href: '/admin/support-panel', icon: Settings, plans: ['admin'] },
     { name: t('navigation.riskManagement'), href: '/admin/risk-management', icon: Shield, plans: ['admin'] },
     { name: t('navigation.competitiveIntelligence'), href: '/admin/competitive-intelligence', icon: Target, plans: ['admin'] },
-    { name: t('navigation.apiDocumentation'), href: '/api-docs', icon: Settings, plans: ['standard', 'premium', 'admin'] },
+    { name: t('navigation.apiDocumentation'), href: '/api-documentation', icon: Settings, plans: ['standard', 'premium', 'admin'] },
     { name: t('navigation.settings'), href: '/settings', icon: Settings, plans: ['trial', 'basics', 'standard', 'premium', 'admin'] },
   ];
 

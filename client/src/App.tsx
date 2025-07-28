@@ -99,7 +99,8 @@ function Router() {
           <Route path="/plans" component={Plans} />
           <Route path="/upgrade" component={Upgrade} />
           <Route path="/scanner" component={Scanner} />
-          <Route path="/api-docs" component={ApiDocs} />
+          <Route path="/api-documentation" component={lazy(() => import('@/pages/api-documentation'))} />
+        <Route path="/api-docs" component={ApiDocs} />
           <Route path="/events" component={Events} />
           <Route path="/checkout" component={Checkout} />
           <Route path="/kyc" component={KYC} />

@@ -38,8 +38,11 @@
 
 ### 🔒 FEATURES BLOCCATE (Premium Upgrade Required):
 ```typescript
-// Nessuna feature bloccata per Standard plan - ha accesso a quasi tutto
-// Solo Premium-exclusive features rimangono bloccate (se esistono)
+{ name: 'Automated Bet Executor', href: '/bet-executor', plans: ['premium', 'admin'] }     // Premium only
+{ name: 'Strategic Dashboard', href: '/strategic-dashboard', plans: ['premium', 'admin'] } // Premium only  
+{ name: 'White-label Solutions', href: '/white-label', plans: ['premium', 'admin'] }       // Premium only
+{ name: 'Custom Integrations', href: '/integrations', plans: ['premium', 'admin'] }       // Premium only
+{ name: 'Portfolio', href: '/portfolio', plans: ['premium', 'admin'] }                    // Premium only
 ```
 
 ### ❌ FEATURES NASCOSTE (Admin Only):
