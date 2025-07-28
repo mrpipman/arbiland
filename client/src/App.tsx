@@ -28,9 +28,10 @@ import AnalyticsIsolated from "@/pages/analytics-isolated";
 import TestAnalyticsBasics from "@/pages/test-analytics-basics";
 import TestAnalyticsStandard from "@/pages/test-analytics-standard";
 import TestAnalyticsPremium from "@/pages/test-analytics-premium";
-import DebugAnalyticsBasics from "@/pages/debug-analytics-basics";
-import DebugAnalyticsStandard from "@/pages/debug-analytics-standard";
-import DebugAnalyticsPremium from "@/pages/debug-analytics-premium";
+// DISABLED: TypeScript errors causing Vite compilation failures
+// import DebugAnalyticsBasics from "@/pages/debug-analytics-basics";
+// import DebugAnalyticsStandard from "@/pages/debug-analytics-standard";
+// import DebugAnalyticsPremium from "@/pages/debug-analytics-premium";
 import Analytics from "@/pages/analytics";
 
 import Achievements from "@/pages/achievements";
@@ -64,6 +65,8 @@ import DebugMinimal from "@/pages/debug-minimal";
 import AuthTest from "@/pages/auth-test";
 import DebugWorking from "@/pages/debug-working";
 import DebugUltraSimple from "@/pages/debug-ultra-simple";
+import DebugUltraMinimal from "@/pages/debug-ultra-minimal";
+import DebugNoHooks from "@/pages/debug-no-hooks";
 import TestAccess from "@/pages/test-access";
 import BetExecutor from "@/pages/bet-executor";
 import WhiteLabel from "@/pages/white-label";
@@ -145,14 +148,16 @@ function Router() {
           <Route path="/test-analytics-standard" component={TestAnalyticsStandard} />
           <Route path="/test-analytics-premium" component={TestAnalyticsPremium} />
           
-          {/* Debug Analytics Pages */}
-          <Route path="/debug-analytics-basics" component={DebugAnalyticsBasics} />
-          <Route path="/debug-analytics-standard" component={DebugAnalyticsStandard} />
-          <Route path="/debug-analytics-premium" component={DebugAnalyticsPremium} />
+          {/* Debug Analytics Pages - DISABLED due to TypeScript errors */}
+          <Route path="/debug-analytics-basics" component={DebugNoHooks} />
+          <Route path="/debug-analytics-standard" component={DebugNoHooks} />
+          <Route path="/debug-analytics-premium" component={DebugNoHooks} />
           <Route path="/debug-minimal" component={DebugMinimal} />
           <Route path="/auth-test" component={AuthTest} />
           <Route path="/debug-working" component={DebugWorking} />
           <Route path="/debug-ultra-simple" component={DebugUltraSimple} />
+          <Route path="/debug-ultra-minimal" component={DebugUltraMinimal} />
+          <Route path="/debug-no-hooks" component={DebugNoHooks} />
           <Route path="/test-access" component={TestAccess} />
           <Route path="/bet-executor" component={BetExecutor} />
           <Route path="/white-label" component={WhiteLabel} />
