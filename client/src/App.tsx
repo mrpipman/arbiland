@@ -34,6 +34,7 @@ import AdminDashboard from "@/pages/admin/dashboard";
 import AdminSupport from "@/pages/admin/support";
 import AbTesting from "@/pages/admin/ab-testing";
 import GeoCompliance from "@/pages/admin/geo-compliance";
+import AffiliateRevenueDashboard from "@/pages/admin/affiliate-revenue";
 import NotificationsCenter from "@/pages/notifications-center";
 import RiskManagement from "@/pages/risk-management";
 import CompetitiveIntelligence from "@/pages/competitive-intelligence";
@@ -104,6 +105,7 @@ function Router() {
           <Route path="/admin/support" component={AdminSupport} />
           <Route path="/admin/ab-testing" component={AbTesting} />
           <Route path="/admin/geo-compliance" component={GeoCompliance} />
+          <Route path="/admin/affiliate-revenue" component={AffiliateRevenueDashboard} />
           <Route path="/notifications-center" component={NotificationsCenter} />
           <Route path="/risk-management" component={RiskManagement} />
           <Route path="/competitive-intelligence" component={CompetitiveIntelligence} />

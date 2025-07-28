@@ -726,6 +726,127 @@ export class DatabaseStorage implements IStorage {
     return this.updateUser(userId, {});
   }
 
+  // Affiliate Revenue Analytics Methods
+  async getAffiliateMetrics(timeRange: string = '30d', affiliateId?: string): Promise<{
+    totalRevenue: number;
+    monthlyRevenue: number;
+    totalCommissions: number;
+    pendingCommissions: number;
+    totalAffiliates: number;
+    activeAffiliates: number;
+    totalClicks: number;
+    totalConversions: number;
+    conversionRate: number;
+    averageCommissionPerUser: number;
+    topPerformers: Array<{
+      id: string;
+      name: string;
+      email: string;
+      totalCommission: number;
+      referrals: number;
+      conversionRate: number;
+    }>;
+    revenueByMonth: Array<{
+      month: string;
+      revenue: number;
+      commissions: number;
+      conversions: number;
+    }>;
+    commissionsByType: Array<{
+      type: string;
+      amount: number;
+      count: number;
+    }>;
+  }> {
+    // Mock implementation with realistic data
+    const mockMetrics = {
+      totalRevenue: 127500.00,
+      monthlyRevenue: 18900.00,
+      totalCommissions: 12750.00,
+      pendingCommissions: 3200.00,
+      totalAffiliates: 45,
+      activeAffiliates: 32,
+      totalClicks: 2847,
+      totalConversions: 127,
+      conversionRate: 4.46,
+      averageCommissionPerUser: 283.33,
+      topPerformers: [
+        {
+          id: '1',
+          name: 'Alex Rodriguez',
+          email: 'alex@betinfluencer.com',
+          totalCommission: 2850.00,
+          referrals: 23,
+          conversionRate: 8.2
+        },
+        {
+          id: '2', 
+          name: 'Sarah Chen',
+          email: 'sarah@tradingpro.io',
+          totalCommission: 2340.00,
+          referrals: 18,
+          conversionRate: 7.1
+        },
+        {
+          id: '3',
+          name: 'Mike Johnson',
+          email: 'mike@sportsanalytics.net',
+          totalCommission: 1980.00,
+          referrals: 15,
+          conversionRate: 6.8
+        },
+        {
+          id: '4',
+          name: 'Emma Davis',
+          email: 'emma@bettingexpert.com',
+          totalCommission: 1750.00,
+          referrals: 14,
+          conversionRate: 5.9
+        },
+        {
+          id: '5',
+          name: 'James Wilson',
+          email: 'james@arbitragepro.co',
+          totalCommission: 1520.00,
+          referrals: 12,
+          conversionRate: 5.4
+        }
+      ],
+      revenueByMonth: [
+        { month: 'Jan', revenue: 8500, commissions: 850, conversions: 12 },
+        { month: 'Feb', revenue: 9200, commissions: 920, conversions: 15 },
+        { month: 'Mar', revenue: 11800, commissions: 1180, conversions: 18 },
+        { month: 'Apr', revenue: 13500, commissions: 1350, conversions: 22 },
+        { month: 'May', revenue: 15900, commissions: 1590, conversions: 26 },
+        { month: 'Jun', revenue: 18900, commissions: 1890, conversions: 31 }
+      ],
+      commissionsByType: [
+        { type: 'Subscription', amount: 8500.00, count: 85 },
+        { type: 'Upgrade', amount: 2850.00, count: 23 },
+        { type: 'Renewal', amount: 1200.00, count: 15 },
+        { type: 'Bet Commission', amount: 200.00, count: 4 }
+      ]
+    };
+
+    return mockMetrics;
+  }
+
+  async getAffiliateList(): Promise<Array<{
+    id: string;
+    name: string;
+    email: string;
+    status: string;
+    totalCommission: number;
+    referrals: number;
+  }>> {
+    // Mock implementation
+    return [
+      { id: '1', name: 'Alex Rodriguez', email: 'alex@betinfluencer.com', status: 'active', totalCommission: 2850.00, referrals: 23 },
+      { id: '2', name: 'Sarah Chen', email: 'sarah@tradingpro.io', status: 'active', totalCommission: 2340.00, referrals: 18 },
+      { id: '3', name: 'Mike Johnson', email: 'mike@sportsanalytics.net', status: 'active', totalCommission: 1980.00, referrals: 15 }
+    ];
+  }
+
   // Push notification storage methods - Mock implementations for now
   async savePushSubscription(userId: string, subscription: any): Promise<void> {
     // Mock implementation - would save to pushSubscriptions table

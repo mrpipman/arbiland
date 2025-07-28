@@ -33,6 +33,16 @@ export const users = pgTable('users', {
   twoFactorSecret: text('two_factor_secret'), // encrypted TOTP secret
   backupCodes: text('backup_codes').array(), // encrypted backup codes
   lastTwoFactorAt: timestamp('last_two_factor_at'),
+  
+  // Affiliate Program Fields
+  referralCode: text('referral_code').unique(),
+  referredBy: integer('referred_by').references(() => users.id),
+  affiliateStatus: text('affiliate_status').default('inactive'), // inactive, active, suspended
+  totalReferrals: integer('total_referrals').default(0),
+  totalCommissionEarned: decimal('total_commission_earned', { precision: 15, scale: 2 }).default('0'),
+  pendingCommission: decimal('pending_commission', { precision: 15, scale: 2 }).default('0'),
+  lastPayoutAt: timestamp('last_payout_at'),
+  
   createdAt: timestamp('created_at').defaultNow(),
   updatedAt: timestamp('updated_at').defaultNow()
 });
@@ -272,6 +282,54 @@ export const userAnalytics = pgTable('user_analytics', {
   userIdx: index('user_analytics_user_idx').on(table.userId),
   eventIdx: index('user_analytics_event_idx').on(table.eventType),
   timestampIdx: index('user_analytics_timestamp_idx').on(table.timestamp)
+}));
+
+// Affiliate commission tracking
+export const affiliateCommissions = pgTable('affiliate_commissions', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  affiliateId: integer('affiliate_id').references(() => users.id),
+  referredUserId: integer('referred_user_id').references(() => users.id),
+  transactionType: text('transaction_type').notNull(), // subscription, upgrade, renewal, bet_commission
+  baseAmount: decimal('base_amount', { precision: 15, scale: 2 }).notNull(),
+  commissionRate: decimal('commission_rate', { precision: 5, scale: 4 }).notNull(),
+  commissionAmount: decimal('commission_amount', { precision: 15, scale: 2 }).notNull(),
+  status: text('status').default('pending'), // pending, approved, paid, cancelled
+  payoutMethod: text('payout_method'), // bank_transfer, paypal, crypto
+  payoutDetails: json('payout_details').$type<Record<string, any>>(),
+  processedAt: timestamp('processed_at'),
+  paidAt: timestamp('paid_at'),
+  notes: text('notes'),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').defaultNow()
+}, (table) => ({
+  affiliateIdx: index('affiliate_commissions_affiliate_idx').on(table.affiliateId),
+  statusIdx: index('affiliate_commissions_status_idx').on(table.status),
+  createdIdx: index('affiliate_commissions_created_idx').on(table.createdAt)
+}));
+
+// Affiliate link tracking and analytics
+export const affiliateClicks = pgTable('affiliate_clicks', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  affiliateId: integer('affiliate_id').references(() => users.id),
+  referralCode: text('referral_code').notNull(),
+  visitorId: text('visitor_id'), // anonymous tracking
+  ipAddress: text('ip_address'),
+  userAgent: text('user_agent'),
+  referrer: text('referrer'),
+  country: text('country'),
+  device: text('device'),
+  browser: text('browser'),
+  campaign: text('campaign'), // optional campaign tracking
+  converted: boolean('converted').default(false),
+  convertedUserId: integer('converted_user_id').references(() => users.id),
+  conversionValue: decimal('conversion_value', { precision: 15, scale: 2 }).default('0'),
+  conversionDate: timestamp('conversion_date'),
+  createdAt: timestamp('created_at').defaultNow()
+}, (table) => ({
+  affiliateIdx: index('affiliate_clicks_affiliate_idx').on(table.affiliateId),
+  referralCodeIdx: index('affiliate_clicks_referral_code_idx').on(table.referralCode),
+  createdIdx: index('affiliate_clicks_created_idx').on(table.createdAt),
+  convertedIdx: index('affiliate_clicks_converted_idx').on(table.converted)
 }));
 
 // Automated trading rules and strategies

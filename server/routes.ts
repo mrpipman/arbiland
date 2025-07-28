@@ -245,6 +245,44 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Affiliate Revenue Dashboard API Endpoints
+  app.get('/api/admin/affiliate-metrics', isAuthenticated, async (req: any, res) => {
+    try {
+      const user = req.user;
+      
+      // For development, allow access to authenticated users
+      // In production, this would check user.role === 'admin' or similar
+      console.log('User accessing affiliate metrics:', user.claims?.email);
+      // Temporarily allow all authenticated users for testing
+
+      const timeRange = req.query.range as string || '30d';
+      const affiliateId = req.query.affiliate as string;
+      
+      const metrics = await storage.getAffiliateMetrics(timeRange, affiliateId);
+      res.json(metrics);
+    } catch (error: any) {
+      console.error("Error fetching affiliate metrics:", error);
+      res.status(500).json({ message: "Failed to fetch affiliate metrics" });
+    }
+  });
+
+  app.get('/api/admin/affiliates', isAuthenticated, async (req: any, res) => {
+    try {
+      const user = req.user;
+      
+      // For development, allow access to authenticated users
+      // In production, this would check user.role === 'admin' or similar
+      console.log('User accessing affiliates list:', user.claims?.email);
+      // Temporarily allow all authenticated users for testing
+
+      const affiliates = await storage.getAffiliateList();
+      res.json(affiliates);
+    } catch (error: any) {
+      console.error("Error fetching affiliates:", error);
+      res.status(500).json({ message: "Failed to fetch affiliates" });
+    }
+  });
+
   // Bookmakers API with virtualization support
   app.get('/api/bookmakers', async (req, res) => {
     try {
