@@ -52,6 +52,9 @@ import AuthTest from "@/pages/auth-test";
 import DebugWorking from "@/pages/debug-working";
 import DebugUltraSimple from "@/pages/debug-ultra-simple";
 import TestAccess from "@/pages/test-access";
+import BetExecutor from "@/pages/bet-executor";
+import WhiteLabel from "@/pages/white-label";
+import Integrations from "@/pages/integrations";
 
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -126,6 +129,9 @@ function Router() {
           <Route path="/debug-working" component={DebugWorking} />
           <Route path="/debug-ultra-simple" component={DebugUltraSimple} />
           <Route path="/test-access" component={TestAccess} />
+          <Route path="/bet-executor" component={BetExecutor} />
+          <Route path="/white-label" component={WhiteLabel} />
+          <Route path="/integrations" component={Integrations} />
           <Route component={NotFound} />
         </Switch>
       </div>
