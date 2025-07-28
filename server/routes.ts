@@ -433,14 +433,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const sport = req.query.sport as string;
       const minProfit = req.query.minProfit ? parseFloat(req.query.minProfit as string) : undefined;
 
-      const result = await storage.getActiveOpportunities(limit, offset, sport, minProfit);
+      const result = await storage.getActiveOpportunities(limit, offset);
 
       res.json({
-        opportunities: result.opportunities,
-        total: result.total,
+        opportunities: result || [],
+        total: Array.isArray(result) ? result.length : 0,
         page,
         limit,
-        totalPages: Math.ceil(result.total / limit),
+        totalPages: Math.ceil((Array.isArray(result) ? result.length : 0) / limit),
       });
     } catch (error) {
       console.error("Error fetching opportunities:", error);
@@ -523,7 +523,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const userId = req.user.claims.sub;
       const limit = parseInt(req.query.limit as string) || 50;
 
-      const bets = await storage.getUserBets(userId, limit);
+      const bets = await storage.getUserBets(userId);
       res.json(bets);
     } catch (error) {
       console.error("Error fetching user bets:", error);
@@ -574,7 +574,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           const opportunities = await storage.getActiveOpportunities(10);
           ws.send(JSON.stringify({
             type: 'opportunities_update',
-            data: opportunities.opportunities,
+            data: Array.isArray(opportunities) ? opportunities : [],
             timestamp: new Date().toISOString(),
           }));
 
