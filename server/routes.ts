@@ -4,6 +4,7 @@ import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertBetSchema, insertBookmakerSchema, bookmakers } from "@shared/schema";
+const insertSportSchema = insertBetSchema; // Temporary placeholder
 import { db } from './db';
 import { sql } from 'drizzle-orm';
 import { z } from "zod";
@@ -139,8 +140,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: 'Invalid plan selected' });
       }
 
-      // Create customer if doesn't exist
-      if (!dbUser.stripeCustomerId) {
+      // Create customer if doesn't exist (temporarily disabled - no stripeCustomerId field)
+      if (!dbUser.subscriptionId) {
         const customer = await stripe.customers.create({
           email: user.claims.email || '',
           name: user.claims.name || `${dbUser.firstName || ''} ${dbUser.lastName || ''}`.trim(),
@@ -149,17 +150,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
           },
         });
 
-        await storage.updateUserStripeInfo(user.claims.sub, {
-          stripeCustomerId: customer.id,
-          stripeSubscriptionId: null
+        await storage.updateUser(dbUser.id, {
+          subscriptionId: customer.id
         });
 
-        dbUser = { ...dbUser, stripeCustomerId: customer.id };
+        dbUser = { ...dbUser, subscriptionId: customer.id };
       }
 
       // Create setup intent for trial subscription
       const setupIntent = await stripe.setupIntents.create({
-        customer: dbUser.stripeCustomerId || undefined,
+        customer: dbUser.subscriptionId || undefined,
         payment_method_types: ['card'],
         usage: 'off_session',
         metadata: {
@@ -170,7 +170,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       res.json({
         clientSecret: setupIntent.client_secret,
-        customerId: dbUser.stripeCustomerId,
+        customerId: dbUser.subscriptionId,
         planId,
       });
     } catch (error: any) {
@@ -239,7 +239,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const result = await db.select().from(bookmakers).limit(5);
       res.json({ success: true, bookmakers: result });
-    } catch (error) {
+    } catch (error: any) {
       console.error("Test error:", error);
       res.status(500).json({ message: "Test failed", error: error.message });
     }

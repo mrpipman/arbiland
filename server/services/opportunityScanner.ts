@@ -15,6 +15,7 @@ export class OpportunityScanner {
   private oddsCache: Map<string, any> = new Map();
   private scanningInterval: NodeJS.Timeout | null = null;
   private alerts: Array<{ type: string; data: any; timestamp: Date }> = [];
+  private lastLogTimes: Map<string, number> = new Map();
 
   constructor() {
     this.initializeBookmakers();
@@ -90,10 +91,10 @@ export class OpportunityScanner {
   }
 
   private startRealTimeScanning() {
-    // Scan every 2 seconds for maximum opportunity capture
+    // Scan every 30 seconds to prevent log spam
     this.scanningInterval = setInterval(async () => {
       await this.performComprehensiveScan();
-    }, 2000);
+    }, 30000);
   }
 
   /**
@@ -541,8 +542,15 @@ export class OpportunityScanner {
     
     this.alerts.push(alert);
     
-    // In production, this would trigger WebSocket notifications
-    console.log(`🚨 CRITICAL OPPORTUNITY: ${opportunity.type} - ${opportunity.profitMargin}% profit`);
+    // Throttle console logging to prevent spam - only log once every 30 seconds per opportunity type
+    const now = Date.now();
+    const lastLogKey = `${opportunity.type}_${opportunity.sport}`;
+    const lastLogTime = this.lastLogTimes.get(lastLogKey) || 0;
+    
+    if (now - lastLogTime > 30000) { // 30 seconds throttle
+      console.log(`🚨 CRITICAL OPPORTUNITY: ${opportunity.type} - ${opportunity.profitMargin}% profit (${opportunity.sport})`);
+      this.lastLogTimes.set(lastLogKey, now);
+    }
   }
 
   /**
