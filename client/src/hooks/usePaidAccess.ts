@@ -99,10 +99,11 @@ const planLimits: PlanLimits = {
   }
 };
 
-export function usePaidAccess(requiredPlan: "basics" | "standard" | "premium") {
+export function usePaidAccess(requiredPlan: "basics" | "standard" | "premium", feature?: string) {
   const { session } = useSession();
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const [dailyUsage, setDailyUsage] = useState(0);
+  const [blockedFeature, setBlockedFeature] = useState<string>("");
 
   // Ottieni il piano dell'utente corrente dal backend
   const getCurrentUserPlan = (): keyof typeof planHierarchy => {
@@ -118,6 +119,16 @@ export function usePaidAccess(requiredPlan: "basics" | "standard" | "premium") {
 
   const currentPlan = getCurrentUserPlan();
   const hasAccess = planHierarchy[currentPlan] >= planHierarchy[requiredPlan];
+
+  // Function to check access and show upgrade modal if needed
+  const checkFeatureAccess = (featureName?: string) => {
+    if (!hasAccess) {
+      setBlockedFeature(featureName || feature || "feature");
+      setShowUpgradeModal(true);
+      return false;
+    }
+    return true;
+  };
 
   // Verifica limiti di utilizzo
   const checkUsageLimits = (feature: string): boolean => {
@@ -218,6 +229,8 @@ export function usePaidAccess(requiredPlan: "basics" | "standard" | "premium") {
     requiredPlan,
     showUpgradeModal,
     setShowUpgradeModal,
+    blockedFeature,
+    checkFeatureAccess,
     checkUsageLimits,
     getCurrentLimits,
     hasFeature,

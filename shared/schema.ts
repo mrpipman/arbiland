@@ -469,7 +469,7 @@ export const userAlertMetrics = pgTable('user_alert_metrics', {
 }));
 
 // Relations
-export const usersRelations = relations(users, ({ many }) => ({
+export const usersRelations = relations(users, ({ many }): any => ({
   bets: many(bets),
   portfolios: many(portfolios),
   tradingRules: many(tradingRules),

@@ -91,6 +91,7 @@ function Router() {
           <Route path="/predictions" component={MLPredictions} />
           <Route path="/trading" component={Scanner} />
           <Route path="/settings" component={Settings} />
+          <Route path="/landing" component={Landing} />
           <Route path="/achievements" component={Achievements} />
           <Route path="/community" component={Community} />
           <Route path="/learning" component={Learning} />

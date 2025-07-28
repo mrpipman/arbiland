@@ -173,7 +173,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const [user] = await db.insert(users).values(insertUser).returning();
+    const [user] = await db.insert(users).values(insertUser).returning() as User[];
     return user;
   }
 
@@ -250,8 +250,8 @@ export class DatabaseStorage implements IStorage {
     }
     
     const [bookmakerResults, totalResult] = await Promise.all([
-      query,
-      countQuery
+      query as Promise<Bookmaker[]>,
+      countQuery as Promise<Array<{ count: number }>>
     ]);
     
     return {
@@ -275,11 +275,11 @@ export class DatabaseStorage implements IStorage {
       query = query.where(and(...conditions));
     }
     
-    return await query.orderBy(bookmakers.name);
+    return await query.orderBy(bookmakers.name) as Bookmaker[];
   }
 
   async createBookmaker(insertBookmaker: InsertBookmaker): Promise<Bookmaker> {
-    const [bookmaker] = await db.insert(bookmakers).values(insertBookmaker).returning();
+    const [bookmaker] = await db.insert(bookmakers).values(insertBookmaker).returning() as Bookmaker[];
     return bookmaker;
   }
 
@@ -288,7 +288,7 @@ export class DatabaseStorage implements IStorage {
       .update(bookmakers)
       .set({ ...updates, updatedAt: new Date() })
       .where(eq(bookmakers.id, id))
-      .returning();
+      .returning() as Bookmaker[];
     return bookmaker;
   }
 
