@@ -8,6 +8,7 @@ import NotFound from "@/pages/not-found";
 import Landing from "@/pages/landing";
 import Dashboard from "@/pages/dashboard";
 import DashboardSimple from "@/pages/dashboard-simple";
+// import LiveOpportunities from "@/pages/live-opportunities";
 import LiveOpportunities from "@/pages/live-opportunities";
 import MLPredictions from "@/pages/ml-predictions";
 import Bookmakers from "@/pages/bookmakers";
@@ -99,7 +100,7 @@ function Router() {
           <Route path="/plans" component={Plans} />
           <Route path="/upgrade" component={Upgrade} />
           <Route path="/scanner" component={Scanner} />
-          <Route path="/api-documentation" component={lazy(() => import('@/pages/api-documentation'))} />
+          {/* <Route path="/api-documentation" component={lazy(() => import('@/pages/api-documentation'))} /> */}
         <Route path="/api-docs" component={ApiDocs} />
           <Route path="/events" component={Events} />
           <Route path="/checkout" component={Checkout} />
