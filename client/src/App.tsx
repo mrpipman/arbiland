@@ -25,6 +25,9 @@ import AnalyticsSimple from "@/pages/analytics-simple";
 import AnalyticsMinimal from "@/pages/analytics-minimal";
 import AnalyticsClean from "@/pages/analytics-clean";
 import AnalyticsIsolated from "@/pages/analytics-isolated";
+import TestAnalyticsBasics from "@/pages/test-analytics-basics";
+import TestAnalyticsStandard from "@/pages/test-analytics-standard";
+import TestAnalyticsPremium from "@/pages/test-analytics-premium";
 
 import Achievements from "@/pages/achievements";
 import Community from "@/pages/community";
@@ -132,6 +135,11 @@ function Router() {
           <Route path="/strategic-test" component={StrategicTest} />
           <Route path="/debug-access" component={DebugAccess} />
           <Route path="/debug-simple" component={DebugSimple} />
+          
+          {/* Test Analytics Pages */}
+          <Route path="/test-analytics-basics" component={TestAnalyticsBasics} />
+          <Route path="/test-analytics-standard" component={TestAnalyticsStandard} />
+          <Route path="/test-analytics-premium" component={TestAnalyticsPremium} />
           <Route path="/debug-minimal" component={DebugMinimal} />
           <Route path="/auth-test" component={AuthTest} />
           <Route path="/debug-working" component={DebugWorking} />
