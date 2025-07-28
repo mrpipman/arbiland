@@ -34,8 +34,9 @@ export default function AnalyticsSimple() {
     refetch 
   } = useQuery<DashboardMetrics>({
     queryKey: ['/api/dashboard/metrics'],
-    retry: 1,
-    refetchOnWindowFocus: false
+    retry: 2,
+    refetchOnWindowFocus: false,
+    staleTime: 30000
   });
 
   const formatCurrency = (amount: string | number) => {

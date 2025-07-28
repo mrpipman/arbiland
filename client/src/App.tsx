@@ -22,6 +22,7 @@ import AnalyticsPage from "@/pages/analytics-working";
 import AnalyticsEnterprise from "@/pages/analytics-enterprise";
 import AnalyticsUser from "@/pages/analytics-user";
 import AnalyticsSimple from "@/pages/analytics-simple";
+import AnalyticsMinimal from "@/pages/analytics-minimal";
 
 import Achievements from "@/pages/achievements";
 import Community from "@/pages/community";
@@ -94,8 +95,9 @@ function Router() {
           <Route path="/matcher" component={Matcher} />
           <Route path="/affiliate" component={Affiliate} />
           <Route path="/docs" component={Docs} />
-          <Route path="/analytics" component={AnalyticsSimple} />
+          <Route path="/analytics" component={AnalyticsMinimal} />
           <Route path="/analytics-working" component={AnalyticsPage} />
+          <Route path="/analytics-enterprise" component={AnalyticsEnterprise} />
           <Route path="/opportunities" component={LiveOpportunities} />
           <Route path="/predictions" component={MLPredictions} />
           <Route path="/trading" component={Scanner} />
