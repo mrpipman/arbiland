@@ -19,8 +19,8 @@ import {
   Calculator,
   AlertTriangle
 } from 'lucide-react';
-import { BettingTypeTabs } from '@/components/BettingTypeTabs';
-import { CalculatorModal } from '@/components/CalculatorModal';
+// import { BettingTypeTabs } from '@/components/BettingTypeTabs';
+// import { CalculatorModal } from '@/components/CalculatorModal';
 
 interface LiveOpportunity {
   id: string;
@@ -123,14 +123,14 @@ export default function LiveOpportunities() {
   };
 
   return (
-    <div className="min-h-screen bg-oddsjam-navy p-6">
+    <div className="min-h-screen bg-[#0B193D] p-6">
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Header Card */}
         <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
         <CardHeader>
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <Zap className="w-8 h-8 text-oddsjam-accent" />
+              <Zap className="w-8 h-8 text-[#00d4aa]" />
               <div>
                 <CardTitle className="text-2xl font-bold text-white">Speed Trading Floor</CardTitle>
                 <p className="text-gray-300">High-frequency arbitrage • Millisecond execution • Updated {lastUpdate.toLocaleTimeString()}</p>
@@ -145,7 +145,7 @@ export default function LiveOpportunities() {
                 variant={autoRefresh ? "default" : "outline"} 
                 size="sm"
                 onClick={() => setAutoRefresh(!autoRefresh)}
-                className="oddsjam-button"
+                className="bg-[#00d4aa] hover:bg-[#00c199] text-white"
               >
                 {autoRefresh ? 'Auto ON' : 'Auto OFF'}
               </Button>
@@ -187,7 +187,7 @@ export default function LiveOpportunities() {
       </Card>
 
         {/* Betting Type Tabs - Terza sezione */}
-        <BettingTypeTabs currentPage="live" />
+        {/* <BettingTypeTabs currentPage="live" /> */}
 
         {/* Live Opportunities Grid */}
         <div className="grid grid-cols-1 gap-4">
@@ -209,7 +209,7 @@ export default function LiveOpportunities() {
                 
                 <div className="flex items-center space-x-4">
                   <div className="text-right">
-                    <div className="text-2xl font-bold text-oddsjam-accent">
+                    <div className="text-2xl font-bold text-[#00d4aa]">
                       {formatPercentage(opportunity.profitMargin / 100)}
                     </div>
                     <div className="text-gray-400 text-sm">Profit Margin</div>
@@ -235,7 +235,7 @@ export default function LiveOpportunities() {
                   <div key={index} className="bg-white/5 rounded-lg p-3 border border-white/10">
                     <div className="flex items-center justify-between mb-2">
                       <span className="font-medium text-white">{stake.bookmaker}</span>
-                      <span className="text-oddsjam-accent font-bold">{stake.odds}</span>
+                      <span className="text-[#00d4aa] font-bold">{stake.odds}</span>
                     </div>
                     <div className="text-gray-300">
                       Stake: <span className="text-white font-semibold">{formatCurrency(stake.stake)}</span>
@@ -266,7 +266,7 @@ export default function LiveOpportunities() {
                   </Button>
                   <Button 
                     size="sm" 
-                    className="oddsjam-button"
+                    className="bg-[#00d4aa] hover:bg-[#00c199] text-white"
                     disabled={opportunity.timeToExpiry < 30}
                   >
                     {opportunity.timeToExpiry < 30 ? (
@@ -316,13 +316,13 @@ export default function LiveOpportunities() {
         </Card>
 
         {/* Calculator Modal */}
-        {calculatorModal.opportunity && (
+        {/* {calculatorModal.opportunity && (
           <CalculatorModal
             isOpen={calculatorModal.isOpen}
             onClose={() => setCalculatorModal({ isOpen: false, opportunity: null })}
             opportunity={calculatorModal.opportunity}
           />
-        )}
+        )} */}
       </div>
     </div>
   );
