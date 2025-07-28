@@ -63,7 +63,7 @@ export function GlobalSidebar() {
     { name: t('navigation.settings'), href: '/settings', icon: Settings, plans: ['trial', 'basics', 'standard', 'premium', 'admin'] },
   ];
 
-  // Filter navigation based on user's plan
+  // Show all features but mark which ones require upgrade
   const getCurrentPlan = () => {
     if (!user) return 'trial';
     if (user.role === 'admin') return 'admin';
@@ -71,9 +71,13 @@ export function GlobalSidebar() {
   };
 
   const currentPlan = getCurrentPlan();
-  const navigation = allNavigation.filter(item => 
-    item.plans?.includes(currentPlan) || item.plans?.includes('trial')
-  );
+  
+  // Show all navigation items but mark accessibility
+  const navigation = allNavigation.map(item => ({
+    ...item,
+    hasAccess: item.plans?.includes(currentPlan) || false,
+    needsUpgrade: !item.plans?.includes(currentPlan) && !item.plans?.includes('admin')
+  }));
 
   return (
     <>
@@ -113,22 +117,31 @@ export function GlobalSidebar() {
               return (
                 <a
                   key={`${item.name}-${index}`}
-                  href={item.href}
+                  href={item.hasAccess ? item.href : '#'}
+                  onClick={(e) => {
+                    if (!item.hasAccess) {
+                      e.preventDefault();
+                      // TODO: Show upgrade modal for this feature
+                      console.log(`Feature ${item.name} requires upgrade to ${item.plans?.[0] || 'premium'}`);
+                    }
+                  }}
                   className={`flex items-center px-3 py-2 rounded-xl font-medium transition-all duration-200 ${
                     isCurrent
                       ? 'bg-primary text-primary-foreground shadow-lg'
-                      : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                      : item.hasAccess 
+                        ? 'text-white hover:bg-white/10 hover:text-white' 
+                        : 'text-gray-400 hover:bg-white/5 cursor-pointer'
                   }`}
                 >
                   {IconComponent && <IconComponent className="w-5 h-5 shrink-0" />}
                   <span className="ml-3 truncate">{item.name}</span>
                   {item.badge && (
-                    <span className="ml-auto px-2 py-0.5 text-xs font-semibold rounded-full bg-primary text-primary-foreground">
+                    <span className="ml-auto px-2 py-0.5 text-xs font-semibold rounded-full bg-[#00d4aa] text-white">
                       {item.badge}
                     </span>
                   )}
-                  {item.premium && (
-                    <Crown className="w-3 h-3 ml-auto text-primary" />
+                  {!item.hasAccess && (
+                    <Crown className="w-3 h-3 ml-auto text-[#00d4aa]" />
                   )}
                 </a>
               );
