@@ -73,6 +73,9 @@ import TestAccess from "@/pages/test-access";
 import BetExecutor from "@/pages/bet-executor";
 import WhiteLabel from "@/pages/white-label";
 import Integrations from "@/pages/integrations";
+import EmergencyFix from "@/pages/emergency-fix";
+import AnalyticsProductionReady from "@/pages/analytics-production-ready";
+import { ErrorBoundary } from "@/components/ErrorBoundary";
 
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -98,7 +101,7 @@ function Router() {
   return (
     <>
       <GlobalSidebar />
-      
+
       <div className="ml-64 min-h-screen" style={{ backgroundColor: '#0B193D' }}>
         <Switch>
           <Route path="/" component={DashboardSimple} />
@@ -150,12 +153,12 @@ function Router() {
           <Route path="/strategic-test" component={StrategicTest} />
           <Route path="/debug-access" component={DebugAccess} />
           <Route path="/debug-simple" component={DebugSimple} />
-          
+
           {/* Test Analytics Pages */}
           <Route path="/test-analytics-basics" component={TestAnalyticsBasics} />
           <Route path="/test-analytics-standard" component={TestAnalyticsStandard} />
           <Route path="/test-analytics-premium" component={TestAnalyticsPremium} />
-          
+
           {/* Debug Analytics Pages - DISABLED due to TypeScript errors */}
           <Route path="/debug-analytics-basics" component={DebugNoHooks} />
           <Route path="/debug-analytics-standard" component={DebugNoHooks} />
@@ -170,6 +173,8 @@ function Router() {
           <Route path="/bet-executor" component={BetExecutor} />
           <Route path="/white-label" component={WhiteLabel} />
           <Route path="/integrations" component={Integrations} />
+          <Route path="/emergency-fix" component={EmergencyFix} />
+          <Route path="/analytics-production-ready" component={AnalyticsProductionReady} />
           <Route component={NotFound} />
         </Switch>
       </div>
