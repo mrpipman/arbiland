@@ -12,6 +12,8 @@ import {
   Flame,
   Calculator
 } from 'lucide-react';
+import { BettingTypeTabs } from '@/components/BettingTypeTabs';
+import { CalculatorModal } from '@/components/CalculatorModal';
 
 // Inline format functions to avoid import issues
 const formatCurrency = (amount: number) => `€${amount.toLocaleString()}`;
@@ -37,6 +39,10 @@ export default function LiveOpportunities() {
   const [minProfit, setMinProfit] = useState('');
   const [autoRefresh, setAutoRefresh] = useState(true);
   const [lastUpdate] = useState(new Date());
+  const [calculatorModal, setCalculatorModal] = useState<{isOpen: boolean, opportunity: LiveOpportunity | null}>({
+    isOpen: false,
+    opportunity: null
+  });
 
   // Fetch live opportunities
   const { data: opportunities = [], isLoading } = useQuery({
@@ -177,6 +183,9 @@ export default function LiveOpportunities() {
         </CardContent>
       </Card>
 
+        {/* Betting Type Tabs */}
+        <BettingTypeTabs currentPage="live" />
+
         {/* Live Opportunities Grid */}
         <div className="grid grid-cols-1 gap-4">
         {mockOpportunities.map((opportunity) => (
@@ -240,7 +249,12 @@ export default function LiveOpportunities() {
                 </div>
                 
                 <div className="flex items-center space-x-2">
-                  <Button variant="outline" size="sm" className="border-white/20 text-white hover:bg-white/10">
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="border-white/20 text-white hover:bg-white/10"
+                    onClick={() => setCalculatorModal({ isOpen: true, opportunity })}
+                  >
                     <Calculator className="w-4 h-4 mr-1" />
                     Calculate
                   </Button>
@@ -293,6 +307,15 @@ export default function LiveOpportunities() {
             </div>
           </CardContent>
         </Card>
+
+        {/* Calculator Modal */}
+        {calculatorModal.opportunity && (
+          <CalculatorModal
+            isOpen={calculatorModal.isOpen}
+            onClose={() => setCalculatorModal({ isOpen: false, opportunity: null })}
+            opportunity={calculatorModal.opportunity}
+          />
+        )}
       </div>
     </div>
   );

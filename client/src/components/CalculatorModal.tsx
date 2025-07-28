@@ -6,7 +6,11 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Calculator, TrendingUp, AlertTriangle, Target } from 'lucide-react';
-import { formatCurrency, formatPercentage } from '@/utils/format';
+// import { formatCurrency, formatPercentage } from '@/utils/format';
+
+// Inline format functions to avoid import issues
+const formatCurrency = (amount: number) => `€${amount.toLocaleString()}`;
+const formatPercentage = (decimal: number) => `${(decimal * 100).toFixed(1)}%`;
 
 interface CalculatorModalProps {
   isOpen: boolean;
