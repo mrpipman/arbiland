@@ -31,7 +31,7 @@
 { name: 'Achievements', href: '/achievements', plans: ['standard', 'premium', 'admin'] }  // Standard+
 { name: 'Community', href: '/community', plans: ['standard', 'premium', 'admin'] }        // Standard+
 { name: 'Events', href: '/events', plans: ['standard', 'premium', 'admin'] }              // Standard+
-{ name: 'KYC Verification', href: '/kyc', plans: ['premium', 'admin'] }                   // Premium+
+{ name: 'KYC Verification', href: '/kyc', plans: ['trial', 'basics', 'standard', 'premium', 'admin'] } // MANDATORY
 { name: 'API Documentation', href: '/api-docs', plans: ['standard', 'premium', 'admin'] } // Standard+
 ```
 
@@ -65,11 +65,12 @@
 - **Affiliate** → Referral system (20% commission) ✅
 - **Plans** → Upgrade options ✅
 - **Settings** → Profile management ✅
+- **KYC Verification** → MANDATORY legal compliance per tutti gli utenti ✅
 
 ### Upgrade Prompts (corretti):
 - Portfolio, Predictions, Community → **Standard Plan** upgrade
-- KYC Verification → **Premium Plan** upgrade
 - Bonus Bookmaker, Events, Achievements → **Standard Plan** upgrade
+- API Documentation → **Standard Plan** upgrade
 
 ## 🎯 CONCLUSIONE AUDIT:
 ✅ **PERFETTO ALLINEAMENTO**: La sidebar Basics mostra esattamente le features del piano

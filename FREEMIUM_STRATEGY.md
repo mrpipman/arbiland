@@ -85,8 +85,11 @@ export default function BonusBookmaker() {
 /achievements -> Standard+
 /community -> Standard+
 /events -> Standard+
-/kyc -> Premium+
+/api-docs -> Standard+
 /admin/* -> Admin only
+
+// MANDATORY per tutti (legal compliance):
+/kyc -> All users (trial, basics, standard, premium, admin)
 ```
 
 ### 🧪 ESPERIENZA UTENTE FINALE:

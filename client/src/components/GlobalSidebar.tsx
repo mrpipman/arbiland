@@ -45,7 +45,7 @@ export function GlobalSidebar() {
     { name: t('navigation.community'), href: '/community', icon: Users, badge: 'NEW', plans: ['standard', 'premium', 'admin'] },
     { name: t('navigation.events'), href: '/events', icon: Clock, badge: 'NEW', plans: ['standard', 'premium', 'admin'] },
     { name: t('navigation.plans'), href: '/plans', icon: Crown, plans: ['trial', 'basics', 'standard', 'premium', 'admin'] },
-    { name: t('navigation.kycVerification'), href: '/kyc', icon: Building, plans: ['premium', 'admin'] },
+    { name: t('navigation.kycVerification'), href: '/kyc', icon: Building, plans: ['trial', 'basics', 'standard', 'premium', 'admin'] },
     { name: t('navigation.affiliate'), href: '/affiliate', icon: Globe, plans: ['basics', 'standard', 'premium', 'admin'] },
     // Admin-only sections
     { name: '--- ADMIN ---', href: '#admin', icon: null, divider: true, plans: ['admin'] },
