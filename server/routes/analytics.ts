@@ -162,13 +162,13 @@ router.get('/bookmaker-performance', async (req: Request, res: Response) => {
 
     const result = await db.execute(bookmakerQuery);
     
-    const bookmakerData = result.rows.map(row => ({
-      bookmaker: row.bookmaker,
-      avgROI: parseFloat(row.avg_roi) || 0,
-      opportunities: parseInt(row.opportunities) || 0,
-      avgProfit: parseFloat(row.avg_profit) || 0,
-      volatility: parseFloat(row.volatility) || 0,
-      sportsCovered: parseInt(row.sports_covered) || 0
+    const bookmakerData = result.rows.map((row: any) => ({
+      bookmaker: row.bookmaker as string,
+      avgROI: parseFloat(row.avg_roi as string) || 0,
+      opportunities: parseInt(row.opportunities as string) || 0,
+      avgProfit: parseFloat(row.avg_profit as string) || 0,
+      volatility: parseFloat(row.volatility as string) || 0,
+      sportsCovered: parseInt(row.sports_covered as string) || 0
     }));
 
     res.json(bookmakerData);
@@ -203,14 +203,14 @@ router.get('/user-performance', async (req: Request, res: Response) => {
 
     const result = await db.execute(userQuery);
     
-    const userData = result.rows.map(row => ({
-      plan: row.plan,
-      country: row.country,
-      avgROI: parseFloat(row.avg_roi) || 0,
-      avgProfit: parseFloat(row.avg_profit) || 0,
-      avgBookmakers: parseFloat(row.avg_bookmakers) || 0,
-      avgOpportunities: parseFloat(row.avg_opportunities) || 0,
-      userCount: parseInt(row.user_count) || 0
+    const userData = result.rows.map((row: any) => ({
+      plan: row.plan as string,
+      country: row.country as string,
+      avgROI: parseFloat(row.avg_roi as string) || 0,
+      avgProfit: parseFloat(row.avg_profit as string) || 0,
+      avgBookmakers: parseFloat(row.avg_bookmakers as string) || 0,
+      avgOpportunities: parseFloat(row.avg_opportunities as string) || 0,
+      userCount: parseInt(row.user_count as string) || 0
     }));
 
     res.json(userData);
@@ -249,18 +249,18 @@ router.post('/export', async (req: Request, res: Response) => {
 
     const result = await db.execute(exportQuery);
     
-    const exportData = result.rows.map(row => ({
+    const exportData = result.rows.map((row: any) => ({
       id: row.id,
       createdAt: row.created_at,
-      roi: parseFloat(row.roi) || 0,
-      profit: parseFloat(row.profit) || 0,
-      totalStake: parseFloat(row.total_stake) || 0,
-      sport: row.sport,
-      league: row.league,
-      homeTeam: row.home_team,
-      awayTeam: row.away_team,
-      bookmaker: row.bookmaker,
-      odds: parseFloat(row.bookmaker_odds) || 0
+      roi: parseFloat(row.roi as string) || 0,
+      profit: parseFloat(row.profit as string) || 0,
+      totalStake: parseFloat(row.total_stake as string) || 0,
+      sport: row.sport as string,
+      league: row.league as string,
+      homeTeam: row.home_team as string,
+      awayTeam: row.away_team as string,
+      bookmaker: row.bookmaker as string,
+      odds: parseFloat(row.bookmaker_odds as string) || 0
     }));
 
     if (format === 'csv') {
@@ -268,7 +268,7 @@ router.post('/export', async (req: Request, res: Response) => {
       const headers = Object.keys(exportData[0] || {});
       const csvContent = [
         headers.join(','),
-        ...exportData.map(row => headers.map(header => row[header]).join(','))
+        ...exportData.map(row => headers.map(header => (row as any)[header]).join(','))
       ].join('\n');
 
       res.setHeader('Content-Type', 'text/csv');
