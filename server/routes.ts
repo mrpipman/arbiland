@@ -627,6 +627,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // ANALYTICS TEST - No authentication required for debugging
+  app.get('/analytics-test', async (req, res) => {
+    try {
+      const { renderAnalyticsStandard } = await import('./analytics-renderer');
+      const analyticsHTML = renderAnalyticsStandard();
+      res.setHeader('Content-Type', 'text/html');
+      res.send(analyticsHTML);
+    } catch (error) {
+      console.error("Error rendering analytics test:", error);
+      res.status(500).send('<h1>Error rendering analytics test</h1>');
+    }
+  });
+
   // Surebets routes
   app.use('/api/surebets', surebetsRouter);
   app.use('/api/bet-executor', betExecutorRoutes);
