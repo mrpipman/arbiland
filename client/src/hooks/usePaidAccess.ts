@@ -115,8 +115,8 @@ export function usePaidAccess(requiredPlan?: "basics" | "standard" | "premium", 
   const currentPlan = useMemo(() => {
     if (!user) return "trial";
     
-    // Admin users get highest access
-    if (user.role === 'admin' || user.email === 'ubiquocorp@gmail.com') return "admin";
+    // Admin users get highest access (only check role, not email)
+    if (user.role === 'admin') return "admin";
     
     return user.plan || "trial";
   }, [user]);
@@ -259,7 +259,7 @@ export function useAdminAccess() {
     retry: false
   });
   
-  const isAdmin = user?.role === 'admin' || user?.email === 'ubiquocorp@gmail.com';
+  const isAdmin = user?.role === 'admin';
   
   return {
     isAdmin,

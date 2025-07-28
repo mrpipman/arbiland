@@ -36,7 +36,7 @@ export interface IStorage {
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(insertUser: InsertUser): Promise<User>;
   updateUser(id: number, updates: Partial<User>): Promise<User>;
-  upsertUser(userData: { id: string; email: string; firstName?: string; lastName?: string; profileImageUrl?: string; plan?: string }): Promise<User>;
+  upsertUser(userData: { id: string; email: string; firstName?: string; lastName?: string; profileImageUrl?: string; plan?: string; role?: string }): Promise<User>;
 
   // Bookmaker management
   getBookmaker(id: number): Promise<Bookmaker | undefined>;
@@ -186,21 +186,31 @@ export class DatabaseStorage implements IStorage {
     return user;
   }
 
-  async upsertUser(userData: { id: string; email: string; firstName?: string; lastName?: string; profileImageUrl?: string; plan?: string }): Promise<User> {
+  async upsertUser(userData: { id: string; email: string; firstName?: string; lastName?: string; profileImageUrl?: string; plan?: string; role?: string }): Promise<User> {
     const existingUser = await this.getUserByExternalId(userData.id);
     
     if (existingUser) {
-      // Update existing user, but preserve plan unless specifically provided
-      return this.updateUser(existingUser.id, {
+      // Update existing user, but preserve plan/role unless specifically provided
+      const updates: any = {
         email: userData.email,
         firstName: userData.firstName || existingUser.firstName,
         lastName: userData.lastName || existingUser.lastName,
         avatar: userData.profileImageUrl || existingUser.avatar,
-        // Only update plan if explicitly provided (new plan selection)
-        ...(userData.plan && { plan: userData.plan })
-      });
+      };
+      
+      // Only update plan if explicitly provided (new plan selection)
+      if (userData.plan) {
+        updates.plan = userData.plan;
+      }
+      
+      // Only update role if explicitly provided (admin login)
+      if (userData.role) {
+        updates.role = userData.role;
+      }
+      
+      return this.updateUser(existingUser.id, updates);
     } else {
-      // Create new user with selected plan
+      // Create new user with selected plan and role
       return this.createUser({
         externalId: userData.id,
         email: userData.email,
@@ -208,6 +218,7 @@ export class DatabaseStorage implements IStorage {
         lastName: userData.lastName,
         avatar: userData.profileImageUrl,
         plan: userData.plan || 'free',
+        role: userData.role || 'user',
       });
     }
   }

@@ -58,14 +58,22 @@ async function upsertUser(
   claims: any,
   selectedPlan?: string
 ) {
-  await storage.upsertUser({
+  // For admin login, set role and plan appropriately
+  const userData: any = {
     id: claims["sub"],
     email: claims["email"],
     firstName: claims["first_name"],
     lastName: claims["last_name"],
     profileImageUrl: claims["profile_image_url"],
     plan: selectedPlan === 'admin' ? 'premium' : (selectedPlan || 'free'),
-  });
+  };
+  
+  // Set role to admin only for explicit admin login
+  if (selectedPlan === 'admin') {
+    userData.role = 'admin';
+  }
+  
+  await storage.upsertUser(userData);
 }
 
 export async function setupAuth(app: Express) {

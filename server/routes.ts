@@ -70,8 +70,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       else if (user?.plan === 'standard') accessLevel = 2;
       else if (user?.plan === 'premium') accessLevel = 3;
       
-      // Admin users get highest access
-      if (user?.role === 'admin' || user?.email === 'ubiquocorp@gmail.com') {
+      // Admin users get highest access (only check role)
+      if (user?.role === 'admin') {
         accessLevel = 999;
       }
       
