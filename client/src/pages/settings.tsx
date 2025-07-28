@@ -74,7 +74,13 @@ export default function SettingsPage() {
                     </div>
                     <div>
                       <span className="font-medium text-gray-300">Plan:</span>
-                      <span className="ml-2 text-[#00d4aa]">Premium Plan</span>
+                      <span className="ml-2 text-[#00d4aa]">
+                        {(user as any)?.plan === 'basics' ? 'Basics Plan' :
+                         (user as any)?.plan === 'standard' ? 'Standard Plan' :
+                         (user as any)?.plan === 'premium' ? 'Premium Plan' :
+                         (user as any)?.role === 'admin' ? 'Admin Access' :
+                         'Free Trial'}
+                      </span>
                     </div>
                     <div>
                       <span className="font-medium text-gray-300">Status:</span>
