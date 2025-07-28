@@ -275,7 +275,24 @@ Platform is production-ready with enterprise-grade infrastructure, complete busi
 
 **Next Implementation Phase**: 4-tier access system (Admin + Basics €99 + Standard €299 + Premium €599) with landing page rebuild
 
-### Latest Implementation (July 28, 2025 - Affiliate Marketing Revenue Dashboard)
+### Latest Implementation (July 28, 2025 - 4-Tier Access System Debug & Session Flow Fix)
+
+✅ **Critical Bug Fix - Admin Override Removal (6:25 AM)**:
+- **PROBLEMA RISOLTO**: Rimosso override hardcoded `ubiquocorp@gmail.com` che causava sempre accesso admin
+- **Authentication Logic**: Ora basato solo su `role='admin'` nel database, non su email
+- **Role Management**: Login admin setta `role='admin'`, altri login settano `role='user'`
+- **Storage Interface**: Aggiornata per supportare campo role con reset automatico
+- **Frontend Logic**: usePaidAccess verifica solo role, non email hardcoded
+
+✅ **Session Flow Debugging (6:28 AM)**:
+- **PROBLEMA IDENTIFICATO**: selectedPlan=undefined nonostante URL corretti `/api/login?plan=basics`
+- **Debug Logging**: Aggiunto logging per traccare flusso session durante login
+- **Plan Selection**: Verificando storage del piano nella session e recupero nel callback
+- **Expected Fix**: Login Basics dovrebbe settare `plan='basics', role='user'` nel database
+
+🔄 **Testing Phase**: Verifica login Basics produce access level 1 invece di admin access
+
+### Previous Implementation (July 28, 2025 - Affiliate Marketing Revenue Dashboard)
 ✅ **Comprehensive Affiliate Revenue Dashboard Implementation**:
 - **Database Schema Extension**: Added affiliate program fields to users table (referralCode, referredBy, affiliateStatus, commissions)
 - **Affiliate Tracking Tables**: Created affiliateCommissions and affiliateClicks tables for comprehensive analytics

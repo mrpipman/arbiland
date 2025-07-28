@@ -95,6 +95,9 @@ export async function setupAuth(app: Express) {
     const user = {};
     updateUserSession(user, tokens);
     const selectedPlan = req?.session?.selectedPlan;
+    
+    console.log('Verify callback - selectedPlan from session:', selectedPlan, 'session:', req?.session);
+    
     await upsertUser(tokens.claims(), selectedPlan);
     // Clear the selected plan from session after use
     if (req?.session?.selectedPlan) {
@@ -126,6 +129,8 @@ export async function setupAuth(app: Express) {
     if (plan && ['basics', 'standard', 'premium', 'admin'].includes(plan)) {
       (req.session as any).selectedPlan = plan;
     }
+    
+    console.log('Login request - plan:', plan, 'session.selectedPlan:', (req.session as any).selectedPlan);
     
     passport.authenticate(`replitauth:${req.hostname}`, {
       prompt: "login consent",
