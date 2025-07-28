@@ -112,7 +112,7 @@ export class OpportunityScanner {
       // Process and prioritize opportunities
       const allOpportunities = scanResults.flat();
       const prioritizedOpportunities = this.prioritizeOpportunities(allOpportunities);
-
+      
       // Alert users about high-priority opportunities
       prioritizedOpportunities
         .filter(opp => opp.priority === 'critical')
@@ -128,7 +128,7 @@ export class OpportunityScanner {
    */
   async scanArbitrageOpportunities(): Promise<Opportunity[]> {
     const opportunities: Opportunity[] = [];
-
+    
     // Mock football match data
     const matches = [
       {
@@ -153,7 +153,7 @@ export class OpportunityScanner {
       // Simulate odds from different bookmakers
       const bet365Odds = { home: 1.95, away: 1.98, draw: 3.40 };
       const pinnacleOdds = { home: 2.02, away: 1.89, draw: 3.55 };
-
+      
       // Check for arbitrage opportunity
       const arbitrage = this.calculateArbitrage(bet365Odds, pinnacleOdds, match);
       if (arbitrage) {
@@ -245,7 +245,7 @@ export class OpportunityScanner {
    */
   async scanValueBets(): Promise<Opportunity[]> {
     const opportunities: Opportunity[] = [];
-
+    
     // Mock ML predictions with high edge
     const valueBets = [
       {
@@ -274,7 +274,7 @@ export class OpportunityScanner {
       if (bet.edge > 0.05 && bet.confidence > 80) { // Minimum 5% edge, 80% confidence
         const kellyFraction = bet.edge / (bet.bookmakerOdds - 1);
         const recommendedStake = Math.min(5000, 1000 * kellyFraction); // Max 5k stake
-
+        
         opportunities.push({
           id: crypto.randomUUID(),
           eventId: bet.eventId,
@@ -322,7 +322,7 @@ export class OpportunityScanner {
    */
   async scanMiddleBets(): Promise<Opportunity[]> {
     const opportunities: Opportunity[] = [];
-
+    
     // Example: Total Goals market with different lines
     const match = {
       eventId: 'football_middle_001',
@@ -405,7 +405,7 @@ export class OpportunityScanner {
    */
   async scanScalpingOpportunities(): Promise<Opportunity[]> {
     const opportunities: Opportunity[] = [];
-
+    
     // Monitor rapid odds movements for scalping
     const scalps = [
       {
@@ -424,7 +424,7 @@ export class OpportunityScanner {
     for (const scalp of scalps) {
       if (Math.abs(scalp.movement) > 0.15 && scalp.volume > 100000) {
         const profitMargin = Math.abs(scalp.movement) / scalp.currentOdds * 100;
-
+        
         opportunities.push({
           id: crypto.randomUUID(),
           eventId: scalp.eventId,
@@ -472,7 +472,7 @@ export class OpportunityScanner {
    */
   async scanMarketInefficiencies(): Promise<Opportunity[]> {
     const opportunities: Opportunity[] = [];
-
+    
     // Analyze market patterns, bookmaker behavior, and systematic biases
     const inefficiencies = [
       {
@@ -493,7 +493,7 @@ export class OpportunityScanner {
 
     // Convert inefficiencies to opportunities
     // This would contain sophisticated market microstructure analysis
-
+    
     return opportunities;
   }
 
@@ -518,7 +518,7 @@ export class OpportunityScanner {
     const liquidityWeight = parseFloat(opp.liquidityScore) * 0.20;
     const riskWeight = (100 - parseFloat(opp.riskScore)) * 0.15;
     const timeWeight = (1 - parseFloat(opp.timeDecay)) * 0.10;
-
+    
     return profitWeight + confidenceWeight + liquidityWeight + riskWeight + timeWeight;
   }
 
@@ -526,9 +526,23 @@ export class OpportunityScanner {
    * Send real-time alert for critical opportunities
    */
   private sendRealTimeAlert(opportunity: Opportunity): void {
-    if (Math.random() < 0.1) { // Log only 10% of opportunities to reduce spam
-        console.log(`🚨 CRITICAL OPPORTUNITY: ${opportunity.type} - ${opportunity.profitMargin}% profit`);
-      }
+    const alert = {
+      type: 'critical_opportunity',
+      data: {
+        id: opportunity.id,
+        sport: opportunity.sport,
+        type: opportunity.type,
+        profitMargin: opportunity.profitMargin,
+        expiresAt: opportunity.expiresAt,
+        teams: `${opportunity.homeTeam} vs ${opportunity.awayTeam}`
+      },
+      timestamp: new Date()
+    };
+    
+    this.alerts.push(alert);
+    
+    // In production, this would trigger WebSocket notifications
+    console.log(`🚨 CRITICAL OPPORTUNITY: ${opportunity.type} - ${opportunity.profitMargin}% profit`);
   }
 
   /**

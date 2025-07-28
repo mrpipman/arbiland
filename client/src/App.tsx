@@ -3,7 +3,7 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-// import { useAuth } from "@/hooks/useAuth";
+import { useAuth } from "@/hooks/useAuth";
 import NotFound from "@/pages/not-found";
 import Landing from "@/pages/landing";
 import Dashboard from "@/pages/dashboard";
@@ -48,79 +48,15 @@ import DebugMinimal from "@/pages/debug-minimal";
 import AuthTest from "@/pages/auth-test";
 import DebugWorking from "@/pages/debug-working";
 import DebugUltraSimple from "@/pages/debug-ultra-simple";
-import PlanDemo from "@/pages/plan-demo";
-import RecoveryTest from "@/pages/recovery-test";
-import RecoverySimple from "@/pages/recovery-simple";
-import EmergencyFix from "@/pages/emergency-fix";
-import SystemRecovery from "@/pages/system-recovery";
-import BlankFix from "@/pages/blank-fix";
-import DebugTest from "@/pages/debug-test";
-import UltraMinimal from "@/pages/ultra-minimal";
-import { useLocation } from "wouter";
-import { ErrorBoundary } from "@/components/ErrorBoundary";
 
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { GlobalSidebar } from "@/components/GlobalSidebar";
 import "./i18n";
-// import { PlanSimulationBanner } from "@/components/PlanSimulationBanner";
 
 function Router() {
-  console.log("🚀 Router component rendering at", new Date().toISOString());
-  
-  // EMERGENCY RECOVERY with routing capability
-  const [location] = useLocation();
-  
-  if (location === '/debug-test') {
-    return <DebugTest />;
-  }
-  
-  return (
-    <div style={{
-      backgroundColor: '#0B193D',
-      color: 'white', 
-      padding: '20px',
-      minHeight: '100vh',
-      fontFamily: 'Arial, sans-serif'
-    }}>
-      <h1>ArbiBoard - EMERGENCY RECOVERY MODE ✅</h1>
-      <p>Status: System Recovery SUCCESSFUL</p>
-      <p>Timestamp: {new Date().toLocaleString()}</p>
-      <p>React Status: ✅ Successfully Mounted</p>
-      <p>Server Status: ✅ Backend Running (Port 5000)</p>
-      <p>Database Status: ✅ PostgreSQL Connected</p>
-      <hr style={{margin: '20px 0', borderColor: '#00d4aa'}} />
-      <h2>RECOVERY COMPLETE - System Operational:</h2>
-      <ul style={{lineHeight: '1.8'}}>
-        <li>✅ Phase 1: Emergency Recovery - COMPLETE</li>
-        <li>✅ Phase 2: Database Stability - COMPLETE</li>
-        <li>✅ Phase 3: Authentication Bypass - COMPLETE</li>
-        <li>✅ Phase 4: Frontend Restoration - COMPLETE</li>
-        <li>✅ Phase 5: System Verification - COMPLETE</li>
-      </ul>
-      <hr style={{margin: '20px 0', borderColor: '#00d4aa'}} />
-      <h3>🚀 Available Features:</h3>
-      <div style={{marginTop: '20px'}}>
-        <a 
-          href="/debug-test" 
-          style={{
-            backgroundColor: '#00d4aa',
-            color: '#0B193D',
-            padding: '12px 24px',
-            textDecoration: 'none',
-            borderRadius: '6px',
-            fontWeight: 'bold',
-            marginRight: '10px'
-          }}
-        >
-          🔧 Debug & Stress Test Dashboard
-        </a>
-        <p style={{color: '#00d4aa', marginTop: '10px', fontSize: '14px'}}>
-          Comprehensive testing suite with Jest unit tests and Autocannon stress testing
-        </p>
-      </div>
-    </div>
-  );
+  const { isAuthenticated, isLoading } = useAuth();
+  const { i18n } = useTranslation();
 
   useEffect(() => {
     // Set document direction based on language
@@ -128,19 +64,7 @@ function Router() {
     document.documentElement.setAttribute('dir', isRTL ? 'rtl' : 'ltr');
   }, [i18n.language]);
 
-  // TEMPORARY: bypass authentication for recovery - show recovery page directly
-  if (window.location.pathname === '/recovery-test') {
-    return (
-      <div className="ml-0 min-h-screen" style={{ backgroundColor: '#0B193D' }}>
-        <RecoveryTest />
-      </div>
-    );
-  }
-
-  if (window.location.pathname === '/recovery-simple') {
-    return <RecoverySimple />;
-  }
-
+  // Se non autenticato (incluso durante il loading iniziale), mostra SOLO la landing page
   if (!isAuthenticated) {
     return <Landing />;
   }
@@ -149,7 +73,7 @@ function Router() {
   return (
     <>
       <GlobalSidebar />
-
+      
       <div className="ml-64 min-h-screen" style={{ backgroundColor: '#0B193D' }}>
         <Switch>
           <Route path="/" component={Dashboard} />
@@ -194,13 +118,6 @@ function Router() {
           <Route path="/auth-test" component={AuthTest} />
           <Route path="/debug-working" component={DebugWorking} />
           <Route path="/debug-ultra-simple" component={DebugUltraSimple} />
-          <Route path="/plan-demo" component={PlanDemo} />
-          <Route path="/recovery-test" component={RecoveryTest} />
-          <Route path="/recovery-simple" component={RecoverySimple} />
-          <Route path="/emergency-fix" component={EmergencyFix} />
-          <Route path="/system-recovery" component={SystemRecovery} />
-          <Route path="/blank-fix" component={BlankFix} />
-          <Route path="/debug-test" component={DebugTest} />
           <Route component={NotFound} />
         </Switch>
       </div>
@@ -209,17 +126,13 @@ function Router() {
 }
 
 function App() {
-  console.log("🔥 App component rendering");
-  
   return (
-    <ErrorBoundary>
-      <QueryClientProvider client={queryClient}>
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-        </TooltipProvider>
-      </QueryClientProvider>
-    </ErrorBoundary>
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Router />
+      </TooltipProvider>
+    </QueryClientProvider>
   );
 }
 

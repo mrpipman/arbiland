@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-// import { useAuth } from '@/hooks/useAuth';
-// import { usePlanSimulation } from '@/hooks/usePlanSimulation';
+import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
 import {
   BarChart3,
@@ -28,9 +27,7 @@ import { NotificationBell } from '@/components/NotificationBell';
 
 export function GlobalSidebar() {
   const { t, i18n } = useTranslation();
-  // const { user } = useAuth();
-  const user = { name: 'Admin User', email: 'ubiquocorp@gmail.com' }; // temporary fix
-  // const { effectivePlan, hasAccess, getPlanDisplayName, isAdmin } = usePlanSimulation();
+  const { user } = useAuth();
 
   const navigation = [
     { name: t('navigation.dashboard'), href: '/', icon: BarChart3 },

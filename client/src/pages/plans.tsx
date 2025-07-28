@@ -115,16 +115,13 @@ export default function PlansPage() {
     const plan = plans.find(p => p.id === planId);
     if (!plan) return;
     
-    // Store selected plan in localStorage to simulate plan-based experience
-    localStorage.setItem('selectedPlan', planId);
-    localStorage.setItem('simulateUserExperience', 'true');
-    
-    // Redirect to dashboard with plan context
+    // Redirect to checkout with correct pricing
     const params = new URLSearchParams({
       plan: planId,
-      trial: 'true'
+      name: plan.name,
+      price: plan.price.toString()
     });
-    setLocation('/?' + params.toString());
+    setLocation('/checkout?' + params.toString());
   };
 
   const currentPlan = plans.find(plan => plan.id === selectedPlan);

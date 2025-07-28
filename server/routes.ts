@@ -274,7 +274,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         ORDER BY name
         LIMIT ${limit} OFFSET ${offset}
       `;
-
+      
       const countQuery = sql`
         SELECT COUNT(*) as count
         FROM bookmakers 
@@ -294,7 +294,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         db.execute(legitimateQuery),
         db.execute(countQuery)
       ]);
-
+      
       const total = parseInt(countResult.rows[0]?.count as string) || 0;
 
       res.json({
@@ -526,22 +526,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.use('/api/bet-executor', betExecutorRoutes);
   app.use('/api/analytics', analyticsRouter);
   app.use('/api/analytics/quick', analyticsQuickRouter);
-
+  
   // Notifications routes
   const notificationRoutes = await import('./routes/notifications.js');
   app.use('/api/notifications', notificationRoutes.default);
 
   // 2FA authentication routes
   app.use('/api/auth/2fa', auth2faRouter);
-
+  
   // Push notification routes
   const pushNotificationRoutes = await import('./routes/pushNotifications.js');
   app.use('/api/push-notifications', pushNotificationRoutes.default);
-
+  
   // Portfolio routes
   const portfolioRoutes = await import('./routes/portfolio.js');
   app.use('/api/portfolio', portfolioRoutes.default);
-
+  
   // Advanced feature routes (temporarily disabled pending schema updates)
   // app.use('/api/affiliate', affiliateRouter);
   // app.use('/api/compliance', complianceRouter);
@@ -555,7 +555,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Initialize notification WebSocket server
   const { initializeNotificationWebSocket } = await import('./websocket/notificationServer.js');
   const notificationWS = initializeNotificationWebSocket(httpServer);
-
+  
   // Test notification sending (remove in production)
   setTimeout(() => {
     notificationWS.sendSystemNotification(
@@ -566,189 +566,3 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   return httpServer;
 }
-
-import { Router } from 'express';
-const router = Router();
-
-// Mock endpoints for dashboard and scanner
-
-// Dashboard metrics
-router.get('/dashboard/metrics', async (req, res) => {
-  try {
-    // Mock data for now
-    res.json({
-      totalProfit: 1247.89,
-      todayProfit: 89.23,
-      liveOpportunities: 47,
-      averageROI: 2.8,
-      activeBookmakers: 23,
-      timestamp: new Date().toISOString()
-    });
-  } catch (error) {
-    console.error('Dashboard metrics error:', error);
-    res.status(500).json({ error: 'Failed to fetch metrics' });
-  }
-});
-
-// Scanner surebets endpoint
-router.get('/surebets', async (req, res) => {
-  try {
-    const { sport, league, minProfit } = req.query;
-
-    // Mock surebets data
-    const mockSurebets = [
-      {
-        id: 1,
-        marketId: 101,
-        sport: 'football',
-        league: 'Premier League',
-        eventName: 'Manchester City vs Arsenal',
-        profitMargin: '3.2',
-        totalStake: '100',
-        expectedProfit: '3.20',
-        isLive: true,
-        provider: 'OddsJam',
-        expiresAt: new Date(Date.now() + 3600000).toISOString(),
-        legs: [
-          {
-            selection: 'Manchester City Win',
-            odds: 2.10,
-            bookmakerId: 1,
-            stake: '47.62',
-            expectedReturn: '100.00'
-          },
-          {
-            selection: 'Arsenal Win',
-            odds: 4.50,
-            bookmakerId: 2,
-            stake: '22.22',
-            expectedReturn: '100.00'
-          }
-        ]
-      },
-      {
-        id: 2,
-        marketId: 102,
-        sport: 'tennis',
-        league: 'ATP Tour',
-        eventName: 'Djokovic vs Nadal',
-        profitMargin: '2.1',
-        totalStake: '100',
-        expectedProfit: '2.10',
-        isLive: false,
-        provider: 'BetBurger',
-        expiresAt: new Date(Date.now() + 1800000).toISOString(),
-        legs: [
-          {
-            selection: 'Djokovic Win',
-            odds: 1.85,
-            bookmakerId: 3,
-            stake: '54.05',
-            expectedReturn: '100.00'
-          },
-          {
-            selection: 'Nadal Win',
-            odds: 2.20,
-            bookmakerId: 4,
-            stake: '45.45',
-            expectedReturn: '100.00'
-          }
-        ]
-      }
-    ];
-
-    // Apply filters
-    let filteredSurebets = mockSurebets;
-
-    if (sport) {
-      filteredSurebets = filteredSurebets.filter(bet => 
-        bet.sport.toLowerCase().includes(sport.toString().toLowerCase())
-      );
-    }
-
-    if (league) {
-      filteredSurebets = filteredSurebets.filter(bet => 
-        bet.league.toLowerCase().includes(league.toString().toLowerCase())
-      );
-    }
-
-    if (minProfit) {
-      filteredSurebets = filteredSurebets.filter(bet => 
-        parseFloat(bet.profitMargin) >= parseFloat(minProfit.toString())
-      );
-    }
-
-    res.json({ 
-      sureBets: filteredSurebets,
-      count: filteredSurebets.length,
-      timestamp: new Date().toISOString()
-    });
-  } catch (error) {
-    console.error('Surebets fetch error:', error);
-    res.status(500).json({ error: 'Failed to fetch surebets' });
-  }
-});
-
-// Live opportunities endpoint
-router.get('/opportunities', async (req, res) => {
-  try {
-    const opportunities = [
-      {
-        id: 1,
-        home_team: 'Chelsea',
-        away_team: 'Liverpool', 
-        league: 'Premier League',
-        profit: '2.8',
-        expires_at: new Date(Date.now() + 1800000).toISOString()
-      },
-      {
-        id: 2,
-        home_team: 'Barcelona',
-        away_team: 'Real Madrid',
-        league: 'La Liga', 
-        profit: '1.9',
-        expires_at: new Date(Date.now() + 2400000).toISOString()
-      }
-    ];
-
-    res.json({
-      opportunities,
-      count: opportunities.length,
-      timestamp: new Date().toISOString()
-    });
-  } catch (error) {
-    console.error('Opportunities fetch error:', error);
-    res.status(500).json({ error: 'Failed to fetch opportunities' });
-  }
-});
-
-// Stats endpoints
-router.get('/stats/live', async (req, res) => {
-  try {
-    res.json({
-      total_profit: 1247.89,
-      lastUpdate: new Date().toISOString(),
-      opportunities: 23,
-      avgROI: 2.8
-    });
-  } catch (error) {
-    console.error('Live stats error:', error);
-    res.status(500).json({ error: 'Failed to fetch live stats' });
-  }
-});
-
-router.get('/stats/prematch', async (req, res) => {
-  try {
-    res.json({
-      total_profit: 892.45,
-      lastUpdate: new Date().toISOString(),
-      opportunities: 18,
-      avgROI: 2.1
-    });
-  } catch (error) {
-    console.error('Prematch stats error:', error);
-    res.status(500).json({ error: 'Failed to fetch prematch stats' });
-  }
-});
-
-export default router;

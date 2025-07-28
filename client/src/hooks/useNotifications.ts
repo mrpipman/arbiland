@@ -44,9 +44,6 @@ export function useNotifications(): NotificationHook {
 
   // Fetch initial notifications and preferences
   useEffect(() => {
-    // Temporarily disable notifications system for debugging
-    console.log('Notifications system temporarily disabled');
-    /*
     if (user) {
       fetchNotifications();
       fetchPreferences();
@@ -58,7 +55,6 @@ export function useNotifications(): NotificationHook {
         ws.close();
       }
     };
-    */
   }, [user]);
 
   const fetchNotifications = async () => {

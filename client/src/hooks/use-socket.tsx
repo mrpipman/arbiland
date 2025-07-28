@@ -35,7 +35,7 @@ export function useSocket() {
     // Initialize socket connection
     const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
     const socketUrl = `${protocol}//${window.location.host}`;
-
+    
     const socket = io(socketUrl, {
       path: '/socket.io',
       transports: ['websocket', 'polling'],
@@ -48,7 +48,7 @@ export function useSocket() {
     socket.on('connect', () => {
       console.log('[socket.io] Connected to server');
       setIsConnected(true);
-
+      
       // Join user-specific room for notifications
       socket.emit('join-user-room', user.id);
     });
@@ -66,10 +66,10 @@ export function useSocket() {
     // Listen for new SureBet notifications
     socket.on('newSureBet', (notification: RealTimeNotification) => {
       console.log('[socket.io] Received new SureBet notification:', notification);
-
+      
       // Update unread count
       setUnreadCount(prev => prev + 1);
-
+      
       // Show animated toast notification
       createAnimatedSureBetToast(notification);
     });
