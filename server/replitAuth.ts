@@ -89,15 +89,15 @@ export async function setupAuth(app: Express) {
   const config = await getOidcConfig();
 
   const verify: VerifyFunction = async (
+    req: any, // Request object is now first parameter due to passReqToCallback: true
     tokens: client.TokenEndpointResponse & client.TokenEndpointResponseHelpers,
-    verified: passport.AuthenticateCallback,
-    req?: any
+    verified: passport.AuthenticateCallback
   ) => {
     const user = {};
     updateUserSession(user, tokens);
     const selectedPlan = req?.session?.selectedPlan;
     
-    console.log('Verify callback - selectedPlan from session:', selectedPlan, 'session:', req?.session);
+    console.log('Verify callback - selectedPlan from session:', selectedPlan, 'session keys:', req?.session ? Object.keys(req.session) : 'no session');
     
     await upsertUser(tokens.claims(), selectedPlan);
     // Clear the selected plan from session after use
@@ -115,6 +115,7 @@ export async function setupAuth(app: Express) {
         config,
         scope: "openid email profile offline_access",
         callbackURL: `https://${domain}/api/callback`,
+        passReqToCallback: true, // Enable request object in verify callback
       },
       verify,
     );
