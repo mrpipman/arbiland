@@ -176,10 +176,10 @@ export function GlobalSidebar() {
                 {(user as any)?.name || 'User'}
               </p>
               <p className="text-xs text-gray-300">
-                {user?.plan === 'basics' ? 'Basics Plan' :
+                {user?.role === 'admin' ? 'Admin Access' :
+                 user?.plan === 'basics' ? 'Basics Plan' :
                  user?.plan === 'standard' ? 'Standard Plan' :
                  user?.plan === 'premium' ? 'Premium Plan' :
-                 user?.role === 'admin' ? 'Admin Access' :
                  'Free Trial'}
               </p>
             </div>
