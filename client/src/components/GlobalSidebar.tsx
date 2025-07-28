@@ -29,38 +29,51 @@ export function GlobalSidebar() {
   const { t, i18n } = useTranslation();
   const { user } = useAuth();
 
-  const navigation = [
-    { name: t('navigation.dashboard'), href: '/', icon: BarChart3 },
-    { name: t('navigation.opportunities'), href: '/opportunities', icon: Search, badge: '47' },
-    { name: t('navigation.scanner'), href: '/scanner', icon: Radar, badge: 'NEW' },
-    { name: 'Dutch Matcher', href: '/matcher', icon: Calculator, premium: true },
-    { name: t('navigation.bookmakers'), href: '/bookmakers', icon: Building },
-    { name: 'Bonus Bookmaker', href: '/bonuses', icon: Gift, badge: 'HOT' },
-    { name: t('navigation.analytics'), href: '/analytics', icon: BarChart3 },
-    { name: t('navigation.portfolio'), href: '/portfolio', icon: Target, premium: true },
-    { name: t('navigation.predictions'), href: '/predictions', icon: TrendingUp, premium: true },
-    { name: t('navigation.learning'), href: '/learning', icon: GraduationCap, badge: 'NEW' },
-    { name: t('navigation.achievements'), href: '/achievements', icon: Crown, badge: 'NEW' },
-    { name: t('navigation.community'), href: '/community', icon: Users, badge: 'NEW' },
-    { name: t('navigation.events'), href: '/events', icon: Clock, badge: 'NEW' },
-    { name: t('navigation.plans'), href: '/plans', icon: Crown },
-    { name: t('navigation.kycVerification'), href: '/kyc', icon: Building, premium: true },
-    { name: t('navigation.affiliate'), href: '/affiliate', icon: Globe },
-    { name: '--- ADMIN ---', href: '#admin', icon: null, divider: true },
-    { name: t('navigation.adminDashboard'), href: '/admin/dashboard', icon: BarChart3, premium: true },
-    { name: 'Affiliate Revenue', href: '/admin/affiliate-revenue', icon: Globe, premium: true, badge: 'NEW' },
-    { name: 'Strategic Command Center', href: '/strategic-dashboard', icon: Target, premium: true },
-    { name: 'Strategic Test', href: '/strategic-test', icon: Target, badge: 'TEST' },
-    { name: t('navigation.abTesting'), href: '/admin/ab-testing', icon: Settings, premium: true },
-    { name: t('navigation.geoCompliance'), href: '/admin/geo-compliance', icon: Globe, premium: true },
-    { name: t('navigation.supportPanel'), href: '/admin/support', icon: Bell, premium: true },
-    { name: '--- TOOLS ---', href: '#tools', icon: null, divider: true },
-    { name: t('navigation.riskManagement'), href: '/risk-management', icon: BarChart3, premium: true },
-    { name: '--- SYSTEM ---', href: '#system', icon: null, divider: true },
-    { name: t('navigation.competitiveIntelligence'), href: '/competitive-intelligence', icon: Target, badge: 'INTEL' },
-    { name: t('navigation.apiDocs'), href: '/api-docs', icon: Settings },
-    { name: t('navigation.settings'), href: '/settings', icon: Settings },
+  // Define all navigation items with access requirements
+  const allNavigation = [
+    { name: t('navigation.dashboard'), href: '/', icon: BarChart3, plans: ['trial', 'basics', 'standard', 'premium', 'admin'] },
+    { name: t('navigation.opportunities'), href: '/opportunities', icon: Search, badge: '47', plans: ['basics', 'standard', 'premium', 'admin'] },
+    { name: t('navigation.scanner'), href: '/scanner', icon: Radar, badge: 'NEW', plans: ['trial', 'basics', 'standard', 'premium', 'admin'] },
+    { name: 'Dutch Matcher', href: '/matcher', icon: Calculator, plans: ['basics', 'standard', 'premium', 'admin'] },
+    { name: t('navigation.bookmakers'), href: '/bookmakers', icon: Building, plans: ['basics', 'standard', 'premium', 'admin'] },
+    { name: 'Bonus Bookmaker', href: '/bonuses', icon: Gift, badge: 'HOT', plans: ['standard', 'premium', 'admin'] },
+    { name: t('navigation.analytics'), href: '/analytics', icon: BarChart3, plans: ['basics', 'standard', 'premium', 'admin'] },
+    { name: t('navigation.portfolio'), href: '/portfolio', icon: Target, plans: ['standard', 'premium', 'admin'] },
+    { name: t('navigation.predictions'), href: '/predictions', icon: TrendingUp, plans: ['standard', 'premium', 'admin'] },
+    { name: t('navigation.learning'), href: '/learning', icon: GraduationCap, badge: 'NEW', plans: ['trial', 'basics', 'standard', 'premium', 'admin'] },
+    { name: t('navigation.achievements'), href: '/achievements', icon: Crown, badge: 'NEW', plans: ['standard', 'premium', 'admin'] },
+    { name: t('navigation.community'), href: '/community', icon: Users, badge: 'NEW', plans: ['standard', 'premium', 'admin'] },
+    { name: t('navigation.events'), href: '/events', icon: Clock, badge: 'NEW', plans: ['standard', 'premium', 'admin'] },
+    { name: t('navigation.plans'), href: '/plans', icon: Crown, plans: ['trial', 'basics', 'standard', 'premium', 'admin'] },
+    { name: t('navigation.kycVerification'), href: '/kyc', icon: Building, plans: ['premium', 'admin'] },
+    { name: t('navigation.affiliate'), href: '/affiliate', icon: Globe, plans: ['basics', 'standard', 'premium', 'admin'] },
+    // Admin-only sections
+    { name: '--- ADMIN ---', href: '#admin', icon: null, divider: true, plans: ['admin'] },
+    { name: t('navigation.adminDashboard'), href: '/admin/dashboard', icon: BarChart3, plans: ['admin'] },
+    { name: 'Affiliate Revenue', href: '/admin/affiliate-revenue', icon: Globe, badge: 'NEW', plans: ['admin'] },
+    { name: 'Strategic Command Center', href: '/strategic-dashboard', icon: Target, plans: ['admin'] },
+    { name: 'Strategic Test', href: '/strategic-test', icon: Target, badge: 'TEST', plans: ['admin'] },
+    { name: t('navigation.abTesting'), href: '/admin/ab-testing', icon: Settings, plans: ['admin'] },
+    { name: t('navigation.geoCompliance'), href: '/admin/geo-compliance', icon: Globe, plans: ['admin'] },
+    { name: t('navigation.notificationsCenter'), href: '/admin/notifications-center', icon: Bell, plans: ['admin'] },
+    { name: t('navigation.supportPanel'), href: '/admin/support-panel', icon: Settings, plans: ['admin'] },
+    { name: t('navigation.riskManagement'), href: '/admin/risk-management', icon: Shield, plans: ['admin'] },
+    { name: t('navigation.competitiveIntelligence'), href: '/admin/competitive-intelligence', icon: Target, plans: ['admin'] },
+    { name: t('navigation.apiDocumentation'), href: '/api-docs', icon: Settings, plans: ['standard', 'premium', 'admin'] },
+    { name: t('navigation.settings'), href: '/settings', icon: Settings, plans: ['trial', 'basics', 'standard', 'premium', 'admin'] },
   ];
+
+  // Filter navigation based on user's plan
+  const getCurrentPlan = () => {
+    if (!user) return 'trial';
+    if (user.role === 'admin') return 'admin';
+    return user.plan || 'trial';
+  };
+
+  const currentPlan = getCurrentPlan();
+  const navigation = allNavigation.filter(item => 
+    item.plans?.includes(currentPlan) || item.plans?.includes('trial')
+  );
 
   return (
     <>
