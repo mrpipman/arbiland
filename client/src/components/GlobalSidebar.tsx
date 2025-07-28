@@ -64,7 +64,7 @@ export function GlobalSidebar() {
     { name: t('navigation.supportPanel'), href: '/admin/support-panel', icon: Settings, plans: ['admin'] },
     { name: t('navigation.riskManagement'), href: '/admin/risk-management', icon: Shield, plans: ['admin'] },
     { name: t('navigation.competitiveIntelligence'), href: '/admin/competitive-intelligence', icon: Target, plans: ['admin'] },
-    { name: t('navigation.apiDocumentation'), href: '/api-documentation', icon: Settings, plans: ['standard', 'premium', 'admin'] },
+    { name: t('navigation.apiDocumentation'), href: '/api-documentation', icon: Settings, plans: ['admin'] },
     { name: t('navigation.settings'), href: '/settings', icon: Settings, plans: ['trial', 'basics', 'standard', 'premium', 'admin'] },
   ];
 
