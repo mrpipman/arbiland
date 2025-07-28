@@ -73,9 +73,10 @@ import TestAccess from "@/pages/test-access";
 import BetExecutor from "@/pages/bet-executor";
 import WhiteLabel from "@/pages/white-label";
 import Integrations from "@/pages/integrations";
-import EmergencyFix from "@/pages/emergency-fix";
-import AnalyticsProductionReady from "@/pages/analytics-production-ready";
-import { ErrorBoundary } from "@/components/ErrorBoundary";
+// REMOVED: Missing imports causing crash
+// import EmergencyFix from "@/pages/emergency-fix";
+// import AnalyticsProductionReady from "@/pages/analytics-production-ready";
+// import { ErrorBoundary } from "@/components/ErrorBoundary";
 
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -173,8 +174,9 @@ function Router() {
           <Route path="/bet-executor" component={BetExecutor} />
           <Route path="/white-label" component={WhiteLabel} />
           <Route path="/integrations" component={Integrations} />
-          <Route path="/emergency-fix" component={EmergencyFix} />
-          <Route path="/analytics-production-ready" component={AnalyticsProductionReady} />
+          {/* REMOVED: Routes for missing components causing crashes */}
+          {/* <Route path="/emergency-fix" component={EmergencyFix} /> */}
+          {/* <Route path="/analytics-production-ready" component={AnalyticsProductionReady} /> */}
           <Route component={NotFound} />
         </Switch>
       </div>
