@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Badge } from '@/components/ui/badge';
 import { useTranslation } from 'react-i18next';
 import { usePaidAccess } from '@/hooks/usePaidAccess';
+import { formatRelativeTime } from '@/utils/format';
 import { 
   Search, 
   Filter, 
@@ -113,13 +114,24 @@ function BookmakerRow({ index, style, data }: BookmakerRowProps) {
 
 export default function BookmakersPage() {
   const { t } = useTranslation();
-  const { hasAccess, accessLevel } = usePaidAccess();
+  const { currentPlan } = usePaidAccess();
+  
+  // Convert plan to access level
+  const getAccessLevel = () => {
+    if (!currentPlan) return 0; // trial
+    if (currentPlan === 'basics') return 1;
+    if (currentPlan === 'standard') return 2;  
+    if (currentPlan === 'premium') return 3;
+    return 0;
+  };
+  
+  const accessLevel = getAccessLevel();
   const [searchTerm, setSearchTerm] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [regionFilter, setRegionFilter] = useState('all');
 
   // Fetch bookmakers
-  const { data: bookmakers = [], isLoading } = useQuery({
+  const { data: bookmakers = [], isLoading } = useQuery<any[]>({
     queryKey: ['/api/bookmakers'],
   });
 
@@ -260,6 +272,7 @@ export default function BookmakersPage() {
           {displayBookmakers.length > 0 ? (
             <List
               height={600}
+              width="100%"
               itemCount={displayBookmakers.length}
               itemSize={80}
               itemData={{
