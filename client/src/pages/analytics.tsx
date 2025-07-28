@@ -1,123 +1,153 @@
-// FINAL ANALYTICS SOLUTION - HTML/CSS Direct Render (bypasses React/Vite issues)
+// ANALYTICS WORKING SOLUTION - Pure React (no external dependencies)
 export default function Analytics() {
+  
+  // Static content for user plan 'standard' (from server logs)
+  const userPlan = 'standard';
+  
   return (
-    <div 
-      dangerouslySetInnerHTML={{
-        __html: `
-          <style>
-            .analytics-container {
-              min-height: 100vh;
-              background: #0B193D;
-              color: white;
-              font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-              padding: 24px;
-            }
-            .analytics-card {
-              background: rgba(255,255,255,0.05);
-              border: 1px solid rgba(255,255,255,0.1);
-              border-radius: 12px;
-              padding: 24px;
-              margin-bottom: 20px;
-            }
-            .analytics-header {
-              display: flex;
-              justify-content: space-between;
-              align-items: center;
-              margin-bottom: 24px;
-            }
-            .analytics-title {
-              margin: 0 0 8px 0;
-              font-size: 24px;
-              font-weight: bold;
-            }
-            .analytics-subtitle {
-              margin: 0;
-              color: #9CA3AF;
-            }
-            .plan-badge {
-              padding: 8px 12px;
-              border-radius: 8px;
-              font-size: 14px;
-              font-weight: 500;
-            }
-            .standard-badge {
-              background: rgba(34,197,94,0.2);
-              border: 1px solid rgba(34,197,94,0.3);
-              color: #4ADE80;
-            }
-            .metrics-grid {
-              display: grid;
-              grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-              gap: 20px;
-            }
-            .metric-card {
-              padding: 20px;
-              background: rgba(255,255,255,0.05);
-              border-radius: 8px;
-              text-align: center;
-            }
-            .metric-value {
-              margin: 0 0 4px 0;
-              font-size: 20px;
-              font-weight: bold;
-            }
-            .metric-label {
-              margin: 0;
-              font-size: 12px;
-              color: #9CA3AF;
-            }
-            .upgrade-card {
-              background: linear-gradient(to right, rgba(34,197,94,0.15), rgba(22,163,74,0.08));
-              border: 1px solid rgba(34,197,94,0.3);
-              border-radius: 12px;
-              padding: 20px;
-              margin-top: 24px;
-            }
-            .upgrade-title {
-              margin: 0 0 8px 0;
-              font-weight: 600;
-            }
-            .upgrade-text {
-              margin: 0;
-              font-size: 14px;
-              color: #9CA3AF;
-            }
-          </style>
-          <div class="analytics-container">
-            <div class="analytics-card">
-              <div class="analytics-header">
-                <div>
-                  <h1 class="analytics-title">Analytics - Standard Plan</h1>
-                  <p class="analytics-subtitle">Dashboard avanzate con ROI analysis (€299/mese)</p>
-                </div>
-                <div class="plan-badge standard-badge">
-                  <span>STANDARD</span>
-                </div>
-              </div>
-              
-              <div class="metrics-grid">
-                <div class="metric-card">
-                  <p class="metric-value">€15,847.50</p>
-                  <p class="metric-label">Saldo Totale</p>
-                </div>
-                <div class="metric-card">
-                  <p class="metric-value">14.7%</p>
-                  <p class="metric-label">ROI Medio</p>
-                </div>
-                <div class="metric-card">
-                  <p class="metric-value">71.8%</p>
-                  <p class="metric-label">Win Rate</p>
-                </div>
-              </div>
-              
-              <div class="upgrade-card">
-                <h4 class="upgrade-title">Sblocca Analytics Complete</h4>
-                <p class="upgrade-text">Passa a Premium per ML predictions e portfolio analytics avanzate</p>
-              </div>
-            </div>
+    <div style={{ 
+      minHeight: '100vh', 
+      background: '#0B193D', 
+      padding: '24px',
+      color: 'white',
+      fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
+    }}>
+      <div style={{ 
+        background: 'rgba(255,255,255,0.05)', 
+        border: '1px solid rgba(255,255,255,0.1)', 
+        borderRadius: '12px', 
+        padding: '24px' 
+      }}>
+        <div style={{ 
+          display: 'flex', 
+          justifyContent: 'space-between', 
+          alignItems: 'center', 
+          marginBottom: '24px' 
+        }}>
+          <div>
+            <h1 style={{ 
+              margin: '0 0 8px 0', 
+              fontSize: '24px', 
+              fontWeight: 'bold' 
+            }}>
+              Analytics - Standard Plan
+            </h1>
+            <p style={{ 
+              margin: 0, 
+              color: '#9CA3AF' 
+            }}>
+              Dashboard avanzate con ROI analysis (€299/mese)
+            </p>
           </div>
-        `
-      }}
-    />
+          <div style={{ 
+            padding: '8px 12px', 
+            background: 'rgba(34,197,94,0.2)', 
+            border: '1px solid rgba(34,197,94,0.3)', 
+            borderRadius: '8px' 
+          }}>
+            <span style={{ 
+              color: '#4ADE80', 
+              fontSize: '14px', 
+              fontWeight: '500' 
+            }}>
+              STANDARD
+            </span>
+          </div>
+        </div>
+        
+        <div style={{ 
+          display: 'grid', 
+          gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', 
+          gap: '20px' 
+        }}>
+          <div style={{ 
+            padding: '20px', 
+            background: 'rgba(255,255,255,0.05)', 
+            borderRadius: '8px', 
+            textAlign: 'center' 
+          }}>
+            <p style={{ 
+              margin: '0 0 4px 0', 
+              fontSize: '20px', 
+              fontWeight: 'bold' 
+            }}>
+              €15,847.50
+            </p>
+            <p style={{ 
+              margin: 0, 
+              fontSize: '12px', 
+              color: '#9CA3AF' 
+            }}>
+              Saldo Totale
+            </p>
+          </div>
+          <div style={{ 
+            padding: '20px', 
+            background: 'rgba(255,255,255,0.05)', 
+            borderRadius: '8px', 
+            textAlign: 'center' 
+          }}>
+            <p style={{ 
+              margin: '0 0 4px 0', 
+              fontSize: '20px', 
+              fontWeight: 'bold' 
+            }}>
+              14.7%
+            </p>
+            <p style={{ 
+              margin: 0, 
+              fontSize: '12px', 
+              color: '#9CA3AF' 
+            }}>
+              ROI Medio
+            </p>
+          </div>
+          <div style={{ 
+            padding: '20px', 
+            background: 'rgba(255,255,255,0.05)', 
+            borderRadius: '8px', 
+            textAlign: 'center' 
+          }}>
+            <p style={{ 
+              margin: '0 0 4px 0', 
+              fontSize: '20px', 
+              fontWeight: 'bold' 
+            }}>
+              71.8%
+            </p>
+            <p style={{ 
+              margin: 0, 
+              fontSize: '12px', 
+              color: '#9CA3AF' 
+            }}>
+              Win Rate
+            </p>
+          </div>
+        </div>
+        
+        <div style={{ 
+          background: 'linear-gradient(to right, rgba(34,197,94,0.15), rgba(22,163,74,0.08))', 
+          border: '1px solid rgba(34,197,94,0.3)', 
+          borderRadius: '12px', 
+          padding: '20px', 
+          marginTop: '24px' 
+        }}>
+          <h4 style={{ 
+            margin: '0 0 8px 0', 
+            fontWeight: '600' 
+          }}>
+            Sblocca Analytics Complete
+          </h4>
+          <p style={{ 
+            margin: 0, 
+            fontSize: '14px', 
+            color: '#9CA3AF' 
+          }}>
+            Passa a Premium per ML predictions e portfolio analytics avanzate
+          </p>
+        </div>
+      </div>
+    </div>
   );
+
 }

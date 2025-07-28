@@ -602,6 +602,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
   });
 
+  // ANALYTICS DIRECT ROUTES - Bypass Vite client-side issues
+  app.get('/analytics-direct', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUserByExternalId(userId);
+      
+      const { renderAnalyticsStandard, renderAnalyticsBasics, renderAnalyticsPremium } = await import('./analytics-renderer');
+      
+      let analyticsHTML;
+      if (user?.plan === 'premium' || user?.role === 'admin') {
+        analyticsHTML = renderAnalyticsPremium();
+      } else if (user?.plan === 'standard') {
+        analyticsHTML = renderAnalyticsStandard();
+      } else {
+        analyticsHTML = renderAnalyticsBasics();
+      }
+      
+      res.setHeader('Content-Type', 'text/html');
+      res.send(analyticsHTML);
+    } catch (error) {
+      console.error("Error rendering analytics:", error);
+      res.status(500).send('<h1>Error rendering analytics</h1>');
+    }
+  });
+
   // Surebets routes
   app.use('/api/surebets', surebetsRouter);
   app.use('/api/bet-executor', betExecutorRoutes);
