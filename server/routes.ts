@@ -63,19 +63,48 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const userId = req.user.claims.sub;
       const user = await storage.getUserByExternalId(userId);
+      
+      // Determine access level based on plan
+      let accessLevel = 0;
+      if (user?.plan === 'basics') accessLevel = 1;
+      else if (user?.plan === 'standard') accessLevel = 2;
+      else if (user?.plan === 'premium') accessLevel = 3;
+      
+      // Admin users get highest access
+      if (user?.role === 'admin' || user?.email === 'ubiquocorp@gmail.com') {
+        accessLevel = 999;
+      }
+      
+      console.log('Plan access test:', {
+        email: user?.email,
+        plan: user?.plan,
+        role: user?.role,
+        accessLevel
+      });
+      
       res.json({
         email: user?.email,
         plan: user?.plan,
         role: user?.role,
         externalId: user?.externalId,
-        accessLevel: user?.plan === 'basics' ? 1 : 
-                     user?.plan === 'standard' ? 2 : 
-                     user?.plan === 'premium' ? 3 : 0
+        accessLevel,
+        isAdmin: accessLevel === 999,
+        featureAccess: {
+          basics: accessLevel >= 1,
+          standard: accessLevel >= 2,
+          premium: accessLevel >= 3,
+          admin: accessLevel === 999
+        }
       });
     } catch (error) {
       console.error("Error checking plan access:", error);
       res.status(500).json({ message: "Failed to check access" });
     }
+  });
+
+  // Serve test page
+  app.get('/test-plans', (req, res) => {
+    res.sendFile(process.cwd() + '/test-plan-access-system.html');
   });
 
   // Dashboard metrics

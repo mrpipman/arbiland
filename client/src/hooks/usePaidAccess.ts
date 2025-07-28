@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { useSession } from "@/lib/auth";
+import { useState, useEffect, useCallback, useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 export interface PlanLimits {
   basics: {
@@ -99,40 +99,46 @@ const planLimits: PlanLimits = {
   }
 };
 
-export function usePaidAccess(requiredPlan: "basics" | "standard" | "premium", feature?: string) {
-  const { session } = useSession();
+export function usePaidAccess(requiredPlan?: "basics" | "standard" | "premium", feature?: string) {
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const [dailyUsage, setDailyUsage] = useState(0);
   const [blockedFeature, setBlockedFeature] = useState<string>("");
 
-  // Ottieni il piano dell'utente corrente dal backend
-  const getCurrentUserPlan = (): keyof typeof planHierarchy => {
-    if (!session?.user) return "trial";
-    
-    // Check if user is admin
-    if (session.user.role === 'admin') return "admin";
-    
-    // Get user plan from session data
-    const userPlan = session.user.plan || "trial";
-    return userPlan as keyof typeof planHierarchy;
-  };
+  // Fetch current user from backend
+  const { data: user, isLoading } = useQuery({
+    queryKey: ['/api/auth/user'],
+    queryFn: () => fetch('/api/auth/user').then(res => res.ok ? res.json() : null),
+    retry: false
+  });
 
-  const currentPlan = getCurrentUserPlan();
-  const hasAccess = planHierarchy[currentPlan] >= planHierarchy[requiredPlan];
+  // Determine current plan and access level
+  const currentPlan = useMemo(() => {
+    if (!user) return "trial";
+    
+    // Admin users get highest access
+    if (user.role === 'admin' || user.email === 'ubiquocorp@gmail.com') return "admin";
+    
+    return user.plan || "trial";
+  }, [user]);
+
+  const hasAccess = useMemo(() => {
+    if (!requiredPlan) return true;
+    return planHierarchy[currentPlan as keyof typeof planHierarchy] >= planHierarchy[requiredPlan];
+  }, [currentPlan, requiredPlan]);
 
   // Function to check access and show upgrade modal if needed
-  const checkFeatureAccess = (featureName?: string) => {
+  const checkFeatureAccess = useCallback((featureName?: string) => {
     if (!hasAccess) {
       setBlockedFeature(featureName || feature || "feature");
       setShowUpgradeModal(true);
       return false;
     }
     return true;
-  };
+  }, [hasAccess, feature]);
 
   // Verifica limiti di utilizzo
   const checkUsageLimits = (feature: string): boolean => {
-    if (!session || currentPlan === "free") return false;
+    if (!user || currentPlan === "trial") return false;
     
     const limits = planLimits[currentPlan as keyof PlanLimits];
     if (!limits) return false;
@@ -224,9 +230,11 @@ export function usePaidAccess(requiredPlan: "basics" | "standard" | "premium", f
   const hasAdminAccess = () => isAdmin;
   
   return {
+    user,
     hasAccess,
     currentPlan,
     requiredPlan,
+    loading: isLoading,
     showUpgradeModal,
     setShowUpgradeModal,
     blockedFeature,
@@ -245,8 +253,13 @@ export function usePaidAccess(requiredPlan: "basics" | "standard" | "premium", f
 
 // Helper function for admin-only pages
 export function useAdminAccess() {
-  const { session } = useSession();
-  const isAdmin = session?.user?.role === 'admin';
+  const { data: user } = useQuery({
+    queryKey: ['/api/auth/user'],
+    queryFn: () => fetch('/api/auth/user').then(res => res.ok ? res.json() : null),
+    retry: false
+  });
+  
+  const isAdmin = user?.role === 'admin' || user?.email === 'ubiquocorp@gmail.com';
   
   return {
     isAdmin,

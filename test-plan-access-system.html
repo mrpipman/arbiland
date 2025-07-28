@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Access Testing Suite</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background: #0B193D; color: white; }
+        .test-section { background: rgba(255,255,255,0.05); padding: 20px; margin: 20px 0; border-radius: 10px; }
+        .test-button { background: #00d4aa; color: white; padding: 10px 20px; margin: 10px; border: none; border-radius: 5px; cursor: pointer; }
+        .test-button:hover { background: #00c199; }
+        .result { margin-top: 10px; padding: 10px; background: rgba(0,0,0,0.3); border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>ArbiBoard Plan Access Testing Suite</h1>
+    
+    <div class="test-section">
+        <h2>1. Plan-Specific Login Tests</h2>
+        <button class="test-button" onclick="testLogin('basics')">Test Basics Plan Login</button>
+        <button class="test-button" onclick="testLogin('standard')">Test Standard Plan Login</button>
+        <button class="test-button" onclick="testLogin('premium')">Test Premium Plan Login</button>
+        <button class="test-button" onclick="testLogin('admin')">Test Admin Login</button>
+        <div id="login-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>2. Current User Status</h2>
+        <button class="test-button" onclick="checkUserStatus()">Check My Plan Status</button>
+        <div id="status-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>3. Access Level Testing</h2>
+        <button class="test-button" onclick="testAccessLevel()">Test Current Access Level</button>
+        <div id="access-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>4. Feature Access Simulation</h2>
+        <button class="test-button" onclick="simulateFeatureAccess('basics')">Simulate Basics Features</button>
+        <button class="test-button" onclick="simulateFeatureAccess('standard')">Simulate Standard Features</button>
+        <button class="test-button" onclick="simulateFeatureAccess('premium')">Simulate Premium Features</button>
+        <div id="feature-result" class="result"></div>
+    </div>
+
+    <script>
+        function testLogin(plan) {
+            const result = document.getElementById('login-result');
+            result.innerHTML = `<p>Testing ${plan} plan login...</p>`;
+            
+            // Test the login URL
+            const loginUrl = `/api/login?plan=${plan}`;
+            result.innerHTML += `<p>Login URL: <a href="${loginUrl}" style="color: #00d4aa">${loginUrl}</a></p>`;
+            result.innerHTML += `<p>Click the link above to test ${plan} plan authentication.</p>`;
+        }
+
+        async function checkUserStatus() {
+            const result = document.getElementById('status-result');
+            result.innerHTML = '<p>Checking user status...</p>';
+            
+            try {
+                const response = await fetch('/api/auth/user');
+                if (response.ok) {
+                    const user = await response.json();
+                    result.innerHTML = `
+                        <h3>Current User:</h3>
+                        <p><strong>Email:</strong> ${user.email}</p>
+                        <p><strong>Plan:</strong> ${user.plan}</p>
+                        <p><strong>Role:</strong> ${user.role}</p>
+                        <p><strong>External ID:</strong> ${user.externalId}</p>
+                    `;
+                } else {
+                    result.innerHTML = '<p style="color: orange;">User not authenticated. Please login first.</p>';
+                }
+            } catch (error) {
+                result.innerHTML = `<p style="color: red;">Error: ${error.message}</p>`;
+            }
+        }
+
+        async function testAccessLevel() {
+            const result = document.getElementById('access-result');
+            result.innerHTML = '<p>Testing access level...</p>';
+            
+            try {
+                const response = await fetch('/api/test/plan-access');
+                if (response.ok) {
+                    const data = await response.json();
+                    result.innerHTML = `
+                        <h3>Access Level Test:</h3>
+                        <p><strong>Email:</strong> ${data.email}</p>
+                        <p><strong>Plan:</strong> ${data.plan}</p>
+                        <p><strong>Access Level:</strong> ${data.accessLevel}</p>
+                        <p><strong>Access Rights:</strong></p>
+                        <ul>
+                            <li>Basics Features (Level 1+): ${data.accessLevel >= 1 ? '✅ Yes' : '❌ No'}</li>
+                            <li>Standard Features (Level 2+): ${data.accessLevel >= 2 ? '✅ Yes' : '❌ No'}</li>
+                            <li>Premium Features (Level 3+): ${data.accessLevel >= 3 ? '✅ Yes' : '❌ No'}</li>
+                        </ul>
+                    `;
+                } else {
+                    result.innerHTML = '<p style="color: orange;">Please login to test access level.</p>';
+                }
+            } catch (error) {
+                result.innerHTML = `<p style="color: red;">Error: ${error.message}</p>`;
+            }
+        }
+
+        function simulateFeatureAccess(planLevel) {
+            const result = document.getElementById('feature-result');
+            
+            const features = {
+                basics: [
+                    'Basic Dashboard',
+                    'Limited Opportunities (20/day)',
+                    'Basic Analytics'
+                ],
+                standard: [
+                    'All Basics Features',
+                    'Unlimited Opportunities',
+                    'ML Predictions',
+                    'Advanced Analytics',
+                    'Dutch Matcher'
+                ],
+                premium: [
+                    'All Standard Features',
+                    'Automated Bet Executor',
+                    'Strategic Dashboard',
+                    'Priority Support',
+                    'API Access'
+                ]
+            };
+            
+            result.innerHTML = `
+                <h3>${planLevel.charAt(0).toUpperCase() + planLevel.slice(1)} Plan Features:</h3>
+                <ul>
+                    ${features[planLevel].map(feature => `<li>✅ ${feature}</li>`).join('')}
+                </ul>
+            `;
+        }
+
+        // Auto-check user status on page load
+        window.onload = function() {
+            checkUserStatus();
+        };
+    </script>
+</body>
+</html>

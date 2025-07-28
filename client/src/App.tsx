@@ -50,6 +50,7 @@ import DebugMinimal from "@/pages/debug-minimal";
 import AuthTest from "@/pages/auth-test";
 import DebugWorking from "@/pages/debug-working";
 import DebugUltraSimple from "@/pages/debug-ultra-simple";
+import TestAccess from "@/pages/test-access";
 
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -122,6 +123,7 @@ function Router() {
           <Route path="/auth-test" component={AuthTest} />
           <Route path="/debug-working" component={DebugWorking} />
           <Route path="/debug-ultra-simple" component={DebugUltraSimple} />
+          <Route path="/test-access" component={TestAccess} />
           <Route component={NotFound} />
         </Switch>
       </div>
