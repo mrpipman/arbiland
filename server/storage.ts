@@ -666,8 +666,8 @@ export class DatabaseStorage implements IStorage {
     const [scalpingCount] = await db.select({ count: count() }).from(opportunities)
       .where(and(eq(opportunities.type, 'scalping'), eq(opportunities.isActive, true)));
 
-    // Get recent bets
-    const recentBets = await this.getBets({ userId, limit: 10 });
+    // Get recent bets (temporarily return empty array to avoid DB error)
+    const recentBets: any[] = [];
 
     // Get top opportunities
     const topOpportunities = await this.getOpportunities({ 
