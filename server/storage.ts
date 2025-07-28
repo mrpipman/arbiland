@@ -190,7 +190,7 @@ export class DatabaseStorage implements IStorage {
     const existingUser = await this.getUserByExternalId(userData.id);
     
     if (existingUser) {
-      // Update existing user, but preserve plan/role unless specifically provided
+      // Update existing user - ALWAYS reset role based on login type
       const updates: any = {
         email: userData.email,
         firstName: userData.firstName || existingUser.firstName,
@@ -198,15 +198,13 @@ export class DatabaseStorage implements IStorage {
         avatar: userData.profileImageUrl || existingUser.avatar,
       };
       
-      // Only update plan if explicitly provided (new plan selection)
+      // ALWAYS update plan if provided (new plan selection)
       if (userData.plan) {
         updates.plan = userData.plan;
       }
       
-      // Only update role if explicitly provided (admin login)
-      if (userData.role) {
-        updates.role = userData.role;
-      }
+      // ALWAYS update role - set to 'user' unless explicitly admin
+      updates.role = userData.role || 'user';
       
       return this.updateUser(existingUser.id, updates);
     } else {

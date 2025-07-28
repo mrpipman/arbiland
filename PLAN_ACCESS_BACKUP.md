@@ -73,5 +73,15 @@ Implement plan-specific access where:
 - **Premium Login**: Dovrebbe dare accesso livello 3
 - **Admin Login**: Dovrebbe dare accesso livello 999
 
+### PROBLEMA IDENTIFICATO (6:24 AM):
+- User esistente mantiene role='admin' nel database
+- upsertUser non sovrascrive role esistente per piani non-admin
+- CORREZIONE: SEMPRE reset role a 'user' tranne per admin login esplicito
+
+### CORREZIONI AGGRESSIVE APPLICATE:
+1. **Storage.upsertUser**: SEMPRE aggiorna role (user/admin) in base al login
+2. **replitAuth.upsertUser**: SEMPRE passa role esplicitamente (admin/user)
+3. **Console Logging**: Aggiunto per debug del processo di assegnazione role
+
 ### Rollback Instructions:
 If implementation fails, use Replit's rollback feature to return to this checkpoint where all core functionality is working properly.

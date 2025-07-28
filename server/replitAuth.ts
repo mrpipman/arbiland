@@ -63,15 +63,18 @@ async function upsertUser(
     id: claims["sub"],
     email: claims["email"],
     firstName: claims["first_name"],
-    lastName: claims["last_name"],
+    lastName: claims["last_name"],  
     profileImageUrl: claims["profile_image_url"],
     plan: selectedPlan === 'admin' ? 'premium' : (selectedPlan || 'free'),
+    // ALWAYS set role explicitly - admin only for admin login, user for all others
+    role: selectedPlan === 'admin' ? 'admin' : 'user'
   };
   
-  // Set role to admin only for explicit admin login
-  if (selectedPlan === 'admin') {
-    userData.role = 'admin';
-  }
+  console.log('upsertUser - selectedPlan:', selectedPlan, 'userData:', {
+    plan: userData.plan,
+    role: userData.role,
+    email: userData.email
+  });
   
   await storage.upsertUser(userData);
 }
