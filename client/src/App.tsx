@@ -7,6 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
 import NotFound from "@/pages/not-found";
 import Landing from "@/pages/landing";
 import Dashboard from "@/pages/dashboard";
+import DashboardSimple from "@/pages/dashboard-simple";
 import LiveOpportunities from "@/pages/live-opportunities";
 import MLPredictions from "@/pages/ml-predictions";
 import Bookmakers from "@/pages/admin/bookmakers";
@@ -76,7 +77,7 @@ function Router() {
       
       <div className="ml-64 min-h-screen" style={{ backgroundColor: '#0B193D' }}>
         <Switch>
-          <Route path="/" component={Dashboard} />
+          <Route path="/" component={DashboardSimple} />
           <Route path="/bookmakers" component={Bookmakers} />
           <Route path="/bonuses" component={Bonuses} />
           <Route path="/debug-bonuses" component={DebugBonuses} />
