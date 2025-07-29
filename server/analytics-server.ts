@@ -4,7 +4,12 @@ import { Request, Response } from 'express';
 export function renderAnalyticsPage(req: Request, res: Response) {
   const user = (req.session as any)?.user;
   
+  // Debug authentication for user analytics
+  console.log('User Analytics - User:', user);
+  console.log('User Analytics - Session keys:', Object.keys(req.session || {}));
+  
   if (!user) {
+    console.log('User Analytics - No user in session, redirecting to login');
     return res.redirect('/api/login');
   }
 
@@ -311,8 +316,27 @@ function renderAnalyticsSuccess(user: any, planName: string, accessLevel: number
 export function renderAdminAnalytics(req: Request, res: Response) {
   const user = (req.session as any)?.user;
   
-  if (!user || user.role !== 'admin') {
-    return res.status(403).send('<h1>Admin Access Required</h1>');
+  // Debug authentication for admin analytics
+  console.log('Admin Analytics - User:', user);
+  console.log('Admin Analytics - Session keys:', Object.keys(req.session || {}));
+  
+  if (!user) {
+    console.log('Admin Analytics - No user in session, redirecting to login');
+    return res.redirect('/api/login');
+  }
+  
+  if (user.role !== 'admin') {
+    console.log(`Admin Analytics - User role '${user.role}' is not admin, showing error`);
+    return res.status(403).send(`
+      <div style="background: #0B193D; color: white; padding: 24px; font-family: Inter, sans-serif;">
+        <h1>Admin Access Required</h1>
+        <p>Current user: ${user.email}</p>
+        <p>Current role: ${user.role}</p>
+        <p>Current plan: ${user.plan}</p>
+        <p>Required role: admin</p>
+        <a href="/" style="color: #00d4aa;">Return to Dashboard</a>
+      </div>
+    `);
   }
 
   return res.send(`
