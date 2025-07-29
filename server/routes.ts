@@ -786,6 +786,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // ANALYTICS REDIRECT - Server-side redirect from React route to working server route
+  app.get('/analytics', (req, res) => {
+    console.log('Analytics redirect triggered - redirecting to /analytics-server');
+    res.redirect('/analytics-server');
+  });
+
   // ANALYTICS TEST - No authentication required for debugging
   app.get('/analytics-test', async (req, res) => {
     try {

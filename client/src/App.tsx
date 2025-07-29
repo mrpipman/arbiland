@@ -115,7 +115,7 @@ function Router() {
           <Route path="/matcher" component={Matcher} />
           <Route path="/affiliate" component={Affiliate} />
           <Route path="/docs" component={Docs} />
-          <Route path="/analytics" component={Analytics} />
+          {/* Analytics route handled by server-side redirect */}
           <Route path="/analytics-debug" component={AnalyticsDebug} />
           <Route path="/analytics-working" component={AnalyticsPage} />
           <Route path="/analytics-enterprise" component={AnalyticsEnterprise} />
