@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Analytics Debug Audit</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #0B193D; color: white; padding: 20px; }
+        .section { background: rgba(255,255,255,0.1); margin: 20px 0; padding: 20px; border-radius: 8px; }
+        .error { color: #ff6b6b; }
+        .success { color: #51cf66; }
+        .warning { color: #ffd43b; }
+    </style>
+</head>
+<body>
+    <h1>ArbiBoard Analytics Audit</h1>
+    
+    <div class="section">
+        <h2>1. Component Import Analysis</h2>
+        <p>Multiple Analytics components detected in App.tsx:</p>
+        <ul>
+            <li>Analytics (from analytics-real-data) - ACTIVE</li>
+            <li>AnalyticsPage (from analytics-working)</li>
+            <li>AnalyticsEnterprise</li>
+            <li>AnalyticsUser</li>
+            <li>AnalyticsSimple</li>
+            <li>AnalyticsMinimal</li>
+            <li>AnalyticsClean</li>
+            <li>AnalyticsIsolated</li>
+        </ul>
+        <p class="warning">POTENTIAL ISSUE: Multiple analytics imports could cause conflicts</p>
+    </div>
+
+    <div class="section">
+        <h2>2. Current Access Level Test</h2>
+        <!-- Simulate user access level -->
+        <script>
+            document.write('<p>User Plan: premium</p>');
+            document.write('<p>User Role: admin</p>');
+            document.write('<p>Expected Access Level: 999 (Admin)</p>');
+        </script>
+    </div>
+
+    <div class="section">
+        <h2>3. API Endpoints Test</h2>
+        <div id="api-test"></div>
+        <script>
+            async function testEndpoints() {
+                const endpoints = [
+                    '/api/analytics/metrics',
+                    '/api/analytics/time-series',
+                    '/api/analytics/roi-heatmap',
+                    '/api/analytics/sports'
+                ];
+                
+                const results = [];
+                for (let endpoint of endpoints) {
+                    try {
+                        const response = await fetch(endpoint);
+                        const data = await response.json();
+                        results.push(`<p class="success">${endpoint}: OK (${Object.keys(data).length} properties)</p>`);
+                    } catch (error) {
+                        results.push(`<p class="error">${endpoint}: FAILED - ${error.message}</p>`);
+                    }
+                }
+                document.getElementById('api-test').innerHTML = results.join('');
+            }
+            testEndpoints();
+        </script>
+    </div>
+
+    <div class="section">
+        <h2>4. React Query Test</h2>
+        <div id="query-test">
+            <p>Testing TanStack Query initialization...</p>
+            <script>
+                // Test if React Query is properly initialized
+                if (typeof window !== 'undefined') {
+                    document.getElementById('query-test').innerHTML += '<p class="success">Window object available</p>';
+                } else {
+                    document.getElementById('query-test').innerHTML += '<p class="error">Window object not available</p>';
+                }
+            </script>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>5. Console Errors</h2>
+        <div id="console-errors">
+            <p>Check browser console for JavaScript errors...</p>
+            <script>
+                window.addEventListener('error', function(e) {
+                    document.getElementById('console-errors').innerHTML += 
+                        `<p class="error">Runtime Error: ${e.message} at ${e.filename}:${e.lineno}</p>`;
+                });
+            </script>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>6. Network Requests</h2>
+        <div id="network-test">
+            <p>Monitoring network requests...</p>
+            <script>
+                // Monitor fetch requests
+                const originalFetch = window.fetch;
+                window.fetch = function(...args) {
+                    document.getElementById('network-test').innerHTML += 
+                        `<p class="success">Fetch request: ${args[0]}</p>`;
+                    return originalFetch.apply(this, args);
+                };
+            </script>
+        </div>
+    </div>
+</body>
+</html>

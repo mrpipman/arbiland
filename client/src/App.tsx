@@ -35,6 +35,7 @@ import TestAnalyticsPremium from "@/pages/test-analytics-premium";
 // import DebugAnalyticsStandard from "@/pages/debug-analytics-standard";
 // import DebugAnalyticsPremium from "@/pages/debug-analytics-premium";
 import Analytics from "./pages/analytics-real-data";
+import AnalyticsDebug from "./pages/analytics-debug";
 
 import Achievements from "@/pages/achievements";
 import Community from "@/pages/community";
@@ -114,6 +115,7 @@ function Router() {
           <Route path="/affiliate" component={Affiliate} />
           <Route path="/docs" component={Docs} />
           <Route path="/analytics" component={Analytics} />
+          <Route path="/analytics-debug" component={AnalyticsDebug} />
           <Route path="/analytics-working" component={AnalyticsPage} />
           <Route path="/analytics-enterprise" component={AnalyticsEnterprise} />
           <Route path="/opportunities" component={LiveOpportunities} />
