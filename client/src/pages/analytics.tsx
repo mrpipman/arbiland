@@ -1,8 +1,12 @@
-// ANALYTICS WORKING SOLUTION - Pure React (no external dependencies)
+import { useEffect } from 'react';
+
+// ANALYTICS REDIRECT TO SERVER-SIDE SOLUTION
 export default function Analytics() {
   
-  // Static content for user plan 'standard' (from server logs)
-  const userPlan = 'standard';
+  useEffect(() => {
+    // Redirect to working server-side analytics
+    window.location.href = '/analytics-server';
+  }, []);
   
   return (
     <div style={{ 
@@ -30,13 +34,13 @@ export default function Analytics() {
               fontSize: '24px', 
               fontWeight: 'bold' 
             }}>
-              Analytics - Standard Plan
+              Redirecting to Analytics...
             </h1>
             <p style={{ 
               margin: 0, 
               color: '#9CA3AF' 
             }}>
-              Dashboard avanzate con ROI analysis (€299/mese)
+              Redirecting to server-side analytics solution
             </p>
           </div>
           <div style={{ 

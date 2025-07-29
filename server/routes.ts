@@ -775,6 +775,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // SIMPLE AUTHENTICATION TEST
+  app.get('/simple-auth-test', async (req, res) => {
+    try {
+      const { simpleTestAuth } = await import('./simple-test-auth');
+      simpleTestAuth(req, res);
+    } catch (error) {
+      console.error("Error rendering simple auth test:", error);
+      res.status(500).send('<h1>Error rendering simple auth test</h1>');
+    }
+  });
+
   // ANALYTICS TEST - No authentication required for debugging
   app.get('/analytics-test', async (req, res) => {
     try {

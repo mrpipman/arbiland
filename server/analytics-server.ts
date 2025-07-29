@@ -4,13 +4,19 @@ import { Request, Response } from 'express';
 export function renderAnalyticsPage(req: Request, res: Response) {
   // Use Passport.js authentication system (req.user) instead of req.session.user
   const passportUser = (req as any).user;
+  const isAuthenticated = req.isAuthenticated ? req.isAuthenticated() : false;
   
   // Debug authentication for user analytics
-  console.log('User Analytics - Passport User:', passportUser);
-  console.log('User Analytics - Session keys:', Object.keys(req.session || {}));
+  console.log('=== USER ANALYTICS DEBUG ===');
+  console.log('req.isAuthenticated():', isAuthenticated);
+  console.log('Passport User exists:', !!passportUser);
+  console.log('Passport User claims:', passportUser?.claims ? 'YES' : 'NO');
+  console.log('Session ID:', req.sessionID);
+  console.log('Session keys:', Object.keys(req.session || {}));
+  console.log('============================');
   
-  if (!passportUser || !passportUser.claims) {
-    console.log('User Analytics - No passport user found, redirecting to login');
+  if (!isAuthenticated || !passportUser || !passportUser.claims) {
+    console.log('User Analytics - Authentication failed, redirecting to login');
     return res.redirect('/api/login');
   }
   
@@ -341,13 +347,19 @@ function renderAnalyticsSuccess(user: any, planName: string, accessLevel: number
 export function renderAdminAnalytics(req: Request, res: Response) {
   // Use Passport.js authentication system (req.user) instead of req.session.user
   const passportUser = (req as any).user;
+  const isAuthenticated = req.isAuthenticated ? req.isAuthenticated() : false;
   
   // Debug authentication for admin analytics
-  console.log('Admin Analytics - Passport User:', passportUser);
-  console.log('Admin Analytics - Session keys:', Object.keys(req.session || {}));
+  console.log('=== ADMIN ANALYTICS DEBUG ===');
+  console.log('req.isAuthenticated():', isAuthenticated);
+  console.log('Passport User exists:', !!passportUser);
+  console.log('Passport User claims:', passportUser?.claims ? 'YES' : 'NO');
+  console.log('Session ID:', req.sessionID);
+  console.log('Session keys:', Object.keys(req.session || {}));
+  console.log('==============================');
   
-  if (!passportUser || !passportUser.claims) {
-    console.log('Admin Analytics - No passport user found, redirecting to login');
+  if (!isAuthenticated || !passportUser || !passportUser.claims) {
+    console.log('Admin Analytics - Authentication failed, redirecting to login');
     return res.redirect('/api/login');
   }
   
