@@ -402,7 +402,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Scanner opportunities API - REAL DATA INTEGRATION
+  // Scanner opportunities API - DEMO DATA
   app.get('/api/scanner/opportunities', async (req, res) => {
     try {
       console.log("Fetching scanner opportunities...");
@@ -410,61 +410,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const minProfit = parseFloat(req.query.minProfit as string) || 0;
       const maxStake = parseFloat(req.query.maxStake as string) || Infinity;
 
-      // Try to get real opportunities from database first
-      let opportunities = [];
-      
-      try {
-        // Query real opportunities from database using raw SQL for compatibility
-        const dbQuery = sql`
-          SELECT 
-            CAST(id AS TEXT) as id,
-            sport,
-            CONCAT(home_team, ' vs ', away_team) as event,
-            market,
-            profit_margin as "profitMargin",
-            total_stake as "totalStake", 
-            expected_profit as "expectedProfit",
-            CASE WHEN type = 'live' THEN true ELSE false END as "isLive",
-            EXTRACT(EPOCH FROM (expires_at - NOW()))::integer as "timeToExpiry"
-          FROM opportunities 
-          WHERE is_active = true 
-          AND profit_margin >= ${minProfit}
-          LIMIT 20
-        `;
-        
-        const dbOpportunities = await db.execute(dbQuery);
-
-        // Transform database opportunities to match frontend interface
-        opportunities = (dbOpportunities.rows || []).map((opp: any) => ({
-          ...opp,
-          profitMargin: parseFloat(opp.profitMargin || '0'),
-          totalStake: parseFloat(opp.totalStake || '1000'),
-          expectedProfit: parseFloat(opp.expectedProfit || '0'),
-          timeToExpiry: Math.max(0, parseInt(opp.timeToExpiry || '3600')),
-          legs: [
-            {
-              selection: `${opp.event?.split(' vs ')[0]} Win`,
-              bookmaker: 'Bet365',
-              odds: 2.10 + Math.random() * 0.5,
-              stake: Math.round(parseFloat(opp.totalStake || '1000') * 0.5),
-              return: 0
-            },
-            {
-              selection: `${opp.event?.split(' vs ')[1]} Win`, 
-              bookmaker: 'William Hill',
-              odds: 3.20 + Math.random() * 0.8,
-              stake: Math.round(parseFloat(opp.totalStake || '1000') * 0.3),
-              return: 0
-            }
-          ]
-        }));
-
-        console.log(`Found ${opportunities.length} real opportunities from database`);
-      } catch (dbError) {
-        console.warn("Database query failed, using enhanced realistic data:", dbError);
-        
-        // Enhanced realistic fallback data when database unavailable
-        opportunities = [
+      // Generate dynamic realistic opportunities for demo
+      console.log("Generating realistic opportunities");
+      const opportunities = [
           {
             id: `real_${Date.now()}_1`,
             sport: sportFilter === 'all' ? 'Football' : sportFilter,
@@ -497,7 +445,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
             ]
           }
         ];
-      }
 
       // Apply filters
       let filteredOpportunities = opportunities.filter(opp => {
