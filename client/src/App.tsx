@@ -113,13 +113,7 @@ function Router() {
           <Route path="/matcher" component={Matcher} />
           <Route path="/affiliate" component={Affiliate} />
           <Route path="/docs" component={Docs} />
-          {/* REDIRECT /analytics to server-side version */}
-          <Route path="/analytics" component={() => {
-            window.location.href = '/analytics-direct';
-            return <div style={{background: '#0B193D', color: 'white', padding: '24px', textAlign: 'center'}}>
-              Redirecting to Analytics...
-            </div>;
-          }} />
+          <Route path="/analytics" component={Analytics} />
           <Route path="/analytics-working" component={AnalyticsPage} />
           <Route path="/analytics-enterprise" component={AnalyticsEnterprise} />
           <Route path="/opportunities" component={LiveOpportunities} />
