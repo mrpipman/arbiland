@@ -461,6 +461,51 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Scanner opportunities alternative endpoint (compatibility)
+  app.get('/api/scanner/opportunities/all/', async (req, res) => {
+    try {
+      console.log("Fetching scanner opportunities (all endpoint)...");
+      const opportunities = [
+        {
+          id: `all_${Date.now()}_1`,
+          sport: 'Football',
+          event: 'Real Madrid vs Barcelona',
+          market: 'Match Winner',
+          profitMargin: 4.2 + Math.random() * 2,
+          totalStake: 1000 + Math.random() * 500,
+          expectedProfit: 42 + Math.random() * 20,
+          isLive: Math.random() > 0.6,
+          timeToExpiry: Math.floor(1800 + Math.random() * 7200),
+          legs: [
+            { selection: 'Real Madrid Win', bookmaker: 'Bet365', odds: 2.15, stake: 480, return: 1032 },
+            { selection: 'Barcelona Win', bookmaker: 'Pinnacle', odds: 3.40, stake: 320, return: 1088 },
+            { selection: 'Draw', bookmaker: 'William Hill', odds: 3.10, stake: 200, return: 620 }
+          ]
+        },
+        {
+          id: `all_${Date.now()}_2`,
+          sport: 'Tennis', 
+          event: 'Djokovic vs Alcaraz',
+          market: 'Match Winner',
+          profitMargin: 5.8 + Math.random() * 1.5,
+          totalStake: 800 + Math.random() * 400,
+          expectedProfit: 46 + Math.random() * 15,
+          isLive: Math.random() > 0.4,
+          timeToExpiry: Math.floor(900 + Math.random() * 3600),
+          legs: [
+            { selection: 'Djokovic Win', bookmaker: 'Betfair', odds: 1.92, stake: 416, return: 799 },
+            { selection: 'Alcaraz Win', bookmaker: 'Unibet', odds: 2.08, stake: 384, return: 799 }
+          ]
+        }
+      ];
+
+      res.json(opportunities);
+    } catch (error) {
+      console.error("Error fetching scanner opportunities (all):", error);
+      res.status(500).json({ message: "Failed to fetch opportunities" });
+    }
+  });
+
   // Sports API
   app.get('/api/sports', async (req, res) => {
     try {
