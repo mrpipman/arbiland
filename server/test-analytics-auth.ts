@@ -117,6 +117,7 @@ export function testAnalyticsAuth(req: Request, res: Response) {
         <h3>Test Links</h3>
         <p><a href="/analytics-server" style="color: #00d4aa;">Test User Analytics</a></p>
         <p><a href="/admin-analytics-server" style="color: #00d4aa;">Test Admin Analytics</a></p>
+        <p><a href="/test-analytics-auth-secure" style="color: #00d4aa;">Test Auth (Secure Version)</a></p>
         <p><a href="/api/auth/user" style="color: #00d4aa;">Check API User Endpoint</a></p>
         <p><a href="/api/login" style="color: #00d4aa;">Login Again</a></p>
         <p><a href="/" style="color: #00d4aa;">Return to Dashboard</a></p>
@@ -127,7 +128,8 @@ export function testAnalyticsAuth(req: Request, res: Response) {
         <p><strong>Session Method:</strong> ${sessionUser ? 'Available' : 'Not Available'}</p>
         <p><strong>Passport Method:</strong> ${passportUser ? 'Available' : 'Not Available'}</p>
         <p><strong>Database Method:</strong> ${dbUser ? 'Available' : 'Not Available'}</p>
-        <p><strong>Recommended:</strong> ${dbUser ? 'Use Database User' : 'Fix Authentication'}</p>
+        <p><strong>Authentication Status:</strong> ${passportUser && dbUser ? '<span class="success">✅ WORKING</span>' : '<span class="error">❌ NOT WORKING</span>'}</p>
+        <p><strong>Recommended Action:</strong> ${!passportUser ? 'Login Required - Click "Login Again" above' : !dbUser ? 'Database Issue - User not found' : 'Use Database User'}</p>
     </div>
     
     <div class="debug-section">

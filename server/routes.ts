@@ -753,8 +753,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // ANALYTICS AUTHENTICATION TEST
+  // ANALYTICS AUTHENTICATION TEST - No auth required for debugging
   app.get('/test-analytics-auth', async (req, res) => {
+    try {
+      const { testAnalyticsAuth } = await import('./test-analytics-auth');
+      testAnalyticsAuth(req, res);
+    } catch (error) {
+      console.error("Error rendering analytics auth test:", error);
+      res.status(500).send('<h1>Error rendering analytics auth test</h1>');
+    }
+  });
+
+  // ANALYTICS AUTHENTICATION TEST - WITH AUTH REQUIRED
+  app.get('/test-analytics-auth-secure', isAuthenticated, async (req, res) => {
     try {
       const { testAnalyticsAuth } = await import('./test-analytics-auth');
       testAnalyticsAuth(req, res);
