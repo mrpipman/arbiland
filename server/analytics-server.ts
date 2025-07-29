@@ -2,34 +2,59 @@ import { Request, Response } from 'express';
 
 // Server-side Analytics Renderer - Complete Bypass of React Issues
 export function renderAnalyticsPage(req: Request, res: Response) {
-  const user = (req.session as any)?.user;
+  // Use Passport.js authentication system (req.user) instead of req.session.user
+  const passportUser = (req as any).user;
   
   // Debug authentication for user analytics
-  console.log('User Analytics - User:', user);
+  console.log('User Analytics - Passport User:', passportUser);
   console.log('User Analytics - Session keys:', Object.keys(req.session || {}));
   
-  if (!user) {
-    console.log('User Analytics - No user in session, redirecting to login');
+  if (!passportUser || !passportUser.claims) {
+    console.log('User Analytics - No passport user found, redirecting to login');
     return res.redirect('/api/login');
   }
+  
+  // Get user data from storage using external ID
+  const getUserData = async () => {
+    try {
+      const { storage } = await import('./storage');
+      const userId = passportUser.claims.sub;
+      return await storage.getUserByExternalId(userId);
+    } catch (error) {
+      console.error('Error fetching user data:', error);
+      return null;
+    }
+  };
+  
+  getUserData().then(user => {
+    if (!user) {
+      console.log('User Analytics - User not found in database');
+      return res.redirect('/api/login');
+    }
 
-  const accessLevel = user.role === 'admin' ? 999 : 
-    user.plan === 'premium' ? 3 : 
-    user.plan === 'standard' ? 2 : 
-    user.plan === 'basics' ? 1 : 0;
+    const accessLevel = user.role === 'admin' ? 999 : 
+      user.plan === 'premium' ? 3 : 
+      user.plan === 'standard' ? 2 : 
+      user.plan === 'basics' ? 1 : 0;
 
-  const planName = user.role === 'admin' ? 'Admin' : 
-    user.plan === 'premium' ? 'Premium' : 
-    user.plan === 'standard' ? 'Standard' : 
-    user.plan === 'basics' ? 'Basics' : 'Trial';
+    const planName = user.role === 'admin' ? 'Admin' : 
+      user.plan === 'premium' ? 'Premium' : 
+      user.plan === 'standard' ? 'Standard' : 
+      user.plan === 'basics' ? 'Basics' : 'Trial';
 
-  // Access Control Check
-  if (accessLevel < 2) {
-    return res.send(renderUpgradePage(user, planName));
-  }
+    console.log('User Analytics - Access granted:', { email: user.email, plan: user.plan, role: user.role, accessLevel });
 
-  // Successful Analytics Page
-  return res.send(renderAnalyticsSuccess(user, planName, accessLevel));
+    // Access Control Check
+    if (accessLevel < 2) {
+      return res.send(renderUpgradePage(user, planName));
+    }
+
+    // Successful Analytics Page
+    return res.send(renderAnalyticsSuccess(user, planName, accessLevel));
+  }).catch(error => {
+    console.error('User Analytics - Database error:', error);
+    return res.status(500).send('<h1>Database Error</h1>');
+  });
 }
 
 function renderUpgradePage(user: any, planName: string) {
@@ -314,32 +339,54 @@ function renderAnalyticsSuccess(user: any, planName: string, accessLevel: number
 }
 
 export function renderAdminAnalytics(req: Request, res: Response) {
-  const user = (req.session as any)?.user;
+  // Use Passport.js authentication system (req.user) instead of req.session.user
+  const passportUser = (req as any).user;
   
   // Debug authentication for admin analytics
-  console.log('Admin Analytics - User:', user);
+  console.log('Admin Analytics - Passport User:', passportUser);
   console.log('Admin Analytics - Session keys:', Object.keys(req.session || {}));
   
-  if (!user) {
-    console.log('Admin Analytics - No user in session, redirecting to login');
+  if (!passportUser || !passportUser.claims) {
+    console.log('Admin Analytics - No passport user found, redirecting to login');
     return res.redirect('/api/login');
   }
   
-  if (user.role !== 'admin') {
-    console.log(`Admin Analytics - User role '${user.role}' is not admin, showing error`);
-    return res.status(403).send(`
-      <div style="background: #0B193D; color: white; padding: 24px; font-family: Inter, sans-serif;">
-        <h1>Admin Access Required</h1>
-        <p>Current user: ${user.email}</p>
-        <p>Current role: ${user.role}</p>
-        <p>Current plan: ${user.plan}</p>
-        <p>Required role: admin</p>
-        <a href="/" style="color: #00d4aa;">Return to Dashboard</a>
-      </div>
-    `);
-  }
+  // Get user data from storage using external ID
+  const getUserData = async () => {
+    try {
+      const { storage } = await import('./storage');
+      const userId = passportUser.claims.sub;
+      return await storage.getUserByExternalId(userId);
+    } catch (error) {
+      console.error('Error fetching user data:', error);
+      return null;
+    }
+  };
+  
+  getUserData().then(user => {
+    if (!user) {
+      console.log('Admin Analytics - User not found in database');
+      return res.redirect('/api/login');
+    }
+    
+    console.log('Admin Analytics - User found:', { email: user.email, role: user.role, plan: user.plan });
+    
+    if (user.role !== 'admin') {
+      console.log(`Admin Analytics - User role '${user.role}' is not admin, showing error`);
+      return res.status(403).send(`
+        <div style="background: #0B193D; color: white; padding: 24px; font-family: Inter, sans-serif;">
+          <h1>Admin Access Required</h1>
+          <p>Current user: ${user.email}</p>
+          <p>Current role: ${user.role}</p>
+          <p>Current plan: ${user.plan}</p>
+          <p>Required role: admin</p>
+          <a href="/" style="color: #00d4aa;">Return to Dashboard</a>
+        </div>
+      `);
+    }
 
-  return res.send(`
+    console.log('Admin Analytics - Access granted for admin user');
+    return res.send(`
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -472,4 +519,8 @@ export function renderAdminAnalytics(req: Request, res: Response) {
     </div>
 </body>
 </html>`);
+  }).catch(error => {
+    console.error('Admin Analytics - Database error:', error);
+    return res.status(500).send('<h1>Database Error</h1>');
+  });
 }

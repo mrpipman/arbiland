@@ -2,8 +2,26 @@ import { Request, Response } from 'express';
 
 // Test route to debug authentication issues
 export function testAnalyticsAuth(req: Request, res: Response) {
-  const user = (req.session as any)?.user;
+  // Check both session and passport user
+  const sessionUser = (req.session as any)?.user;
+  const passportUser = (req as any).user;
   const session = req.session;
+  
+  // Try to get database user if passport user exists
+  const getDatabaseUser = async () => {
+    if (passportUser && passportUser.claims) {
+      try {
+        const { storage } = await import('./storage');
+        return await storage.getUserByExternalId(passportUser.claims.sub);
+      } catch (error) {
+        console.error('Error fetching database user:', error);
+        return null;
+      }
+    }
+    return null;
+  };
+  
+  getDatabaseUser().then(dbUser => {
   
   return res.send(`
 <!DOCTYPE html>
@@ -29,47 +47,70 @@ export function testAnalyticsAuth(req: Request, res: Response) {
     </div>
     
     <div class="debug-section">
-        <h3>User Authentication</h3>
-        <p><strong>User exists:</strong> ${user ? '✅ YES' : '❌ NO'}</p>
-        ${user ? `
-        <p><strong>Email:</strong> ${user.email}</p>
-        <p><strong>Plan:</strong> ${user.plan}</p>
-        <p><strong>Role:</strong> ${user.role}</p>
-        <p><strong>External ID:</strong> ${user.externalId}</p>
-        ` : '<p class="error">No user data found in session</p>'}
+        <h3>Session User Authentication</h3>
+        <p><strong>Session User exists:</strong> ${sessionUser ? '✅ YES' : '❌ NO'}</p>
+        ${sessionUser ? `
+        <p><strong>Email:</strong> ${sessionUser.email}</p>
+        <p><strong>Plan:</strong> ${sessionUser.plan}</p>
+        <p><strong>Role:</strong> ${sessionUser.role}</p>
+        <p><strong>External ID:</strong> ${sessionUser.externalId}</p>
+        ` : '<p class="error">No session user data found</p>'}
+    </div>
+    
+    <div class="debug-section">
+        <h3>Passport User Authentication</h3>
+        <p><strong>Passport User exists:</strong> ${passportUser ? '✅ YES' : '❌ NO'}</p>
+        ${passportUser ? `
+        <p><strong>Has Claims:</strong> ${passportUser.claims ? '✅ YES' : '❌ NO'}</p>
+        ${passportUser.claims ? `
+        <p><strong>External ID:</strong> ${passportUser.claims.sub}</p>
+        <p><strong>Email:</strong> ${passportUser.claims.email}</p>
+        ` : ''}
+        ` : '<p class="error">No passport user data found</p>'}
+    </div>
+    
+    <div class="debug-section">
+        <h3>Database User</h3>
+        <p><strong>Database User exists:</strong> ${dbUser ? '✅ YES' : '❌ NO'}</p>
+        ${dbUser ? `
+        <p><strong>Email:</strong> ${dbUser.email}</p>
+        <p><strong>Plan:</strong> ${dbUser.plan}</p>
+        <p><strong>Role:</strong> ${dbUser.role}</p>
+        <p><strong>External ID:</strong> ${dbUser.externalId}</p>
+        ` : '<p class="error">No database user found</p>'}
     </div>
     
     <div class="debug-section">
         <h3>Access Level Calculation</h3>
-        ${user ? `
-        <p><strong>Role:</strong> ${user.role} ${user.role === 'admin' ? '(Admin Level: 999)' : ''}</p>
-        <p><strong>Plan:</strong> ${user.plan} ${
-          user.plan === 'premium' ? '(Level: 3)' :
-          user.plan === 'standard' ? '(Level: 2)' :
-          user.plan === 'basics' ? '(Level: 1)' :
+        ${dbUser ? `
+        <p><strong>Role:</strong> ${dbUser.role} ${dbUser.role === 'admin' ? '(Admin Level: 999)' : ''}</p>
+        <p><strong>Plan:</strong> ${dbUser.plan} ${
+          dbUser.plan === 'premium' ? '(Level: 3)' :
+          dbUser.plan === 'standard' ? '(Level: 2)' :
+          dbUser.plan === 'basics' ? '(Level: 1)' :
           '(Level: 0)'
         }</p>
-        <p><strong>Final Access Level:</strong> ${user.role === 'admin' ? 999 : 
-          user.plan === 'premium' ? 3 : 
-          user.plan === 'standard' ? 2 : 
-          user.plan === 'basics' ? 1 : 0}</p>
-        ` : '<p class="error">Cannot calculate - no user data</p>'}
+        <p><strong>Final Access Level:</strong> ${dbUser.role === 'admin' ? 999 : 
+          dbUser.plan === 'premium' ? 3 : 
+          dbUser.plan === 'standard' ? 2 : 
+          dbUser.plan === 'basics' ? 1 : 0}</p>
+        ` : '<p class="error">Cannot calculate - no database user data</p>'}
     </div>
     
     <div class="debug-section">
         <h3>Analytics Access Check</h3>
-        ${user ? `
+        ${dbUser ? `
         <p><strong>Can access Analytics:</strong> ${
-          user.role === 'admin' || user.plan === 'premium' || user.plan === 'standard' 
+          dbUser.role === 'admin' || dbUser.plan === 'premium' || dbUser.plan === 'standard' 
           ? '<span class="success">✅ YES</span>' 
           : '<span class="error">❌ NO (requires Standard or higher)</span>'
         }</p>
         <p><strong>Can access Admin Analytics:</strong> ${
-          user.role === 'admin' 
+          dbUser.role === 'admin' 
           ? '<span class="success">✅ YES</span>' 
           : '<span class="error">❌ NO (requires Admin role)</span>'
         }</p>
-        ` : '<p class="error">Cannot check - no user data</p>'}
+        ` : '<p class="error">Cannot check - no database user data</p>'}
     </div>
     
     <div class="debug-section">
@@ -82,9 +123,21 @@ export function testAnalyticsAuth(req: Request, res: Response) {
     </div>
     
     <div class="debug-section">
+        <h3>Authentication Summary</h3>
+        <p><strong>Session Method:</strong> ${sessionUser ? 'Available' : 'Not Available'}</p>
+        <p><strong>Passport Method:</strong> ${passportUser ? 'Available' : 'Not Available'}</p>
+        <p><strong>Database Method:</strong> ${dbUser ? 'Available' : 'Not Available'}</p>
+        <p><strong>Recommended:</strong> ${dbUser ? 'Use Database User' : 'Fix Authentication'}</p>
+    </div>
+    
+    <div class="debug-section">
         <h3>Timestamp</h3>
         <p>${new Date().toISOString()}</p>
     </div>
 </body>
 </html>`);
+  }).catch(error => {
+    console.error('Test Analytics Auth - Error:', error);
+    return res.status(500).send('<h1>Error in authentication test</h1>');
+  });
 }

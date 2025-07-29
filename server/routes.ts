@@ -732,7 +732,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // ANALYTICS SERVER-SIDE SOLUTION - Bypasses React routing issues
-  app.get('/analytics-server', async (req, res) => {
+  app.get('/analytics-server', isAuthenticated, async (req, res) => {
     try {
       const { renderAnalyticsPage } = await import('./analytics-server');
       renderAnalyticsPage(req, res);
@@ -743,7 +743,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // ADMIN ANALYTICS SERVER-SIDE
-  app.get('/admin-analytics-server', async (req, res) => {
+  app.get('/admin-analytics-server', isAuthenticated, async (req, res) => {
     try {
       const { renderAdminAnalytics } = await import('./analytics-server');
       renderAdminAnalytics(req, res);
