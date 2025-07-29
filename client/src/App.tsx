@@ -34,8 +34,9 @@ import TestAnalyticsPremium from "@/pages/test-analytics-premium";
 // import DebugAnalyticsBasics from "@/pages/debug-analytics-basics";
 // import DebugAnalyticsStandard from "@/pages/debug-analytics-standard";
 // import DebugAnalyticsPremium from "@/pages/debug-analytics-premium";
-import Analytics from "./pages/analytics-minimal";
+import Analytics from "./pages/analytics-ultra-minimal";
 import AnalyticsDebug from "./pages/analytics-debug";
+import AdminAnalytics from "./pages/admin/analytics-admin";
 
 import Achievements from "@/pages/achievements";
 import Community from "@/pages/community";
@@ -139,6 +140,7 @@ function Router() {
           <Route path="/admin/ab-testing" component={AbTesting} />
           <Route path="/admin/geo-compliance" component={GeoCompliance} />
           <Route path="/admin/affiliate-revenue" component={AffiliateRevenueDashboard} />
+          <Route path="/admin/analytics" component={AdminAnalytics} />
           <Route path="/notifications-center" component={NotificationsCenter} />
           <Route path="/risk-management" component={RiskManagement} />
           <Route path="/competitive-intelligence" component={CompetitiveIntelligence} />
