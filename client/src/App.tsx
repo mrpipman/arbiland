@@ -34,7 +34,7 @@ import TestAnalyticsPremium from "@/pages/test-analytics-premium";
 // import DebugAnalyticsBasics from "@/pages/debug-analytics-basics";
 // import DebugAnalyticsStandard from "@/pages/debug-analytics-standard";
 // import DebugAnalyticsPremium from "@/pages/debug-analytics-premium";
-import Analytics from "./pages/analytics-real-data";
+import Analytics from "./pages/analytics-simplified";
 import AnalyticsDebug from "./pages/analytics-debug";
 
 import Achievements from "@/pages/achievements";
