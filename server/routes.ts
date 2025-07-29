@@ -731,6 +731,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // ANALYTICS SERVER-SIDE SOLUTION - Bypasses React routing issues
+  app.get('/analytics-server', async (req, res) => {
+    try {
+      const { renderAnalyticsPage } = await import('./analytics-server');
+      renderAnalyticsPage(req, res);
+    } catch (error) {
+      console.error("Error rendering server-side analytics:", error);
+      res.status(500).send('<h1>Error rendering server-side analytics</h1>');
+    }
+  });
+
+  // ADMIN ANALYTICS SERVER-SIDE
+  app.get('/admin-analytics-server', async (req, res) => {
+    try {
+      const { renderAdminAnalytics } = await import('./analytics-server');
+      renderAdminAnalytics(req, res);
+    } catch (error) {
+      console.error("Error rendering admin analytics:", error);
+      res.status(500).send('<h1>Error rendering admin analytics</h1>');
+    }
+  });
+
   // ANALYTICS TEST - No authentication required for debugging
   app.get('/analytics-test', async (req, res) => {
     try {
