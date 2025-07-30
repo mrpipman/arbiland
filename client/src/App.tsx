@@ -1,16 +1,10 @@
 import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
-// REMOVED: Import causing Vite build failure
-// import { Toaster } from "@/components/ui/toaster";
-// REMOVED: Import causing Vite build failure
-// import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import NotFound from "@/pages/not-found";
 import Landing from "@/pages/landing";
-import Dashboard from "@/pages/dashboard";
 import DashboardSimple from "@/pages/dashboard-simple";
-// import LiveOpportunities from "@/pages/live-opportunities";
 import LiveOpportunities from "@/pages/live-opportunities";
 import MLPredictions from "@/pages/ml-predictions";
 import Bookmakers from "@/pages/bookmakers";
@@ -22,22 +16,12 @@ import Affiliate from "@/pages/affiliate";
 import Docs from "@/pages/docs";
 import AnalyticsPage from "@/pages/analytics-working";
 import AnalyticsEnterprise from "@/pages/analytics-enterprise";
-import AnalyticsUser from "@/pages/analytics-user";
-import AnalyticsSimple from "@/pages/analytics-simple";
-import AnalyticsMinimal from "@/pages/analytics-minimal";
-import AnalyticsClean from "@/pages/analytics-clean";
-import AnalyticsIsolated from "@/pages/analytics-isolated";
 import TestAnalyticsBasics from "@/pages/test-analytics-basics";
 import TestAnalyticsStandard from "@/pages/test-analytics-standard";
 import TestAnalyticsPremium from "@/pages/test-analytics-premium";
-// DISABLED: TypeScript errors causing Vite compilation failures
-// import DebugAnalyticsBasics from "@/pages/debug-analytics-basics";
-// import DebugAnalyticsStandard from "@/pages/debug-analytics-standard";
-// import DebugAnalyticsPremium from "@/pages/debug-analytics-premium";
 import Analytics from "./pages/analytics-ultra-minimal";
 import AnalyticsDebug from "./pages/analytics-debug";
 import AdminAnalytics from "./pages/admin/analytics-admin";
-
 import Achievements from "@/pages/achievements";
 import Community from "@/pages/community";
 import Learning from "@/pages/learning";
@@ -75,10 +59,8 @@ import TestAccess from "@/pages/test-access";
 import BetExecutor from "@/pages/bet-executor";
 import WhiteLabel from "@/pages/white-label";
 import Integrations from "@/pages/integrations";
-// REMOVED: Missing imports causing crash
-// import EmergencyFix from "@/pages/emergency-fix";
-// import AnalyticsProductionReady from "@/pages/analytics-production-ready";
-// import { ErrorBoundary } from "@/components/ErrorBoundary";
+import DebugSimpleTest from "@/pages/debug-simple-test";
+import RootDebug from "@/pages/root-debug";
 
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -95,8 +77,50 @@ function Router() {
     document.documentElement.setAttribute('dir', isRTL ? 'rtl' : 'ltr');
   }, [i18n.language]);
 
-  // Se non autenticato (incluso durante il loading iniziale), mostra SOLO la landing page
-  if (!isAuthenticated || isLoading) {
+  // Check if current path is a public debug route
+  const currentPath = window.location.pathname;
+  const publicDebugRoutes = [
+    '/debug-simple-test',
+    '/debug-ultra-simple', 
+    '/debug-ultra-minimal',
+    '/debug-no-hooks',
+    '/test-access',
+    '/root-debug'
+  ];
+  
+  const isPublicDebugRoute = publicDebugRoutes.includes(currentPath);
+
+  // If it's a public debug route, render without authentication
+  if (isPublicDebugRoute) {
+    return (
+      <Switch>
+        <Route path="/debug-simple-test" component={DebugSimpleTest} />
+        <Route path="/debug-ultra-simple" component={DebugUltraSimple} />
+        <Route path="/debug-ultra-minimal" component={DebugUltraMinimal} />
+        <Route path="/debug-no-hooks" component={DebugNoHooks} />
+        <Route path="/test-access" component={TestAccess} />
+        <Route path="/root-debug" component={RootDebug} />
+      </Switch>
+    );
+  }
+
+  // Show loading state while checking authentication
+  if (isLoading) {
+    return (
+      <div style={{ 
+        minHeight: '100vh', 
+        background: '#0B193D', 
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center'
+      }}>
+        <div style={{ color: 'white', fontSize: '18px' }}>Loading...</div>
+      </div>
+    );
+  }
+
+  // Se non autenticato, mostra la landing page
+  if (!isAuthenticated) {
     return <Landing />;
   }
 
