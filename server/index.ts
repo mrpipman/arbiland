@@ -76,15 +76,6 @@ app.use((req, res, next) => {
   // Other ports are firewalled. Default to 5000 if not specified.
   // this serves both the API and the client.
   // It is the only port that is not firewalled.
-  // Initialize WebSocket service for real-time updates
-  try {
-    const { initializeWebSocketService } = await import('./real-time-websocket');
-    const wsService = initializeWebSocketService(server);
-    log('✅ WebSocket service initialized for real-time updates');
-  } catch (error) {
-    log('⚠️ WebSocket service initialization failed, continuing without real-time features');
-  }
-
   const port = parseInt(process.env.PORT || '5000', 10);
   server.listen({
     port,
@@ -92,5 +83,15 @@ app.use((req, res, next) => {
     reusePort: true,
   }, () => {
     log(`serving on port ${port}`);
+    
+    // Initialize WebSocket service AFTER server is listening
+    try {
+      import('./real-time-websocket').then(({ initializeWebSocketService }) => {
+        const wsService = initializeWebSocketService(server);
+        log('✅ WebSocket service initialized for real-time updates');
+      });
+    } catch (error) {
+      log('⚠️ WebSocket service initialization failed, continuing without real-time features');
+    }
   });
 })();
