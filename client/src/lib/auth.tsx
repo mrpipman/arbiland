@@ -52,37 +52,29 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const checkAuthStatus = async () => {
     try {
-      // Get token from localStorage if available
-      const token = localStorage.getItem('auth_token');
-      console.log('[AUTH] Checking auth status:', { hasToken: !!token });
+      console.log('[AUTH] Checking auth status with session-based authentication');
       
-      // If no token, set loading to false and allow unauthenticated access
-      if (!token) {
-        console.log('[AUTH] No token found, allowing unauthenticated access');
-        setIsLoading(false);
-        return;
-      }
-      
-      const headers: HeadersInit = {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
-      };
-      
-      const response = await fetch("/api/auth/me", { 
+      // Try to get user info using session cookies (no token needed)
+      const response = await fetch("/api/auth/user", { 
         method: 'GET',
-        headers,
-        credentials: 'include'
+        credentials: 'include', // Include session cookies
+        headers: {
+          'Content-Type': 'application/json'
+        }
       });
       
       if (response.ok) {
         const data = await response.json();
-        console.log('[AUTH] User authenticated successfully:', data.username);
+        console.log('[AUTH] User authenticated successfully:', data.email);
         setUser(data);
         setSession({ user: data });
       } else if (response.status === 401) {
-        console.log('[AUTH] Authentication failed, clearing tokens');
-        // Clear invalid token
-        localStorage.removeItem('auth_token');
+        console.log('[AUTH] No active session, allowing unauthenticated access');
+        // No active session - this is normal for landing page
+        setUser(null);
+        setSession(null);
+      } else {
+        console.log('[AUTH] Auth check failed with status:', response.status);
         setUser(null);
         setSession(null);
       }
@@ -95,16 +87,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const login = (userData: User, token?: string) => {
-    console.log('[AUTH] Login successful:', { user: userData.username, hasToken: !!token });
+  const login = (userData: User) => {
+    console.log('[AUTH] Login successful:', { user: userData.email });
     setUser(userData);
     setSession({ user: userData });
-    // Store token in localStorage if provided
-    if (token) {
-      localStorage.setItem('auth_token', token);
-      console.log('[AUTH] Token stored in localStorage');
-    }
-    // Redirect to dashboard after login (NextAuth-style)
+    // Session is handled by server-side cookies, no token storage needed
+    // Redirect to dashboard after login
     setLocation('/dashboard');
   };
 
@@ -119,7 +107,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       if (response.ok) {
         const data = await response.json();
-        login(data.user, data.token);
+        login(data.user);
         return true;
       }
       return false;
@@ -134,30 +122,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const logout = async () => {
+    console.log('[AUTH] Logout initiated');
     try {
-      const token = localStorage.getItem('auth_token');
-      const headers: HeadersInit = {
-        'Content-Type': 'application/json'
-      };
-      
-      if (token) {
-        headers.Authorization = `Bearer ${token}`;
-      }
-      
-      await fetch("/api/auth/signout", { 
-        method: "POST",
-        headers,
+      // Call server logout endpoint to clear session
+      await fetch('/api/auth/logout', {
+        method: 'POST',
         credentials: 'include'
       });
     } catch (error) {
-      console.error("Logout failed:", error);
-    } finally {
-      // Clear token and user data
-      localStorage.removeItem('auth_token');
-      setUser(null);
-      setSession(null);
-      setLocation("/auth/signin");
+      console.warn('[AUTH] Server logout failed:', error);
     }
+    setUser(null);
+    setSession(null);
+    console.log('[AUTH] Session cleared');
+    // Redirect to landing page after logout
+    setLocation('/');
   };
 
   return (
