@@ -36,6 +36,8 @@ import TestAnalyticsPremium from "@/pages/test-analytics-premium";
 // import DebugAnalyticsPremium from "@/pages/debug-analytics-premium";
 import Analytics from "./pages/analytics-minimal";
 import AnalyticsDebug from "./pages/analytics-debug";
+import DiagnosticTest from "./pages/diagnostic-test";
+import EmergencyTest from "./pages/emergency-test";
 
 import Achievements from "@/pages/achievements";
 import Community from "@/pages/community";
@@ -106,6 +108,7 @@ function Router() {
 
       <div className="ml-64 min-h-screen" style={{ backgroundColor: '#0B193D' }}>
         <Switch>
+          <Route path="/emergency" component={EmergencyTest} />
           <Route path="/" component={DashboardSimple} />
           <Route path="/bookmakers" component={Bookmakers} />
           <Route path="/bonuses" component={Bonuses} />
@@ -116,6 +119,7 @@ function Router() {
           <Route path="/docs" component={Docs} />
           <Route path="/analytics" component={Analytics} />
           <Route path="/analytics-debug" component={AnalyticsDebug} />
+          <Route path="/diagnostic" component={DiagnosticTest} />
           <Route path="/analytics-working" component={AnalyticsPage} />
           <Route path="/analytics-enterprise" component={AnalyticsEnterprise} />
           <Route path="/opportunities" component={LiveOpportunities} />
