@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
-import type { User } from '@shared/schema';
 import {
   BarChart3,
   Search,
@@ -15,7 +14,7 @@ import {
   Bell,
   Settings,
   Target,
-  User as UserIcon,
+  User,
   Power,
   ChevronRight,
   Radar,
@@ -193,7 +192,7 @@ export function GlobalSidebar() {
               href="/profile"
               className="flex items-center px-3 py-2 rounded-xl font-medium transition-all duration-200 text-gray-300 hover:bg-white/10 hover:text-white"
             >
-              <UserIcon className="w-4 h-4" />
+              <User className="w-4 h-4" />
               <span className="ml-3">Profile</span>
               <ChevronRight className="w-4 h-4 ml-auto" />
             </a>

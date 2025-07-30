@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import BypassVite from "./bypass-vite";
+import App from "./App";
 import "./index.css";
 
-createRoot(document.getElementById("root")!).render(<BypassVite />);
+createRoot(document.getElementById("root")!).render(<App />);

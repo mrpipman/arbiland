@@ -47,14 +47,14 @@ export default function Scanner() {
   const [scanMode, setScanMode] = useState('auto');
   const [isScanning, setIsScanning] = useState(true);
 
-  // Fetch scanner opportunities - REAL DATA INTEGRATION
-  const { data: opportunities = [], isLoading } = useQuery<ScannerOpportunity[]>({
+  // Fetch scanner opportunities
+  const { data: opportunities = [], isLoading } = useQuery({
     queryKey: ['/api/scanner/opportunities', sportFilter, minProfit, maxStake],
     refetchInterval: isScanning ? 5000 : false, // 5 second refresh when scanning
   });
 
-  // Enhanced fallback data (server handles primary data)
-  const fallbackOpportunities: ScannerOpportunity[] = [
+  // Enhanced mock opportunities data
+  const mockOpportunities: ScannerOpportunity[] = [
     {
       id: '1',
       sport: 'Football',
@@ -268,13 +268,13 @@ export default function Scanner() {
               <CardTitle className="text-white">Active Opportunities</CardTitle>
               <div className="flex items-center space-x-2">
                 <Filter className="w-4 h-4 text-gray-400" />
-                <span className="text-gray-400 text-sm">{opportunities.length} found</span>
+                <span className="text-gray-400 text-sm">{mockOpportunities.length} found</span>
               </div>
             </div>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
-              {opportunities.map((opportunity: ScannerOpportunity) => (
+              {mockOpportunities.map((opportunity) => (
                 <Card key={opportunity.id} className="bg-white/5 border border-white/10 hover:bg-white/10 transition-all">
                   <CardContent className="p-6">
                     <div className="flex items-center justify-between mb-4">
@@ -323,7 +323,7 @@ export default function Scanner() {
                     <div className="mb-4">
                       <div className="text-white text-sm font-medium mb-2">Betting Legs:</div>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
-                        {opportunity.legs.map((leg: any, index: number) => (
+                        {opportunity.legs.map((leg, index) => (
                           <div key={index} className="bg-white/5 rounded p-2 border border-white/10">
                             <div className="flex items-center justify-between">
                               <div>
