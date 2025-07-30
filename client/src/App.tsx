@@ -1,6 +1,6 @@
-import React from "react";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Route, Switch } from "wouter";
+import { useState, useEffect } from 'react'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { Router, Route, Switch } from 'wouter'
 
 // Core pages
 import Landing from "@/pages/landing";
@@ -55,12 +55,40 @@ const queryClient = new QueryClient({
   },
 });
 
-import { useAuth } from '@/hooks/useAuth';
+// Simple auth hook with localStorage persistence
+function useAuth() {
+  const [user, setUser] = useState<any>(null)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const storedUser = localStorage.getItem('currentUser')
+    if (storedUser) {
+      try {
+        setUser(JSON.parse(storedUser))
+      } catch (error) {
+        localStorage.removeItem('currentUser')
+      }
+    }
+    setLoading(false)
+  }, [])
+
+  const login = (userData: any) => {
+    setUser(userData)
+    localStorage.setItem('currentUser', JSON.stringify(userData))
+  }
+
+  const logout = () => {
+    setUser(null)
+    localStorage.removeItem('currentUser')
+  }
+
+  return { user, loading, login, logout, isAuthenticated: !!user }
+}
 
 function AppRouter() {
-  const { isAuthenticated, isLoading, login } = useAuth();
+  const { isAuthenticated, loading, login } = useAuth();
   
-  if (isLoading) {
+  if (loading) {
     return (
       <div className="min-h-screen bg-[#0B193D] text-white flex items-center justify-center">
         <div className="text-center">
@@ -135,7 +163,9 @@ function AppRouter() {
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <AppRouter />
+      <Router>
+        <AppRouter />
+      </Router>
     </QueryClientProvider>
   );
 }

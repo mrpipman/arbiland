@@ -73,7 +73,7 @@ export default function Landing({ onLogin }: LandingProps) {
     // Set user with selected plan in localStorage for demo
     localStorage.setItem('currentUser', JSON.stringify({
       id: `user-${Date.now()}`,
-      email: 'user@example.com',
+      email: `user-${planName.toLowerCase()}@arbiboard.com`,
       plan: planName.toLowerCase(),
       role: 'user'
     }))
@@ -87,7 +87,7 @@ export default function Landing({ onLogin }: LandingProps) {
       localStorage.setItem('currentUser', JSON.stringify({
         id: 'admin-001',
         email: 'ubiquocorp@gmail.com',
-        plan: 'admin',
+        plan: 'premium',
         role: 'admin'
       }))
       // Reload page to trigger authentication
