@@ -1,46 +1,12 @@
-import React from 'react';
-
 export default function App() {
-  console.log("App component rendering...");
-  
   return (
-    <div style={{ 
-      background: '#0B193D', 
-      minHeight: '100vh', 
-      color: 'white',
-      padding: '50px',
-      textAlign: 'center' as const
-    }}>
-      <h1>ArbiBoard - WORKING PREVIEW</h1>
-      <p>✅ React è montato e funziona correttamente!</p>
-      <button 
-        onClick={() => window.location.href = '/api/login?plan=basics'}
-        style={{
-          background: '#00d4aa',
-          color: 'white',
-          padding: '15px 30px',
-          border: 'none',
-          borderRadius: '8px',
-          margin: '10px',
-          cursor: 'pointer'
-        }}
-      >
-        Get Started
-      </button>
-      <button 
-        onClick={() => window.location.href = '/api/login?plan=admin'}
-        style={{
-          background: 'transparent',
-          color: 'white',
-          padding: '15px 30px',
-          border: '2px solid white',
-          borderRadius: '8px',
-          margin: '10px',
-          cursor: 'pointer'
-        }}
-      >
-        Admin Login
-      </button>
+    <div className="min-h-screen bg-blue-900 text-white p-8">
+      <h1 className="text-4xl font-bold mb-4">✅ React App Working!</h1>
+      <p className="text-xl">If you can see this, React is rendering correctly.</p>
+      <div className="mt-6 bg-green-800 p-4 rounded">
+        <h2 className="text-2xl font-bold">System Status: OPERATIONAL</h2>
+        <p>Frontend loading successfully</p>
+      </div>
     </div>
   );
 }
