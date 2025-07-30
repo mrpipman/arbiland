@@ -4,7 +4,7 @@ import { createInsertSchema } from 'drizzle-zod';
 import { z } from 'zod';
 
 // Users table with advanced profile data
-export const users = pgTable('users', {
+export const users: any = pgTable('users', {
   id: serial('id').primaryKey(),
   externalId: text('external_id').unique().notNull(),
   email: text('email').unique().notNull(),

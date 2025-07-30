@@ -2,8 +2,22 @@ import React from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Route, Switch } from "wouter";
 
-// Import solo le pagine essenziali per iniziare
+// Core pages
 import Landing from "@/pages/landing";
+import Dashboard from "@/pages/dashboard";
+import Scanner from "@/pages/scanner";
+import LiveOpportunities from "@/pages/live-opportunities";
+import MlPredictions from "@/pages/ml-predictions";
+import Analytics from "@/pages/analytics";
+import Bookmakers from "@/pages/bookmakers";
+import Learning from "@/pages/learning";
+import Settings from "@/pages/settings";
+import Affiliate from "@/pages/affiliate";
+import Plans from "@/pages/plans";
+
+// Admin pages
+import AdminDashboard from "@/pages/admin/dashboard";
+import AdminBookmakers from "@/pages/admin/bookmakers";
 
 // Create query client
 const queryClient = new QueryClient({
@@ -16,43 +30,64 @@ const queryClient = new QueryClient({
   },
 });
 
-// Simple auth state (without external dependencies)
+// Simple auth state for testing
 function useSimpleAuth() {
   const [isAuthenticated, setIsAuthenticated] = React.useState(false);
   const [isLoading, setIsLoading] = React.useState(true);
 
   React.useEffect(() => {
-    // Simulate auth check
-    setTimeout(() => {
-      setIsLoading(false);
-      // For now, assume not authenticated to show landing
-      setIsAuthenticated(false);
-    }, 1000);
+    // Check for authentication
+    fetch('/api/auth/me')
+      .then(res => res.json())
+      .then(data => {
+        setIsAuthenticated(!!data.user);
+        setIsLoading(false);
+      })
+      .catch(() => {
+        setIsAuthenticated(false);
+        setIsLoading(false);
+      });
   }, []);
 
   return { isAuthenticated, isLoading };
 }
 
 function AppRouter() {
-  // Temporarily skip auth loading to test basic rendering
-  console.log('[DEBUG] AppRouter rendering');
+  const { isAuthenticated, isLoading } = useSimpleAuth();
+  
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-[#0B193D] text-white flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#00d4aa] mx-auto mb-4"></div>
+          <p>Loading ArbiBoard...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return <Landing />;
+  }
   
   return (
-    <div className="min-h-screen bg-[#0B193D] text-white p-8">
-      <h1 className="text-4xl font-bold mb-4">ArbiBoard - Sports Betting Arbitrage</h1>
-      <p className="text-lg mb-8">Professional platform for finding guaranteed profit opportunities</p>
-      <div className="bg-gray-800 p-4 rounded">
-        <h2 className="text-2xl mb-4">Basic App Test</h2>
-        <p>If you see this, React is working correctly!</p>
-        <p>Testing Tailwind CSS styling...</p>
-      </div>
-      <Switch>
-        <Route path="/" component={Landing} />
-        <Route>
-          <Landing />
-        </Route>
-      </Switch>
-    </div>
+    <Switch>
+      <Route path="/" component={Dashboard} />
+      <Route path="/scanner" component={Scanner} />
+      <Route path="/opportunities" component={LiveOpportunities} />
+      <Route path="/live-opportunities" component={LiveOpportunities} />
+      <Route path="/predictions" component={MlPredictions} />
+      <Route path="/ml-predictions" component={MlPredictions} />
+      <Route path="/analytics" component={Analytics} />
+      <Route path="/bookmakers" component={Bookmakers} />
+      <Route path="/learning" component={Learning} />
+      <Route path="/settings" component={Settings} />
+      <Route path="/affiliate" component={Affiliate} />
+      <Route path="/plans" component={Plans} />
+      <Route path="/admin/dashboard" component={AdminDashboard} />
+      <Route path="/admin/bookmakers" component={AdminBookmakers} />
+      <Route component={Landing} />
+    </Switch>
   );
 }
 

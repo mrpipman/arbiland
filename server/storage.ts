@@ -366,27 +366,7 @@ export class DatabaseStorage implements IStorage {
 
   // Bet management
   async getBet(id: string): Promise<Bet | undefined> {
-    const [bet] = await db.select({
-      id: bets.id,
-      userId: bets.userId,
-      opportunityId: bets.opportunityId,
-      eventId: bets.eventId,
-      bookmakerId: bets.bookmakerId,
-      market: bets.market,
-      selection: bets.selection,
-      odds: bets.odds,
-      stake: bets.stake,
-      potentialReturn: bets.potentialReturn,
-      status: bets.status,
-      placedAt: bets.placedAt,
-      settledAt: bets.settledAt,
-      betType: bets.betType,
-      potentialWin: bets.potentialWin,
-      actualWin: bets.actualWin,
-      profit: bets.profit,
-      cashoutAt: bets.cashoutAt,
-      cashoutValue: bets.cashoutValue
-    }).from(bets).where(eq(bets.id, id));
+    const [bet] = await db.select().from(bets).where(eq(bets.id, id));
     return bet || undefined;
   }
 
@@ -398,28 +378,7 @@ export class DatabaseStorage implements IStorage {
     dateTo?: Date;
     limit?: number;
   } = {}): Promise<Bet[]> {
-    // Select only columns that exist in the actual database
-    let query = db.select({
-      id: bets.id,
-      userId: bets.userId,
-      opportunityId: bets.opportunityId,
-      eventId: bets.eventId,
-      bookmakerId: bets.bookmakerId,
-      market: bets.market,
-      selection: bets.selection,
-      odds: bets.odds,
-      stake: bets.stake,
-      potentialReturn: bets.potentialReturn,
-      status: bets.status,
-      placedAt: bets.placedAt,
-      settledAt: bets.settledAt,
-      betType: bets.betType,
-      potentialWin: bets.potentialWin,
-      actualWin: bets.actualWin,
-      profit: bets.profit,
-      cashoutAt: bets.cashoutAt,
-      cashoutValue: bets.cashoutValue
-    }).from(bets);
+    let query = db.select().from(bets);
     
     const conditions = [];
     if (filters.userId) {
