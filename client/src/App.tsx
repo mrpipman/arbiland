@@ -14,10 +14,35 @@ import Learning from "@/pages/learning";
 import Settings from "@/pages/settings";
 import Affiliate from "@/pages/affiliate";
 import Plans from "@/pages/plans";
+import Portfolio from "@/pages/portfolio";
+import Matcher from "@/pages/matcher";
+import Achievements from "@/pages/achievements";
+import Community from "@/pages/community";
+import Events from "@/pages/events";
+import KYC from "@/pages/kyc";
+import Bonuses from "@/pages/bonuses";
+import Profile from "@/pages/profile";
+import Security from "@/pages/security";
+import Notifications from "@/pages/notifications";
+import NotificationSettings from "@/pages/notification-settings";
+import BetExecutor from "@/pages/bet-executor";
+import WhiteLabel from "@/pages/white-label";
+import Integrations from "@/pages/integrations";
 
 // Admin pages
 import AdminDashboard from "@/pages/admin/dashboard";
 import AdminBookmakers from "@/pages/admin/bookmakers";
+import AdminAffiliateRevenue from "@/pages/admin/affiliate-revenue";
+import AdminABTesting from "@/pages/admin/ab-testing";
+import AdminGeoCompliance from "@/pages/admin/geo-compliance";
+import AdminSupport from "@/pages/admin/support";
+
+// Strategic & Intelligence pages
+import { StrategicDashboard } from "@/pages/StrategicDashboard";
+import CompetitiveIntelligence from "@/pages/competitive-intelligence";
+import RiskManagement from "@/pages/risk-management";
+import NotificationsCenter from "@/pages/notifications-center";
+import ApiDocs from "@/pages/api-docs";
 
 // Create query client
 const queryClient = new QueryClient({
@@ -52,6 +77,7 @@ function AppRouter() {
   
   return (
     <Switch>
+      {/* Core Application Routes */}
       <Route path="/" component={Dashboard} />
       <Route path="/scanner" component={Scanner} />
       <Route path="/opportunities" component={LiveOpportunities} />
@@ -61,11 +87,46 @@ function AppRouter() {
       <Route path="/analytics" component={Analytics} />
       <Route path="/bookmakers" component={Bookmakers} />
       <Route path="/learning" component={Learning} />
+      <Route path="/portfolio" component={Portfolio} />
+      <Route path="/matcher" component={Matcher} />
+      <Route path="/achievements" component={Achievements} />
+      <Route path="/community" component={Community} />
+      <Route path="/events" component={Events} />
+      <Route path="/bonuses" component={Bonuses} />
+      <Route path="/kyc" component={KYC} />
+      
+      {/* User Management */}
+      <Route path="/profile" component={Profile} />
+      <Route path="/security" component={Security} />
       <Route path="/settings" component={Settings} />
+      <Route path="/notifications" component={Notifications} />
+      <Route path="/notification-settings" component={NotificationSettings} />
+      
+      {/* Business & Affiliate */}
       <Route path="/affiliate" component={Affiliate} />
       <Route path="/plans" component={Plans} />
+      
+      {/* Premium Features */}
+      <Route path="/bet-executor" component={BetExecutor} />
+      <Route path="/white-label" component={WhiteLabel} />
+      <Route path="/integrations" component={Integrations} />
+      
+      {/* Strategic & Intelligence */}
+      <Route path="/strategic-dashboard" component={StrategicDashboard} />
+      <Route path="/competitive-intelligence" component={CompetitiveIntelligence} />
+      <Route path="/risk-management" component={RiskManagement} />
+      <Route path="/notifications-center" component={NotificationsCenter} />
+      <Route path="/api-docs" component={ApiDocs} />
+      
+      {/* Admin Routes */}
       <Route path="/admin/dashboard" component={AdminDashboard} />
       <Route path="/admin/bookmakers" component={AdminBookmakers} />
+      <Route path="/admin/affiliate-revenue" component={AdminAffiliateRevenue} />
+      <Route path="/admin/ab-testing" component={AdminABTesting} />
+      <Route path="/admin/geo-compliance" component={AdminGeoCompliance} />
+      <Route path="/admin/support" component={AdminSupport} />
+      
+      {/* Fallback */}
       <Route component={() => <Landing onLogin={() => {}} />} />
     </Switch>
   );
