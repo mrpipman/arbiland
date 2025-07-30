@@ -1,153 +1,69 @@
-// ANALYTICS WORKING SOLUTION - Pure React (no external dependencies)
+import { GlobalSidebar } from '@/components/GlobalSidebar'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { BarChart3, TrendingUp, PieChart, Target } from 'lucide-react'
+
 export default function Analytics() {
-  
-  // Static content for user plan 'standard' (from server logs)
-  const userPlan = 'standard';
-  
   return (
-    <div style={{ 
-      minHeight: '100vh', 
-      background: '#0B193D', 
-      padding: '24px',
-      color: 'white',
-      fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
-    }}>
-      <div style={{ 
-        background: 'rgba(255,255,255,0.05)', 
-        border: '1px solid rgba(255,255,255,0.1)', 
-        borderRadius: '12px', 
-        padding: '24px' 
-      }}>
-        <div style={{ 
-          display: 'flex', 
-          justifyContent: 'space-between', 
-          alignItems: 'center', 
-          marginBottom: '24px' 
-        }}>
-          <div>
-            <h1 style={{ 
-              margin: '0 0 8px 0', 
-              fontSize: '24px', 
-              fontWeight: 'bold' 
-            }}>
-              Analytics - Standard Plan
-            </h1>
-            <p style={{ 
-              margin: 0, 
-              color: '#9CA3AF' 
-            }}>
-              Dashboard avanzate con ROI analysis (€299/mese)
-            </p>
+    <div className="min-h-screen bg-[#0B193D] text-white">
+      <GlobalSidebar />
+      
+      <div className="pl-64">
+        <div className="p-8">
+          <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700 mb-8">
+            <CardHeader>
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle className="text-2xl font-bold text-white flex items-center">
+                    <BarChart3 className="h-8 w-8 text-[#00d4aa] mr-3" />
+                    Analytics Dashboard
+                  </CardTitle>
+                  <p className="text-gray-400 mt-2">
+                    Performance metrics and insights
+                  </p>
+                </div>
+              </div>
+            </CardHeader>
+          </Card>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
+              <CardHeader>
+                <CardTitle className="text-lg font-semibold text-white flex items-center">
+                  <TrendingUp className="h-5 w-5 text-[#00d4aa] mr-2" />
+                  Performance Trends
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-400">Track your betting performance over time</p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
+              <CardHeader>
+                <CardTitle className="text-lg font-semibold text-white flex items-center">
+                  <PieChart className="h-5 w-5 text-[#00d4aa] mr-2" />
+                  Sport Breakdown
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-400">Analyze performance by sport category</p>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
+              <CardHeader>
+                <CardTitle className="text-lg font-semibold text-white flex items-center">
+                  <Target className="h-5 w-5 text-[#00d4aa] mr-2" />
+                  ROI Analysis
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-400">Return on investment metrics</p>
+              </CardContent>
+            </Card>
           </div>
-          <div style={{ 
-            padding: '8px 12px', 
-            background: 'rgba(34,197,94,0.2)', 
-            border: '1px solid rgba(34,197,94,0.3)', 
-            borderRadius: '8px' 
-          }}>
-            <span style={{ 
-              color: '#4ADE80', 
-              fontSize: '14px', 
-              fontWeight: '500' 
-            }}>
-              STANDARD
-            </span>
-          </div>
-        </div>
-        
-        <div style={{ 
-          display: 'grid', 
-          gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', 
-          gap: '20px' 
-        }}>
-          <div style={{ 
-            padding: '20px', 
-            background: 'rgba(255,255,255,0.05)', 
-            borderRadius: '8px', 
-            textAlign: 'center' 
-          }}>
-            <p style={{ 
-              margin: '0 0 4px 0', 
-              fontSize: '20px', 
-              fontWeight: 'bold' 
-            }}>
-              €15,847.50
-            </p>
-            <p style={{ 
-              margin: 0, 
-              fontSize: '12px', 
-              color: '#9CA3AF' 
-            }}>
-              Saldo Totale
-            </p>
-          </div>
-          <div style={{ 
-            padding: '20px', 
-            background: 'rgba(255,255,255,0.05)', 
-            borderRadius: '8px', 
-            textAlign: 'center' 
-          }}>
-            <p style={{ 
-              margin: '0 0 4px 0', 
-              fontSize: '20px', 
-              fontWeight: 'bold' 
-            }}>
-              14.7%
-            </p>
-            <p style={{ 
-              margin: 0, 
-              fontSize: '12px', 
-              color: '#9CA3AF' 
-            }}>
-              ROI Medio
-            </p>
-          </div>
-          <div style={{ 
-            padding: '20px', 
-            background: 'rgba(255,255,255,0.05)', 
-            borderRadius: '8px', 
-            textAlign: 'center' 
-          }}>
-            <p style={{ 
-              margin: '0 0 4px 0', 
-              fontSize: '20px', 
-              fontWeight: 'bold' 
-            }}>
-              71.8%
-            </p>
-            <p style={{ 
-              margin: 0, 
-              fontSize: '12px', 
-              color: '#9CA3AF' 
-            }}>
-              Win Rate
-            </p>
-          </div>
-        </div>
-        
-        <div style={{ 
-          background: 'linear-gradient(to right, rgba(34,197,94,0.15), rgba(22,163,74,0.08))', 
-          border: '1px solid rgba(34,197,94,0.3)', 
-          borderRadius: '12px', 
-          padding: '20px', 
-          marginTop: '24px' 
-        }}>
-          <h4 style={{ 
-            margin: '0 0 8px 0', 
-            fontWeight: '600' 
-          }}>
-            Sblocca Analytics Complete
-          </h4>
-          <p style={{ 
-            margin: 0, 
-            fontSize: '14px', 
-            color: '#9CA3AF' 
-          }}>
-            Passa a Premium per ML predictions e portfolio analytics avanzate
-          </p>
         </div>
       </div>
     </div>
-  );
-
+  )
 }
