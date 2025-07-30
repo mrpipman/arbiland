@@ -1,37 +1,100 @@
-export default function App() {
-  console.log('App component rendering...');
+import React from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Route, Switch } from "wouter";
+
+// Core pages
+import Landing from "@/pages/landing";
+import Dashboard from "@/pages/dashboard";
+import Scanner from "@/pages/scanner";
+import LiveOpportunities from "@/pages/live-opportunities";
+import MlPredictions from "@/pages/ml-predictions";
+import Analytics from "@/pages/analytics";
+import Bookmakers from "@/pages/bookmakers";
+import Learning from "@/pages/learning";
+import Settings from "@/pages/settings";
+import Affiliate from "@/pages/affiliate";
+import Plans from "@/pages/plans";
+
+// Admin pages
+import AdminDashboard from "@/pages/admin/dashboard";
+import AdminBookmakers from "@/pages/admin/bookmakers";
+
+// Create query client
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      retry: 1,
+      refetchOnWindowFocus: false,
+      staleTime: 30000,
+    },
+  },
+});
+
+// Simple auth state for testing
+function useSimpleAuth() {
+  const [isAuthenticated, setIsAuthenticated] = React.useState(false);
+  const [isLoading, setIsLoading] = React.useState(true);
+
+  React.useEffect(() => {
+    // Check for authentication
+    fetch('/api/auth/me')
+      .then(res => res.json())
+      .then(data => {
+        setIsAuthenticated(!!data.user);
+        setIsLoading(false);
+      })
+      .catch(() => {
+        setIsAuthenticated(false);
+        setIsLoading(false);
+      });
+  }, []);
+
+  return { isAuthenticated, isLoading };
+}
+
+function AppRouter() {
+  const { isAuthenticated, isLoading } = useSimpleAuth();
+  
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-[#0B193D] text-white flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-[#00d4aa] mx-auto mb-4"></div>
+          <p>Loading ArbiBoard...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return <Landing />;
+  }
   
   return (
-    <div style={{
-      minHeight: '100vh',
-      backgroundColor: '#0B193D',
-      color: 'white',
-      padding: '2rem',
-      fontFamily: 'Inter, sans-serif'
-    }}>
-      <h1 style={{ fontSize: '2.5rem', fontWeight: 'bold', marginBottom: '1rem' }}>
-        ArbiBoard - App Preview Test
-      </h1>
-      <p style={{ fontSize: '1.25rem', marginBottom: '1rem' }}>
-        ✅ React is working correctly!
-      </p>
-      <p style={{ fontSize: '1rem', marginBottom: '1rem' }}>
-        Current time: {new Date().toLocaleTimeString()}
-      </p>
-      <div style={{
-        backgroundColor: '#00d4aa',
-        color: 'black',
-        padding: '1rem',
-        borderRadius: '0.5rem',
-        maxWidth: '400px'
-      }}>
-        <p style={{ fontWeight: '600' }}>
-          If you can see this green box, the app preview is working!
-        </p>
-      </div>
-      <p style={{ marginTop: '1rem', fontSize: '0.875rem', opacity: 0.8 }}>
-        App successfully mounted to DOM. Server is working properly.
-      </p>
-    </div>
+    <Switch>
+      <Route path="/" component={Dashboard} />
+      <Route path="/scanner" component={Scanner} />
+      <Route path="/opportunities" component={LiveOpportunities} />
+      <Route path="/live-opportunities" component={LiveOpportunities} />
+      <Route path="/predictions" component={MlPredictions} />
+      <Route path="/ml-predictions" component={MlPredictions} />
+      <Route path="/analytics" component={Analytics} />
+      <Route path="/bookmakers" component={Bookmakers} />
+      <Route path="/learning" component={Learning} />
+      <Route path="/settings" component={Settings} />
+      <Route path="/affiliate" component={Affiliate} />
+      <Route path="/plans" component={Plans} />
+      <Route path="/admin/dashboard" component={AdminDashboard} />
+      <Route path="/admin/bookmakers" component={AdminBookmakers} />
+      <Route component={Landing} />
+    </Switch>
+  );
+}
+
+export default function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <AppRouter />
+    </QueryClientProvider>
   );
 }
