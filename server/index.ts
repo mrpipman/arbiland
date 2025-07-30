@@ -1,4 +1,5 @@
 import express, { type Request, Response, NextFunction } from "express";
+import path from "path";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
 
@@ -60,6 +61,11 @@ app.use((req, res, next) => {
 
     res.status(status).json({ message });
     throw err;
+  });
+
+  // Add direct test route to verify server is working (before Vite middleware)
+  app.get('/test', (req, res) => {
+    res.sendFile(path.resolve('test.html'));
   });
 
   // importantly only setup vite in development and after

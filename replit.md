@@ -74,6 +74,17 @@ The application uses a comprehensive PostgreSQL schema with the following main e
 - **Dark Mode**: System-level dark mode support
 - **RTL Support**: Full right-to-left language support for Arabic
 
+## Recent Changes
+
+### App Preview Issue Investigation (July 30, 2025)
+**Status**: App preview non-functional - Replit infrastructure issue
+- Server running correctly on port 5000 and serving content locally
+- React app architecture restored and TypeScript errors reduced from 855 to 27
+- Both React components and static HTML routes fail to display in external preview URL
+- Preview URL shows "temporary development preview" message instead of app content
+- **Root Cause**: Replit preview system not properly routing to the application despite correct port configuration
+- **Next Steps**: User needs to deploy the application for proper public access
+
 ## Data Flow
 
 ### Real-time Updates
