@@ -46,7 +46,7 @@ export function setupSimpleAuth(app: Express) {
         role: plan === 'admin' ? 'admin' : 'user'
       };
       
-      // Store user in database
+      // Store user in database (use upsert to handle existing users)
       await storage.upsertUser(userData);
       
       // Set session

@@ -187,7 +187,12 @@ export class DatabaseStorage implements IStorage {
   }
 
   async upsertUser(userData: { id: string; email: string; firstName?: string; lastName?: string; profileImageUrl?: string; plan?: string; role?: string }): Promise<User> {
-    const existingUser = await this.getUserByExternalId(userData.id);
+    // Try to find user by externalId first, then by email
+    let existingUser = await this.getUserByExternalId(userData.id);
+    if (!existingUser) {
+      const [userByEmail] = await db.select().from(users).where(eq(users.email, userData.email));
+      existingUser = userByEmail || undefined;
+    }
     
     if (existingUser) {
       // Update existing user - ALWAYS reset role based on login type
