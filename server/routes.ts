@@ -966,6 +966,48 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // WEBSOCKET MANAGEMENT ENDPOINTS
+  app.get('/api/websocket/stats', (req, res) => {
+    try {
+      const { getWebSocketService } = require('./real-time-websocket');
+      const wsService = getWebSocketService();
+      
+      if (wsService) {
+        const stats = wsService.getStats();
+        res.json({
+          websocket: stats,
+          timestamp: new Date().toISOString()
+        });
+      } else {
+        res.json({
+          websocket: { status: 'not_initialized' },
+          timestamp: new Date().toISOString()
+        });
+      }
+    } catch (error) {
+      console.error('WebSocket stats error:', error);
+      res.status(500).json({ error: 'Failed to get WebSocket stats' });
+    }
+  });
+
+  app.post('/api/websocket/broadcast-alert', (req, res) => {
+    try {
+      const { opportunity } = req.body;
+      const { getWebSocketService } = require('./real-time-websocket');
+      const wsService = getWebSocketService();
+      
+      if (wsService && opportunity) {
+        wsService.broadcastArbitrageAlert(opportunity);
+        res.json({ success: true, message: 'Alert broadcasted' });
+      } else {
+        res.status(400).json({ error: 'WebSocket service not available or invalid opportunity' });
+      }
+    } catch (error) {
+      console.error('Broadcast alert error:', error);
+      res.status(500).json({ error: 'Failed to broadcast alert' });
+    }
+  });
+
   // ANALYTICS TEST - No authentication required for debugging
   app.get('/analytics-test', async (req, res) => {
     try {
