@@ -64,7 +64,7 @@ export default function Landing() {
                 </p>
                 
                 <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4 mb-12">
-                  <Button size="lg" onClick={handleLogin} className="bg-[#00d4aa] hover:bg-[#00c199] text-white w-full sm:w-auto">
+                  <Button size="lg" onClick={() => handleLogin()} className="bg-[#00d4aa] hover:bg-[#00c199] text-white w-full sm:w-auto">
                     Start Free Trial
                   </Button>
                   <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/10 w-full sm:w-auto">
@@ -261,7 +261,7 @@ export default function Landing() {
                 </p>
                 
                 <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-4 mb-8">
-                  <Button size="lg" onClick={handleLogin} className="bg-[#00d4aa] hover:bg-[#00c199] text-white w-full sm:w-auto">
+                  <Button size="lg" onClick={() => handleLogin()} className="bg-[#00d4aa] hover:bg-[#00c199] text-white w-full sm:w-auto">
                     <Sparkles className="w-5 h-5 mr-2" />
                     Start Free Trial Now
                   </Button>
