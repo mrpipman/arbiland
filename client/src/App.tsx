@@ -38,6 +38,7 @@ import Analytics from "./pages/analytics-minimal";
 import AnalyticsDebug from "./pages/analytics-debug";
 import DiagnosticTest from "./pages/diagnostic-test";
 import EmergencyTest from "./pages/emergency-test";
+import DebugMinimal from "./pages/debug-minimal";
 
 import Achievements from "@/pages/achievements";
 import Community from "@/pages/community";
@@ -66,7 +67,7 @@ import { StrategicDashboard } from "@/pages/StrategicDashboard";
 import { StrategicTest } from "@/pages/strategic-test";
 import DebugAccess from "@/pages/debug-access";
 import DebugSimple from "@/pages/debug-simple";
-import DebugMinimal from "@/pages/debug-minimal";
+// CONFLICT RESOLVED: Using DebugMinimal from above import
 import AuthTest from "@/pages/auth-test";
 import DebugWorking from "@/pages/debug-working";
 import DebugUltraSimple from "@/pages/debug-ultra-simple";
@@ -104,12 +105,14 @@ function Router() {
   // Se autenticato, mostra la dashboard con sidebar
   return (
     <>
-      <GlobalSidebar />
+      {/* TEMPORARY: Sidebar disabled for debugging */}
+      {/* <GlobalSidebar /> */}
 
-      <div className="ml-64 min-h-screen" style={{ backgroundColor: '#0B193D' }}>
+      <div className="min-h-screen" style={{ backgroundColor: '#0B193D' }}>
         <Switch>
           <Route path="/emergency" component={EmergencyTest} />
-          <Route path="/" component={DashboardSimple} />
+          <Route path="/debug-minimal" component={DebugMinimal} />
+          <Route path="/" component={DebugMinimal} />
           <Route path="/bookmakers" component={Bookmakers} />
           <Route path="/bonuses" component={Bonuses} />
           <Route path="/debug-bonuses" component={DebugBonuses} />
