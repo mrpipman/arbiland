@@ -29,11 +29,8 @@ import Stripe from "stripe";
 // import supportRouter from './routes/support';
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Initialize Stripe
-  if (!process.env.STRIPE_SECRET_KEY) {
-    throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
-  }
-  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+  // Initialize Stripe (use placeholder for development)
+  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "sk_test_placeholder", {
     apiVersion: "2023-10-16" as any,
   });
 
