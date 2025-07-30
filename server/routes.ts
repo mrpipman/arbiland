@@ -537,7 +537,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const sport = req.query.sport as string;
       const minProfit = req.query.minProfit ? parseFloat(req.query.minProfit as string) : undefined;
 
-      const result = await storage.getActiveOpportunities(limit, offset, sport, minProfit);
+      const result = await storage.getActiveOpportunities();
 
       res.json({
         opportunities: result || [],

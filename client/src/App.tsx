@@ -30,30 +30,22 @@ const queryClient = new QueryClient({
   },
 });
 
-// Simple auth state for testing
+// Simple auth state for demo
 function useSimpleAuth() {
   const [isAuthenticated, setIsAuthenticated] = React.useState(false);
-  const [isLoading, setIsLoading] = React.useState(true);
+  const [isLoading, setIsLoading] = React.useState(false); // Start with no loading
 
   React.useEffect(() => {
-    // Check for authentication
-    fetch('/api/auth/me')
-      .then(res => res.json())
-      .then(data => {
-        setIsAuthenticated(!!data.user);
-        setIsLoading(false);
-      })
-      .catch(() => {
-        setIsAuthenticated(false);
-        setIsLoading(false);
-      });
+    // Start with landing page
+    setIsAuthenticated(false);
+    setIsLoading(false);
   }, []);
 
-  return { isAuthenticated, isLoading };
+  return { isAuthenticated, isLoading, setIsAuthenticated };
 }
 
 function AppRouter() {
-  const { isAuthenticated, isLoading } = useSimpleAuth();
+  const { isAuthenticated, isLoading, setIsAuthenticated } = useSimpleAuth();
   
   if (isLoading) {
     return (
@@ -67,7 +59,7 @@ function AppRouter() {
   }
 
   if (!isAuthenticated) {
-    return <Landing />;
+    return <Landing onLogin={() => setIsAuthenticated(true)} />;
   }
   
   return (
@@ -86,7 +78,7 @@ function AppRouter() {
       <Route path="/plans" component={Plans} />
       <Route path="/admin/dashboard" component={AdminDashboard} />
       <Route path="/admin/bookmakers" component={AdminBookmakers} />
-      <Route component={Landing} />
+      <Route component={() => <Landing onLogin={() => setIsAuthenticated(true)} />} />
     </Switch>
   );
 }

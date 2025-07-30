@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { Link } from 'wouter'
+import { Link, useLocation } from 'wouter'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { Check, TrendingUp, Shield, Zap, Globe } from 'lucide-react'
+import { Check, TrendingUp, Shield, Zap, Globe, User, Key } from 'lucide-react'
 
 const plans = [
   {
@@ -58,13 +58,28 @@ const plans = [
   }
 ]
 
-export default function Landing() {
+interface LandingProps {
+  onLogin: () => void;
+}
+
+export default function Landing({ onLogin }: LandingProps) {
   const [selectedPlan, setSelectedPlan] = useState<string>('')
+  const [, setLocation] = useLocation()
+  const [showAdminLogin, setShowAdminLogin] = useState(false)
+  const [adminCredentials, setAdminCredentials] = useState({ email: '', password: '' })
 
   const handlePlanSelect = (planName: string) => {
     setSelectedPlan(planName)
-    // Redirect to login with plan parameter
-    window.location.href = `/api/login?plan=${planName.toLowerCase()}`
+    onLogin() // Trigger authentication
+  }
+
+  const handleAdminLogin = () => {
+    if (adminCredentials.email === 'admin@arbiboard.com' && adminCredentials.password === 'admin123') {
+      onLogin() // Trigger authentication first
+      setTimeout(() => setLocation('/admin/dashboard'), 100)
+    } else {
+      alert('Invalid admin credentials')
+    }
   }
 
   return (
@@ -76,13 +91,79 @@ export default function Landing() {
             <TrendingUp className="h-8 w-8 text-[#00d4aa]" />
             <span className="text-2xl font-bold">ArbiBoard</span>
           </div>
-          <Link href="/api/login">
-            <Button variant="outline" className="border-[#00d4aa] text-[#00d4aa] hover:bg-[#00d4aa] hover:text-black">
-              Sign In
+          <div className="flex gap-2">
+            <Button 
+              variant="outline" 
+              size="sm"
+              onClick={() => setShowAdminLogin(!showAdminLogin)}
+              className="border-gray-600 text-gray-300 hover:bg-gray-700"
+            >
+              <Key className="h-4 w-4 mr-1" />
+              Admin
             </Button>
-          </Link>
+            <Link href="/api/login">
+              <Button variant="outline" className="border-[#00d4aa] text-[#00d4aa] hover:bg-[#00d4aa] hover:text-black">
+                <User className="h-4 w-4 mr-1" />
+                Sign In
+              </Button>
+            </Link>
+          </div>
         </div>
       </header>
+
+      {/* Admin Login Modal */}
+      {showAdminLogin && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <Card className="bg-[#0B193D] border-gray-700 w-full max-w-md">
+            <CardHeader>
+              <CardTitle className="text-white flex items-center">
+                <Key className="h-5 w-5 mr-2 text-[#00d4aa]" />
+                Admin Access
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-300 mb-1">Email</label>
+                <input
+                  type="email"
+                  placeholder="admin@arbiboard.com"
+                  className="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-md text-white"
+                  value={adminCredentials.email}
+                  onChange={(e) => setAdminCredentials({...adminCredentials, email: e.target.value})}
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-300 mb-1">Password</label>
+                <input
+                  type="password"
+                  placeholder="admin123"
+                  className="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-md text-white"
+                  value={adminCredentials.password}
+                  onChange={(e) => setAdminCredentials({...adminCredentials, password: e.target.value})}
+                />
+              </div>
+              <div className="flex gap-2">
+                <Button 
+                  onClick={handleAdminLogin}
+                  className="flex-1 bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90"
+                >
+                  Login
+                </Button>
+                <Button 
+                  onClick={() => setShowAdminLogin(false)}
+                  variant="outline"
+                  className="border-gray-600 text-gray-300"
+                >
+                  Cancel
+                </Button>
+              </div>
+              <p className="text-xs text-gray-400 text-center">
+                Demo credentials: admin@arbiboard.com / admin123
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      )}
 
       {/* Hero Section */}
       <section className="py-20 px-4">
