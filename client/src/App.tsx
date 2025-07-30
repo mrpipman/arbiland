@@ -84,6 +84,7 @@ import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { GlobalSidebar } from "@/components/GlobalSidebar";
 import "./i18n";
+import DebugSimpleTest from "@/pages/debug-simple-test";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -168,6 +169,7 @@ function Router() {
           <Route path="/debug-ultra-simple" component={DebugUltraSimple} />
           <Route path="/debug-ultra-minimal" component={DebugUltraMinimal} />
           <Route path="/debug-no-hooks" component={DebugNoHooks} />
+          <Route path="/debug-simple-test" component={DebugSimpleTest} />
           <Route path="/test-access" component={TestAccess} />
           <Route path="/bet-executor" component={BetExecutor} />
           <Route path="/white-label" component={WhiteLabel} />
