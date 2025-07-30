@@ -1,8 +1,13 @@
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '@/hooks/useTranslation';
 import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
-import type { User } from '@shared/schema';
+interface User {
+  id: string
+  email: string
+  plan: string
+  role?: string
+}
 import {
   BarChart3,
   Search,
