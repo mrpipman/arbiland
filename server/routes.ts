@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
-import { setupAuth, isAuthenticated } from "./replitAuth";
+import { setupSimpleAuth, isAuthenticated } from "./simpleAuth";
 import { insertBetSchema, insertBookmakerSchema, bookmakers } from "@shared/schema";
 const insertSportSchema = insertBetSchema; // Temporary placeholder
 import { db } from './db';
@@ -38,7 +38,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Auth middleware
-  await setupAuth(app);
+  setupSimpleAuth(app);
 
   // Auth routes
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
@@ -784,12 +784,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error("Error rendering simple auth test:", error);
       res.status(500).send('<h1>Error rendering simple auth test</h1>');
     }
-  });
-
-  // ANALYTICS REDIRECT - Server-side redirect from React route to working server route
-  app.get('/analytics', (req, res) => {
-    console.log('Analytics redirect triggered - redirecting to /analytics-server');
-    res.redirect('/analytics-server');
   });
 
   // ANALYTICS TEST - No authentication required for debugging
