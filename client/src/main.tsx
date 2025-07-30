@@ -1,5 +1,5 @@
 import { createRoot } from "react-dom/client";
-import UltimateDebug from "./ultimate-debug";
+import BypassVite from "./bypass-vite";
 import "./index.css";
 
-createRoot(document.getElementById("root")!).render(<UltimateDebug />);
+createRoot(document.getElementById("root")!).render(<BypassVite />);
