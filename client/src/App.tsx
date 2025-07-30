@@ -39,6 +39,7 @@ import AnalyticsDebug from "./pages/analytics-debug";
 import DiagnosticTest from "./pages/diagnostic-test";
 import EmergencyTest from "./pages/emergency-test";
 import DebugMinimal from "./pages/debug-minimal";
+import RestorationTest from "./pages/restoration-test";
 
 import Achievements from "@/pages/achievements";
 import Community from "@/pages/community";
@@ -110,9 +111,10 @@ function Router() {
 
       <div className="min-h-screen" style={{ backgroundColor: '#0B193D' }}>
         <Switch>
+          <Route path="/restoration" component={RestorationTest} />
           <Route path="/emergency" component={EmergencyTest} />
           <Route path="/debug-minimal" component={DebugMinimal} />
-          <Route path="/" component={DebugMinimal} />
+          <Route path="/" component={RestorationTest} />
           <Route path="/bookmakers" component={Bookmakers} />
           <Route path="/bonuses" component={Bonuses} />
           <Route path="/debug-bonuses" component={DebugBonuses} />
