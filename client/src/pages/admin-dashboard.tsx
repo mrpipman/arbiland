@@ -18,6 +18,7 @@ import {
   BarChart3,
   Settings
 } from 'lucide-react';
+import { GlobalSidebar } from '@/components/GlobalSidebar';
 
 export default function AdminDashboard() {
   const [timeRange, setTimeRange] = useState('7d');
@@ -141,7 +142,9 @@ export default function AdminDashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B193D] p-6">
+    <div className="min-h-screen bg-[#0B193D] flex">
+      <GlobalSidebar />
+      <div className="flex-1 ml-64 p-6">
       {/* Header */}
       <div className="max-w-6xl mx-auto mb-8">
         <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
@@ -487,6 +490,7 @@ export default function AdminDashboard() {
           </div>
         </TabsContent>
       </Tabs>
+      </div>
       </div>
     </div>
   );

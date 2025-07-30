@@ -76,7 +76,7 @@ export default function Landing({ onLogin }: LandingProps) {
   const handleAdminLogin = () => {
     if (adminCredentials.email === 'admin@arbiboard.com' && adminCredentials.password === 'admin123') {
       onLogin() // Trigger authentication first
-      setTimeout(() => setLocation('/admin/dashboard'), 100)
+      setTimeout(() => setLocation('/'), 100) // Redirect to main dashboard
     } else {
       alert('Invalid admin credentials')
     }
