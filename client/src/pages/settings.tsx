@@ -1,540 +1,380 @@
 import { useState } from 'react'
-import { GlobalSidebar } from '@/components/GlobalSidebar'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Switch } from '@/components/ui/switch'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
-import { Switch } from '@/components/ui/switch'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Textarea } from '@/components/ui/textarea'
 import { 
-  Settings as SettingsIcon, 
-  User, 
-  Bell, 
+  Settings as SettingsIcon,
+  User,
+  Bell,
+  TrendingUp,
   Shield,
   CreditCard,
-  Smartphone,
-  Globe,
-  Save,
-  Key,
-  Mail
+  Code,
+  Smartphone
 } from 'lucide-react'
 
 export default function Settings() {
-  const [activeTab, setActiveTab] = useState('profile')
-  
-  // Profile settings
-  const [profileData, setProfileData] = useState({
-    firstName: 'John',
-    lastName: 'Trader',
-    email: 'john.trader@email.com',
-    phone: '+1 234 567 8900',
-    country: 'United States',
-    timezone: 'UTC-5 (EST)',
-    language: 'English',
-    currency: 'USD'
-  })
-
-  // Notification settings
   const [notifications, setNotifications] = useState({
-    emailNotifications: true,
-    pushNotifications: true,
-    smsNotifications: false,
-    marketingEmails: false,
-    arbitrageAlerts: true,
-    priceChanges: true,
-    weeklyReports: true,
-    systemUpdates: true
+    email: true,
+    push: true,
+    sms: false,
+    opportunities: true,
+    reports: true
   })
 
-  // Trading preferences
-  const [tradingPrefs, setTradingPrefs] = useState({
-    defaultStake: '100',
-    riskLevel: 'medium',
-    autoExecute: false,
-    maxDailyLoss: '500',
-    preferredBookmakers: ['bet365', 'pinnacle', 'betfair'],
-    minProfitMargin: '2.0'
+  const [preferences, setPreferences] = useState({
+    currency: 'EUR',
+    timezone: 'Europe/London',
+    language: 'en',
+    theme: 'dark'
   })
-
-  // Security settings
-  const [security, setSecurity] = useState({
-    twoFactorEnabled: true,
-    loginAlerts: true,
-    sessionTimeout: '30',
-    ipWhitelist: ''
-  })
-
-  const handleProfileSave = () => {
-    // Save profile data
-    console.log('Saving profile:', profileData)
-  }
-
-  const handleNotificationSave = () => {
-    // Save notification preferences
-    console.log('Saving notifications:', notifications)
-  }
-
-  const handleTradingSave = () => {
-    // Save trading preferences
-    console.log('Saving trading prefs:', tradingPrefs)
-  }
-
-  const handleSecuritySave = () => {
-    // Save security settings
-    console.log('Saving security:', security)
-  }
 
   return (
-    <div className="min-h-screen bg-[#0B193D] text-white">
-      <GlobalSidebar />
-      
-      <div className="pl-64">
-        <div className="p-8">
-          {/* Header Card */}
-          <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700 mb-8">
-            <CardHeader>
-              <CardTitle className="text-2xl font-bold text-white flex items-center">
-                <SettingsIcon className="h-8 w-8 text-[#00d4aa] mr-3" />
-                Account Settings
-              </CardTitle>
-              <p className="text-gray-400 mt-2">
-                Manage your account preferences, security, and trading settings
-              </p>
-            </CardHeader>
-          </Card>
+    <div className="min-h-screen bg-[#0B193D] p-6">
+      {/* Header */}
+      <div className="max-w-6xl mx-auto mb-8">
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-8 text-center">
+            <SettingsIcon className="w-12 h-12 text-[#00d4aa] mx-auto mb-4" />
+            <h1 className="text-4xl font-bold text-white mb-4">Account Settings</h1>
+            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+              Customize your ArbiBoard experience and manage your account preferences
+            </p>
+          </CardContent>
+        </Card>
+      </div>
 
-          {/* Settings Tabs */}
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-            <TabsList className="bg-gray-900/50 border-gray-700 grid grid-cols-7 w-full">
-              <TabsTrigger value="profile" className="data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
-                <User className="h-4 w-4 mr-2" />
-                Profile
-              </TabsTrigger>
-              <TabsTrigger value="notifications" className="data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
-                <Bell className="h-4 w-4 mr-2" />
-                Notifications
-              </TabsTrigger>
-              <TabsTrigger value="trading" className="data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
-                <SettingsIcon className="h-4 w-4 mr-2" />
-                Trading
-              </TabsTrigger>
-              <TabsTrigger value="security" className="data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
-                <Shield className="h-4 w-4 mr-2" />
-                Security
-              </TabsTrigger>
-              <TabsTrigger value="billing" className="data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
-                <CreditCard className="h-4 w-4 mr-2" />
-                Billing
-              </TabsTrigger>
-              <TabsTrigger value="api" className="data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
-                <Key className="h-4 w-4 mr-2" />
-                API
-              </TabsTrigger>
-              <TabsTrigger value="mobile" className="data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
-                <Smartphone className="h-4 w-4 mr-2" />
-                Mobile
-              </TabsTrigger>
-            </TabsList>
+      <div className="max-w-6xl mx-auto space-y-8">
+        <Tabs defaultValue="profile" className="space-y-6">
+          <TabsList className="grid w-full grid-cols-7 bg-white/10 border-white/20">
+            <TabsTrigger value="profile" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Profile</TabsTrigger>
+            <TabsTrigger value="notifications" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Notifications</TabsTrigger>
+            <TabsTrigger value="trading" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Trading</TabsTrigger>
+            <TabsTrigger value="security" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Security</TabsTrigger>
+            <TabsTrigger value="billing" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Billing</TabsTrigger>
+            <TabsTrigger value="api" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">API</TabsTrigger>
+            <TabsTrigger value="mobile" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Mobile</TabsTrigger>
+          </TabsList>
 
-            {/* Profile Tab */}
-            <TabsContent value="profile">
-              <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
-                <CardHeader>
-                  <CardTitle className="text-lg font-semibold text-white">Profile Information</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <Label htmlFor="firstName" className="text-white">First Name</Label>
-                      <Input
-                        id="firstName"
-                        value={profileData.firstName}
-                        onChange={(e) => setProfileData({...profileData, firstName: e.target.value})}
-                        className="bg-gray-800 border-gray-600 text-white mt-1"
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor="lastName" className="text-white">Last Name</Label>
-                      <Input
-                        id="lastName"
-                        value={profileData.lastName}
-                        onChange={(e) => setProfileData({...profileData, lastName: e.target.value})}
-                        className="bg-gray-800 border-gray-600 text-white mt-1"
-                      />
-                    </div>
+          <TabsContent value="profile" className="space-y-6">
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center gap-2">
+                  <User className="h-5 w-5" />
+                  Profile Information
+                </CardTitle>
+                <CardDescription className="text-gray-300">
+                  Update your account details and preferences
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="grid gap-6 md:grid-cols-2">
+                  <div className="space-y-2">
+                    <Label className="text-white">Full Name</Label>
+                    <Input className="bg-white/10 border-white/20 text-white" defaultValue="John Doe" />
                   </div>
-
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <Label htmlFor="email" className="text-white">Email Address</Label>
-                      <Input
-                        id="email"
-                        type="email"
-                        value={profileData.email}
-                        onChange={(e) => setProfileData({...profileData, email: e.target.value})}
-                        className="bg-gray-800 border-gray-600 text-white mt-1"
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor="phone" className="text-white">Phone Number</Label>
-                      <Input
-                        id="phone"
-                        value={profileData.phone}
-                        onChange={(e) => setProfileData({...profileData, phone: e.target.value})}
-                        className="bg-gray-800 border-gray-600 text-white mt-1"
-                      />
-                    </div>
+                  <div className="space-y-2">
+                    <Label className="text-white">Email Address</Label>
+                    <Input className="bg-white/10 border-white/20 text-white" defaultValue="john@example.com" />
                   </div>
-
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <Label htmlFor="country" className="text-white">Country</Label>
-                      <Select value={profileData.country} onValueChange={(value) => setProfileData({...profileData, country: value})}>
-                        <SelectTrigger className="bg-gray-800 border-gray-600 text-white mt-1">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="United States">United States</SelectItem>
-                          <SelectItem value="United Kingdom">United Kingdom</SelectItem>
-                          <SelectItem value="Canada">Canada</SelectItem>
-                          <SelectItem value="Australia">Australia</SelectItem>
-                          <SelectItem value="Germany">Germany</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div>
-                      <Label htmlFor="timezone" className="text-white">Timezone</Label>
-                      <Select value={profileData.timezone} onValueChange={(value) => setProfileData({...profileData, timezone: value})}>
-                        <SelectTrigger className="bg-gray-800 border-gray-600 text-white mt-1">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="UTC-5 (EST)">UTC-5 (EST)</SelectItem>
-                          <SelectItem value="UTC-8 (PST)">UTC-8 (PST)</SelectItem>
-                          <SelectItem value="UTC+0 (GMT)">UTC+0 (GMT)</SelectItem>
-                          <SelectItem value="UTC+1 (CET)">UTC+1 (CET)</SelectItem>
-                          <SelectItem value="UTC+10 (AEST)">UTC+10 (AEST)</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
+                  <div className="space-y-2">
+                    <Label className="text-white">Phone Number</Label>
+                    <Input className="bg-white/10 border-white/20 text-white" defaultValue="+44 20 1234 5678" />
                   </div>
-
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <Label htmlFor="language" className="text-white">Language</Label>
-                      <Select value={profileData.language} onValueChange={(value) => setProfileData({...profileData, language: value})}>
-                        <SelectTrigger className="bg-gray-800 border-gray-600 text-white mt-1">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="English">English</SelectItem>
-                          <SelectItem value="Spanish">Spanish</SelectItem>
-                          <SelectItem value="French">French</SelectItem>
-                          <SelectItem value="German">German</SelectItem>
-                          <SelectItem value="Italian">Italian</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div>
-                      <Label htmlFor="currency" className="text-white">Default Currency</Label>
-                      <Select value={profileData.currency} onValueChange={(value) => setProfileData({...profileData, currency: value})}>
-                        <SelectTrigger className="bg-gray-800 border-gray-600 text-white mt-1">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="USD">USD ($)</SelectItem>
-                          <SelectItem value="EUR">EUR (€)</SelectItem>
-                          <SelectItem value="GBP">GBP (£)</SelectItem>
-                          <SelectItem value="CAD">CAD ($)</SelectItem>
-                          <SelectItem value="AUD">AUD ($)</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  </div>
-
-                  <Button onClick={handleProfileSave} className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90">
-                    <Save className="h-4 w-4 mr-2" />
-                    Save Profile
-                  </Button>
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            {/* Notifications Tab */}
-            <TabsContent value="notifications">
-              <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
-                <CardHeader>
-                  <CardTitle className="text-lg font-semibold text-white">Notification Preferences</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="space-y-4">
-                    <h3 className="text-white font-semibold">Communication Channels</h3>
-                    
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <Label className="text-white">Email Notifications</Label>
-                        <p className="text-sm text-gray-400">Receive notifications via email</p>
-                      </div>
-                      <Switch
-                        checked={notifications.emailNotifications}
-                        onCheckedChange={(checked) => setNotifications({...notifications, emailNotifications: checked})}
-                      />
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <Label className="text-white">Push Notifications</Label>
-                        <p className="text-sm text-gray-400">Browser and mobile push notifications</p>
-                      </div>
-                      <Switch
-                        checked={notifications.pushNotifications}
-                        onCheckedChange={(checked) => setNotifications({...notifications, pushNotifications: checked})}
-                      />
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <Label className="text-white">SMS Notifications</Label>
-                        <p className="text-sm text-gray-400">Text message alerts for critical events</p>
-                      </div>
-                      <Switch
-                        checked={notifications.smsNotifications}
-                        onCheckedChange={(checked) => setNotifications({...notifications, smsNotifications: checked})}
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-4">
-                    <h3 className="text-white font-semibold">Content Preferences</h3>
-                    
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <Label className="text-white">Arbitrage Alerts</Label>
-                        <p className="text-sm text-gray-400">New arbitrage opportunities matching your criteria</p>
-                      </div>
-                      <Switch
-                        checked={notifications.arbitrageAlerts}
-                        onCheckedChange={(checked) => setNotifications({...notifications, arbitrageAlerts: checked})}
-                      />
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <Label className="text-white">Price Changes</Label>
-                        <p className="text-sm text-gray-400">Significant odds movements and line changes</p>
-                      </div>
-                      <Switch
-                        checked={notifications.priceChanges}
-                        onCheckedChange={(checked) => setNotifications({...notifications, priceChanges: checked})}
-                      />
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <Label className="text-white">Weekly Reports</Label>
-                        <p className="text-sm text-gray-400">Performance summaries and market insights</p>
-                      </div>
-                      <Switch
-                        checked={notifications.weeklyReports}
-                        onCheckedChange={(checked) => setNotifications({...notifications, weeklyReports: checked})}
-                      />
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <Label className="text-white">Marketing Emails</Label>
-                        <p className="text-sm text-gray-400">Product updates and promotional content</p>
-                      </div>
-                      <Switch
-                        checked={notifications.marketingEmails}
-                        onCheckedChange={(checked) => setNotifications({...notifications, marketingEmails: checked})}
-                      />
-                    </div>
-                  </div>
-
-                  <Button onClick={handleNotificationSave} className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90">
-                    <Save className="h-4 w-4 mr-2" />
-                    Save Preferences
-                  </Button>
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            {/* Trading Tab */}
-            <TabsContent value="trading">
-              <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
-                <CardHeader>
-                  <CardTitle className="text-lg font-semibold text-white">Trading Preferences</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <Label htmlFor="defaultStake" className="text-white">Default Stake Amount</Label>
-                      <Input
-                        id="defaultStake"
-                        value={tradingPrefs.defaultStake}
-                        onChange={(e) => setTradingPrefs({...tradingPrefs, defaultStake: e.target.value})}
-                        className="bg-gray-800 border-gray-600 text-white mt-1"
-                        placeholder="100"
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor="maxDailyLoss" className="text-white">Max Daily Loss</Label>
-                      <Input
-                        id="maxDailyLoss"
-                        value={tradingPrefs.maxDailyLoss}
-                        onChange={(e) => setTradingPrefs({...tradingPrefs, maxDailyLoss: e.target.value})}
-                        className="bg-gray-800 border-gray-600 text-white mt-1"
-                        placeholder="500"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <Label htmlFor="riskLevel" className="text-white">Risk Level</Label>
-                      <Select value={tradingPrefs.riskLevel} onValueChange={(value) => setTradingPrefs({...tradingPrefs, riskLevel: value})}>
-                        <SelectTrigger className="bg-gray-800 border-gray-600 text-white mt-1">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="low">Low Risk</SelectItem>
-                          <SelectItem value="medium">Medium Risk</SelectItem>
-                          <SelectItem value="high">High Risk</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div>
-                      <Label htmlFor="minProfitMargin" className="text-white">Min Profit Margin (%)</Label>
-                      <Input
-                        id="minProfitMargin"
-                        value={tradingPrefs.minProfitMargin}
-                        onChange={(e) => setTradingPrefs({...tradingPrefs, minProfitMargin: e.target.value})}
-                        className="bg-gray-800 border-gray-600 text-white mt-1"
-                        placeholder="2.0"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <Label className="text-white">Auto-Execute Trades</Label>
-                      <p className="text-sm text-gray-400">Automatically execute arbitrage opportunities</p>
-                    </div>
-                    <Switch
-                      checked={tradingPrefs.autoExecute}
-                      onCheckedChange={(checked) => setTradingPrefs({...tradingPrefs, autoExecute: checked})}
-                    />
-                  </div>
-
-                  <Button onClick={handleTradingSave} className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90">
-                    <Save className="h-4 w-4 mr-2" />
-                    Save Trading Settings
-                  </Button>
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            {/* Security Tab */}
-            <TabsContent value="security">
-              <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
-                <CardHeader>
-                  <CardTitle className="text-lg font-semibold text-white">Security Settings</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <Label className="text-white">Two-Factor Authentication</Label>
-                      <p className="text-sm text-gray-400">Add an extra layer of security to your account</p>
-                    </div>
-                    <Switch
-                      checked={security.twoFactorEnabled}
-                      onCheckedChange={(checked) => setSecurity({...security, twoFactorEnabled: checked})}
-                    />
-                  </div>
-
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <Label className="text-white">Login Alerts</Label>
-                      <p className="text-sm text-gray-400">Get notified of new login attempts</p>
-                    </div>
-                    <Switch
-                      checked={security.loginAlerts}
-                      onCheckedChange={(checked) => setSecurity({...security, loginAlerts: checked})}
-                    />
-                  </div>
-
-                  <div>
-                    <Label htmlFor="sessionTimeout" className="text-white">Session Timeout (minutes)</Label>
-                    <Select value={security.sessionTimeout} onValueChange={(value) => setSecurity({...security, sessionTimeout: value})}>
-                      <SelectTrigger className="bg-gray-800 border-gray-600 text-white mt-1">
+                  <div className="space-y-2">
+                    <Label className="text-white">Time Zone</Label>
+                    <Select value={preferences.timezone} onValueChange={(value) => setPreferences({...preferences, timezone: value})}>
+                      <SelectTrigger className="bg-white/10 border-white/20 text-white">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="15">15 minutes</SelectItem>
-                        <SelectItem value="30">30 minutes</SelectItem>
-                        <SelectItem value="60">1 hour</SelectItem>
-                        <SelectItem value="120">2 hours</SelectItem>
-                        <SelectItem value="never">Never</SelectItem>
+                        <SelectItem value="Europe/London">London (GMT)</SelectItem>
+                        <SelectItem value="Europe/Paris">Paris (CET)</SelectItem>
+                        <SelectItem value="America/New_York">New York (EST)</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
-
-                  <div>
-                    <Label htmlFor="ipWhitelist" className="text-white">IP Whitelist</Label>
-                    <Textarea
-                      id="ipWhitelist"
-                      value={security.ipWhitelist}
-                      onChange={(e) => setSecurity({...security, ipWhitelist: e.target.value})}
-                      className="bg-gray-800 border-gray-600 text-white mt-1"
-                      placeholder="Enter IP addresses, one per line"
-                      rows={3}
-                    />
-                    <p className="text-sm text-gray-400 mt-1">Leave empty to allow access from any IP</p>
-                  </div>
-
-                  <Button onClick={handleSecuritySave} className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90">
-                    <Save className="h-4 w-4 mr-2" />
-                    Save Security Settings
+                </div>
+                <div className="flex justify-end">
+                  <Button className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90">
+                    Save Changes
                   </Button>
-                </CardContent>
-              </Card>
-            </TabsContent>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
 
-            {/* Additional tabs would go here - billing, api, mobile */}
-            <TabsContent value="billing">
-              <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
-                <CardContent className="p-8 text-center">
-                  <CreditCard className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                  <h3 className="text-lg text-white mb-2">Billing Settings</h3>
-                  <p className="text-gray-400">Billing settings panel will be implemented here</p>
-                </CardContent>
-              </Card>
-            </TabsContent>
+          <TabsContent value="notifications" className="space-y-6">
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center gap-2">
+                  <Bell className="h-5 w-5" />
+                  Notification Preferences
+                </CardTitle>
+                <CardDescription className="text-gray-300">
+                  Choose how you want to receive notifications
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <Label className="text-white">Email Notifications</Label>
+                      <p className="text-sm text-gray-300">Receive updates via email</p>
+                    </div>
+                    <Switch 
+                      checked={notifications.email} 
+                      onCheckedChange={(checked) => setNotifications({...notifications, email: checked})}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <Label className="text-white">Push Notifications</Label>
+                      <p className="text-sm text-gray-300">Browser and mobile push notifications</p>
+                    </div>
+                    <Switch 
+                      checked={notifications.push} 
+                      onCheckedChange={(checked) => setNotifications({...notifications, push: checked})}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <Label className="text-white">SMS Alerts</Label>
+                      <p className="text-sm text-gray-300">Critical alerts via SMS</p>
+                    </div>
+                    <Switch 
+                      checked={notifications.sms} 
+                      onCheckedChange={(checked) => setNotifications({...notifications, sms: checked})}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <Label className="text-white">Opportunity Alerts</Label>
+                      <p className="text-sm text-gray-300">High-value arbitrage opportunities</p>
+                    </div>
+                    <Switch 
+                      checked={notifications.opportunities} 
+                      onCheckedChange={(checked) => setNotifications({...notifications, opportunities: checked})}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <Label className="text-white">Weekly Reports</Label>
+                      <p className="text-sm text-gray-300">Performance and analytics summaries</p>
+                    </div>
+                    <Switch 
+                      checked={notifications.reports} 
+                      onCheckedChange={(checked) => setNotifications({...notifications, reports: checked})}
+                    />
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
 
-            <TabsContent value="api">
-              <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
-                <CardContent className="p-8 text-center">
-                  <Key className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                  <h3 className="text-lg text-white mb-2">API Settings</h3>
-                  <p className="text-gray-400">API key management will be implemented here</p>
-                </CardContent>
-              </Card>
-            </TabsContent>
+          <TabsContent value="trading" className="space-y-6">
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center gap-2">
+                  <TrendingUp className="h-5 w-5" />
+                  Trading Preferences
+                </CardTitle>
+                <CardDescription className="text-gray-300">
+                  Configure your trading and betting parameters
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="grid gap-6 md:grid-cols-2">
+                  <div className="space-y-2">
+                    <Label className="text-white">Default Currency</Label>
+                    <Select value={preferences.currency} onValueChange={(value) => setPreferences({...preferences, currency: value})}>
+                      <SelectTrigger className="bg-white/10 border-white/20 text-white">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="EUR">EUR (€)</SelectItem>
+                        <SelectItem value="USD">USD ($)</SelectItem>
+                        <SelectItem value="GBP">GBP (£)</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="space-y-2">
+                    <Label className="text-white">Default Stake</Label>
+                    <Input className="bg-white/10 border-white/20 text-white" defaultValue="100" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label className="text-white">Min Profit %</Label>
+                    <Input className="bg-white/10 border-white/20 text-white" defaultValue="2.0" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label className="text-white">Max Stake</Label>
+                    <Input className="bg-white/10 border-white/20 text-white" defaultValue="5000" />
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
 
-            <TabsContent value="mobile">
-              <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
-                <CardContent className="p-8 text-center">
-                  <Smartphone className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-                  <h3 className="text-lg text-white mb-2">Mobile Settings</h3>
-                  <p className="text-gray-400">Mobile app settings will be implemented here</p>
-                </CardContent>
-              </Card>
-            </TabsContent>
-          </Tabs>
-        </div>
+          <TabsContent value="security" className="space-y-6">
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center gap-2">
+                  <Shield className="h-5 w-5" />
+                  Security Settings
+                </CardTitle>
+                <CardDescription className="text-gray-300">
+                  Manage your account security and authentication
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between p-4 border border-white/10 rounded-lg">
+                    <div>
+                      <Label className="text-white">Two-Factor Authentication</Label>
+                      <p className="text-sm text-gray-300">Add extra security to your account</p>
+                    </div>
+                    <Badge variant="outline" className="border-red-500 text-red-400">
+                      Disabled
+                    </Badge>
+                  </div>
+                  <div className="flex items-center justify-between p-4 border border-white/10 rounded-lg">
+                    <div>
+                      <Label className="text-white">Password</Label>
+                      <p className="text-sm text-gray-300">Last changed 30 days ago</p>
+                    </div>
+                    <Button variant="outline" className="border-white/20 text-white">
+                      Change Password
+                    </Button>
+                  </div>
+                  <div className="flex items-center justify-between p-4 border border-white/10 rounded-lg">
+                    <div>
+                      <Label className="text-white">Active Sessions</Label>
+                      <p className="text-sm text-gray-300">3 active sessions</p>
+                    </div>
+                    <Button variant="outline" className="border-white/20 text-white">
+                      Manage Sessions
+                    </Button>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="billing" className="space-y-6">
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center gap-2">
+                  <CreditCard className="h-5 w-5" />
+                  Billing & Subscription
+                </CardTitle>
+                <CardDescription className="text-gray-300">
+                  Manage your subscription and payment methods
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="flex items-center justify-between p-4 border border-[#00d4aa]/20 bg-[#00d4aa]/5 rounded-lg">
+                  <div>
+                    <Label className="text-white">Current Plan</Label>
+                    <p className="text-sm text-gray-300">Standard Plan - €299/month</p>
+                  </div>
+                  <Badge className="bg-[#00d4aa] text-black">
+                    Active
+                  </Badge>
+                </div>
+                <div className="grid gap-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-white">Next billing date</span>
+                    <span className="text-gray-300">February 15, 2025</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-white">Payment method</span>
+                    <span className="text-gray-300">•••• •••• •••• 1234</span>
+                  </div>
+                </div>
+                <div className="flex gap-4">
+                  <Button className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90">
+                    Upgrade Plan
+                  </Button>
+                  <Button variant="outline" className="border-white/20 text-white">
+                    Manage Payment
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="api" className="space-y-6">
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center gap-2">
+                  <Code className="h-5 w-5" />
+                  API Configuration
+                </CardTitle>
+                <CardDescription className="text-gray-300">
+                  Manage API keys and integration settings
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="space-y-4">
+                  <div>
+                    <Label className="text-white">API Key</Label>
+                    <div className="flex gap-2 mt-2">
+                      <Input 
+                        className="bg-white/10 border-white/20 text-white" 
+                        defaultValue="ak_1234567890abcdef..." 
+                        readOnly 
+                      />
+                      <Button variant="outline" className="border-white/20 text-white">
+                        Regenerate
+                      </Button>
+                    </div>
+                  </div>
+                  <div>
+                    <Label className="text-white">Webhook URL</Label>
+                    <Input 
+                      className="bg-white/10 border-white/20 text-white mt-2" 
+                      placeholder="https://your-app.com/webhook" 
+                    />
+                  </div>
+                  <div>
+                    <Label className="text-white">Rate Limit</Label>
+                    <p className="text-sm text-gray-300 mt-1">1000 requests per hour</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="mobile" className="space-y-6">
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center gap-2">
+                  <Smartphone className="h-5 w-5" />
+                  Mobile Settings
+                </CardTitle>
+                <CardDescription className="text-gray-300">
+                  Configure mobile app preferences and notifications
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div className="text-center py-8">
+                  <Smartphone className="w-12 h-12 text-gray-400 mx-auto mb-4" />
+                  <p className="text-gray-400">Mobile app coming soon</p>
+                  <p className="text-sm text-gray-500">Get notified when our mobile app is available</p>
+                  <Button className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 mt-4">
+                    Join Waitlist
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
       </div>
     </div>
   )

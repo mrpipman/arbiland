@@ -1,492 +1,308 @@
 import { useState } from 'react'
-import { GlobalSidebar } from '@/components/GlobalSidebar'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { Input } from '@/components/ui/input'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Input } from '@/components/ui/input'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { 
-  Calendar, 
-  Clock, 
-  MapPin,
-  Star,
+  Calendar,
+  Clock,
+  Users,
   TrendingUp,
+  Play,
+  Star,
   Filter,
-  Search,
-  Bell
+  Search
 } from 'lucide-react'
 
 export default function Events() {
   const [activeTab, setActiveTab] = useState('upcoming')
   const [searchTerm, setSearchTerm] = useState('')
+  const [selectedSport, setSelectedSport] = useState('all')
 
-  const eventStats = {
-    totalEvents: 847,
-    todayEvents: 23,
-    liveEvents: 7,
-    popularEvents: 156
-  }
-
-  const upcomingEvents = [
+  const mockEvents = [
     {
       id: 1,
-      title: 'UEFA Champions League Final',
+      title: 'Champions League Final',
       sport: 'Football',
-      teams: 'Real Madrid vs Manchester City',
-      date: '2024-02-15',
+      date: '2025-06-07',
       time: '20:00',
-      venue: 'Wembley Stadium, London',
+      teams: 'Man City vs Real Madrid',
+      venue: 'Wembley Stadium',
+      status: 'upcoming',
       popularity: 95,
-      odds: {
-        home: 2.10,
-        draw: 3.40,
-        away: 3.60
-      },
-      markets: 180,
-      volume: '€12.5M',
-      type: 'Major',
-      status: 'Upcoming',
-      arbitrageCount: 12
+      markets: 247
     },
     {
       id: 2,
-      title: 'NBA Finals Game 7',
-      sport: 'Basketball',
+      title: 'NBA Finals Game 4',
+      sport: 'Basketball', 
+      date: '2025-06-12',
+      time: '21:00',
       teams: 'Lakers vs Celtics',
-      date: '2024-02-10',
-      time: '02:00',
-      venue: 'TD Garden, Boston',
-      popularity: 88,
-      odds: {
-        home: 1.85,
-        away: 1.95
-      },
-      markets: 95,
-      volume: '€8.2M',
-      type: 'Major',
-      status: 'Hot',
-      arbitrageCount: 8
-    },
-    {
-      id: 3,
-      title: 'Wimbledon Mens Final',
-      sport: 'Tennis',
-      teams: 'Djokovic vs Alcaraz',
-      date: '2024-02-08',
-      time: '15:00',
-      venue: 'All England Club, London',
-      popularity: 82,
-      odds: {
-        player1: 1.70,
-        player2: 2.20
-      },
-      markets: 45,
-      volume: '€4.8M',
-      type: 'Premium',
-      status: 'Upcoming',
-      arbitrageCount: 6
+      venue: 'TD Garden',
+      status: 'live',
+      popularity: 89,
+      markets: 156
     }
   ]
-
-  const liveEvents = [
-    {
-      id: 4,
-      title: 'Premier League Matchday',
-      sport: 'Football',
-      teams: 'Arsenal vs Liverpool',
-      status: 'Live',
-      time: '67\'',
-      score: '2-1',
-      markets: 250,
-      volume: '€15.2M',
-      arbitrageCount: 15,
-      lastUpdate: '30s ago'
-    },
-    {
-      id: 5,
-      title: 'ATP Masters 1000',
-      sport: 'Tennis',
-      teams: 'Nadal vs Federer',
-      status: 'Live',
-      time: 'Set 2',
-      score: '6-4, 3-2',
-      markets: 78,
-      volume: '€3.1M',
-      arbitrageCount: 4,
-      lastUpdate: '15s ago'
-    }
-  ]
-
-  const popularEvents = [
-    {
-      id: 6,
-      title: 'Formula 1 Monaco GP',
-      sport: 'Motor Sports',
-      date: '2024-03-15',
-      popularity: 91,
-      expectedVolume: '€20M+',
-      markets: 500,
-      type: 'Premium'
-    },
-    {
-      id: 7,
-      title: 'NFL Super Bowl',
-      sport: 'American Football',
-      date: '2024-02-11',
-      popularity: 98,
-      expectedVolume: '€50M+',
-      markets: 800,
-      type: 'Major'
-    },
-    {
-      id: 8,
-      title: 'World Cup Qualifier',
-      sport: 'Football',
-      date: '2024-02-20',
-      popularity: 76,
-      expectedVolume: '€8M+',
-      markets: 200,
-      type: 'Standard'
-    }
-  ]
-
-  const getTypeColor = (type: string) => {
-    switch (type) {
-      case 'Major': return 'bg-red-600'
-      case 'Premium': return 'bg-purple-600'
-      case 'Standard': return 'bg-blue-600'
-      case 'Hot': return 'bg-orange-600'
-      default: return 'bg-gray-600'
-    }
-  }
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'Live': return 'bg-red-600 animate-pulse'
-      case 'Hot': return 'bg-orange-600'
-      case 'Upcoming': return 'bg-green-600'
-      default: return 'bg-gray-600'
+      case 'live': return 'bg-red-500'
+      case 'upcoming': return 'bg-blue-500'
+      case 'popular': return 'bg-purple-500'
+      default: return 'bg-gray-500'
     }
-  }
-
-  const getSportIcon = (sport: string) => {
-    const icons = {
-      'Football': '⚽',
-      'Basketball': '🏀',
-      'Tennis': '🎾',
-      'Motor Sports': '🏎️',
-      'American Football': '🏈'
-    }
-    return icons[sport as keyof typeof icons] || '🏆'
   }
 
   return (
-    <div className="min-h-screen bg-[#0B193D] text-white">
-      <GlobalSidebar />
-      
-      <div className="pl-64">
-        <div className="p-8">
-          {/* Header Card */}
-          <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700 mb-8">
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <div>
-                  <CardTitle className="text-2xl font-bold text-white flex items-center">
-                    <Calendar className="h-8 w-8 text-[#00d4aa] mr-3" />
-                    Events Calendar
-                    <Badge className="ml-3 bg-blue-600 text-white text-xs">NEW</Badge>
-                  </CardTitle>
-                  <p className="text-gray-400 mt-2">
-                    Track major sporting events and market opportunities
-                  </p>
-                </div>
-                <div className="flex items-center space-x-4">
-                  <div className="text-center">
-                    <p className="text-2xl font-bold text-[#00d4aa]">{eventStats.todayEvents}</p>
-                    <p className="text-sm text-gray-400">Today's Events</p>
-                  </div>
-                  <div className="text-center">
-                    <p className="text-2xl font-bold text-white">{eventStats.liveEvents}</p>
-                    <p className="text-sm text-gray-400">Live Now</p>
-                  </div>
-                </div>
-              </div>
-            </CardHeader>
-          </Card>
+    <div className="min-h-screen bg-[#0B193D] p-6">
+      {/* Header */}
+      <div className="max-w-6xl mx-auto mb-8">
+        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+          <CardContent className="p-8 text-center">
+            <Calendar className="w-12 h-12 text-[#00d4aa] mx-auto mb-4" />
+            <h1 className="text-4xl font-bold text-white mb-4">
+              Events Calendar <Badge className="bg-[#00d4aa] text-black ml-2">NEW</Badge>
+            </h1>
+            <p className="text-xl text-gray-300 max-w-2xl mx-auto">
+              Track major sporting events and betting opportunities worldwide
+            </p>
+          </CardContent>
+        </Card>
+      </div>
 
-          {/* Event Stats */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-            <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
-              <CardContent className="p-6 text-center">
-                <Calendar className="h-8 w-8 text-[#00d4aa] mx-auto mb-2" />
-                <div className="text-2xl font-bold text-white">{eventStats.totalEvents}</div>
-                <div className="text-sm text-gray-400">Total Events</div>
-                <div className="text-xs text-gray-500 mt-1">This month</div>
+      <div className="max-w-6xl mx-auto space-y-8">
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+          <TabsList className="grid w-full grid-cols-3 bg-white/10 border-white/20">
+            <TabsTrigger value="upcoming" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Upcoming</TabsTrigger>
+            <TabsTrigger value="live" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Live</TabsTrigger>
+            <TabsTrigger value="popular" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Popular</TabsTrigger>
+          </TabsList>
+
+          {/* Summary Cards */}
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium text-white">Total Events</CardTitle>
+                <Calendar className="h-4 w-4 text-[#00d4aa]" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold text-white">847</div>
+                <p className="text-xs text-gray-300">Next 30 days</p>
               </CardContent>
             </Card>
 
-            <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
-              <CardContent className="p-6 text-center">
-                <Clock className="h-8 w-8 text-[#00d4aa] mx-auto mb-2" />
-                <div className="text-2xl font-bold text-white">{eventStats.todayEvents}</div>
-                <div className="text-sm text-gray-400">Today's Events</div>
-                <div className="text-xs text-gray-500 mt-1">Scheduled</div>
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium text-white">Live Events</CardTitle>
+                <Play className="h-4 w-4 text-[#00d4aa]" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold text-white">23</div>
+                <p className="text-xs text-gray-300">Currently active</p>
               </CardContent>
             </Card>
 
-            <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
-              <CardContent className="p-6 text-center">
-                <div className="relative">
-                  <div className="w-8 h-8 bg-red-600 rounded-full mx-auto mb-2 animate-pulse"></div>
-                </div>
-                <div className="text-2xl font-bold text-white">{eventStats.liveEvents}</div>
-                <div className="text-sm text-gray-400">Live Events</div>
-                <div className="text-xs text-gray-500 mt-1">Right now</div>
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium text-white">Major Events</CardTitle>
+                <Star className="h-4 w-4 text-[#00d4aa]" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold text-white">12</div>
+                <p className="text-xs text-gray-300">High value opportunities</p>
               </CardContent>
             </Card>
 
-            <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
-              <CardContent className="p-6 text-center">
-                <Star className="h-8 w-8 text-[#00d4aa] mx-auto mb-2" />
-                <div className="text-2xl font-bold text-white">{eventStats.popularEvents}</div>
-                <div className="text-sm text-gray-400">Popular Events</div>
-                <div className="text-xs text-gray-500 mt-1">High volume</div>
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                <CardTitle className="text-sm font-medium text-white">Sports Coverage</CardTitle>
+                <Users className="h-4 w-4 text-[#00d4aa]" />
+              </CardHeader>
+              <CardContent>
+                <div className="text-2xl font-bold text-white">25</div>
+                <p className="text-xs text-gray-300">Different sports</p>
               </CardContent>
             </Card>
           </div>
 
-          {/* Search and Filter */}
-          <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700 mb-8">
+          {/* Search and Filters */}
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
             <CardContent className="p-6">
-              <div className="flex items-center space-x-4">
-                <div className="flex-1 relative">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div className="relative">
                   <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
                   <Input
-                    placeholder="Search events, teams, or sports..."
+                    placeholder="Search events..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="pl-10 bg-gray-800 border-gray-600 text-white"
+                    className="pl-10 bg-white/10 border-white/20 text-white"
                   />
                 </div>
-                <Button variant="outline" className="border-gray-600">
+                
+                <Select value={selectedSport} onValueChange={setSelectedSport}>
+                  <SelectTrigger className="bg-white/10 border-white/20 text-white">
+                    <SelectValue placeholder="Select Sport" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Sports</SelectItem>
+                    <SelectItem value="football">Football</SelectItem>
+                    <SelectItem value="basketball">Basketball</SelectItem>
+                    <SelectItem value="tennis">Tennis</SelectItem>
+                    <SelectItem value="hockey">Hockey</SelectItem>
+                  </SelectContent>
+                </Select>
+
+                <Button variant="outline" className="border-white/20 text-white">
                   <Filter className="h-4 w-4 mr-2" />
-                  Filter
-                </Button>
-                <Button className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90">
-                  <Bell className="h-4 w-4 mr-2" />
-                  Set Alerts
+                  Advanced Filters
                 </Button>
               </div>
             </CardContent>
           </Card>
 
-          {/* Main Content Tabs */}
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="mb-6">
-            <TabsList className="bg-gray-900/50 border-gray-700">
-              <TabsTrigger value="upcoming" className="data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
-                <Calendar className="h-4 w-4 mr-2" />
-                Upcoming Events
-              </TabsTrigger>
-              <TabsTrigger value="live" className="data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
-                <div className="w-2 h-2 bg-red-500 rounded-full mr-2 animate-pulse"></div>
-                Live Events
-              </TabsTrigger>
-              <TabsTrigger value="popular" className="data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
-                <Star className="h-4 w-4 mr-2" />
-                Popular Events
-              </TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="upcoming" className="mt-6">
-              <div className="grid gap-6">
-                {upcomingEvents.map((event) => (
-                  <Card key={event.id} className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
-                    <CardContent className="p-6">
-                      <div className="flex items-start justify-between mb-4">
-                        <div className="flex items-start space-x-4">
-                          <div className="text-3xl">{getSportIcon(event.sport)}</div>
-                          <div>
-                            <h3 className="text-xl font-bold text-white">{event.title}</h3>
-                            <p className="text-lg text-[#00d4aa]">{event.teams}</p>
-                            <div className="flex items-center space-x-4 mt-2 text-sm text-gray-400">
-                              <span className="flex items-center">
-                                <Calendar className="h-4 w-4 mr-1" />
-                                {event.date}
-                              </span>
-                              <span className="flex items-center">
-                                <Clock className="h-4 w-4 mr-1" />
-                                {event.time}
-                              </span>
-                              <span className="flex items-center">
-                                <MapPin className="h-4 w-4 mr-1" />
-                                {event.venue}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                        
-                        <div className="flex items-center space-x-3">
-                          <Badge className={`${getTypeColor(event.type)} text-white text-xs`}>
-                            {event.type}
-                          </Badge>
-                          <Badge className={`${getStatusColor(event.status)} text-white text-xs`}>
+          <TabsContent value="upcoming" className="space-y-6">
+            <div className="space-y-4">
+              {mockEvents.filter(e => e.status === 'upcoming').map((event) => (
+                <Card key={event.id} className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+                  <CardHeader>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <CardTitle className="text-white flex items-center gap-2">
+                          {event.title}
+                          <Badge className={getStatusColor(event.status)}>
                             {event.status}
                           </Badge>
+                        </CardTitle>
+                        <CardDescription className="text-gray-300">
+                          {event.sport} • {event.teams}
+                        </CardDescription>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-2xl font-bold text-[#00d4aa]">{event.markets}</div>
+                        <p className="text-sm text-gray-300">Markets</p>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid gap-4 md:grid-cols-3">
+                      <div className="space-y-2">
+                        <div className="flex items-center gap-2 text-sm text-gray-300">
+                          <Calendar className="h-4 w-4" />
+                          <span>{event.date}</span>
+                        </div>
+                        <div className="flex items-center gap-2 text-sm text-gray-300">
+                          <Clock className="h-4 w-4" />
+                          <span>{event.time}</span>
                         </div>
                       </div>
-                      
-                      <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-4">
-                        <div>
-                          <p className="text-gray-400 text-sm">Popularity</p>
-                          <div className="flex items-center space-x-2">
-                            <div className="w-full bg-gray-700 rounded-full h-2">
-                              <div 
-                                className="bg-[#00d4aa] h-2 rounded-full" 
-                                style={{ width: `${event.popularity}%` }}
-                              ></div>
-                            </div>
-                            <span className="text-white text-sm">{event.popularity}%</span>
+                      <div className="space-y-2">
+                        <p className="text-sm text-gray-300">Venue:</p>
+                        <p className="text-white font-medium">{event.venue}</p>
+                      </div>
+                      <div className="space-y-2">
+                        <p className="text-sm text-gray-300">Popularity:</p>
+                        <div className="flex items-center gap-2">
+                          <div className="flex-1 bg-gray-700 rounded-full h-2">
+                            <div 
+                              className="bg-[#00d4aa] h-2 rounded-full" 
+                              style={{ width: `${event.popularity}%` }}
+                            />
                           </div>
-                        </div>
-                        <div>
-                          <p className="text-gray-400 text-sm">Markets</p>
-                          <p className="text-white font-semibold">{event.markets}</p>
-                        </div>
-                        <div>
-                          <p className="text-gray-400 text-sm">Volume</p>
-                          <p className="text-white font-semibold">{event.volume}</p>
-                        </div>
-                        <div>
-                          <p className="text-gray-400 text-sm">Arbitrage Ops</p>
-                          <p className="text-[#00d4aa] font-semibold">{event.arbitrageCount}</p>
-                        </div>
-                        <div className="flex justify-end">
-                          <Button className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90">
-                            View Markets
-                          </Button>
+                          <span className="text-white text-sm">{event.popularity}%</span>
                         </div>
                       </div>
-                      
-                      {event.odds && (
-                        <div className="bg-gray-800/50 p-3 rounded-lg">
-                          <p className="text-gray-400 text-sm mb-2">Current Best Odds:</p>
-                          <div className="flex space-x-4">
-                            {Object.entries(event.odds).map(([key, value]) => (
-                              <div key={key} className="text-center">
-                                <p className="text-xs text-gray-400 capitalize">{key}</p>
-                                <p className="text-white font-semibold">{value}</p>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      )}
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </TabsContent>
+                    </div>
+                    <div className="mt-4 pt-4 border-t border-white/10">
+                      <Button className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90">
+                        View Markets
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </TabsContent>
 
-            <TabsContent value="live" className="mt-6">
-              <div className="grid gap-6">
-                {liveEvents.map((event) => (
-                  <Card key={event.id} className="bg-gray-900/50 backdrop-blur-sm border-gray-700 border-red-500/30">
-                    <CardContent className="p-6">
-                      <div className="flex items-start justify-between mb-4">
-                        <div className="flex items-start space-x-4">
-                          <div className="text-3xl">{getSportIcon(event.sport)}</div>
-                          <div>
-                            <h3 className="text-xl font-bold text-white">{event.title}</h3>
-                            <p className="text-lg text-[#00d4aa]">{event.teams}</p>
-                            <div className="flex items-center space-x-4 mt-2">
-                              <Badge className="bg-red-600 text-white animate-pulse">
-                                LIVE - {event.time}
-                              </Badge>
-                              <span className="text-lg font-bold text-white">{event.score}</span>
-                            </div>
-                          </div>
-                        </div>
-                        
-                        <div className="text-right">
-                          <p className="text-sm text-gray-400">Last update: {event.lastUpdate}</p>
-                        </div>
-                      </div>
-                      
-                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                        <div>
-                          <p className="text-gray-400 text-sm">Active Markets</p>
-                          <p className="text-white font-semibold">{event.markets}</p>
-                        </div>
-                        <div>
-                          <p className="text-gray-400 text-sm">Live Volume</p>
-                          <p className="text-white font-semibold">{event.volume}</p>
-                        </div>
-                        <div>
-                          <p className="text-gray-400 text-sm">Live Arbitrage</p>
-                          <p className="text-[#00d4aa] font-semibold">{event.arbitrageCount} ops</p>
-                        </div>
-                        <div className="flex justify-end">
-                          <Button className="bg-red-600 hover:bg-red-700">
-                            Watch Live
-                          </Button>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </TabsContent>
-
-            <TabsContent value="popular" className="mt-6">
-              <div className="grid gap-6">
-                {popularEvents.map((event) => (
-                  <Card key={event.id} className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
-                    <CardContent className="p-6">
-                      <div className="flex items-center justify-between mb-4">
-                        <div className="flex items-center space-x-4">
-                          <div className="text-3xl">{getSportIcon(event.sport)}</div>
-                          <div>
-                            <h3 className="text-xl font-bold text-white">{event.title}</h3>
-                            <p className="text-gray-400">{event.sport}</p>
-                            <p className="text-sm text-gray-500">{event.date}</p>
-                          </div>
-                        </div>
-                        
-                        <div className="flex items-center space-x-3">
-                          <Badge className={`${getTypeColor(event.type)} text-white text-xs`}>
-                            {event.type}
+          <TabsContent value="live" className="space-y-6">
+            <div className="space-y-4">
+              {mockEvents.filter(e => e.status === 'live').map((event) => (
+                <Card key={event.id} className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm border-red-500/30">
+                  <CardHeader>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <CardTitle className="text-white flex items-center gap-2">
+                          {event.title}
+                          <Badge className="bg-red-500 text-white animate-pulse">
+                            LIVE
                           </Badge>
-                          <div className="text-center">
-                            <div className="flex items-center space-x-1">
-                              <Star className="h-4 w-4 text-yellow-500" />
-                              <span className="text-white font-semibold">{event.popularity}%</span>
-                            </div>
-                            <p className="text-xs text-gray-400">Popularity</p>
-                          </div>
+                        </CardTitle>
+                        <CardDescription className="text-gray-300">
+                          {event.sport} • {event.teams}
+                        </CardDescription>
+                      </div>
+                      <div className="text-right">
+                        <div className="text-2xl font-bold text-red-400">{event.markets}</div>
+                        <p className="text-sm text-gray-300">Live Markets</p>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid gap-4 md:grid-cols-2">
+                      <div>
+                        <p className="text-sm text-gray-300 mb-2">Match Details:</p>
+                        <p className="text-white font-medium">{event.teams}</p>
+                        <p className="text-gray-300">{event.venue}</p>
+                      </div>
+                      <div>
+                        <p className="text-sm text-gray-300 mb-2">Live Status:</p>
+                        <div className="flex items-center gap-2">
+                          <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
+                          <span className="text-red-400 font-medium">Currently Playing</span>
                         </div>
                       </div>
-                      
-                      <div className="grid grid-cols-3 gap-4">
-                        <div>
-                          <p className="text-gray-400 text-sm">Expected Volume</p>
-                          <p className="text-[#00d4aa] font-semibold">{event.expectedVolume}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </TabsContent>
+
+          <TabsContent value="popular" className="space-y-6">
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+              <CardHeader>
+                <CardTitle className="text-white">Most Popular Events</CardTitle>
+                <CardDescription className="text-gray-300">
+                  Events with highest betting volume and market activity
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {mockEvents.sort((a, b) => b.popularity - a.popularity).map((event, index) => (
+                    <div key={event.id} className="flex items-center justify-between p-4 border border-white/10 rounded-lg">
+                      <div className="flex items-center gap-4">
+                        <div className="w-8 h-8 bg-[#00d4aa] rounded-full flex items-center justify-center text-black font-bold">
+                          {index + 1}
                         </div>
                         <div>
-                          <p className="text-gray-400 text-sm">Total Markets</p>
-                          <p className="text-white font-semibold">{event.markets}</p>
-                        </div>
-                        <div className="flex justify-end">
-                          <Button variant="outline" className="border-gray-600">
-                            Set Alert
-                          </Button>
+                          <h3 className="font-medium text-white">{event.title}</h3>
+                          <p className="text-sm text-gray-300">{event.teams}</p>
                         </div>
                       </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </TabsContent>
-          </Tabs>
-        </div>
+                      <div className="text-right">
+                        <div className="text-lg font-bold text-[#00d4aa]">{event.popularity}%</div>
+                        <p className="text-sm text-gray-300">{event.markets} markets</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
       </div>
     </div>
   )
