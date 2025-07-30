@@ -214,8 +214,9 @@ export function GlobalSidebar() {
             
             <button
               onClick={() => {
-                // Forza il logout e reindirizza alla landing page
-                window.location.href = '/api/logout';
+                // Clear localStorage and reload page
+                localStorage.removeItem('currentUser');
+                window.location.reload();
               }}
               className="w-full flex items-center px-3 py-2 rounded-xl font-medium transition-all duration-200 text-red-400 hover:bg-red-500/20 hover:text-red-300"
             >

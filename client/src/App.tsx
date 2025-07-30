@@ -30,22 +30,10 @@ const queryClient = new QueryClient({
   },
 });
 
-// Simple auth state for demo
-function useSimpleAuth() {
-  const [isAuthenticated, setIsAuthenticated] = React.useState(false);
-  const [isLoading, setIsLoading] = React.useState(false); // Start with no loading
-
-  React.useEffect(() => {
-    // Start with landing page
-    setIsAuthenticated(false);
-    setIsLoading(false);
-  }, []);
-
-  return { isAuthenticated, isLoading, setIsAuthenticated };
-}
+import { useAuth } from '@/hooks/useAuth';
 
 function AppRouter() {
-  const { isAuthenticated, isLoading, setIsAuthenticated } = useSimpleAuth();
+  const { isAuthenticated, isLoading, login } = useAuth();
   
   if (isLoading) {
     return (
@@ -59,7 +47,7 @@ function AppRouter() {
   }
 
   if (!isAuthenticated) {
-    return <Landing onLogin={() => setIsAuthenticated(true)} />;
+    return <Landing onLogin={() => {}} />;
   }
   
   return (
@@ -78,7 +66,7 @@ function AppRouter() {
       <Route path="/plans" component={Plans} />
       <Route path="/admin/dashboard" component={AdminDashboard} />
       <Route path="/admin/bookmakers" component={AdminBookmakers} />
-      <Route component={() => <Landing onLogin={() => setIsAuthenticated(true)} />} />
+      <Route component={() => <Landing onLogin={() => {}} />} />
     </Switch>
   );
 }

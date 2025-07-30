@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { Progress } from '@/components/ui/progress'
 import { GlobalSidebar } from '@/components/GlobalSidebar'
+import { useAuth } from '@/hooks/useAuth'
 import { 
   TrendingUp, 
   DollarSign, 
@@ -15,7 +16,9 @@ import {
 } from 'lucide-react'
 
 export default function Dashboard() {
-  const { data: user } = useQuery<any>({
+  const { user, plan, isAdmin } = useAuth()
+  
+  const { data: userData } = useQuery<any>({
     queryKey: ['/api/auth/user'],
     enabled: true
   })

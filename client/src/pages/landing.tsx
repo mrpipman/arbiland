@@ -70,13 +70,28 @@ export default function Landing({ onLogin }: LandingProps) {
 
   const handlePlanSelect = (planName: string) => {
     setSelectedPlan(planName)
-    onLogin() // Trigger authentication
+    // Set user with selected plan in localStorage for demo
+    localStorage.setItem('currentUser', JSON.stringify({
+      id: `user-${Date.now()}`,
+      email: 'user@example.com',
+      plan: planName.toLowerCase(),
+      role: 'user'
+    }))
+    // Reload page to trigger authentication
+    window.location.reload()
   }
 
   const handleAdminLogin = () => {
-    if (adminCredentials.email === 'admin@arbiboard.com' && adminCredentials.password === 'admin123') {
-      onLogin() // Trigger authentication first
-      setTimeout(() => setLocation('/'), 100) // Redirect to main dashboard
+    if (adminCredentials.email === 'ubiquocorp@gmail.com' && adminCredentials.password === 'Chesterfiled92!') {
+      // Set admin user in localStorage for demo
+      localStorage.setItem('currentUser', JSON.stringify({
+        id: 'admin-001',
+        email: 'ubiquocorp@gmail.com',
+        plan: 'admin',
+        role: 'admin'
+      }))
+      // Reload page to trigger authentication
+      window.location.reload()
     } else {
       alert('Invalid admin credentials')
     }
@@ -126,7 +141,7 @@ export default function Landing({ onLogin }: LandingProps) {
                 <label className="block text-sm font-medium text-gray-300 mb-1">Email</label>
                 <input
                   type="email"
-                  placeholder="admin@arbiboard.com"
+                  placeholder="Enter admin email"
                   className="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-md text-white"
                   value={adminCredentials.email}
                   onChange={(e) => setAdminCredentials({...adminCredentials, email: e.target.value})}
@@ -136,7 +151,7 @@ export default function Landing({ onLogin }: LandingProps) {
                 <label className="block text-sm font-medium text-gray-300 mb-1">Password</label>
                 <input
                   type="password"
-                  placeholder="admin123"
+                  placeholder="Enter admin password"
                   className="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded-md text-white"
                   value={adminCredentials.password}
                   onChange={(e) => setAdminCredentials({...adminCredentials, password: e.target.value})}
@@ -158,7 +173,7 @@ export default function Landing({ onLogin }: LandingProps) {
                 </Button>
               </div>
               <p className="text-xs text-gray-400 text-center">
-                Demo credentials: admin@arbiboard.com / admin123
+                Admin access required for system management
               </p>
             </CardContent>
           </Card>
