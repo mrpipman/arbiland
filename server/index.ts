@@ -1,7 +1,6 @@
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
-import { createServer } from 'http';
 
 const app = express();
 app.use(express.json());
@@ -83,15 +82,5 @@ app.use((req, res, next) => {
     reusePort: true,
   }, () => {
     log(`serving on port ${port}`);
-    
-    // Initialize WebSocket service AFTER server is listening
-    try {
-      import('./real-time-websocket').then(({ initializeWebSocketService }) => {
-        const wsService = initializeWebSocketService(server);
-        log('✅ WebSocket service initialized for real-time updates');
-      });
-    } catch (error) {
-      log('⚠️ WebSocket service initialization failed, continuing without real-time features');
-    }
   });
 })();
