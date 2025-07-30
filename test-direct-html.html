@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Diretto HTML</title>
+    <style>
+        body {
+            background-color: #0B193D;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 50px;
+        }
+        .header {
+            color: #00d4aa;
+            font-size: 48px;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h1 class="header">🚨 TEST HTML DIRETTO</h1>
+    <p>Se vedi questo, il server serve i file HTML correttamente.</p>
+    <p>Il problema è nel sistema React/Vite.</p>
+    
+    <div id="test-js">JavaScript non caricato</div>
+    
+    <script>
+        document.getElementById('test-js').textContent = '✅ JavaScript funziona';
+        console.log('Test HTML diretto - JavaScript operativo');
+        
+        // Test fetch API
+        fetch('/api/debug/test')
+            .then(r => r.json())
+            .then(data => {
+                console.log('API Test:', data);
+                document.body.innerHTML += '<p>✅ API funziona: ' + data.message + '</p>';
+            })
+            .catch(e => {
+                console.error('API Error:', e);
+                document.body.innerHTML += '<p>❌ API fallita: ' + e.message + '</p>';
+            });
+    </script>
+</body>
+</html>
