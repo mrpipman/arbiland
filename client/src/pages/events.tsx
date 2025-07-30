@@ -1,1035 +1,493 @@
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Calendar } from '@/components/ui/calendar';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useState } from 'react'
+import { GlobalSidebar } from '@/components/GlobalSidebar'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { 
-  Calendar as CalendarIcon, 
+  Calendar, 
   Clock, 
-  TrendingUp, 
-  Users, 
+  MapPin,
   Star,
-  AlertCircle,
-  Target,
-  Zap,
-  Trophy,
-  Bell,
-  ChevronLeft,
-  ChevronRight
-} from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+  TrendingUp,
+  Filter,
+  Search,
+  Bell
+} from 'lucide-react'
 
-interface SportEvent {
-  id: string;
-  homeTeam: string;
-  awayTeam: string;
-  league: string;
-  sport: string;
-  startTime: string;
-  status: 'upcoming' | 'live' | 'finished';
-  opportunities: number;
-  maxProfit: number;
-  avgOdds: {
-    home: number;
-    away: number;
-    draw?: number;
-  };
-  bookmakers: number;
-  isHighValue?: boolean;
-  isPopular?: boolean;
-}
+export default function Events() {
+  const [activeTab, setActiveTab] = useState('upcoming')
+  const [searchTerm, setSearchTerm] = useState('')
 
-interface MarketEvent {
-  id: string;
-  title: string;
-  description: string;
-  type: 'odds_boost' | 'new_market' | 'api_update' | 'maintenance';
-  startTime: string;
-  endTime?: string;
-  impact: 'low' | 'medium' | 'high';
-  affectedBookmakers?: string[];
-}
+  const eventStats = {
+    totalEvents: 847,
+    todayEvents: 23,
+    liveEvents: 7,
+    popularEvents: 156
+  }
 
-export default function EventsPage() {
-  const { t } = useTranslation();
-  const [selectedDate, setSelectedDate] = useState<Date>(new Date());
-  const [viewMode, setViewMode] = useState<'day' | 'week' | 'month'>('day');
+  const upcomingEvents = [
+    {
+      id: 1,
+      title: 'UEFA Champions League Final',
+      sport: 'Football',
+      teams: 'Real Madrid vs Manchester City',
+      date: '2024-02-15',
+      time: '20:00',
+      venue: 'Wembley Stadium, London',
+      popularity: 95,
+      odds: {
+        home: 2.10,
+        draw: 3.40,
+        away: 3.60
+      },
+      markets: 180,
+      volume: '€12.5M',
+      type: 'Major',
+      status: 'Upcoming',
+      arbitrageCount: 12
+    },
+    {
+      id: 2,
+      title: 'NBA Finals Game 7',
+      sport: 'Basketball',
+      teams: 'Lakers vs Celtics',
+      date: '2024-02-10',
+      time: '02:00',
+      venue: 'TD Garden, Boston',
+      popularity: 88,
+      odds: {
+        home: 1.85,
+        away: 1.95
+      },
+      markets: 95,
+      volume: '€8.2M',
+      type: 'Major',
+      status: 'Hot',
+      arbitrageCount: 8
+    },
+    {
+      id: 3,
+      title: 'Wimbledon Mens Final',
+      sport: 'Tennis',
+      teams: 'Djokovic vs Alcaraz',
+      date: '2024-02-08',
+      time: '15:00',
+      venue: 'All England Club, London',
+      popularity: 82,
+      odds: {
+        player1: 1.70,
+        player2: 2.20
+      },
+      markets: 45,
+      volume: '€4.8M',
+      type: 'Premium',
+      status: 'Upcoming',
+      arbitrageCount: 6
+    }
+  ]
 
-  // Fetch events data
-  const { data: eventsData } = useQuery({
-    queryKey: ['/api/events', selectedDate.toISOString()],
-    queryFn: () => ({
-      events: [
-        {
-          id: '1',
-          homeTeam: 'Manchester City',
-          awayTeam: 'Arsenal',
-          league: 'Premier League',
-          sport: 'Football',
-          startTime: '2025-01-26T15:00:00Z',
-          status: 'upcoming' as const,
-          opportunities: 12,
-          maxProfit: 4.2,
-          avgOdds: { home: 1.85, away: 3.20, draw: 4.10 },
-          bookmakers: 23,
-          isHighValue: true,
-          isPopular: true
-        },
-        {
-          id: '2',
-          homeTeam: 'Los Angeles Lakers',
-          awayTeam: 'Boston Celtics',
-          league: 'NBA',
-          sport: 'Basketball',
-          startTime: '2025-01-26T20:30:00Z',
-          status: 'upcoming' as const,
-          opportunities: 8,
-          maxProfit: 2.8,
-          avgOdds: { home: 2.10, away: 1.75 },
-          bookmakers: 18,
-          isHighValue: true
-        },
-        {
-          id: '3',
-          homeTeam: 'Novak Djokovic',
-          awayTeam: 'Carlos Alcaraz',
-          league: 'Australian Open',
-          sport: 'Tennis',
-          startTime: '2025-01-26T09:00:00Z',
-          status: 'live' as const,
-          opportunities: 15,
-          maxProfit: 6.5,
-          avgOdds: { home: 2.45, away: 1.52 },
-          bookmakers: 31,
-          isHighValue: true,
-          isPopular: true
-        },
-        {
-          id: '4',
-          homeTeam: 'Real Madrid',
-          awayTeam: 'Barcelona',
-          league: 'La Liga',
-          sport: 'Football',
-          startTime: '2025-01-26T21:00:00Z',
-          status: 'upcoming' as const,
-          opportunities: 18,
-          maxProfit: 5.1,
-          avgOdds: { home: 2.30, away: 2.80, draw: 3.40 },
-          bookmakers: 28,
-          isHighValue: true,
-          isPopular: true
-        },
-        {
-          id: '5',
-          homeTeam: 'Golden State Warriors',
-          awayTeam: 'Phoenix Suns',
-          league: 'NBA',
-          sport: 'Basketball',
-          startTime: '2025-01-27T02:00:00Z',
-          status: 'upcoming' as const,
-          opportunities: 6,
-          maxProfit: 2.1,
-          avgOdds: { home: 1.95, away: 1.85 },
-          bookmakers: 15
-        }
-      ] as SportEvent[]
-    })
-  });
+  const liveEvents = [
+    {
+      id: 4,
+      title: 'Premier League Matchday',
+      sport: 'Football',
+      teams: 'Arsenal vs Liverpool',
+      status: 'Live',
+      time: '67\'',
+      score: '2-1',
+      markets: 250,
+      volume: '€15.2M',
+      arbitrageCount: 15,
+      lastUpdate: '30s ago'
+    },
+    {
+      id: 5,
+      title: 'ATP Masters 1000',
+      sport: 'Tennis',
+      teams: 'Nadal vs Federer',
+      status: 'Live',
+      time: 'Set 2',
+      score: '6-4, 3-2',
+      markets: 78,
+      volume: '€3.1M',
+      arbitrageCount: 4,
+      lastUpdate: '15s ago'
+    }
+  ]
 
-  // Fetch market events
-  const { data: marketEvents } = useQuery({
-    queryKey: ['/api/market-events'],
-    queryFn: () => ({
-      events: [
-        {
-          id: '1',
-          title: 'Bet365 Odds Boost',
-          description: 'Enhanced odds on Premier League matches',
-          type: 'odds_boost' as const,
-          startTime: '2025-01-26T12:00:00Z',
-          endTime: '2025-01-26T23:59:00Z',
-          impact: 'medium' as const,
-          affectedBookmakers: ['Bet365']
-        },
-        {
-          id: '2',
-          title: 'New Live Betting Markets',
-          description: 'William Hill added player props for NBA games',
-          type: 'new_market' as const,
-          startTime: '2025-01-26T18:00:00Z',
-          impact: 'low' as const,
-          affectedBookmakers: ['William Hill']
-        },
-        {
-          id: '3',
-          title: 'API Rate Limit Update',
-          description: 'Pinnacle increased API limits for premium users',
-          type: 'api_update' as const,
-          startTime: '2025-01-26T14:30:00Z',
-          impact: 'high' as const,
-          affectedBookmakers: ['Pinnacle']
-        },
-        {
-          id: '4',
-          title: 'Scheduled Maintenance',
-          description: 'FanDuel system maintenance window',
-          type: 'maintenance' as const,
-          startTime: '2025-01-27T03:00:00Z',
-          endTime: '2025-01-27T05:00:00Z',
-          impact: 'high' as const,
-          affectedBookmakers: ['FanDuel']
-        }
-      ] as MarketEvent[]
-    })
-  });
+  const popularEvents = [
+    {
+      id: 6,
+      title: 'Formula 1 Monaco GP',
+      sport: 'Motor Sports',
+      date: '2024-03-15',
+      popularity: 91,
+      expectedVolume: '€20M+',
+      markets: 500,
+      type: 'Premium'
+    },
+    {
+      id: 7,
+      title: 'NFL Super Bowl',
+      sport: 'American Football',
+      date: '2024-02-11',
+      popularity: 98,
+      expectedVolume: '€50M+',
+      markets: 800,
+      type: 'Major'
+    },
+    {
+      id: 8,
+      title: 'World Cup Qualifier',
+      sport: 'Football',
+      date: '2024-02-20',
+      popularity: 76,
+      expectedVolume: '€8M+',
+      markets: 200,
+      type: 'Standard'
+    }
+  ]
+
+  const getTypeColor = (type: string) => {
+    switch (type) {
+      case 'Major': return 'bg-red-600'
+      case 'Premium': return 'bg-purple-600'
+      case 'Standard': return 'bg-blue-600'
+      case 'Hot': return 'bg-orange-600'
+      default: return 'bg-gray-600'
+    }
+  }
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'live': return 'bg-red-400/20 text-red-400 border-red-400/30';
-      case 'upcoming': return 'bg-blue-400/20 text-blue-400 border-blue-400/30';
-      case 'finished': return 'bg-gray-400/20 text-gray-400 border-gray-400/30';
-      default: return 'bg-gray-400/20 text-gray-400 border-gray-400/30';
+      case 'Live': return 'bg-red-600 animate-pulse'
+      case 'Hot': return 'bg-orange-600'
+      case 'Upcoming': return 'bg-green-600'
+      default: return 'bg-gray-600'
     }
-  };
+  }
 
-  const getImpactColor = (impact: string) => {
-    switch (impact) {
-      case 'high': return 'bg-red-400/20 text-red-400 border-red-400/30';
-      case 'medium': return 'bg-yellow-400/20 text-yellow-400 border-yellow-400/30';
-      case 'low': return 'bg-green-400/20 text-green-400 border-green-400/30';
-      default: return 'bg-gray-400/20 text-gray-400 border-gray-400/30';
+  const getSportIcon = (sport: string) => {
+    const icons = {
+      'Football': '⚽',
+      'Basketball': '🏀',
+      'Tennis': '🎾',
+      'Motor Sports': '🏎️',
+      'American Football': '🏈'
     }
-  };
-
-  const getEventTypeIcon = (type: string) => {
-    switch (type) {
-      case 'odds_boost': return <TrendingUp className="w-4 h-4" />;
-      case 'new_market': return <Target className="w-4 h-4" />;
-      case 'api_update': return <Zap className="w-4 h-4" />;
-      case 'maintenance': return <AlertCircle className="w-4 h-4" />;
-      default: return <CalendarIcon className="w-4 h-4" />;
-    }
-  };
-
-  const todayEvents = eventsData?.events?.filter(event => 
-    new Date(event.startTime).toDateString() === selectedDate.toDateString()
-  ) || [];
-
-  const liveEvents = eventsData?.events?.filter(event => event.status === 'live') || [];
-  const upcomingEvents = eventsData?.events?.filter(event => event.status === 'upcoming') || [];
+    return icons[sport as keyof typeof icons] || '🏆'
+  }
 
   return (
-    <div className="pl-6 pt-6 space-y-6">
-      {/* Header - OddsJam Style with White Border */}
-      <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-        <CardContent className="p-6">
-          <h1 className="text-3xl font-bold text-white mb-2">Events Calendar</h1>
-          <p className="text-gray-300">
-            Track important sporting events and market updates that affect arbitrage opportunities
-          </p>
-        </CardContent>
-      </Card>
-
-      {/* Quick Stats - OddsJam Style */}
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-white">Live Events</p>
-                <p className="text-2xl font-bold text-[#00d4aa]">{liveEvents.length}</p>
-                <p className="text-xs text-gray-300">active now</p>
-              </div>
-              <div className="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center">
-                <div className="w-4 h-4 bg-white rounded-full animate-pulse" />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-white">Today's Events</p>
-                <p className="text-2xl font-bold text-[#00d4aa]">{todayEvents.length}</p>
-                <p className="text-xs text-gray-300">scheduled</p>
-              </div>
-              <CalendarIcon className="w-8 h-8 text-blue-400" />
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-white">Upcoming</p>
-                <p className="text-2xl font-bold text-[#00d4aa]">{upcomingEvents.length}</p>
-                <p className="text-xs text-gray-300">next 24h</p>
-              </div>
-              <Clock className="w-8 h-8 text-green-400" />
-            </div>
-          </CardContent>
-        </Card>
-
-        <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-white">High Value</p>
-                <p className="text-2xl font-bold text-[#00d4aa]">
-                  {eventsData?.events?.filter(e => e.isHighValue).length || 0}
-                </p>
-                <p className="text-xs text-gray-300">premium</p>
-              </div>
-              <Star className="w-8 h-8 text-purple-400" />
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-
-      <Tabs defaultValue="calendar" className="space-y-6">
-        <TabsList className="grid w-full grid-cols-3 bg-white/10 p-1 rounded-lg backdrop-blur-sm">
-          <TabsTrigger value="calendar" className="text-gray-300 data-[state=active]:bg-[#00d4aa] data-[state=active]:text-white">Calendar View</TabsTrigger>
-          <TabsTrigger value="list" className="text-gray-300 data-[state=active]:bg-[#00d4aa] data-[state=active]:text-white">Event List</TabsTrigger>
-          <TabsTrigger value="market" className="text-gray-300 data-[state=active]:bg-[#00d4aa] data-[state=active]:text-white">Market Events</TabsTrigger>
-        </TabsList>
-
-        <TabsContent value="calendar" className="space-y-6">
-          {/* Triple Calendar - OddsJam Style (sopra) */}
-          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+    <div className="min-h-screen bg-[#0B193D] text-white">
+      <GlobalSidebar />
+      
+      <div className="pl-64">
+        <div className="p-8">
+          {/* Header Card */}
+          <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700 mb-8">
             <CardHeader>
-              <CardTitle className="text-white">Select Date</CardTitle>
-            </CardHeader>
-            <CardContent className="p-6">
-              <div className="relative">
-                {/* Navigation Arrows */}
-                <Button 
-                  variant="ghost" 
-                  size="sm" 
-                  className="absolute left-0 top-1/2 -translate-y-1/2 z-10 text-white hover:bg-white/20 h-8 w-8 p-0"
-                  onClick={() => {
-                    const newDate = new Date(selectedDate);
-                    newDate.setMonth(newDate.getMonth() - 1);
-                    setSelectedDate(newDate);
-                  }}
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </Button>
-                
-                <Button 
-                  variant="ghost" 
-                  size="sm" 
-                  className="absolute right-0 top-1/2 -translate-y-1/2 z-10 text-white hover:bg-white/20 h-8 w-8 p-0"
-                  onClick={() => {
-                    const newDate = new Date(selectedDate);
-                    newDate.setMonth(newDate.getMonth() + 1);
-                    setSelectedDate(newDate);
-                  }}
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </Button>
-
-                {/* Three Month Calendar Layout */}
-                <div className="grid grid-cols-3 gap-6 px-12">
-                  {/* Previous Month */}
+              <div className="flex items-center justify-between">
+                <div>
+                  <CardTitle className="text-2xl font-bold text-white flex items-center">
+                    <Calendar className="h-8 w-8 text-[#00d4aa] mr-3" />
+                    Events Calendar
+                    <Badge className="ml-3 bg-blue-600 text-white text-xs">NEW</Badge>
+                  </CardTitle>
+                  <p className="text-gray-400 mt-2">
+                    Track major sporting events and market opportunities
+                  </p>
+                </div>
+                <div className="flex items-center space-x-4">
                   <div className="text-center">
-                    <div className="relative">
-                      <h3 className="text-sm font-medium text-gray-400 mb-3">
-                        {new Date(selectedDate.getFullYear(), selectedDate.getMonth() - 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
-                      </h3>
-                      {/* Profit/Loss Tab - always visible for past months */}
-                      {new Date(selectedDate.getFullYear(), selectedDate.getMonth() - 1) < new Date() && (
-                        <div className="absolute -top-1 right-0 flex gap-1">
-                          <div className="bg-[#00d4aa]/20 text-[#00d4aa] px-2 py-1 rounded text-xs font-medium">
-                            +$2.4K
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                    <div className="bg-white/5 border border-white/10 rounded-lg p-3">
-                      <div className="grid grid-cols-7 gap-1 text-xs">
-                        <div className="text-gray-400 font-medium py-1">S</div>
-                        <div className="text-gray-400 font-medium py-1">M</div>
-                        <div className="text-gray-400 font-medium py-1">T</div>
-                        <div className="text-gray-400 font-medium py-1">W</div>
-                        <div className="text-gray-400 font-medium py-1">T</div>
-                        <div className="text-gray-400 font-medium py-1">F</div>
-                        <div className="text-gray-400 font-medium py-1">S</div>
-                        
-                        {/* Previous Month Days with P&L micro tabs - always visible */}
-                        <div className="relative py-1 cursor-pointer hover:bg-white/10 rounded" 
-                             onClick={() => setSelectedDate(new Date(selectedDate.getFullYear(), selectedDate.getMonth() - 1, 1))}>
-                          <div className="text-gray-500">1</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
-                        </div>
-                        <div className="relative py-1 cursor-pointer hover:bg-white/10 rounded" 
-                             onClick={() => setSelectedDate(new Date(selectedDate.getFullYear(), selectedDate.getMonth() - 1, 2))}>
-                          <div className="text-gray-500">2</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-red-400 rounded-full"></div>
-                        </div>
-                        <div className="relative py-1 cursor-pointer hover:bg-white/10 rounded" 
-                             onClick={() => setSelectedDate(new Date(selectedDate.getFullYear(), selectedDate.getMonth() - 1, 3))}>
-                          <div className="text-gray-500">3</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
-                        </div>
-                        <div className="relative py-1 cursor-pointer hover:bg-white/10 rounded" 
-                             onClick={() => setSelectedDate(new Date(selectedDate.getFullYear(), selectedDate.getMonth() - 1, 4))}>
-                          <div className="text-gray-500">4</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
-                        </div>
-                        <div className="relative py-1 cursor-pointer hover:bg-white/10 rounded" 
-                             onClick={() => setSelectedDate(new Date(selectedDate.getFullYear(), selectedDate.getMonth() - 1, 5))}>
-                          <div className="text-gray-500">5</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-red-400 rounded-full"></div>
-                        </div>
-                        <div className="relative py-1">
-                          <div className="text-gray-500">6</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
-                        </div>
-                        <div className="relative py-1">
-                          <div className="text-gray-500">7</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
-                        </div>
-                        <div className="relative py-1">
-                          <div className="text-gray-500">8</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-red-400 rounded-full"></div>
-                        </div>
-                        <div className="relative py-1">
-                          <div className="text-gray-500">9</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
-                        </div>
-                        <div className="relative py-1">
-                          <div className="text-gray-500">10</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
-                        </div>
-                        <div className="relative py-1">
-                          <div className="text-gray-500">11</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-red-400 rounded-full"></div>
-                        </div>
-                        <div className="relative py-1">
-                          <div className="text-gray-500">12</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
-                        </div>
-                        <div className="relative py-1">
-                          <div className="text-gray-500">13</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
-                        </div>
-                        <div className="relative py-1">
-                          <div className="text-gray-500">14</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-red-400 rounded-full"></div>
-                        </div>
-                        <div className="relative py-1">
-                          <div className="text-gray-500">15</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
-                        </div>
-                        <div className="relative py-1">
-                          <div className="text-gray-500">16</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
-                        </div>
-                        <div className="relative py-1">
-                          <div className="text-gray-500">17</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-red-400 rounded-full"></div>
-                        </div>
-                        <div className="relative py-1">
-                          <div className="text-gray-500">18</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
-                        </div>
-                        <div className="relative py-1">
-                          <div className="text-gray-500">19</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
-                        </div>
-                        <div className="relative py-1">
-                          <div className="text-gray-500">20</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-red-400 rounded-full"></div>
-                        </div>
-                        <div className="relative py-1">
-                          <div className="text-gray-500">21</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
-                        </div>
-                        <div className="relative py-1">
-                          <div className="text-gray-500">22</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
-                        </div>
-                        <div className="relative py-1">
-                          <div className="text-gray-500">23</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-red-400 rounded-full"></div>
-                        </div>
-                        <div className="relative py-1">
-                          <div className="text-gray-500">24</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
-                        </div>
-                        <div className="relative py-1">
-                          <div className="text-gray-500">25</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
-                        </div>
-                        <div className="relative py-1">
-                          <div className="text-gray-500">26</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-red-400 rounded-full"></div>
-                        </div>
-                        <div className="relative py-1">
-                          <div className="text-gray-500">27</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
-                        </div>
-                        <div className="relative py-1">
-                          <div className="text-gray-500">28</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
-                        </div>
-                        <div className="relative py-1">
-                          <div className="text-gray-500">29</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-red-400 rounded-full"></div>
-                        </div>
-                        <div className="relative py-1">
-                          <div className="text-gray-500">30</div>
-                          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-4 h-1 bg-[#00d4aa] rounded-full"></div>
-                        </div>
-                      </div>
-                    </div>
+                    <p className="text-2xl font-bold text-[#00d4aa]">{eventStats.todayEvents}</p>
+                    <p className="text-sm text-gray-400">Today's Events</p>
                   </div>
-
-                  {/* Current Month - Main Calendar */}
                   <div className="text-center">
-                    <h3 className="text-lg font-semibold text-white mb-3">
-                      {selectedDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
-                    </h3>
-                    <div className="bg-white/10 border border-white/20 rounded-lg p-4">
-                      <div className="grid grid-cols-7 gap-1 text-sm">
-                        <div className="text-gray-300 font-medium py-2">S</div>
-                        <div className="text-gray-300 font-medium py-2">M</div>
-                        <div className="text-gray-300 font-medium py-2">T</div>
-                        <div className="text-gray-300 font-medium py-2">W</div>
-                        <div className="text-gray-300 font-medium py-2">T</div>
-                        <div className="text-gray-300 font-medium py-2">F</div>
-                        <div className="text-gray-300 font-medium py-2">S</div>
-                        
-                        {/* Current Month Days */}
-                        <div className="text-gray-500 py-2"></div>
-                        <div className="text-gray-500 py-2"></div>
-                        <div 
-                          className="relative text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1))}
-                        >
-                          1
-                          {/* Show P&L only for past months when they're central */}
-                          {selectedDate.getMonth() < new Date().getMonth() && (
-                            <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-[#00d4aa] text-white text-xs px-1 rounded">
-                              +$24
-                            </div>
-                          )}
-                        </div>
-                        <div 
-                          className="relative text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 2))}
-                        >
-                          2
-                          {selectedDate.getMonth() < new Date().getMonth() && (
-                            <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-red-400 text-white text-xs px-1 rounded">
-                              -$15
-                            </div>
-                          )}
-                        </div>
-                        <div 
-                          className="relative text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 3))}
-                        >
-                          3
-                          {selectedDate.getMonth() < new Date().getMonth() && (
-                            <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-[#00d4aa] text-white text-xs px-1 rounded">
-                              +$67
-                            </div>
-                          )}
-                        </div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 4))}
-                        >4</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 5))}
-                        >5</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 6))}
-                        >6</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 7))}
-                        >7</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 8))}
-                        >8</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 9))}
-                        >9</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 10))}
-                        >10</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 11))}
-                        >11</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 12))}
-                        >12</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 13))}
-                        >13</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 14))}
-                        >14</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 15))}
-                        >15</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 16))}
-                        >16</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 17))}
-                        >17</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 18))}
-                        >18</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 19))}
-                        >19</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 20))}
-                        >20</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 21))}
-                        >21</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 22))}
-                        >22</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 23))}
-                        >23</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 24))}
-                        >24</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 25))}
-                        >25</div>
-                        <div 
-                          className={`py-2 rounded cursor-pointer transition-all ${
-                            selectedDate.getDate() === 26 && selectedDate.getMonth() === 6 
-                              ? 'bg-[#00d4aa] text-white' 
-                              : 'text-white hover:bg-white/20'
-                          }`}
-                          onClick={() => setSelectedDate(new Date(2025, 6, 26))}
-                        >26</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 27))}
-                        >27</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 28))}
-                        >28</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 29))}
-                        >29</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 30))}
-                        >30</div>
-                        <div 
-                          className="text-white py-2 hover:bg-white/20 rounded cursor-pointer transition-all" 
-                          onClick={() => setSelectedDate(new Date(2025, 6, 31))}
-                        >31</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Next Month */}
-                  <div className="text-center">
-                    <h3 className="text-sm font-medium text-gray-400 mb-3">
-                      {new Date(selectedDate.getFullYear(), selectedDate.getMonth() + 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
-                    </h3>
-                    <div className="bg-white/5 border border-white/10 rounded-lg p-3">
-                      <div className="grid grid-cols-7 gap-1 text-xs">
-                        <div className="text-gray-400 font-medium py-1">S</div>
-                        <div className="text-gray-400 font-medium py-1">M</div>
-                        <div className="text-gray-400 font-medium py-1">T</div>
-                        <div className="text-gray-400 font-medium py-1">W</div>
-                        <div className="text-gray-400 font-medium py-1">T</div>
-                        <div className="text-gray-400 font-medium py-1">F</div>
-                        <div className="text-gray-400 font-medium py-1">S</div>
-                        
-                        {/* August 2025 Days */}
-                        <div className="text-gray-500 py-1"></div>
-                        <div className="text-gray-500 py-1"></div>
-                        <div className="text-gray-500 py-1"></div>
-                        <div className="text-gray-500 py-1"></div>
-                        <div className="text-gray-500 py-1"></div>
-                        <div className="text-gray-500 py-1">1</div>
-                        <div className="text-gray-500 py-1">2</div>
-                        <div className="text-gray-500 py-1">3</div>
-                        <div className="text-gray-500 py-1">4</div>
-                        <div className="text-gray-500 py-1">5</div>
-                        <div className="text-gray-500 py-1">6</div>
-                        <div className="text-gray-500 py-1">7</div>
-                        <div className="text-gray-500 py-1">8</div>
-                        <div className="text-gray-500 py-1">9</div>
-                        <div className="text-gray-500 py-1">10</div>
-                        <div className="text-gray-500 py-1">11</div>
-                        <div className="text-gray-500 py-1">12</div>
-                        <div className="text-gray-500 py-1">13</div>
-                        <div className="text-gray-500 py-1">14</div>
-                        <div className="text-gray-500 py-1">15</div>
-                        <div className="text-gray-500 py-1">16</div>
-                        <div className="text-gray-500 py-1">17</div>
-                        <div className="text-gray-500 py-1">18</div>
-                        <div className="text-gray-500 py-1">19</div>
-                        <div className="text-gray-500 py-1">20</div>
-                        <div className="text-gray-500 py-1">21</div>
-                        <div className="text-gray-500 py-1">22</div>
-                        <div className="text-gray-500 py-1">23</div>
-                        <div className="text-gray-500 py-1">24</div>
-                        <div className="text-gray-500 py-1">25</div>
-                        <div className="text-gray-500 py-1">26</div>
-                        <div className="text-gray-500 py-1">27</div>
-                        <div className="text-gray-500 py-1">28</div>
-                        <div className="text-gray-500 py-1">29</div>
-                        <div className="text-gray-500 py-1">30</div>
-                        <div className="text-gray-500 py-1">31</div>
-                      </div>
-                    </div>
+                    <p className="text-2xl font-bold text-white">{eventStats.liveEvents}</p>
+                    <p className="text-sm text-gray-400">Live Now</p>
                   </div>
                 </div>
+              </div>
+            </CardHeader>
+          </Card>
+
+          {/* Event Stats */}
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
+              <CardContent className="p-6 text-center">
+                <Calendar className="h-8 w-8 text-[#00d4aa] mx-auto mb-2" />
+                <div className="text-2xl font-bold text-white">{eventStats.totalEvents}</div>
+                <div className="text-sm text-gray-400">Total Events</div>
+                <div className="text-xs text-gray-500 mt-1">This month</div>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
+              <CardContent className="p-6 text-center">
+                <Clock className="h-8 w-8 text-[#00d4aa] mx-auto mb-2" />
+                <div className="text-2xl font-bold text-white">{eventStats.todayEvents}</div>
+                <div className="text-sm text-gray-400">Today's Events</div>
+                <div className="text-xs text-gray-500 mt-1">Scheduled</div>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
+              <CardContent className="p-6 text-center">
+                <div className="relative">
+                  <div className="w-8 h-8 bg-red-600 rounded-full mx-auto mb-2 animate-pulse"></div>
+                </div>
+                <div className="text-2xl font-bold text-white">{eventStats.liveEvents}</div>
+                <div className="text-sm text-gray-400">Live Events</div>
+                <div className="text-xs text-gray-500 mt-1">Right now</div>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
+              <CardContent className="p-6 text-center">
+                <Star className="h-8 w-8 text-[#00d4aa] mx-auto mb-2" />
+                <div className="text-2xl font-bold text-white">{eventStats.popularEvents}</div>
+                <div className="text-sm text-gray-400">Popular Events</div>
+                <div className="text-xs text-gray-500 mt-1">High volume</div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Search and Filter */}
+          <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700 mb-8">
+            <CardContent className="p-6">
+              <div className="flex items-center space-x-4">
+                <div className="flex-1 relative">
+                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+                  <Input
+                    placeholder="Search events, teams, or sports..."
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    className="pl-10 bg-gray-800 border-gray-600 text-white"
+                  />
+                </div>
+                <Button variant="outline" className="border-gray-600">
+                  <Filter className="h-4 w-4 mr-2" />
+                  Filter
+                </Button>
+                <Button className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90">
+                  <Bell className="h-4 w-4 mr-2" />
+                  Set Alerts
+                </Button>
               </div>
             </CardContent>
           </Card>
 
-          {/* Events for Selected Date - OddsJam Style (sotto) */}
-          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-            <CardHeader>
-              <CardTitle className="text-white">
-                {selectedDate.getMonth() < new Date().getMonth() ? 
-                  `Bets for ${selectedDate.toLocaleDateString()}` : 
-                  `Events for ${selectedDate.toLocaleDateString()}`
-                }
-              </CardTitle>
-              <CardDescription className="text-gray-300">
-                {selectedDate.getMonth() < new Date().getMonth() ? 
-                  `${3} bets placed - Daily P&L: +$147` : 
-                  `${todayEvents.length} events scheduled`
-                }
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {selectedDate.getMonth() < new Date().getMonth() ? (
-                  // Past month - show bets with P&L
-                  [
-                    {
-                      id: '1',
-                      homeTeam: 'Manchester City',
-                      awayTeam: 'Arsenal',
-                      league: 'Premier League',
-                      sport: 'Football',
-                      betType: 'Over 2.5 Goals',
-                      stake: '$50',
-                      odds: '1.85',
-                      pnl: '+$42.50',
-                      status: 'won',
-                      bookmaker: 'Bet365'
-                    },
-                    {
-                      id: '2',
-                      homeTeam: 'Lakers',
-                      awayTeam: 'Warriors',
-                      league: 'NBA',
-                      sport: 'Basketball',
-                      betType: 'Lakers ML',
-                      stake: '$75',
-                      odds: '2.10',
-                      pnl: '+$82.50',
-                      status: 'won',
-                      bookmaker: 'DraftKings'
-                    },
-                    {
-                      id: '3',
-                      homeTeam: 'Inter',
-                      awayTeam: 'Juventus',
-                      league: 'Serie A',
-                      sport: 'Football',
-                      betType: 'Draw',
-                      stake: '$30',
-                      odds: '3.20',
-                      pnl: '-$30.00',
-                      status: 'lost',
-                      bookmaker: 'William Hill'
-                    }
-                  ].map(bet => (
-                    <div key={bet.id} className="flex items-center justify-between p-4 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20 transition-all backdrop-blur-sm">
-                      <div className="flex items-center gap-4">
-                        <div className="flex flex-col items-center">
-                          <div className="text-sm font-medium text-white">
-                            {bet.bookmaker}
+          {/* Main Content Tabs */}
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="mb-6">
+            <TabsList className="bg-gray-900/50 border-gray-700">
+              <TabsTrigger value="upcoming" className="data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
+                <Calendar className="h-4 w-4 mr-2" />
+                Upcoming Events
+              </TabsTrigger>
+              <TabsTrigger value="live" className="data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
+                <div className="w-2 h-2 bg-red-500 rounded-full mr-2 animate-pulse"></div>
+                Live Events
+              </TabsTrigger>
+              <TabsTrigger value="popular" className="data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
+                <Star className="h-4 w-4 mr-2" />
+                Popular Events
+              </TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="upcoming" className="mt-6">
+              <div className="grid gap-6">
+                {upcomingEvents.map((event) => (
+                  <Card key={event.id} className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
+                    <CardContent className="p-6">
+                      <div className="flex items-start justify-between mb-4">
+                        <div className="flex items-start space-x-4">
+                          <div className="text-3xl">{getSportIcon(event.sport)}</div>
+                          <div>
+                            <h3 className="text-xl font-bold text-white">{event.title}</h3>
+                            <p className="text-lg text-[#00d4aa]">{event.teams}</p>
+                            <div className="flex items-center space-x-4 mt-2 text-sm text-gray-400">
+                              <span className="flex items-center">
+                                <Calendar className="h-4 w-4 mr-1" />
+                                {event.date}
+                              </span>
+                              <span className="flex items-center">
+                                <Clock className="h-4 w-4 mr-1" />
+                                {event.time}
+                              </span>
+                              <span className="flex items-center">
+                                <MapPin className="h-4 w-4 mr-1" />
+                                {event.venue}
+                              </span>
+                            </div>
                           </div>
-                          <Badge className={`${bet.status === 'won' ? 'bg-[#00d4aa]/20 text-[#00d4aa] border-[#00d4aa]/30' : 
-                            'bg-red-400/20 text-red-400 border-red-400/30'}`}>
-                            {bet.status}
+                        </div>
+                        
+                        <div className="flex items-center space-x-3">
+                          <Badge className={`${getTypeColor(event.type)} text-white text-xs`}>
+                            {event.type}
                           </Badge>
-                        </div>
-                        <div className="flex-1">
-                          <div className="flex items-center gap-2 mb-1">
-                            <h4 className="font-medium text-white">
-                              {bet.homeTeam} vs {bet.awayTeam}
-                            </h4>
-                            <Badge variant="outline" className="text-xs text-gray-300 border-gray-500">
-                              {bet.betType}
-                            </Badge>
-                          </div>
-                          <p className="text-sm text-gray-300">{bet.league} • {bet.sport}</p>
-                          <div className="flex items-center gap-4 text-xs text-gray-400 mt-1">
-                            <span>Stake: {bet.stake}</span>
-                            <span>Odds: {bet.odds}</span>
-                            <span className={bet.status === 'won' ? 'text-[#00d4aa]' : 'text-red-400'}>
-                              {bet.pnl}
-                            </span>
-                          </div>
-                        </div>
-                      </div>
-                      <div className={`text-lg font-semibold ${bet.status === 'won' ? 'text-[#00d4aa]' : 'text-red-400'}`}>
-                        {bet.pnl}
-                      </div>
-                    </div>
-                  ))
-                ) : todayEvents.length > 0 ? (
-                  // Future/current date - show scheduled events
-                  todayEvents.map(event => (
-                    <div key={event.id} className="flex items-center justify-between p-4 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20 transition-all backdrop-blur-sm">
-                      <div className="flex items-center gap-4">
-                        <div className="flex flex-col items-center">
-                          <div className="text-sm font-medium text-white">
-                            {new Date(event.startTime).toLocaleTimeString([], { 
-                              hour: '2-digit', 
-                              minute: '2-digit' 
-                            })}
-                          </div>
-                          <Badge className={`${event.status === 'live' ? 'bg-red-400/20 text-red-400 border-red-400/30' : 
-                            event.status === 'upcoming' ? 'bg-blue-400/20 text-blue-400 border-blue-400/30' : 
-                            'bg-gray-400/20 text-gray-400 border-gray-400/30'}`}>
+                          <Badge className={`${getStatusColor(event.status)} text-white text-xs`}>
                             {event.status}
                           </Badge>
                         </div>
-                        <div className="flex-1">
-                          <div className="flex items-center gap-2 mb-1">
-                            <h4 className="font-medium text-white">
-                              {event.homeTeam} vs {event.awayTeam}
-                            </h4>
-                            {event.isHighValue && <Star className="w-4 h-4 text-yellow-400" />}
-                            {event.isPopular && <Trophy className="w-4 h-4 text-orange-400" />}
-                          </div>
-                          <p className="text-sm text-gray-300">{event.league} • {event.sport}</p>
-                          <div className="flex items-center gap-4 text-xs text-gray-400 mt-1">
-                            <span>{event.opportunities} opportunities</span>
-                            <span>Max profit: {event.maxProfit}%</span>
-                            <span>{event.bookmakers} bookmakers</span>
+                      </div>
+                      
+                      <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-4">
+                        <div>
+                          <p className="text-gray-400 text-sm">Popularity</p>
+                          <div className="flex items-center space-x-2">
+                            <div className="w-full bg-gray-700 rounded-full h-2">
+                              <div 
+                                className="bg-[#00d4aa] h-2 rounded-full" 
+                                style={{ width: `${event.popularity}%` }}
+                              ></div>
+                            </div>
+                            <span className="text-white text-sm">{event.popularity}%</span>
                           </div>
                         </div>
-                      </div>
-                      <Button size="sm" className="bg-[#00d4aa] hover:bg-[#00d4aa]/80 text-white border-none">
-                        View Opportunities
-                      </Button>
-                    </div>
-                  ))
-                ) : (
-                  <div className="text-center py-8 text-gray-400">
-                    <CalendarIcon className="w-12 h-12 mx-auto mb-3 text-gray-500" />
-                    <p>{selectedDate.getMonth() < new Date().getMonth() ? 'No bets placed on this date' : 'No events scheduled for this date'}</p>
-                  </div>
-                )}
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="list" className="space-y-6">
-          {/* Live Events - OddsJam Style */}
-          {liveEvents.length > 0 && (
-            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-white">
-                  <div className="w-3 h-3 bg-red-500 rounded-full animate-pulse" />
-                  Live Events ({liveEvents.length})
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {liveEvents.map(event => (
-                    <Card key={event.id} className="bg-red-500/10 border border-red-400/30 rounded-xl backdrop-blur-sm">
-                      <CardContent className="p-4">
-                        <div className="space-y-3">
-                          <div className="flex items-center justify-between">
-                            <Badge className="bg-red-400/20 text-red-400 border-red-400/30">LIVE</Badge>
-                            <div className="flex items-center gap-1">
-                              {event.isHighValue && <Star className="w-4 h-4 text-yellow-400" />}
-                              {event.isPopular && <Trophy className="w-4 h-4 text-orange-400" />}
-                            </div>
-                          </div>
-                          <div>
-                            <h4 className="font-medium text-white">{event.homeTeam} vs {event.awayTeam}</h4>
-                            <p className="text-sm text-gray-300">{event.league}</p>
-                          </div>
-                          <div className="grid grid-cols-2 gap-4 text-sm">
-                            <div>
-                              <span className="text-gray-400">Opportunities: </span>
-                              <span className="font-medium text-white">{event.opportunities}</span>
-                            </div>
-                            <div>
-                              <span className="text-gray-400">Max Profit: </span>
-                              <span className="font-medium text-[#00d4aa]">{event.maxProfit}%</span>
-                            </div>
-                          </div>
-                          <Button size="sm" className="w-full bg-[#00d4aa] hover:bg-[#00d4aa]/80 text-white">
-                            View Live Opportunities
+                        <div>
+                          <p className="text-gray-400 text-sm">Markets</p>
+                          <p className="text-white font-semibold">{event.markets}</p>
+                        </div>
+                        <div>
+                          <p className="text-gray-400 text-sm">Volume</p>
+                          <p className="text-white font-semibold">{event.volume}</p>
+                        </div>
+                        <div>
+                          <p className="text-gray-400 text-sm">Arbitrage Ops</p>
+                          <p className="text-[#00d4aa] font-semibold">{event.arbitrageCount}</p>
+                        </div>
+                        <div className="flex justify-end">
+                          <Button className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90">
+                            View Markets
                           </Button>
                         </div>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          )}
-
-          {/* Upcoming Events - OddsJam Style */}
-          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-            <CardHeader>
-              <CardTitle className="text-white">Upcoming Events ({upcomingEvents.length})</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {upcomingEvents.map(event => (
-                  <div key={event.id} className="flex items-center justify-between p-4 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20 transition-all backdrop-blur-sm">
-                    <div className="flex items-center gap-4">
-                      <div className="text-center min-w-0">
-                        <div className="text-sm font-medium text-white">
-                          {new Date(event.startTime).toLocaleDateString()}
-                        </div>
-                        <div className="text-xs text-gray-400">
-                          {new Date(event.startTime).toLocaleTimeString([], { 
-                            hour: '2-digit', 
-                            minute: '2-digit' 
-                          })}
-                        </div>
                       </div>
-                      <div className="flex-1">
-                        <div className="flex items-center gap-2 mb-1">
-                          <h4 className="font-medium text-white">{event.homeTeam} vs {event.awayTeam}</h4>
-                          {event.isHighValue && <Star className="w-4 h-4 text-yellow-400" />}
-                          {event.isPopular && <Trophy className="w-4 h-4 text-orange-400" />}
-                        </div>
-                        <p className="text-sm text-gray-300 mb-2">{event.league} • {event.sport}</p>
-                        <div className="flex items-center gap-4 text-xs text-gray-400">
-                          <span>{event.opportunities} opportunities expected</span>
-                          <span>{event.bookmakers} bookmakers</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Button size="sm" className="bg-white/10 text-gray-300 border-white/20 hover:bg-white/20">
-                        <Bell className="w-4 h-4 mr-1" />
-                        Set Alert
-                      </Button>
-                      <Button size="sm" className="bg-[#00d4aa] hover:bg-[#00d4aa]/80 text-white">
-                        View Details
-                      </Button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-
-        <TabsContent value="market" className="space-y-6">
-          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-            <CardHeader>
-              <CardTitle className="text-white">Market Events & Updates</CardTitle>
-              <CardDescription className="text-gray-300">
-                Important updates that may affect arbitrage opportunities
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {marketEvents?.events?.map(event => (
-                  <div key={event.id} className="flex items-start gap-4 p-4 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20 transition-all backdrop-blur-sm">
-                    <div className={`p-2 rounded-lg ${
-                      event.impact === 'high' ? 'bg-red-400/20 border border-red-400/30' :
-                      event.impact === 'medium' ? 'bg-yellow-400/20 border border-yellow-400/30' :
-                      'bg-green-400/20 border border-green-400/30'
-                    }`}>
-                      <div className={
-                        event.impact === 'high' ? 'text-red-400' :
-                        event.impact === 'medium' ? 'text-yellow-400' :
-                        'text-green-400'
-                      }>
-                        {getEventTypeIcon(event.type)}
-                      </div>
-                    </div>
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-2">
-                        <h4 className="font-medium text-white">{event.title}</h4>
-                        <Badge className={`${
-                          event.impact === 'high' ? 'bg-red-400/20 text-red-400 border-red-400/30' :
-                          event.impact === 'medium' ? 'bg-yellow-400/20 text-yellow-400 border-yellow-400/30' :
-                          'bg-green-400/20 text-green-400 border-green-400/30'
-                        }`}>
-                          {event.impact} impact
-                        </Badge>
-                      </div>
-                      <p className="text-sm text-gray-300 mb-3">{event.description}</p>
-                      <div className="flex items-center justify-between text-xs text-gray-400">
-                        <div className="flex items-center gap-4">
-                          <span>
-                            Start: {new Date(event.startTime).toLocaleString()}
-                          </span>
-                          {event.endTime && (
-                            <span>
-                              End: {new Date(event.endTime).toLocaleString()}
-                            </span>
-                          )}
-                        </div>
-                        {event.affectedBookmakers && (
-                          <div className="flex items-center gap-1">
-                            <Users className="w-3 h-3" />
-                            <span>{event.affectedBookmakers.join(', ')}</span>
+                      
+                      {event.odds && (
+                        <div className="bg-gray-800/50 p-3 rounded-lg">
+                          <p className="text-gray-400 text-sm mb-2">Current Best Odds:</p>
+                          <div className="flex space-x-4">
+                            {Object.entries(event.odds).map(([key, value]) => (
+                              <div key={key} className="text-center">
+                                <p className="text-xs text-gray-400 capitalize">{key}</p>
+                                <p className="text-white font-semibold">{value}</p>
+                              </div>
+                            ))}
                           </div>
-                        )}
-                      </div>
-                    </div>
-                  </div>
+                        </div>
+                      )}
+                    </CardContent>
+                  </Card>
                 ))}
               </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
+            </TabsContent>
+
+            <TabsContent value="live" className="mt-6">
+              <div className="grid gap-6">
+                {liveEvents.map((event) => (
+                  <Card key={event.id} className="bg-gray-900/50 backdrop-blur-sm border-gray-700 border-red-500/30">
+                    <CardContent className="p-6">
+                      <div className="flex items-start justify-between mb-4">
+                        <div className="flex items-start space-x-4">
+                          <div className="text-3xl">{getSportIcon(event.sport)}</div>
+                          <div>
+                            <h3 className="text-xl font-bold text-white">{event.title}</h3>
+                            <p className="text-lg text-[#00d4aa]">{event.teams}</p>
+                            <div className="flex items-center space-x-4 mt-2">
+                              <Badge className="bg-red-600 text-white animate-pulse">
+                                LIVE - {event.time}
+                              </Badge>
+                              <span className="text-lg font-bold text-white">{event.score}</span>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div className="text-right">
+                          <p className="text-sm text-gray-400">Last update: {event.lastUpdate}</p>
+                        </div>
+                      </div>
+                      
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div>
+                          <p className="text-gray-400 text-sm">Active Markets</p>
+                          <p className="text-white font-semibold">{event.markets}</p>
+                        </div>
+                        <div>
+                          <p className="text-gray-400 text-sm">Live Volume</p>
+                          <p className="text-white font-semibold">{event.volume}</p>
+                        </div>
+                        <div>
+                          <p className="text-gray-400 text-sm">Live Arbitrage</p>
+                          <p className="text-[#00d4aa] font-semibold">{event.arbitrageCount} ops</p>
+                        </div>
+                        <div className="flex justify-end">
+                          <Button className="bg-red-600 hover:bg-red-700">
+                            Watch Live
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </TabsContent>
+
+            <TabsContent value="popular" className="mt-6">
+              <div className="grid gap-6">
+                {popularEvents.map((event) => (
+                  <Card key={event.id} className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
+                    <CardContent className="p-6">
+                      <div className="flex items-center justify-between mb-4">
+                        <div className="flex items-center space-x-4">
+                          <div className="text-3xl">{getSportIcon(event.sport)}</div>
+                          <div>
+                            <h3 className="text-xl font-bold text-white">{event.title}</h3>
+                            <p className="text-gray-400">{event.sport}</p>
+                            <p className="text-sm text-gray-500">{event.date}</p>
+                          </div>
+                        </div>
+                        
+                        <div className="flex items-center space-x-3">
+                          <Badge className={`${getTypeColor(event.type)} text-white text-xs`}>
+                            {event.type}
+                          </Badge>
+                          <div className="text-center">
+                            <div className="flex items-center space-x-1">
+                              <Star className="h-4 w-4 text-yellow-500" />
+                              <span className="text-white font-semibold">{event.popularity}%</span>
+                            </div>
+                            <p className="text-xs text-gray-400">Popularity</p>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div className="grid grid-cols-3 gap-4">
+                        <div>
+                          <p className="text-gray-400 text-sm">Expected Volume</p>
+                          <p className="text-[#00d4aa] font-semibold">{event.expectedVolume}</p>
+                        </div>
+                        <div>
+                          <p className="text-gray-400 text-sm">Total Markets</p>
+                          <p className="text-white font-semibold">{event.markets}</p>
+                        </div>
+                        <div className="flex justify-end">
+                          <Button variant="outline" className="border-gray-600">
+                            Set Alert
+                          </Button>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </TabsContent>
+          </Tabs>
+        </div>
+      </div>
     </div>
-  );
+  )
 }
