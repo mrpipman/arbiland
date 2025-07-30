@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { WebSocketServer, WebSocket } from "ws";
 import { storage } from "./storage";
-import { setupSimpleAuth, isAuthenticated } from "./simpleAuth";
+import { setupAuth, isAuthenticated } from "./replitAuth";
 import { insertBetSchema, insertBookmakerSchema, bookmakers } from "@shared/schema";
 const insertSportSchema = insertBetSchema; // Temporary placeholder
 import { db } from './db';
@@ -29,13 +29,16 @@ import Stripe from "stripe";
 // import supportRouter from './routes/support';
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Initialize Stripe (use placeholder for development)
-  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || "sk_test_placeholder", {
+  // Initialize Stripe
+  if (!process.env.STRIPE_SECRET_KEY) {
+    throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
+  }
+  const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
     apiVersion: "2023-10-16" as any,
   });
 
   // Auth middleware
-  setupSimpleAuth(app);
+  await setupAuth(app);
 
   // Auth routes
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
@@ -725,61 +728,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error rendering analytics:", error);
       res.status(500).send('<h1>Error rendering analytics</h1>');
-    }
-  });
-
-  // ANALYTICS SERVER-SIDE SOLUTION - Bypasses React routing issues
-  app.get('/analytics-server', isAuthenticated, async (req, res) => {
-    try {
-      const { renderAnalyticsPage } = await import('./analytics-server');
-      renderAnalyticsPage(req, res);
-    } catch (error) {
-      console.error("Error rendering server-side analytics:", error);
-      res.status(500).send('<h1>Error rendering server-side analytics</h1>');
-    }
-  });
-
-  // ADMIN ANALYTICS SERVER-SIDE
-  app.get('/admin-analytics-server', isAuthenticated, async (req, res) => {
-    try {
-      const { renderAdminAnalytics } = await import('./analytics-server');
-      renderAdminAnalytics(req, res);
-    } catch (error) {
-      console.error("Error rendering admin analytics:", error);
-      res.status(500).send('<h1>Error rendering admin analytics</h1>');
-    }
-  });
-
-  // ANALYTICS AUTHENTICATION TEST - No auth required for debugging
-  app.get('/test-analytics-auth', async (req, res) => {
-    try {
-      const { testAnalyticsAuth } = await import('./test-analytics-auth');
-      testAnalyticsAuth(req, res);
-    } catch (error) {
-      console.error("Error rendering analytics auth test:", error);
-      res.status(500).send('<h1>Error rendering analytics auth test</h1>');
-    }
-  });
-
-  // ANALYTICS AUTHENTICATION TEST - WITH AUTH REQUIRED
-  app.get('/test-analytics-auth-secure', isAuthenticated, async (req, res) => {
-    try {
-      const { testAnalyticsAuth } = await import('./test-analytics-auth');
-      testAnalyticsAuth(req, res);
-    } catch (error) {
-      console.error("Error rendering analytics auth test:", error);
-      res.status(500).send('<h1>Error rendering analytics auth test</h1>');
-    }
-  });
-
-  // SIMPLE AUTHENTICATION TEST
-  app.get('/simple-auth-test', async (req, res) => {
-    try {
-      const { simpleTestAuth } = await import('./simple-test-auth');
-      simpleTestAuth(req, res);
-    } catch (error) {
-      console.error("Error rendering simple auth test:", error);
-      res.status(500).send('<h1>Error rendering simple auth test</h1>');
     }
   });
 
