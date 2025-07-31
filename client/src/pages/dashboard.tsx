@@ -223,51 +223,50 @@ export default function Dashboard() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {/* Three-Section Bar - Reduced Height */}
-              <div className="grid grid-cols-3 gap-0 mb-6">
+              {/* Three-Section Bar - Ultra Reduced Height */}
+              <div className="grid grid-cols-3 gap-0 mb-4">
                 <button 
-                  className={`p-2 text-center transition-all border-b-2 ${
+                  className={`p-1 text-center transition-all border-b-2 ${
                     activeSection === 'pre-match' 
                       ? 'bg-[#00d4aa]/20 border-[#00d4aa] text-[#00d4aa]' 
                       : 'bg-gray-900/30 border-gray-600 text-gray-400 hover:bg-gray-800/50'
                   }`}
                   onClick={() => setActiveSection('pre-match')}
                 >
-                  <div className="font-medium">Pre-match</div>
-                  <div className="text-sm opacity-75">12 opportunities</div>
+                  <div className="font-medium text-sm">Pre-match</div>
                 </button>
                 <button 
-                  className={`p-2 text-center transition-all border-b-2 ${
+                  className={`p-1 text-center transition-all border-b-2 ${
                     activeSection === 'live' 
                       ? 'bg-[#00d4aa]/20 border-[#00d4aa] text-[#00d4aa]' 
                       : 'bg-gray-900/30 border-gray-600 text-gray-400 hover:bg-gray-800/50'
                   }`}
                   onClick={() => setActiveSection('live')}
                 >
-                  <div className="font-medium">Live (in-play)</div>
-                  <div className="text-sm opacity-75">3 active</div>
+                  <div className="font-medium text-sm">Live (in-play)</div>
                 </button>
                 <button 
-                  className={`p-2 text-center transition-all border-b-2 ${
+                  className={`p-1 text-center transition-all border-b-2 ${
                     activeSection === 'hidden' 
                       ? 'bg-[#00d4aa]/20 border-[#00d4aa] text-[#00d4aa]' 
                       : 'bg-gray-900/30 border-gray-600 text-gray-400 hover:bg-gray-800/50'
                   }`}
                   onClick={() => setActiveSection('hidden')}
                 >
-                  <div className="font-medium">Hidden Bets</div>
-                  <div className="text-sm opacity-75">8 value bets</div>
+                  <div className="font-medium text-sm">Hidden Bets</div>
                 </button>
               </div>
 
               {/* Filters Row */}
               <div className="flex items-center gap-4 mb-6">
-                <select className="bg-white/10 border border-white/20 text-white rounded-lg px-3 py-2 text-sm">
-                  <option>All Sports</option>
-                  <option>Football</option>
-                  <option>Basketball</option>
-                  <option>Tennis</option>
-                  <option>Hockey</option>
+                <select className="bg-[#0B193D] border border-[#00d4aa]/30 text-white rounded-lg px-3 py-2 text-sm focus:border-[#00d4aa] focus:outline-none">
+                  <option className="bg-[#0B193D] text-white">All Sports</option>
+                  <option className="bg-[#0B193D] text-white">⚽ Football</option>
+                  <option className="bg-[#0B193D] text-white">🏀 Basketball</option>
+                  <option className="bg-[#0B193D] text-white">🎾 Tennis</option>
+                  <option className="bg-[#0B193D] text-white">🏒 Hockey</option>
+                  <option className="bg-[#0B193D] text-white">⚾ Baseball</option>
+                  <option className="bg-[#0B193D] text-white">🏈 American Football</option>
                 </select>
                 <div className="flex items-center gap-2">
                   <span className="text-gray-400 text-sm">Min EV %</span>
@@ -313,10 +312,14 @@ export default function Dashboard() {
                             <div className="text-[#00d4aa] font-bold">+{opp.profit}%</div>
                           </div>
                           <div className="flex items-center gap-2">
-                            <div className="bg-[#00d4aa] px-3 py-1 rounded text-black text-sm">+{opp.odds.split(' vs ')[0]}</div>
-                            <div className="bg-[#00d4aa]/80 px-3 py-1 rounded text-black text-sm">{opp.odds.split(' vs ')[1]}</div>
+                            <div className="bg-blue-500 px-3 py-1 rounded text-white text-sm font-medium">
+                              {opp.bookmakers[0]}: {opp.odds.split(' vs ')[0]}
+                            </div>
+                            <div className="bg-orange-500 px-3 py-1 rounded text-white text-sm font-medium">
+                              {opp.bookmakers[1]}: {opp.odds.split(' vs ')[1]}
+                            </div>
                             <Button 
-                              className="bg-white text-black hover:bg-gray-200 text-sm px-3 py-1 h-auto"
+                              className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 text-sm px-3 py-1 h-auto"
                               onClick={() => handlePlaceBet(opp)}
                             >
                               Place bet
@@ -421,10 +424,14 @@ export default function Dashboard() {
                             <div className="text-[#00d4aa] text-sm animate-pulse">{opp.status}</div>
                           </div>
                           <div className="flex items-center gap-2">
-                            <div className="bg-[#00d4aa] px-3 py-1 rounded text-black text-sm">+{opp.odds.split(' vs ')[0]}</div>
-                            <div className="bg-[#00d4aa]/80 px-3 py-1 rounded text-black text-sm">{opp.odds.split(' vs ')[1]}</div>
+                            <div className="bg-blue-500 px-3 py-1 rounded text-white text-sm font-medium">
+                              {opp.bookmakers[0]}: {opp.odds.split(' vs ')[0]}
+                            </div>
+                            <div className="bg-orange-500 px-3 py-1 rounded text-white text-sm font-medium">
+                              {opp.bookmakers[1]}: {opp.odds.split(' vs ')[1]}
+                            </div>
                             <Button 
-                              className="bg-white text-black hover:bg-gray-200 text-sm px-3 py-1 h-auto"
+                              className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 text-sm px-3 py-1 h-auto"
                               onClick={() => handlePlaceBet(opp)}
                             >
                               Place bet
@@ -531,11 +538,25 @@ export default function Dashboard() {
                             <div className="text-[#00d4aa] font-bold">+{opp.profit}%</div>
                             <div className="text-[#00d4aa] text-sm">{opp.confidence}% confidence</div>
                           </div>
-                          <div 
-                            className="bg-[#00d4aa] px-3 py-1 rounded text-black text-sm font-medium cursor-pointer hover:bg-[#00d4aa]/90 transition-colors"
-                            onClick={() => toggleCalculator(index)}
-                          >
-                            Calculator
+                          <div className="flex items-center gap-2">
+                            <div className="bg-blue-500 px-3 py-1 rounded text-white text-sm font-medium">
+                              {opp.bookmakers[0]}: 2.10
+                            </div>
+                            <div className="bg-orange-500 px-3 py-1 rounded text-white text-sm font-medium">
+                              {opp.bookmakers[1]}: 1.85
+                            </div>
+                            <Button 
+                              className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 text-sm px-3 py-1 h-auto"
+                              onClick={() => handlePlaceBet(opp)}
+                            >
+                              Place bet
+                            </Button>
+                            <div 
+                              className="bg-[#00d4aa] px-3 py-1 rounded text-black text-sm font-medium cursor-pointer hover:bg-[#00d4aa]/90 transition-colors"
+                              onClick={() => toggleCalculator(index)}
+                            >
+                              Calculator
+                            </div>
                           </div>
                         </div>
                         <div className="text-sm text-[#00d4aa] mb-2">{opp.value}</div>
