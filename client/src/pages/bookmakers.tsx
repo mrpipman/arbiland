@@ -986,7 +986,7 @@ export default function Bookmakers() {
                       
                       <div>
                         <div className="flex justify-between text-sm mb-1">
-                          <span className="text-gray-400">High Reliability (>97%)</span>
+                          <span className="text-gray-400">High Reliability (&gt;97%)</span>
                           <span className="text-[#00d4aa]">{bookmakersDatabase.filter(b => b.reliability > 97).length}</span>
                         </div>
                         <Progress value={(bookmakersDatabase.filter(b => b.reliability > 97).length / bookmakersDatabase.length) * 100} className="h-2" />
@@ -994,7 +994,7 @@ export default function Bookmakers() {
                       
                       <div>
                         <div className="flex justify-between text-sm mb-1">
-                          <span className="text-gray-400">Low Risk (≤ Medium)</span>
+                          <span className="text-gray-400">Low Risk (&le; Medium)</span>
                           <span className="text-green-400">{bookmakersDatabase.filter(b => ['Very Low', 'Low', 'Medium'].includes(b.riskLevel)).length}</span>
                         </div>
                         <Progress value={(bookmakersDatabase.filter(b => ['Very Low', 'Low', 'Medium'].includes(b.riskLevel)).length / bookmakersDatabase.length) * 100} className="h-2" />
