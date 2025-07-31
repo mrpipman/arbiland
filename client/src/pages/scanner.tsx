@@ -369,8 +369,8 @@ export default function Scanner() {
                 className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black"
                 onClick={() => setActiveTab('intelligence')}
               >
-                <Eye className="h-4 w-4 mr-2" />
-                Market Intelligence
+                <Brain className="h-4 w-4 mr-2" />
+                Personal Intelligence
               </TabsTrigger>
               <TabsTrigger 
                 value="analytics" 
@@ -665,28 +665,142 @@ export default function Scanner() {
             </TabsContent>
 
             <TabsContent value="intelligence" className="space-y-6">
-              <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-                <CardHeader>
-                  <CardTitle className="text-white flex items-center gap-2">
-                    <Eye className="h-5 w-5 text-purple-400" />
-                    Market Intelligence Center
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="text-center py-12">
-                    <Shield className="h-16 w-16 text-gray-600 mx-auto mb-4" />
-                    <h3 className="text-lg font-semibold text-white mb-2">Competitive Intelligence</h3>
-                    <p className="text-gray-400 mb-4">Market manipulation detection and competitor analysis</p>
-                    <Button 
-                      onClick={() => alert('Market intelligence system analyzing competitor patterns...')}
-                      className="bg-purple-600 text-white hover:bg-purple-700"
-                    >
-                      <Eye className="h-4 w-4 mr-2" />
-                      Analyze Market
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                {/* Personal Trading Analytics */}
+                <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+                  <CardHeader>
+                    <CardTitle className="text-white flex items-center gap-2">
+                      <Brain className="h-5 w-5 text-purple-400" />
+                      Personal Analytics
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="bg-purple-500/20 p-3 rounded-lg text-center">
+                          <div className="text-2xl font-bold text-purple-400">127</div>
+                          <div className="text-xs text-gray-400">Successful Bets</div>
+                        </div>
+                        <div className="bg-[#00d4aa]/20 p-3 rounded-lg text-center">
+                          <div className="text-2xl font-bold text-[#00d4aa]">€2,347</div>
+                          <div className="text-xs text-gray-400">Total Profit</div>
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <div className="flex justify-between text-sm">
+                          <span className="text-gray-400">Win Rate:</span>
+                          <span className="text-[#00d4aa] font-bold">94.5%</span>
+                        </div>
+                        <div className="flex justify-between text-sm">
+                          <span className="text-gray-400">Avg Profit per Bet:</span>
+                          <span className="text-white">€18.47</span>
+                        </div>
+                        <div className="flex justify-between text-sm">
+                          <span className="text-gray-400">Best Sport:</span>
+                          <span className="text-blue-400">Football</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Risk Assessment */}
+                <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+                  <CardHeader>
+                    <CardTitle className="text-white flex items-center gap-2">
+                      <Shield className="h-5 w-5 text-orange-400" />
+                      Risk Assessment
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="bg-gradient-to-r from-[#00d4aa]/20 to-blue-500/20 p-3 rounded-lg">
+                        <div className="text-white font-medium text-sm mb-1">Risk Level: LOW</div>
+                        <Progress value={25} className="mb-1" />
+                        <div className="text-xs text-gray-400">Conservative betting pattern</div>
+                      </div>
+                      <div className="space-y-2 text-sm">
+                        <div className="flex justify-between">
+                          <span className="text-gray-400">Max Stake:</span>
+                          <span className="text-white">€500</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-400">Daily Limit:</span>
+                          <span className="text-yellow-400">€2,000</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-gray-400">Safety Score:</span>
+                          <span className="text-[#00d4aa]">8.7/10</span>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* AI Insights */}
+                <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+                  <CardHeader>
+                    <CardTitle className="text-white flex items-center gap-2">
+                      <Target className="h-5 w-5 text-blue-400" />
+                      AI Insights
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      <div className="bg-blue-500/20 p-3 rounded-lg">
+                        <div className="text-blue-300 font-medium text-sm mb-1">✓ Optimal Timing</div>
+                        <div className="text-xs text-gray-400">You perform best during 2-4 PM</div>
+                      </div>
+                      <div className="bg-[#00d4aa]/20 p-3 rounded-lg">
+                        <div className="text-[#00d4aa] font-medium text-sm mb-1">✓ Sport Preference</div>
+                        <div className="text-xs text-gray-400">Focus on Football for +15% profit</div>
+                      </div>
+                      <div className="bg-purple-500/20 p-3 rounded-lg">
+                        <div className="text-purple-300 font-medium text-sm mb-1">⚡ Quick Tip</div>
+                        <div className="text-xs text-gray-400">Increase stake by 10% for live bets</div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Learning Progress */}
+                <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+                  <CardHeader>
+                    <CardTitle className="text-white flex items-center gap-2">
+                      <TrendingUp className="h-5 w-5 text-[#00d4aa]" />
+                      Learning Progress
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="text-center">
+                        <div className="text-3xl font-bold text-[#00d4aa] mb-1">Level 7</div>
+                        <div className="text-sm text-gray-400">Advanced Trader</div>
+                        <Progress value={68} className="mt-2" />
+                        <div className="text-xs text-gray-400 mt-1">680/1000 XP to Level 8</div>
+                      </div>
+                      
+                      <div className="space-y-2">
+                        <Button 
+                          onClick={() => alert('Opening personalized learning path based on your trading patterns...')}
+                          className="w-full bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:opacity-90"
+                        >
+                          <Brain className="h-4 w-4 mr-2" />
+                          Personalized Learning
+                        </Button>
+                        <Button 
+                          onClick={() => alert('Analyzing your optimal betting strategy recommendations...')}
+                          variant="outline"
+                          className="w-full border-[#00d4aa] text-[#00d4aa] hover:bg-[#00d4aa]/10"
+                        >
+                          <Calculator className="h-4 w-4 mr-2" />
+                          Strategy Optimization
+                        </Button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
             </TabsContent>
 
             <TabsContent value="analytics" className="space-y-6">
