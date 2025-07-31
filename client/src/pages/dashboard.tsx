@@ -20,7 +20,8 @@ import {
   BarChart3,
   Calculator,
   Timer,
-  Percent
+  Percent,
+  Clock
 } from 'lucide-react'
 
 export default function Dashboard() {
@@ -196,121 +197,197 @@ export default function Dashboard() {
             </Card>
           </div>
 
-          {/* Main Dashboard Tabs */}
-          <Tabs defaultValue="overview" className="space-y-6">
-            <TabsList className="grid w-full grid-cols-4 bg-white/5 border-white/10">
-              <TabsTrigger value="overview" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
-                <BarChart3 className="h-4 w-4 mr-2" />
-                Overview
-              </TabsTrigger>
-              <TabsTrigger value="calculator" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
-                <Calculator className="h-4 w-4 mr-2" />
-                ROI Calculator
-              </TabsTrigger>
-              <TabsTrigger value="opportunities" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
-                <Timer className="h-4 w-4 mr-2" />
-                Live Opportunities
-              </TabsTrigger>
-              <TabsTrigger value="analytics" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
-                <TrendingUp className="h-4 w-4 mr-2" />
-                Performance
-              </TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="overview" className="space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* Quick ROI Calculator */}
-                <ROICalculator />
-                
-                {/* Performance Summary */}
-                <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-                  <CardHeader>
-                    <CardTitle className="text-white flex items-center gap-2">
-                      <BarChart3 className="h-5 w-5 text-[#00d4aa]" />
-                      Performance Summary
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <div className="text-sm text-gray-400">Total Staked</div>
-                        <div className="text-xl font-bold text-white">€{actualStats.totalStaked.toLocaleString()}</div>
+          {/* Betting Sections with Integrated Calculators */}
+          <div className="space-y-8">
+            
+            {/* Pre-Match Opportunities */}
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Clock className="h-5 w-5 text-[#00d4aa]" />
+                    Pre-Match Opportunities
+                    <Badge className="bg-blue-500 text-white">12 Available</Badge>
+                  </div>
+                  <Button variant="outline" className="border-white/20 text-white text-sm">
+                    <Calculator className="h-4 w-4 mr-2" />
+                    Open Calculator
+                  </Button>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
+                  {/* Pre-match opportunities */}
+                  {[
+                    { match: 'Liverpool vs Arsenal', sport: 'Football', profit: 3.2, stake: 1000, bookmakers: ['Bet365', 'Pinnacle'], expiry: '2h 15m' },
+                    { match: 'Milan vs Inter', sport: 'Football', profit: 2.8, stake: 800, bookmakers: ['Betfair', 'William Hill'], expiry: '4h 30m' },
+                    { match: 'Barcelona vs Real Madrid', sport: 'Football', profit: 4.1, stake: 1200, bookmakers: ['1xBet', 'Unibet'], expiry: '6h 45m' }
+                  ].map((opp, index) => (
+                    <div key={index} className="p-4 bg-gray-900/30 rounded-lg border border-white/10 hover:border-[#00d4aa]/50 transition-all">
+                      <div className="flex items-center justify-between mb-3">
+                        <Badge variant="outline" className="border-blue-500 text-blue-400">
+                          {opp.sport}
+                        </Badge>
+                        <div className="text-[#00d4aa] font-bold">+{opp.profit}%</div>
                       </div>
-                      <div className="space-y-2">
-                        <div className="text-sm text-gray-400">Avg Stake</div>
-                        <div className="text-xl font-bold text-white">€{actualStats.avgStake}</div>
+                      <h3 className="font-medium text-white mb-2">{opp.match}</h3>
+                      <div className="text-sm text-gray-400 mb-3">
+                        <div>Stake: €{opp.stake}</div>
+                        <div>{opp.bookmakers.join(' vs ')}</div>
+                        <div>Expires: {opp.expiry}</div>
                       </div>
-                    </div>
-                    
-                    <div className="space-y-2">
-                      <div className="text-sm text-gray-400">Monthly ROI Progress</div>
-                      <Progress value={(actualStats.monthlyROI / 25) * 100} className="h-3" />
-                      <div className="flex justify-between text-xs text-gray-400">
-                        <span>0%</span>
-                        <span>{actualStats.monthlyROI}%</span>
-                        <span>25% (Target)</span>
-                      </div>
-                    </div>
-
-                    <div className="flex gap-2 mt-4">
-                      <Button className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 flex-1">
-                        View Detailed Analytics
+                      <Button className="w-full bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90" size="sm">
+                        <Calculator className="h-4 w-4 mr-2" />
+                        Calculate
                       </Button>
                     </div>
-                  </CardContent>
-                </Card>
-              </div>
-            </TabsContent>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
 
-            <TabsContent value="calculator" className="space-y-6">
-              <ROICalculator />
-            </TabsContent>
-
-            <TabsContent value="opportunities" className="space-y-6">
-              <LiveOpportunities />
-            </TabsContent>
-
-            <TabsContent value="analytics" className="space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-                  <CardHeader>
-                    <CardTitle className="text-white">ROI Trend Analysis</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      <div className="text-center py-8">
-                        <TrendingUp className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                        <p className="text-gray-400">Advanced analytics chart coming soon</p>
-                        <p className="text-sm text-gray-500">Historical ROI performance and predictions</p>
+            {/* Live In-Play Opportunities */}
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Zap className="h-5 w-5 text-red-500" />
+                    Live In-Play Opportunities
+                    <Badge className="bg-red-500 text-white animate-pulse">LIVE</Badge>
+                  </div>
+                  <Button variant="outline" className="border-white/20 text-white text-sm">
+                    <Calculator className="h-4 w-4 mr-2" />
+                    Open Calculator
+                  </Button>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
+                  {/* Live opportunities */}
+                  {[
+                    { match: 'Lakers vs Warriors', sport: 'Basketball', profit: 5.2, stake: 600, bookmakers: ['Betfair', '1xBet'], expiry: '15m', live: true },
+                    { match: 'Rangers vs Bruins', sport: 'Hockey', profit: 6.1, stake: 900, bookmakers: ['Betway', 'Pinnacle'], expiry: '8m', live: true },
+                    { match: 'Djokovic vs Nadal', sport: 'Tennis', profit: 4.8, stake: 1100, bookmakers: ['William Hill', 'Unibet'], expiry: '25m', live: true }
+                  ].map((opp, index) => (
+                    <div key={index} className="p-4 bg-red-500/10 rounded-lg border border-red-500/30 hover:border-red-500/60 transition-all">
+                      <div className="flex items-center justify-between mb-3">
+                        <Badge variant="outline" className="border-red-500 text-red-400">
+                          {opp.sport} LIVE
+                        </Badge>
+                        <div className="text-red-400 font-bold">+{opp.profit}%</div>
                       </div>
+                      <h3 className="font-medium text-white mb-2">{opp.match}</h3>
+                      <div className="text-sm text-gray-400 mb-3">
+                        <div>Stake: €{opp.stake}</div>
+                        <div>{opp.bookmakers.join(' vs ')}</div>
+                        <div className="text-red-400 font-medium">Expires: {opp.expiry}</div>
+                      </div>
+                      <Button className="w-full bg-red-500 text-white hover:bg-red-600" size="sm">
+                        <Zap className="h-4 w-4 mr-2" />
+                        Calculate Now
+                      </Button>
                     </div>
-                  </CardContent>
-                </Card>
-                
-                <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-                  <CardHeader>
-                    <CardTitle className="text-white">Sport Performance Breakdown</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      {['Tennis', 'Football', 'Basketball', 'Hockey'].map((sport, index) => {
-                        const performance = [4.2, 3.8, 3.1, 2.9][index]
-                        return (
-                          <div key={sport} className="flex items-center justify-between">
-                            <span className="text-white">{sport}</span>
-                            <div className="flex items-center gap-3">
-                              <Progress value={performance * 20} className="h-2 w-24" />
-                              <span className="text-[#00d4aa] font-medium w-12">{performance}%</span>
-                            </div>
-                          </div>
-                        )
-                      })}
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Hidden Bets (Value Opportunities) */}
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <Shield className="h-5 w-5 text-yellow-500" />
+                    Hidden Bets (Value Opportunities)
+                    <Badge className="bg-yellow-500 text-black">8 Hidden</Badge>
+                  </div>
+                  <Button variant="outline" className="border-white/20 text-white text-sm">
+                    <Calculator className="h-4 w-4 mr-2" />
+                    Open Calculator
+                  </Button>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
+                  {/* Hidden value bets */}
+                  {[
+                    { match: 'Chelsea vs Manchester City', sport: 'Football', profit: 7.3, stake: 500, bookmakers: ['Bet365', 'Betfair'], expiry: '1h 20m', value: 'Over 2.5 Goals' },
+                    { match: 'Warriors vs Celtics', sport: 'Basketball', profit: 8.1, stake: 750, bookmakers: ['1xBet', 'William Hill'], expiry: '3h 45m', value: 'Total Points Over' },
+                    { match: 'Federer vs Murray', sport: 'Tennis', profit: 6.9, stake: 650, bookmakers: ['Pinnacle', 'Unibet'], expiry: '2h 10m', value: 'Set Handicap' }
+                  ].map((opp, index) => (
+                    <div key={index} className="p-4 bg-yellow-500/10 rounded-lg border border-yellow-500/30 hover:border-yellow-500/60 transition-all">
+                      <div className="flex items-center justify-between mb-3">
+                        <Badge variant="outline" className="border-yellow-500 text-yellow-400">
+                          {opp.sport} VALUE
+                        </Badge>
+                        <div className="text-yellow-400 font-bold">+{opp.profit}%</div>
+                      </div>
+                      <h3 className="font-medium text-white mb-1">{opp.match}</h3>
+                      <div className="text-sm text-yellow-400 mb-2">{opp.value}</div>
+                      <div className="text-sm text-gray-400 mb-3">
+                        <div>Stake: €{opp.stake}</div>
+                        <div>{opp.bookmakers.join(' vs ')}</div>
+                        <div>Expires: {opp.expiry}</div>
+                      </div>
+                      <Button className="w-full bg-yellow-500 text-black hover:bg-yellow-600" size="sm">
+                        <Shield className="h-4 w-4 mr-2" />
+                        Calculate Value
+                      </Button>
                     </div>
-                  </CardContent>
-                </Card>
-              </div>
-            </TabsContent>
-          </Tabs>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Performance Summary Row */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <ROICalculator />
+              
+              <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+                <CardHeader>
+                  <CardTitle className="text-white flex items-center gap-2">
+                    <BarChart3 className="h-5 w-5 text-[#00d4aa]" />
+                    Today's Performance
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-3 gap-4 text-center">
+                    <div>
+                      <div className="text-2xl font-bold text-blue-400">12</div>
+                      <div className="text-xs text-gray-400">Pre-Match</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-red-400">3</div>
+                      <div className="text-xs text-gray-400">Live</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-yellow-400">8</div>
+                      <div className="text-xs text-gray-400">Hidden</div>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <div className="flex justify-between">
+                      <span className="text-gray-400">Today's Profit:</span>
+                      <span className="text-[#00d4aa] font-bold">€{actualStats.profitToday}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-400">Opportunities Taken:</span>
+                      <span className="text-white">{actualStats.todayBets}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-400">Success Rate:</span>
+                      <span className="text-white">{actualStats.successRate}%</span>
+                    </div>
+                  </div>
+
+                  <Button className="w-full bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90">
+                    View Full Analytics
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
         </div>
       </div>
     </div>
