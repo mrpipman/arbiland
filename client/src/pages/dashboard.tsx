@@ -29,6 +29,8 @@ import {
 export default function Dashboard() {
   const { user, plan, isAdmin } = useAuth()
   const [activeSection, setActiveSection] = useState<'pre-match' | 'live' | 'hidden'>('pre-match')
+  const [selectedEvent, setSelectedEvent] = useState<any>(null)
+  const [showCalculator, setShowCalculator] = useState(false)
   
   const { data: userData } = useQuery<any>({
     queryKey: ['/api/auth/user'],
@@ -88,6 +90,16 @@ export default function Dashboard() {
   ]
 
   const actualStats = stats || mockStats
+
+  const handleCalculatorClick = (event: any) => {
+    setSelectedEvent(event)
+    setShowCalculator(true)
+  }
+
+  const closeCalculator = () => {
+    setShowCalculator(false)
+    setSelectedEvent(null)
+  }
 
   return (
     <div className="min-h-screen bg-[#0B193D] text-white">
@@ -296,7 +308,10 @@ export default function Dashboard() {
                           <div className="flex items-center gap-2">
                             <div className="bg-blue-500 px-3 py-1 rounded text-white text-sm">+{opp.odds.split(' vs ')[0]}</div>
                             <div className="bg-blue-600 px-3 py-1 rounded text-white text-sm">{opp.odds.split(' vs ')[1]}</div>
-                            <div className="bg-[#00d4aa] px-3 py-1 rounded text-black text-sm font-medium cursor-pointer hover:bg-[#00d4aa]/90 transition-colors">
+                            <div 
+                              className="bg-[#00d4aa] px-3 py-1 rounded text-black text-sm font-medium cursor-pointer hover:bg-[#00d4aa]/90 transition-colors"
+                              onClick={() => handleCalculatorClick(opp)}
+                            >
                               Calculator
                             </div>
                           </div>
@@ -332,7 +347,10 @@ export default function Dashboard() {
                           <div className="flex items-center gap-2">
                             <div className="bg-red-500 px-3 py-1 rounded text-white text-sm">+{opp.odds.split(' vs ')[0]}</div>
                             <div className="bg-red-600 px-3 py-1 rounded text-white text-sm">{opp.odds.split(' vs ')[1]}</div>
-                            <div className="bg-[#00d4aa] px-3 py-1 rounded text-black text-sm font-medium cursor-pointer hover:bg-[#00d4aa]/90 transition-colors animate-pulse">
+                            <div 
+                              className="bg-[#00d4aa] px-3 py-1 rounded text-black text-sm font-medium cursor-pointer hover:bg-[#00d4aa]/90 transition-colors animate-pulse"
+                              onClick={() => handleCalculatorClick(opp)}
+                            >
                               Calculator
                             </div>
                           </div>
@@ -366,7 +384,10 @@ export default function Dashboard() {
                             <div className="text-[#00d4aa] font-bold">+{opp.profit}%</div>
                             <div className="text-[#00d4aa] text-sm">{opp.confidence}% confidence</div>
                           </div>
-                          <div className="bg-[#00d4aa] px-3 py-1 rounded text-black text-sm font-medium cursor-pointer hover:bg-[#00d4aa]/90 transition-colors">
+                          <div 
+                            className="bg-[#00d4aa] px-3 py-1 rounded text-black text-sm font-medium cursor-pointer hover:bg-[#00d4aa]/90 transition-colors"
+                            onClick={() => handleCalculatorClick(opp)}
+                          >
                             Calculator
                           </div>
                         </div>
@@ -481,6 +502,102 @@ export default function Dashboard() {
             </Card>
           </div>
         </div>
+
+        {/* Calculator Modal */}
+        {showCalculator && selectedEvent && (
+          <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <div className="bg-[#0B193D] border border-white/20 rounded-xl p-6 max-w-md w-full max-h-[90vh] overflow-y-auto">
+              <div className="flex justify-between items-center mb-6">
+                <h3 className="text-xl font-bold text-white">Stake Calculator</h3>
+                <button 
+                  onClick={closeCalculator}
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+              
+              <div className="space-y-4">
+                <div className="bg-white/5 p-4 rounded-lg border border-white/10">
+                  <h4 className="text-white font-medium mb-2">{selectedEvent.match}</h4>
+                  <div className="flex items-center gap-2 mb-3">
+                    <Badge variant="outline" className="border-[#00d4aa] text-[#00d4aa]">
+                      {selectedEvent.sport}
+                    </Badge>
+                    <div className="text-[#00d4aa] font-bold">+{selectedEvent.profit}% ROI</div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-sm text-gray-400 block mb-2">Total Stake</label>
+                    <input 
+                      type="number" 
+                      defaultValue={selectedEvent.stake}
+                      className="w-full bg-white/10 border border-white/20 text-white rounded-lg px-3 py-2"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-sm text-gray-400 block mb-2">Expected Profit</label>  
+                    <div className="text-[#00d4aa] font-bold text-lg">
+                      €{(selectedEvent.stake * selectedEvent.profit / 100).toFixed(2)}
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="space-y-2">
+                  <div className="text-sm text-gray-400 mb-2">Stake Distribution:</div>
+                  {selectedEvent.bookmakers.map((bookmaker: string, index: number) => {
+                    const stake1 = selectedEvent.stake * 0.65
+                    const stake2 = selectedEvent.stake * 0.35
+                    const odds = selectedEvent.odds ? selectedEvent.odds.split(' vs ') : ['2.10', '2.05']
+                    return (
+                      <div key={index} className="flex justify-between text-sm bg-white/5 p-2 rounded">
+                        <span className="text-white">{bookmaker}:</span>
+                        <span className="text-[#00d4aa]">
+                          €{index === 0 ? stake1.toFixed(2) : stake2.toFixed(2)} @ {odds[index]}
+                        </span>
+                      </div>
+                    )
+                  })}
+                </div>
+                
+                <div className="space-y-2 pt-4 border-t border-white/10">
+                  <div className="flex justify-between">
+                    <span className="text-gray-400">Total Return:</span>
+                    <span className="text-white font-medium">
+                      €{(selectedEvent.stake + selectedEvent.stake * selectedEvent.profit / 100).toFixed(2)}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-400">Profit Margin:</span>
+                    <span className="text-[#00d4aa] font-bold">{selectedEvent.profit}%</span>
+                  </div>
+                </div>
+                
+                <div className="bg-[#00d4aa]/20 p-3 rounded-lg border border-[#00d4aa]/30">
+                  <div className="text-[#00d4aa] font-medium text-center">GUARANTEED PROFIT</div>
+                  <div className="text-[#00d4aa] text-sm text-center mt-1">
+                    Regardless of outcome: +€{(selectedEvent.stake * selectedEvent.profit / 100).toFixed(2)}
+                  </div>
+                </div>
+
+                <Button 
+                  className="w-full bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90"
+                  onClick={() => {
+                    // Here you would implement actual bet execution
+                    alert(`Executing arbitrage bet for ${selectedEvent.match}`)
+                    closeCalculator()
+                  }}
+                >
+                  Execute Arbitrage Bet
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   )
