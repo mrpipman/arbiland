@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
@@ -21,11 +22,13 @@ import {
   Calculator,
   Timer,
   Percent,
-  Clock
+  Clock,
+  Filter
 } from 'lucide-react'
 
 export default function Dashboard() {
   const { user, plan, isAdmin } = useAuth()
+  const [activeSection, setActiveSection] = useState<'pre-match' | 'live' | 'hidden'>('pre-match')
   
   const { data: userData } = useQuery<any>({
     queryKey: ['/api/auth/user'],
@@ -197,196 +200,238 @@ export default function Dashboard() {
             </Card>
           </div>
 
-          {/* Betting Sections with Integrated Calculators */}
-          <div className="space-y-8">
+          {/* Three-Section Betting Dashboard */}
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+            <CardHeader>
+              <CardTitle className="text-white flex items-center gap-2">
+                <Target className="h-5 w-5 text-[#00d4aa]" />
+                Profit Opportunities Center
+                <Badge className="bg-[#00d4aa] text-black ml-2">LIVE</Badge>
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              {/* Three-Section Bar */}
+              <div className="grid grid-cols-3 gap-0 mb-8">
+                <button 
+                  className={`p-4 text-center transition-all border-b-2 ${
+                    activeSection === 'pre-match' 
+                      ? 'bg-blue-500/20 border-blue-500 text-blue-400' 
+                      : 'bg-gray-900/30 border-gray-600 text-gray-400 hover:bg-gray-800/50'
+                  }`}
+                  onClick={() => setActiveSection('pre-match')}
+                >
+                  <div className="font-medium">Pre-match</div>
+                  <div className="text-sm opacity-75">12 opportunities</div>
+                </button>
+                <button 
+                  className={`p-4 text-center transition-all border-b-2 ${
+                    activeSection === 'live' 
+                      ? 'bg-red-500/20 border-red-500 text-red-400' 
+                      : 'bg-gray-900/30 border-gray-600 text-gray-400 hover:bg-gray-800/50'
+                  }`}
+                  onClick={() => setActiveSection('live')}
+                >
+                  <div className="font-medium">Live (in-play)</div>
+                  <div className="text-sm opacity-75">3 active</div>
+                </button>
+                <button 
+                  className={`p-4 text-center transition-all border-b-2 ${
+                    activeSection === 'hidden' 
+                      ? 'bg-[#00d4aa]/20 border-[#00d4aa] text-[#00d4aa]' 
+                      : 'bg-gray-900/30 border-gray-600 text-gray-400 hover:bg-gray-800/50'
+                  }`}
+                  onClick={() => setActiveSection('hidden')}
+                >
+                  <div className="font-medium">Hidden Bets</div>
+                  <div className="text-sm opacity-75">8 value bets</div>
+                </button>
+              </div>
+
+              {/* Filters Row */}
+              <div className="flex items-center gap-4 mb-6">
+                <select className="bg-white/10 border border-white/20 text-white rounded-lg px-3 py-2 text-sm">
+                  <option>All Sports</option>
+                  <option>Football</option>
+                  <option>Basketball</option>
+                  <option>Tennis</option>
+                  <option>Hockey</option>
+                </select>
+                <div className="flex items-center gap-2">
+                  <span className="text-gray-400 text-sm">Min EV %</span>
+                  <input 
+                    type="number" 
+                    defaultValue="70" 
+                    className="bg-white/10 border border-white/20 text-white rounded-lg px-3 py-2 w-20 text-sm"
+                  />
+                </div>
+                <Button variant="outline" className="border-white/20 text-white text-sm">
+                  <Filter className="h-4 w-4 mr-2" />
+                  AI Filter
+                </Button>
+                <Button className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 text-sm ml-auto">
+                  <Calculator className="h-4 w-4 mr-2" />
+                  Open Calculator
+                </Button>
+              </div>
+
+              {/* Dynamic Content Based on Active Section */}
+              <div className="space-y-4">
+                {activeSection === 'pre-match' && (
+                  <>
+                    {[
+                      { match: 'Liverpool vs Arsenal', sport: 'Football', profit: 3.2, stake: 1000, bookmakers: ['Bet365', 'Pinnacle'], expiry: '2h 15m', odds: '2.10 vs 2.05' },
+                      { match: 'Milan vs Inter', sport: 'Football', profit: 2.8, stake: 800, bookmakers: ['Betfair', 'William Hill'], expiry: '4h 30m', odds: '1.95 vs 2.15' },
+                      { match: 'Barcelona vs Real Madrid', sport: 'Football', profit: 4.1, stake: 1200, bookmakers: ['1xBet', 'Unibet'], expiry: '6h 45m', odds: '2.25 vs 1.98' },
+                      { match: 'Bayern vs Dortmund', sport: 'Football', profit: 3.7, stake: 950, bookmakers: ['Bet365', 'Betway'], expiry: '8h 15m', odds: '2.05 vs 2.08' }
+                    ].map((opp, index) => (
+                      <div key={index} className="p-4 bg-blue-500/10 rounded-lg border border-blue-500/30 hover:border-blue-500/60 transition-all">
+                        <div className="flex items-center justify-between">
+                          <div className="flex-1">
+                            <div className="flex items-center gap-3 mb-2">
+                              <Badge variant="outline" className="border-blue-500 text-blue-400">
+                                {opp.sport}
+                              </Badge>
+                              <h3 className="font-medium text-white">{opp.match}</h3>
+                              <div className="text-blue-400 font-bold">+{opp.profit}%</div>
+                            </div>
+                            <div className="text-sm text-gray-400 grid grid-cols-4 gap-4">
+                              <div>Stake: €{opp.stake}</div>
+                              <div>{opp.bookmakers.join(' vs ')}</div>
+                              <div>Odds: {opp.odds}</div>
+                              <div>Expires: {opp.expiry}</div>
+                            </div>
+                          </div>
+                          <Button className="bg-blue-500 text-white hover:bg-blue-600" size="sm">
+                            <Calculator className="h-4 w-4 mr-2" />
+                            Calculate
+                          </Button>
+                        </div>
+                      </div>
+                    ))}
+                  </>
+                )}
+
+                {activeSection === 'live' && (
+                  <>
+                    {[
+                      { match: 'Lakers vs Warriors', sport: 'Basketball', profit: 5.2, stake: 600, bookmakers: ['Betfair', '1xBet'], expiry: '15m', odds: '1.85 vs 2.45', status: 'Q2 12:34' },
+                      { match: 'Rangers vs Bruins', sport: 'Hockey', profit: 6.1, stake: 900, bookmakers: ['Betway', 'Pinnacle'], expiry: '8m', odds: '2.10 vs 1.95', status: 'P2 18:45' },
+                      { match: 'Djokovic vs Nadal', sport: 'Tennis', profit: 4.8, stake: 1100, bookmakers: ['William Hill', 'Unibet'], expiry: '25m', odds: '1.78 vs 2.25', status: 'Set 1 4-3' }
+                    ].map((opp, index) => (
+                      <div key={index} className="p-4 bg-red-500/10 rounded-lg border border-red-500/30 hover:border-red-500/60 transition-all">
+                        <div className="flex items-center justify-between">
+                          <div className="flex-1">
+                            <div className="flex items-center gap-3 mb-2">
+                              <Badge variant="outline" className="border-red-500 text-red-400">
+                                {opp.sport} LIVE
+                              </Badge>
+                              <h3 className="font-medium text-white">{opp.match}</h3>
+                              <div className="text-red-400 font-bold">+{opp.profit}%</div>
+                              <div className="text-red-300 text-sm">{opp.status}</div>
+                            </div>
+                            <div className="text-sm text-gray-400 grid grid-cols-4 gap-4">
+                              <div>Stake: €{opp.stake}</div>
+                              <div>{opp.bookmakers.join(' vs ')}</div>
+                              <div>Odds: {opp.odds}</div>
+                              <div className="text-red-400 font-medium">Expires: {opp.expiry}</div>
+                            </div>
+                          </div>
+                          <Button className="bg-red-500 text-white hover:bg-red-600" size="sm">
+                            <Zap className="h-4 w-4 mr-2" />
+                            Calculate Now
+                          </Button>
+                        </div>
+                      </div>
+                    ))}
+                  </>
+                )}
+
+                {activeSection === 'hidden' && (
+                  <>
+                    {[
+                      { match: 'Chelsea vs Manchester City', sport: 'Football', profit: 7.3, stake: 500, bookmakers: ['Bet365', 'Betfair'], expiry: '1h 20m', value: 'Over 2.5 Goals', confidence: 94 },
+                      { match: 'Warriors vs Celtics', sport: 'Basketball', profit: 8.1, stake: 750, bookmakers: ['1xBet', 'William Hill'], expiry: '3h 45m', value: 'Total Points Over', confidence: 87 },
+                      { match: 'Federer vs Murray', sport: 'Tennis', profit: 6.9, stake: 650, bookmakers: ['Pinnacle', 'Unibet'], expiry: '2h 10m', value: 'Set Handicap', confidence: 91 },
+                      { match: 'Real Madrid vs PSG', sport: 'Football', profit: 9.2, stake: 1100, bookmakers: ['Betway', 'Bet365'], expiry: '5h 30m', value: 'Both Teams Score', confidence: 96 }
+                    ].map((opp, index) => (
+                      <div key={index} className="p-4 bg-[#00d4aa]/10 rounded-lg border border-[#00d4aa]/30 hover:border-[#00d4aa]/60 transition-all">
+                        <div className="flex items-center justify-between">
+                          <div className="flex-1">
+                            <div className="flex items-center gap-3 mb-2">
+                              <Badge variant="outline" className="border-[#00d4aa] text-[#00d4aa]">
+                                {opp.sport} ML
+                              </Badge>
+                              <h3 className="font-medium text-white">{opp.match}</h3>
+                              <div className="text-[#00d4aa] font-bold">+{opp.profit}%</div>
+                              <div className="text-[#00d4aa] text-sm">{opp.confidence}% confidence</div>
+                            </div>
+                            <div className="text-sm text-[#00d4aa] mb-1">{opp.value}</div>
+                            <div className="text-sm text-gray-400 grid grid-cols-3 gap-4">
+                              <div>Stake: €{opp.stake}</div>
+                              <div>{opp.bookmakers.join(' vs ')}</div>
+                              <div>Expires: {opp.expiry}</div>
+                            </div>
+                          </div>
+                          <Button className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90" size="sm">
+                            <Shield className="h-4 w-4 mr-2" />
+                            Calculate Value
+                          </Button>
+                        </div>
+                      </div>
+                    ))}
+                  </>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Performance Summary Row */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
+            <ROICalculator />
             
-            {/* Pre-Match Opportunities */}
             <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
               <CardHeader>
-                <CardTitle className="text-white flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Clock className="h-5 w-5 text-[#00d4aa]" />
-                    Pre-Match Opportunities
-                    <Badge className="bg-blue-500 text-white">12 Available</Badge>
-                  </div>
-                  <Button variant="outline" className="border-white/20 text-white text-sm">
-                    <Calculator className="h-4 w-4 mr-2" />
-                    Open Calculator
-                  </Button>
+                <CardTitle className="text-white flex items-center gap-2">
+                  <BarChart3 className="h-5 w-5 text-[#00d4aa]" />
+                  Today's Performance
                 </CardTitle>
               </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
-                  {/* Pre-match opportunities */}
-                  {[
-                    { match: 'Liverpool vs Arsenal', sport: 'Football', profit: 3.2, stake: 1000, bookmakers: ['Bet365', 'Pinnacle'], expiry: '2h 15m' },
-                    { match: 'Milan vs Inter', sport: 'Football', profit: 2.8, stake: 800, bookmakers: ['Betfair', 'William Hill'], expiry: '4h 30m' },
-                    { match: 'Barcelona vs Real Madrid', sport: 'Football', profit: 4.1, stake: 1200, bookmakers: ['1xBet', 'Unibet'], expiry: '6h 45m' }
-                  ].map((opp, index) => (
-                    <div key={index} className="p-4 bg-gray-900/30 rounded-lg border border-white/10 hover:border-[#00d4aa]/50 transition-all">
-                      <div className="flex items-center justify-between mb-3">
-                        <Badge variant="outline" className="border-blue-500 text-blue-400">
-                          {opp.sport}
-                        </Badge>
-                        <div className="text-[#00d4aa] font-bold">+{opp.profit}%</div>
-                      </div>
-                      <h3 className="font-medium text-white mb-2">{opp.match}</h3>
-                      <div className="text-sm text-gray-400 mb-3">
-                        <div>Stake: €{opp.stake}</div>
-                        <div>{opp.bookmakers.join(' vs ')}</div>
-                        <div>Expires: {opp.expiry}</div>
-                      </div>
-                      <Button className="w-full bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90" size="sm">
-                        <Calculator className="h-4 w-4 mr-2" />
-                        Calculate
-                      </Button>
-                    </div>
-                  ))}
+              <CardContent className="space-y-4">
+                <div className="grid grid-cols-3 gap-4 text-center">
+                  <div>
+                    <div className="text-2xl font-bold text-blue-400">12</div>
+                    <div className="text-xs text-gray-400">Pre-Match</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-red-400">3</div>
+                    <div className="text-xs text-gray-400">Live</div>
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-[#00d4aa]">8</div>
+                    <div className="text-xs text-gray-400">ML Hidden</div>
+                  </div>
                 </div>
+                
+                <div className="space-y-2">
+                  <div className="flex justify-between">
+                    <span className="text-gray-400">Today's Profit:</span>
+                    <span className="text-[#00d4aa] font-bold">€{actualStats.profitToday}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-400">Opportunities Taken:</span>
+                    <span className="text-white">{actualStats.todayBets}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-400">Success Rate:</span>
+                    <span className="text-white">{actualStats.successRate}%</span>
+                  </div>
+                </div>
+
+                <Button className="w-full bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90">
+                  View Full Analytics
+                </Button>
               </CardContent>
             </Card>
-
-            {/* Live In-Play Opportunities */}
-            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-              <CardHeader>
-                <CardTitle className="text-white flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Zap className="h-5 w-5 text-red-500" />
-                    Live In-Play Opportunities
-                    <Badge className="bg-red-500 text-white animate-pulse">LIVE</Badge>
-                  </div>
-                  <Button variant="outline" className="border-white/20 text-white text-sm">
-                    <Calculator className="h-4 w-4 mr-2" />
-                    Open Calculator
-                  </Button>
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
-                  {/* Live opportunities */}
-                  {[
-                    { match: 'Lakers vs Warriors', sport: 'Basketball', profit: 5.2, stake: 600, bookmakers: ['Betfair', '1xBet'], expiry: '15m', live: true },
-                    { match: 'Rangers vs Bruins', sport: 'Hockey', profit: 6.1, stake: 900, bookmakers: ['Betway', 'Pinnacle'], expiry: '8m', live: true },
-                    { match: 'Djokovic vs Nadal', sport: 'Tennis', profit: 4.8, stake: 1100, bookmakers: ['William Hill', 'Unibet'], expiry: '25m', live: true }
-                  ].map((opp, index) => (
-                    <div key={index} className="p-4 bg-red-500/10 rounded-lg border border-red-500/30 hover:border-red-500/60 transition-all">
-                      <div className="flex items-center justify-between mb-3">
-                        <Badge variant="outline" className="border-red-500 text-red-400">
-                          {opp.sport} LIVE
-                        </Badge>
-                        <div className="text-red-400 font-bold">+{opp.profit}%</div>
-                      </div>
-                      <h3 className="font-medium text-white mb-2">{opp.match}</h3>
-                      <div className="text-sm text-gray-400 mb-3">
-                        <div>Stake: €{opp.stake}</div>
-                        <div>{opp.bookmakers.join(' vs ')}</div>
-                        <div className="text-red-400 font-medium">Expires: {opp.expiry}</div>
-                      </div>
-                      <Button className="w-full bg-red-500 text-white hover:bg-red-600" size="sm">
-                        <Zap className="h-4 w-4 mr-2" />
-                        Calculate Now
-                      </Button>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Hidden Bets (Value Opportunities) */}
-            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-              <CardHeader>
-                <CardTitle className="text-white flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Shield className="h-5 w-5 text-yellow-500" />
-                    Hidden Bets (Value Opportunities)
-                    <Badge className="bg-yellow-500 text-black">8 Hidden</Badge>
-                  </div>
-                  <Button variant="outline" className="border-white/20 text-white text-sm">
-                    <Calculator className="h-4 w-4 mr-2" />
-                    Open Calculator
-                  </Button>
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
-                  {/* Hidden value bets */}
-                  {[
-                    { match: 'Chelsea vs Manchester City', sport: 'Football', profit: 7.3, stake: 500, bookmakers: ['Bet365', 'Betfair'], expiry: '1h 20m', value: 'Over 2.5 Goals' },
-                    { match: 'Warriors vs Celtics', sport: 'Basketball', profit: 8.1, stake: 750, bookmakers: ['1xBet', 'William Hill'], expiry: '3h 45m', value: 'Total Points Over' },
-                    { match: 'Federer vs Murray', sport: 'Tennis', profit: 6.9, stake: 650, bookmakers: ['Pinnacle', 'Unibet'], expiry: '2h 10m', value: 'Set Handicap' }
-                  ].map((opp, index) => (
-                    <div key={index} className="p-4 bg-yellow-500/10 rounded-lg border border-yellow-500/30 hover:border-yellow-500/60 transition-all">
-                      <div className="flex items-center justify-between mb-3">
-                        <Badge variant="outline" className="border-yellow-500 text-yellow-400">
-                          {opp.sport} VALUE
-                        </Badge>
-                        <div className="text-yellow-400 font-bold">+{opp.profit}%</div>
-                      </div>
-                      <h3 className="font-medium text-white mb-1">{opp.match}</h3>
-                      <div className="text-sm text-yellow-400 mb-2">{opp.value}</div>
-                      <div className="text-sm text-gray-400 mb-3">
-                        <div>Stake: €{opp.stake}</div>
-                        <div>{opp.bookmakers.join(' vs ')}</div>
-                        <div>Expires: {opp.expiry}</div>
-                      </div>
-                      <Button className="w-full bg-yellow-500 text-black hover:bg-yellow-600" size="sm">
-                        <Shield className="h-4 w-4 mr-2" />
-                        Calculate Value
-                      </Button>
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Performance Summary Row */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <ROICalculator />
-              
-              <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-                <CardHeader>
-                  <CardTitle className="text-white flex items-center gap-2">
-                    <BarChart3 className="h-5 w-5 text-[#00d4aa]" />
-                    Today's Performance
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="grid grid-cols-3 gap-4 text-center">
-                    <div>
-                      <div className="text-2xl font-bold text-blue-400">12</div>
-                      <div className="text-xs text-gray-400">Pre-Match</div>
-                    </div>
-                    <div>
-                      <div className="text-2xl font-bold text-red-400">3</div>
-                      <div className="text-xs text-gray-400">Live</div>
-                    </div>
-                    <div>
-                      <div className="text-2xl font-bold text-yellow-400">8</div>
-                      <div className="text-xs text-gray-400">Hidden</div>
-                    </div>
-                  </div>
-                  
-                  <div className="space-y-2">
-                    <div className="flex justify-between">
-                      <span className="text-gray-400">Today's Profit:</span>
-                      <span className="text-[#00d4aa] font-bold">€{actualStats.profitToday}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-400">Opportunities Taken:</span>
-                      <span className="text-white">{actualStats.todayBets}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-400">Success Rate:</span>
-                      <span className="text-white">{actualStats.successRate}%</span>
-                    </div>
-                  </div>
-
-                  <Button className="w-full bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90">
-                    View Full Analytics
-                  </Button>
-                </CardContent>
-              </Card>
-            </div>
           </div>
         </div>
       </div>
