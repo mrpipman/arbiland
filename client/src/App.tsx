@@ -7,6 +7,7 @@ import Landing from "@/pages/landing";
 import Dashboard from "@/pages/dashboard";
 import Scanner from "@/pages/scanner";
 import LiveOpportunities from "@/pages/live-opportunities";
+import Opportunities from "@/pages/opportunities";
 import MlPredictions from "@/pages/ml-predictions";
 import Analytics from "@/pages/analytics";
 import Bookmakers from "@/pages/bookmakers";
@@ -108,7 +109,7 @@ function AppRouter() {
       {/* Core Application Routes */}
       <Route path="/" component={Dashboard} />
       <Route path="/scanner" component={Scanner} />
-      <Route path="/opportunities" component={LiveOpportunities} />
+      <Route path="/opportunities" component={Opportunities} />
       <Route path="/live-opportunities" component={LiveOpportunities} />
       <Route path="/predictions" component={MlPredictions} />
       <Route path="/ml-predictions" component={MlPredictions} />
