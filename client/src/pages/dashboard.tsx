@@ -285,26 +285,27 @@ export default function Dashboard() {
                       { match: 'Bayern vs Dortmund', sport: 'Football', profit: 3.7, stake: 950, bookmakers: ['Bet365', 'Betway'], expiry: '8h 15m', odds: '2.05 vs 2.08' }
                     ].map((opp, index) => (
                       <div key={index} className="p-4 bg-blue-500/10 rounded-lg border border-blue-500/30 hover:border-blue-500/60 transition-all">
-                        <div className="flex items-center justify-between">
-                          <div className="flex-1">
-                            <div className="flex items-center gap-3 mb-2">
-                              <Badge variant="outline" className="border-blue-500 text-blue-400">
-                                {opp.sport}
-                              </Badge>
-                              <h3 className="font-medium text-white">{opp.match}</h3>
-                              <div className="text-blue-400 font-bold">+{opp.profit}%</div>
-                            </div>
-                            <div className="text-sm text-gray-400 grid grid-cols-4 gap-4">
-                              <div>Stake: €{opp.stake}</div>
-                              <div>{opp.bookmakers.join(' vs ')}</div>
-                              <div>Odds: {opp.odds}</div>
-                              <div>Expires: {opp.expiry}</div>
+                        <div className="flex items-center justify-between mb-3">
+                          <div className="flex items-center gap-3">
+                            <Badge variant="outline" className="border-blue-500 text-blue-400">
+                              {opp.sport}
+                            </Badge>
+                            <h3 className="font-medium text-white">{opp.match}</h3>
+                            <div className="text-blue-400 font-bold">+{opp.profit}%</div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <div className="bg-blue-500 px-3 py-1 rounded text-white text-sm">+{opp.odds.split(' vs ')[0]}</div>
+                            <div className="bg-blue-600 px-3 py-1 rounded text-white text-sm">{opp.odds.split(' vs ')[1]}</div>
+                            <div className="bg-[#00d4aa] px-3 py-1 rounded text-black text-sm font-medium cursor-pointer hover:bg-[#00d4aa]/90 transition-colors">
+                              Calculator
                             </div>
                           </div>
-                          <Button className="bg-blue-500 text-white hover:bg-blue-600" size="sm">
-                            <Calculator className="h-4 w-4 mr-2" />
-                            Calculate
-                          </Button>
+                        </div>
+                        <div className="text-sm text-gray-400 grid grid-cols-4 gap-4">
+                          <div>Stake: €{opp.stake}</div>
+                          <div>{opp.bookmakers.join(' vs ')}</div>
+                          <div>Expires: {opp.expiry}</div>
+                          <div>ROI: {opp.profit}%</div>
                         </div>
                       </div>
                     ))}
@@ -319,27 +320,28 @@ export default function Dashboard() {
                       { match: 'Djokovic vs Nadal', sport: 'Tennis', profit: 4.8, stake: 1100, bookmakers: ['William Hill', 'Unibet'], expiry: '25m', odds: '1.78 vs 2.25', status: 'Set 1 4-3' }
                     ].map((opp, index) => (
                       <div key={index} className="p-4 bg-red-500/10 rounded-lg border border-red-500/30 hover:border-red-500/60 transition-all">
-                        <div className="flex items-center justify-between">
-                          <div className="flex-1">
-                            <div className="flex items-center gap-3 mb-2">
-                              <Badge variant="outline" className="border-red-500 text-red-400">
-                                {opp.sport} LIVE
-                              </Badge>
-                              <h3 className="font-medium text-white">{opp.match}</h3>
-                              <div className="text-red-400 font-bold">+{opp.profit}%</div>
-                              <div className="text-red-300 text-sm">{opp.status}</div>
-                            </div>
-                            <div className="text-sm text-gray-400 grid grid-cols-4 gap-4">
-                              <div>Stake: €{opp.stake}</div>
-                              <div>{opp.bookmakers.join(' vs ')}</div>
-                              <div>Odds: {opp.odds}</div>
-                              <div className="text-red-400 font-medium">Expires: {opp.expiry}</div>
+                        <div className="flex items-center justify-between mb-3">
+                          <div className="flex items-center gap-3">
+                            <Badge variant="outline" className="border-red-500 text-red-400">
+                              {opp.sport} LIVE
+                            </Badge>
+                            <h3 className="font-medium text-white">{opp.match}</h3>
+                            <div className="text-red-400 font-bold">+{opp.profit}%</div>
+                            <div className="text-red-300 text-sm">{opp.status}</div>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <div className="bg-red-500 px-3 py-1 rounded text-white text-sm">+{opp.odds.split(' vs ')[0]}</div>
+                            <div className="bg-red-600 px-3 py-1 rounded text-white text-sm">{opp.odds.split(' vs ')[1]}</div>
+                            <div className="bg-[#00d4aa] px-3 py-1 rounded text-black text-sm font-medium cursor-pointer hover:bg-[#00d4aa]/90 transition-colors animate-pulse">
+                              Calculator
                             </div>
                           </div>
-                          <Button className="bg-red-500 text-white hover:bg-red-600" size="sm">
-                            <Zap className="h-4 w-4 mr-2" />
-                            Calculate Now
-                          </Button>
+                        </div>
+                        <div className="text-sm text-gray-400 grid grid-cols-4 gap-4">
+                          <div>Stake: €{opp.stake}</div>
+                          <div>{opp.bookmakers.join(' vs ')}</div>
+                          <div className="text-red-400 font-medium">Expires: {opp.expiry}</div>
+                          <div>Live ROI: {opp.profit}%</div>
                         </div>
                       </div>
                     ))}
@@ -355,27 +357,25 @@ export default function Dashboard() {
                       { match: 'Real Madrid vs PSG', sport: 'Football', profit: 9.2, stake: 1100, bookmakers: ['Betway', 'Bet365'], expiry: '5h 30m', value: 'Both Teams Score', confidence: 96 }
                     ].map((opp, index) => (
                       <div key={index} className="p-4 bg-[#00d4aa]/10 rounded-lg border border-[#00d4aa]/30 hover:border-[#00d4aa]/60 transition-all">
-                        <div className="flex items-center justify-between">
-                          <div className="flex-1">
-                            <div className="flex items-center gap-3 mb-2">
-                              <Badge variant="outline" className="border-[#00d4aa] text-[#00d4aa]">
-                                {opp.sport} ML
-                              </Badge>
-                              <h3 className="font-medium text-white">{opp.match}</h3>
-                              <div className="text-[#00d4aa] font-bold">+{opp.profit}%</div>
-                              <div className="text-[#00d4aa] text-sm">{opp.confidence}% confidence</div>
-                            </div>
-                            <div className="text-sm text-[#00d4aa] mb-1">{opp.value}</div>
-                            <div className="text-sm text-gray-400 grid grid-cols-3 gap-4">
-                              <div>Stake: €{opp.stake}</div>
-                              <div>{opp.bookmakers.join(' vs ')}</div>
-                              <div>Expires: {opp.expiry}</div>
-                            </div>
+                        <div className="flex items-center justify-between mb-3">
+                          <div className="flex items-center gap-3">
+                            <Badge variant="outline" className="border-[#00d4aa] text-[#00d4aa]">
+                              {opp.sport} ML
+                            </Badge>
+                            <h3 className="font-medium text-white">{opp.match}</h3>
+                            <div className="text-[#00d4aa] font-bold">+{opp.profit}%</div>
+                            <div className="text-[#00d4aa] text-sm">{opp.confidence}% confidence</div>
                           </div>
-                          <Button className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90" size="sm">
-                            <Shield className="h-4 w-4 mr-2" />
-                            Calculate Value
-                          </Button>
+                          <div className="bg-[#00d4aa] px-3 py-1 rounded text-black text-sm font-medium cursor-pointer hover:bg-[#00d4aa]/90 transition-colors">
+                            Calculator
+                          </div>
+                        </div>
+                        <div className="text-sm text-[#00d4aa] mb-2">{opp.value}</div>
+                        <div className="text-sm text-gray-400 grid grid-cols-4 gap-4">
+                          <div>Stake: €{opp.stake}</div>
+                          <div>{opp.bookmakers.join(' vs ')}</div>
+                          <div>Expires: {opp.expiry}</div>
+                          <div>ML Value: {opp.profit}%</div>
                         </div>
                       </div>
                     ))}
@@ -387,7 +387,54 @@ export default function Dashboard() {
 
           {/* Performance Summary Row */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
-            <ROICalculator />
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center gap-2">
+                  <Calculator className="h-5 w-5 text-[#00d4aa]" />
+                  Stake Calculator
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-3">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-sm text-gray-400">Total Stake</label>
+                      <div className="bg-blue-500 px-3 py-2 rounded text-white font-medium">€100</div>
+                    </div>
+                    <div>
+                      <label className="text-sm text-gray-400">Expected Profit</label>  
+                      <div className="text-[#00d4aa] font-bold text-lg">€2.80</div>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <div className="flex justify-between text-sm">
+                      <span className="text-gray-400">Bet365:</span>
+                      <span className="text-white">€65.32 @ 2.10</span>
+                    </div>
+                    <div className="flex justify-between text-sm">
+                      <span className="text-gray-400">Pinnacle:</span>
+                      <span className="text-white">€34.68 @ 2.05</span>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <div className="flex justify-between">
+                      <span className="text-gray-400">Total Return:</span>
+                      <span className="text-white font-medium">€102.80</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-400">Profit Margin:</span>
+                      <span className="text-[#00d4aa] font-bold">2.80%</span>
+                    </div>
+                  </div>
+                  
+                  <div className="bg-[#00d4aa]/20 p-3 rounded-lg border border-[#00d4aa]/30">
+                    <div className="text-[#00d4aa] font-medium text-center">GUARANTEED PROFIT</div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
             
             <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
               <CardHeader>
