@@ -3,32 +3,33 @@ import { GlobalSidebar } from '@/components/GlobalSidebar'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { Input } from '@/components/ui/input'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { 
   Building, 
-  Search, 
+  Search,
   Filter,
-  Globe,
   Star,
-  CheckCircle,
-  AlertCircle,
-  TrendingUp
+  TrendingUp,
+  Globe,
+  Zap,
+  Shield
 } from 'lucide-react'
 
 export default function Bookmakers() {
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedRegion, setSelectedRegion] = useState('all')
-  const [selectedStatus, setSelectedStatus] = useState('all')
+  const [selectedTier, setSelectedTier] = useState('all')
   const [activeTab, setActiveTab] = useState('all')
 
   const mockBookmakers = [
     {
       id: 1,
       name: 'Bet365',
-      logo: '🎯',
-      region: 'Global',
+      logo: '🏆',
+      region: 'UK',
       status: 'Active',
       tier: 'Premium',
       odds: 'Excellent',
@@ -94,193 +95,151 @@ export default function Bookmakers() {
           <div className="space-y-8">
             <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
               <TabsList className="grid w-full grid-cols-4 bg-gray-900/50 border-gray-700">
-            <TabsTrigger value="all" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">All Bookmakers</TabsTrigger>
-            <TabsTrigger value="premium" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Premium</TabsTrigger>
-            <TabsTrigger value="active" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Active</TabsTrigger>
-            <TabsTrigger value="connected" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Connected</TabsTrigger>
-          </TabsList>
+                <TabsTrigger value="all" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">All Bookmakers</TabsTrigger>
+                <TabsTrigger value="premium" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Premium</TabsTrigger>
+                <TabsTrigger value="featured" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Featured</TabsTrigger>
+                <TabsTrigger value="settings" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Settings</TabsTrigger>
+              </TabsList>
 
-          {/* Summary Cards */}
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium text-white">Total Network</CardTitle>
-                <Building className="h-4 w-4 text-[#00d4aa]" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold text-white">400</div>
-                <p className="text-xs text-gray-300">Bookmakers worldwide</p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium text-white">Active Now</CardTitle>
-                <CheckCircle className="h-4 w-4 text-[#00d4aa]" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold text-white">387</div>
-                <p className="text-xs text-gray-300">Currently connected</p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium text-white">Premium Tier</CardTitle>
-                <Star className="h-4 w-4 text-[#00d4aa]" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold text-white">156</div>
-                <p className="text-xs text-gray-300">Best odds quality</p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium text-white">New This Month</CardTitle>
-                <TrendingUp className="h-4 w-4 text-[#00d4aa]" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold text-white">23</div>
-                <p className="text-xs text-gray-300">Recently added</p>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Search and Filters */}
-          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-            <CardContent className="p-6">
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
-                  <Input
-                    placeholder="Search bookmakers..."
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                    className="pl-10 bg-white/10 border-white/20 text-white"
-                  />
-                </div>
-                
-                <Select value={selectedRegion} onValueChange={setSelectedRegion}>
-                  <SelectTrigger className="bg-white/10 border-white/20 text-white">
-                    <SelectValue placeholder="Select Region" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All Regions</SelectItem>
-                    <SelectItem value="Global">Global</SelectItem>
-                    <SelectItem value="Europe">Europe</SelectItem>
-                    <SelectItem value="USA">USA</SelectItem>
-                    <SelectItem value="Asia">Asia</SelectItem>
-                  </SelectContent>
-                </Select>
-
-                <Select value={selectedStatus} onValueChange={setSelectedStatus}>
-                  <SelectTrigger className="bg-white/10 border-white/20 text-white">
-                    <SelectValue placeholder="Select Status" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">All Status</SelectItem>
-                    <SelectItem value="Active">Active</SelectItem>
-                    <SelectItem value="Limited">Limited</SelectItem>
-                    <SelectItem value="Inactive">Inactive</SelectItem>
-                  </SelectContent>
-                </Select>
-
-                <Button variant="outline" className="border-white/20 text-white">
-                  <Filter className="h-4 w-4 mr-2" />
-                  Advanced Filters
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-
-          <TabsContent value={activeTab} className="space-y-6">
-            <div className="grid gap-6">
-              {mockBookmakers.map((bookmaker) => (
-                <Card key={bookmaker.id} className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-                  <CardContent className="p-6">
-                    <div className="flex items-start justify-between mb-4">
-                      <div className="flex items-start space-x-4">
-                        <div className="text-3xl">{bookmaker.logo}</div>
-                        <div>
-                          <h3 className="text-xl font-bold text-white">{bookmaker.name}</h3>
-                          <p className="text-gray-400">{bookmaker.region}</p>
-                          <div className="flex items-center space-x-2 mt-2">
-                            <Badge className="bg-purple-600 text-white">
-                              {bookmaker.tier}
-                            </Badge>
-                            <Badge className="bg-green-600 text-white">
-                              {bookmaker.status}
-                            </Badge>
-                            <Badge className="bg-green-600 text-white">
-                              API: {bookmaker.apiStatus}
-                            </Badge>
-                          </div>
+              <TabsContent value="all" className="space-y-6">
+                {/* Search and Filters */}
+                <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
+                  <CardHeader>
+                    <CardTitle className="text-white">Search & Filter</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid gap-4 md:grid-cols-3">
+                      <div className="space-y-2">
+                        <Label className="text-white">Search Bookmakers</Label>
+                        <div className="relative">
+                          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-4 w-4" />
+                          <Input 
+                            className="pl-10 bg-gray-800 border-gray-700 text-white" 
+                            placeholder="Search by name, region, or features..."
+                            value={searchTerm}
+                            onChange={(e) => setSearchTerm(e.target.value)}
+                          />
                         </div>
                       </div>
                       
-                      <div className="text-right">
-                        <p className="text-2xl font-bold text-[#00d4aa]">{bookmaker.opportunities}</p>
-                        <p className="text-sm text-gray-400">Opportunities</p>
-                        <p className="text-xs text-gray-500">Updated {bookmaker.lastUpdate}</p>
-                      </div>
-                    </div>
-                    
-                    <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-4">
-                      <div>
-                        <p className="text-gray-400 text-sm">Odds Quality</p>
-                        <p className="text-blue-400 font-semibold">{bookmaker.odds}</p>
-                      </div>
-                      <div>
-                        <p className="text-gray-400 text-sm">Betting Limits</p>
-                        <p className="text-white font-semibold">{bookmaker.limits}</p>
-                      </div>
-                      <div>
-                        <p className="text-gray-400 text-sm">Avg Margin</p>
-                        <p className="text-white font-semibold">{bookmaker.avgMargin}%</p>
-                      </div>
-                      <div>
-                        <p className="text-gray-400 text-sm">Sports Coverage</p>
-                        <p className="text-white font-semibold">{bookmaker.sports.length} sports</p>
-                      </div>
-                      <div className="flex justify-end">
-                        <Button className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90">
-                          View Details
-                        </Button>
-                      </div>
-                    </div>
-                    
-                    <div className="space-y-3">
-                      <div>
-                        <p className="text-gray-400 text-sm mb-2">Supported Sports:</p>
-                        <div className="flex flex-wrap gap-2">
-                          {bookmaker.sports.map((sport, index) => (
-                            <Badge key={index} variant="outline" className="border-gray-600 text-gray-300 text-xs">
-                              {sport}
-                            </Badge>
-                          ))}
-                        </div>
+                      <div className="space-y-2">
+                        <Label className="text-white">Region</Label>
+                        <Select value={selectedRegion} onValueChange={setSelectedRegion}>
+                          <SelectTrigger className="bg-gray-800 border-gray-700 text-white">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="all">All Regions</SelectItem>
+                            <SelectItem value="uk">United Kingdom</SelectItem>
+                            <SelectItem value="eu">Europe</SelectItem>
+                            <SelectItem value="global">Global</SelectItem>
+                          </SelectContent>
+                        </Select>
                       </div>
                       
-                      <div>
-                        <p className="text-gray-400 text-sm mb-2">Key Features:</p>
-                        <div className="flex flex-wrap gap-2">
-                          {bookmaker.features.map((feature, index) => (
-                            <Badge key={index} variant="outline" className="border-[#00d4aa] text-[#00d4aa] text-xs">
-                              {feature}
-                            </Badge>
-                          ))}
-                        </div>
+                      <div className="space-y-2">
+                        <Label className="text-white">Tier</Label>
+                        <Select value={selectedTier} onValueChange={setSelectedTier}>
+                          <SelectTrigger className="bg-gray-800 border-gray-700 text-white">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="all">All Tiers</SelectItem>
+                            <SelectItem value="premium">Premium</SelectItem>
+                            <SelectItem value="standard">Standard</SelectItem>
+                            <SelectItem value="basic">Basic</SelectItem>
+                          </SelectContent>
+                        </Select>
                       </div>
                     </div>
                   </CardContent>
                 </Card>
-              ))}
-            </div>
-          </TabsContent>
+
+                {/* Bookmakers List */}
+                <div className="grid gap-6 md:grid-cols-2">
+                  {mockBookmakers.map((bookmaker) => (
+                    <Card key={bookmaker.id} className="bg-gray-900/50 backdrop-blur-sm border-gray-700 hover:border-[#00d4aa]/50 transition-colors">
+                      <CardHeader>
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-3">
+                            <div className="text-3xl">{bookmaker.logo}</div>
+                            <div>
+                              <CardTitle className="text-white">{bookmaker.name}</CardTitle>
+                              <CardDescription className="text-gray-300">
+                                {bookmaker.region} • {bookmaker.tier} Tier
+                              </CardDescription>
+                            </div>
+                          </div>
+                          <Badge className="bg-green-600 text-white">
+                            {bookmaker.status}
+                          </Badge>
+                        </div>
+                      </CardHeader>
+                      <CardContent className="space-y-4">
+                        <div className="grid gap-4 md:grid-cols-2">
+                          <div className="space-y-2">
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-300">Odds Quality:</span>
+                              <span className="text-[#00d4aa] font-medium">{bookmaker.odds}</span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-300">Bet Limits:</span>
+                              <span className="text-white font-medium">{bookmaker.limits}</span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-300">API Status:</span>
+                              <span className="text-green-400 font-medium">{bookmaker.apiStatus}</span>
+                            </div>
+                          </div>
+                          
+                          <div className="space-y-2">
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-300">Avg Margin:</span>
+                              <span className="text-white font-medium">{bookmaker.avgMargin}%</span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-300">Opportunities:</span>
+                              <span className="text-[#00d4aa] font-medium">{bookmaker.opportunities}</span>
+                            </div>
+                            <div className="flex justify-between text-sm">
+                              <span className="text-gray-300">Last Update:</span>
+                              <span className="text-gray-400">{bookmaker.lastUpdate}</span>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        <div className="space-y-3">
+                          <div>
+                            <p className="text-gray-400 text-sm mb-2">Supported Sports:</p>
+                            <div className="flex flex-wrap gap-2">
+                              {bookmaker.sports.map((sport, index) => (
+                                <Badge key={index} variant="outline" className="border-gray-600 text-gray-300 text-xs">
+                                  {sport}
+                                </Badge>
+                              ))}
+                            </div>
+                          </div>
+                          
+                          <div>
+                            <p className="text-gray-400 text-sm mb-2">Key Features:</p>
+                            <div className="flex flex-wrap gap-2">
+                              {bookmaker.features.map((feature, index) => (
+                                <Badge key={index} variant="outline" className="border-[#00d4aa] text-[#00d4aa] text-xs">
+                                  {feature}
+                                </Badge>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              </TabsContent>
             </Tabs>
           </div>
         </div>
       </div>
-    )
+    </div>
+  )
 }
