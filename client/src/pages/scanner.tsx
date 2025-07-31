@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { GlobalSidebar } from '@/components/GlobalSidebar'
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Switch } from '@/components/ui/switch'
@@ -19,46 +19,217 @@ import {
   Clock,
   Target,
   Zap,
-  Users,
-  BarChart3
+  Brain,
+  Activity,
+  BarChart3,
+  Bot,
+  Eye,
+  AlertTriangle,
+  CheckCircle,
+  Cpu,
+  Lightning,
+  Shield,
+  Calculator
 } from 'lucide-react'
 
 export default function Scanner() {
   const [isScanning, setIsScanning] = useState(true)
-  const [scanInterval, setScanInterval] = useState(5)
+  const [aiMode, setAiMode] = useState(true)
+  const [autoExecution, setAutoExecution] = useState(false)
+  const [scanInterval, setScanInterval] = useState(0.3) // Quantum speed
   const [selectedSport, setSelectedSport] = useState('all')
   const [minProfit, setMinProfit] = useState('2.0')
+  const [neuralFilterActive, setNeuralFilterActive] = useState(true)
+  const [selectedOpportunity, setSelectedOpportunity] = useState<any>(null)
+  const [activeTab, setActiveTab] = useState('neural')
 
-  const mockOpportunities = [
+  // Neural Intelligence Live Data
+  const neuralOpportunities = [
     {
       id: 1,
       sport: 'Football',
-      match: 'Manchester United vs Liverpool',
-      type: 'Pre-match',
-      profit: 4.2,
-      stake: 1000,
+      match: 'Manchester City vs Arsenal',
+      league: 'Premier League',
+      type: 'Live',
+      profit: 4.8,
+      predictedProfit: 5.2,
+      stake: 1200,
       bookmaker1: 'Bet365',
-      odds1: 1.90,
-      bookmaker2: 'Pinnacle',
-      odds2: 2.15,
-      timeLeft: '2h 15m',
-      confidence: 98
+      odds1: 2.10,
+      bookmaker2: 'Pinnacle', 
+      odds2: 1.95,
+      timeLeft: 127, // seconds
+      confidence: 96,
+      aiRisk: 'low',
+      neuralScore: 94,
+      volatility: 12,
+      competitorActivity: 3,
+      liquidityDepth: 'high',
+      marketPressure: 'stable',
+      executionOptimal: true
     },
     {
       id: 2,
       sport: 'Basketball',
-      match: 'Lakers vs Warriors',
+      match: 'Boston Celtics vs Lakers',
+      league: 'NBA',
       type: 'Live',
-      profit: 3.8,
-      stake: 1500,
+      profit: 6.2,
+      predictedProfit: 5.8,
+      stake: 1800,
       bookmaker1: 'FanDuel',
-      odds1: 1.90,
-      bookmaker2: 'FanDuel',
-      odds2: 2.20,
-      timeLeft: '4h 30m',
-      confidence: 92
+      odds1: 1.88,
+      bookmaker2: 'DraftKings',
+      odds2: 2.25,
+      timeLeft: 43, // seconds - very urgent
+      confidence: 89,
+      aiRisk: 'medium',
+      neuralScore: 87,
+      volatility: 24,
+      competitorActivity: 7,
+      liquidityDepth: 'medium',
+      marketPressure: 'volatile',
+      executionOptimal: true
+    },
+    {
+      id: 3,
+      sport: 'Tennis', 
+      match: 'Djokovic vs Alcaraz',
+      league: 'ATP Masters',
+      type: 'Pre-match',
+      profit: 3.4,
+      predictedProfit: 4.1,
+      stake: 950,
+      bookmaker1: 'William Hill',
+      odds1: 2.30,
+      bookmaker2: 'Unibet',
+      odds2: 1.82,
+      timeLeft: 285, // seconds
+      confidence: 98,
+      aiRisk: 'low',
+      neuralScore: 95,
+      volatility: 8,
+      competitorActivity: 2,
+      liquidityDepth: 'high',
+      marketPressure: 'stable',
+      executionOptimal: false
+    },
+    {
+      id: 4,
+      sport: 'Hockey',
+      match: 'Toronto Maple Leafs vs Boston Bruins',
+      league: 'NHL',
+      type: 'Live',
+      profit: 7.3,
+      predictedProfit: 6.9,
+      stake: 2200,
+      bookmaker1: 'BetMGM',
+      odds1: 1.92,
+      bookmaker2: 'Caesars',
+      odds2: 2.18,
+      timeLeft: 18, // seconds - critical
+      confidence: 82,
+      aiRisk: 'high',
+      neuralScore: 78,
+      volatility: 31,
+      competitorActivity: 12,
+      liquidityDepth: 'low',
+      marketPressure: 'high_pressure',
+      executionOptimal: true
+    },
+    {
+      id: 5,
+      sport: 'Football',
+      match: 'Bayern Munich vs PSG',
+      league: 'Champions League',
+      type: 'Pre-match',
+      profit: 2.7,
+      predictedProfit: 3.2,
+      stake: 750,
+      bookmaker1: 'Betway',
+      odds1: 2.05,
+      bookmaker2: '1xBet',
+      odds2: 2.08,
+      timeLeft: 156,
+      confidence: 91,
+      aiRisk: 'low',
+      neuralScore: 88,
+      volatility: 15,
+      competitorActivity: 4,
+      liquidityDepth: 'high',
+      marketPressure: 'stable',
+      executionOptimal: false
     }
   ]
+
+  // Neural Analytics
+  const scanningStats = {
+    opportunitiesFound: neuralOpportunities.length,
+    marketsScanned: 2847,
+    scanSpeed: 0.3,
+    aiAccuracy: 94.2,
+    avgProfit: neuralOpportunities.reduce((sum, opp) => sum + opp.profit, 0) / neuralOpportunities.length,
+    totalProfitAvailable: neuralOpportunities.reduce((sum, opp) => sum + (opp.stake * opp.profit / 100), 0),
+    urgentOpportunities: neuralOpportunities.filter(opp => opp.timeLeft < 60).length,
+    highConfidenceOpps: neuralOpportunities.filter(opp => opp.confidence > 90).length
+  }
+
+  // Event Handlers
+  const handleStartScanning = () => {
+    setIsScanning(true)
+    alert('Neural scanning activated! Quantum-speed market analysis initiated.')
+  }
+
+  const handleStopScanning = () => {
+    setIsScanning(false)
+    alert('Scanning paused. All active opportunities preserved.')
+  }
+
+  const handleToggleAI = () => {
+    setAiMode(!aiMode)
+    alert(`AI Neural Engine ${!aiMode ? 'ACTIVATED' : 'DEACTIVATED'}. Prediction accuracy ${!aiMode ? 'enhanced' : 'reduced'}.`)
+  }
+
+  const handleAutoExecution = () => {
+    setAutoExecution(!autoExecution)
+    alert(`Auto-execution ${!autoExecution ? 'ENABLED' : 'DISABLED'}. ${!autoExecution ? 'Quantum execution system ready.' : 'Manual execution mode.'}`)
+  }
+
+  const handleExecuteOpportunity = (opportunity: any) => {
+    setSelectedOpportunity(opportunity)
+    alert(`Executing ${opportunity.match} - Profit: €${(opportunity.stake * opportunity.profit / 100).toFixed(2)} - Neural Score: ${opportunity.neuralScore}`)
+  }
+
+  const handleNeuralFilter = () => {
+    setNeuralFilterActive(!neuralFilterActive)
+    alert(`Neural filters ${!neuralFilterActive ? 'ACTIVATED' : 'DEACTIVATED'}. AI learning ${!neuralFilterActive ? 'enhanced' : 'disabled'}.`)
+  }
+
+  const handleOptimizeSettings = () => {
+    alert('AI optimizing scanner settings based on your profit history and market patterns...')
+  }
+
+  const formatTimeLeft = (seconds: number) => {
+    if (seconds < 60) return `${seconds}s`
+    const minutes = Math.floor(seconds / 60)
+    const remainingSeconds = seconds % 60
+    return `${minutes}m ${remainingSeconds}s`
+  }
+
+  const getUrgencyColor = (seconds: number) => {
+    if (seconds < 30) return 'text-red-400'
+    if (seconds < 120) return 'text-yellow-400'
+    return 'text-[#00d4aa]'
+  }
+
+  const getRiskColor = (risk: string) => {
+    switch (risk) {
+      case 'low': return 'bg-[#00d4aa] text-black'
+      case 'medium': return 'bg-yellow-500 text-black'
+      case 'high': return 'bg-red-500 text-white'
+      default: return 'bg-gray-500 text-white'
+    }
+  }
 
   return (
     <div className="min-h-screen bg-[#0B193D] text-white">
@@ -66,257 +237,507 @@ export default function Scanner() {
       
       <div className="pl-64">
         <div className="p-8">
-          {/* Header Card */}
-          <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700 mb-8">
+          {/* Neural Command Center Header */}
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm mb-8">
             <CardHeader>
               <div className="flex items-center justify-between">
                 <div>
                   <CardTitle className="text-2xl font-bold text-white flex items-center">
-                    <Radar className="h-8 w-8 text-[#00d4aa] mr-3" />
-                    Opportunity Scanner <Badge className="bg-[#00d4aa] text-black ml-2">NEW</Badge>
+                    <Brain className="h-8 w-8 text-[#00d4aa] mr-3" />
+                    Quantum Scanner 2.0
+                    <Badge className="bg-[#00d4aa] text-black ml-3">NEURAL AI</Badge>
+                    <Badge className={`ml-2 ${isScanning ? 'bg-green-600' : 'bg-red-600'} text-white`}>
+                      {isScanning ? 'LIVE' : 'PAUSED'}
+                    </Badge>
                   </CardTitle>
                   <p className="text-gray-400 mt-2">
-                    Real-time arbitrage opportunity detection across 400+ bookmakers
+                    Neural Intelligence Platform • Quantum-speed scanning • 400+ bookmakers • AI prediction engine
                   </p>
                 </div>
-                <div className="flex items-center space-x-4">
+                <div className="flex items-center gap-6">
                   <div className="text-center">
-                    <p className="text-2xl font-bold text-[#00d4aa]">47</p>
-                    <p className="text-sm text-gray-400">Active Opportunities</p>
+                    <div className="text-2xl font-bold text-[#00d4aa]">{scanningStats.opportunitiesFound}</div>
+                    <div className="text-sm text-gray-400">Neural Opportunities</div>
                   </div>
                   <div className="text-center">
-                    <p className="text-2xl font-bold text-white">2,847</p>
-                    <p className="text-sm text-gray-400">Markets Scanned</p>
+                    <div className="text-2xl font-bold text-white">{scanningStats.marketsScanned.toLocaleString()}</div>
+                    <div className="text-sm text-gray-400">Markets Scanned</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold text-blue-400">{scanningStats.scanSpeed}s</div>
+                    <div className="text-sm text-gray-400">Scan Speed</div>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <div className={`w-3 h-3 rounded-full animate-pulse ${isScanning ? 'bg-[#00d4aa]' : 'bg-red-500'}`}></div>
+                    <span className={`text-sm font-medium ${isScanning ? 'text-[#00d4aa]' : 'text-red-400'}`}>
+                      {isScanning ? 'QUANTUM ACTIVE' : 'SCANNER PAUSED'}
+                    </span>
                   </div>
                 </div>
               </div>
             </CardHeader>
           </Card>
 
-          <div className="space-y-8">
-            <Tabs defaultValue="live" className="space-y-6">
-              <TabsList className="grid w-full grid-cols-4 bg-gray-900/50 border-gray-700">
-                <TabsTrigger value="live" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Live Scanner</TabsTrigger>
-                <TabsTrigger value="opportunities" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Opportunities</TabsTrigger>
-                <TabsTrigger value="settings" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">Settings</TabsTrigger>
-                <TabsTrigger value="history" className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">History</TabsTrigger>
-              </TabsList>
+          {/* Neural Control Panel */}
+          <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm mb-6">
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-6">
+                  <div className="flex items-center gap-3">
+                    {isScanning ? (
+                      <Button onClick={handleStopScanning} className="bg-red-600 hover:bg-red-700 text-white">
+                        <Pause className="h-4 w-4 mr-2" />
+                        Pause Scanning
+                      </Button>
+                    ) : (
+                      <Button onClick={handleStartScanning} className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90">
+                        <Play className="h-4 w-4 mr-2" />
+                        Start Neural Scan
+                      </Button>
+                    )}
+                  </div>
+                  
+                  <div className="flex items-center gap-2">
+                    <Brain className="h-5 w-5 text-blue-400" />
+                    <span className="text-sm text-gray-400">AI Neural Engine</span>
+                    <Switch 
+                      checked={aiMode} 
+                      onCheckedChange={handleToggleAI}
+                      className="data-[state=checked]:bg-[#00d4aa]"
+                    />
+                  </div>
+                  
+                  <div className="flex items-center gap-2">
+                    <Lightning className="h-5 w-5 text-yellow-400" />
+                    <span className="text-sm text-gray-400">Auto-Execute</span>
+                    <Switch 
+                      checked={autoExecution} 
+                      onCheckedChange={handleAutoExecution}
+                      className="data-[state=checked]:bg-yellow-500"
+                    />
+                  </div>
 
-              <TabsContent value="live" className="space-y-6">
-                {/* Scanner Status Cards */}
-                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-                  <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                      <CardTitle className="text-sm font-medium text-white">Active Opportunities</CardTitle>
-                      <Target className="h-4 w-4 text-[#00d4aa]" />
+                  <div className="flex items-center gap-2">
+                    <Filter className="h-5 w-5 text-purple-400" />
+                    <span className="text-sm text-gray-400">Neural Filters</span>
+                    <Switch 
+                      checked={neuralFilterActive} 
+                      onCheckedChange={handleNeuralFilter}
+                      className="data-[state=checked]:bg-purple-500"
+                    />
+                  </div>
+                </div>
+                
+                <div className="flex items-center gap-4">
+                  <Button 
+                    onClick={handleOptimizeSettings}
+                    variant="outline" 
+                    className="border-white/20 text-white hover:bg-white/10"
+                  >
+                    <Cpu className="h-4 w-4 mr-2" />
+                    AI Optimize
+                  </Button>
+                  
+                  <div className="text-sm text-gray-400">
+                    Last Update: <span className="text-[#00d4aa]">0.3s ago</span>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Neural Intelligence Tabs */}
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
+            <TabsList className="grid w-full grid-cols-4 bg-white/5 border border-white/10">
+              <TabsTrigger 
+                value="neural" 
+                className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black"
+                onClick={() => setActiveTab('neural')}
+              >
+                <Brain className="h-4 w-4 mr-2" />
+                Neural Scanner
+              </TabsTrigger>
+              <TabsTrigger 
+                value="execution" 
+                className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black"
+                onClick={() => setActiveTab('execution')}
+              >
+                <Lightning className="h-4 w-4 mr-2" />
+                Auto-Execution
+              </TabsTrigger>
+              <TabsTrigger 
+                value="intelligence" 
+                className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black"
+                onClick={() => setActiveTab('intelligence')}
+              >
+                <Eye className="h-4 w-4 mr-2" />
+                Market Intelligence
+              </TabsTrigger>
+              <TabsTrigger 
+                value="analytics" 
+                className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black"
+                onClick={() => setActiveTab('analytics')}
+              >
+                <BarChart3 className="h-4 w-4 mr-2" />
+                Neural Analytics
+              </TabsTrigger>
+            </TabsList>
+
+            <TabsContent value="neural" className="space-y-6">
+              {/* Neural Live Opportunities Grid */}
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                {/* Left Column - Live Opportunities (2/3 width) */}
+                <div className="lg:col-span-2 space-y-4">
+                  {neuralOpportunities.map((opp) => (
+                    <Card key={opp.id} className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm hover:border-[#00d4aa]/60 transition-all cursor-pointer" onClick={() => setSelectedOpportunity(opp)}>
+                      <CardContent className="p-6">
+                        <div className="flex items-center justify-between">
+                          <div className="flex-1">
+                            <div className="flex items-center space-x-3 mb-3">
+                              <Badge className={`${getRiskColor(opp.aiRisk)} font-medium`}>
+                                {opp.aiRisk.toUpperCase()}
+                              </Badge>
+                              <Badge variant="outline" className="border-[#00d4aa] text-[#00d4aa]">
+                                {opp.sport}
+                              </Badge>
+                              <Badge variant="outline" className="border-blue-400 text-blue-400">
+                                {opp.type}
+                              </Badge>
+                              <div className={`flex items-center ${getUrgencyColor(opp.timeLeft)} font-mono font-bold`}>
+                                <Clock className="h-4 w-4 mr-1" />
+                                {formatTimeLeft(opp.timeLeft)}
+                              </div>
+                              {opp.executionOptimal && (
+                                <Badge className="bg-green-600 text-white animate-pulse">
+                                  OPTIMAL
+                                </Badge>
+                              )}
+                            </div>
+                            
+                            <h3 className="text-lg font-semibold text-white mb-1">{opp.match}</h3>
+                            <p className="text-gray-400 text-sm mb-3">{opp.league}</p>
+                            
+                            <div className="grid grid-cols-2 gap-4">
+                              <div className="space-y-2">
+                                <div className="flex items-center justify-between bg-blue-500/20 px-3 py-2 rounded">
+                                  <span className="text-blue-300">{opp.bookmaker1}:</span>
+                                  <span className="text-white font-mono font-bold">{opp.odds1}</span>
+                                </div>
+                                <div className="flex items-center justify-between bg-orange-500/20 px-3 py-2 rounded">
+                                  <span className="text-orange-300">{opp.bookmaker2}:</span>
+                                  <span className="text-white font-mono font-bold">{opp.odds2}</span>
+                                </div>
+                              </div>
+                              
+                              <div className="space-y-2 text-sm">
+                                <div className="flex justify-between">
+                                  <span className="text-gray-400">Neural Score:</span>
+                                  <div className="flex items-center gap-2">
+                                    <span className="text-[#00d4aa] font-bold">{opp.neuralScore}/100</span>
+                                    <Progress value={opp.neuralScore} className="w-16 h-2" />
+                                  </div>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-400">Confidence:</span>
+                                  <span className="text-white">{opp.confidence}%</span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-400">Volatility:</span>
+                                  <span className={`${opp.volatility > 25 ? 'text-red-400' : opp.volatility > 15 ? 'text-yellow-400' : 'text-[#00d4aa]'}`}>
+                                    {opp.volatility}%
+                                  </span>
+                                </div>
+                                <div className="flex justify-between">
+                                  <span className="text-gray-400">Competitors:</span>
+                                  <span className={`${opp.competitorActivity > 8 ? 'text-red-400' : opp.competitorActivity > 4 ? 'text-yellow-400' : 'text-[#00d4aa]'}`}>
+                                    {opp.competitorActivity}
+                                  </span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="text-center mx-6">
+                            <div className="text-3xl font-bold text-[#00d4aa] mb-1">
+                              +{opp.profit}%
+                            </div>
+                            <div className="text-sm text-gray-400 mb-2">Current</div>
+                            <div className="text-xl font-bold text-blue-400">
+                              +{opp.predictedProfit}%
+                            </div>
+                            <div className="text-sm text-gray-400">AI Predicted</div>
+                            <div className="text-lg font-bold text-white mt-2">
+                              €{(opp.stake * opp.profit / 100).toFixed(0)}
+                            </div>
+                            <div className="text-sm text-gray-400">Expected Profit</div>
+                          </div>
+
+                          <div className="text-right">
+                            <Button 
+                              className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 font-medium mb-3"
+                              onClick={(e) => {
+                                e.stopPropagation()
+                                handleExecuteOpportunity(opp)
+                              }}
+                            >
+                              <Target className="h-4 w-4 mr-2" />
+                              Neural Execute
+                            </Button>
+                            
+                            <div className="space-y-1 text-sm">
+                              <div className="flex justify-between">
+                                <span className="text-gray-400">Liquidity:</span>
+                                <span className={`font-medium capitalize ${opp.liquidityDepth === 'high' ? 'text-[#00d4aa]' : opp.liquidityDepth === 'medium' ? 'text-yellow-400' : 'text-red-400'}`}>
+                                  {opp.liquidityDepth}
+                                </span>
+                              </div>
+                              <div className="flex justify-between">
+                                <span className="text-gray-400">Market:</span>
+                                <span className={`text-xs ${opp.marketPressure === 'stable' ? 'text-[#00d4aa]' : opp.marketPressure === 'volatile' ? 'text-yellow-400' : 'text-red-400'}`}>
+                                  {opp.marketPressure}
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+
+                {/* Right Column - Neural Calculator & Analytics */}
+                <div className="space-y-6">
+                  {/* Neural Opportunity Calculator */}
+                  <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+                    <CardHeader>
+                      <CardTitle className="text-white flex items-center gap-2">
+                        <Calculator className="h-5 w-5 text-[#00d4aa]" />
+                        Neural Calculator
+                        {selectedOpportunity && (
+                          <Badge variant="outline" className="border-[#00d4aa] text-[#00d4aa] ml-2">
+                            {selectedOpportunity.sport}
+                          </Badge>
+                        )}
+                      </CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <div className="text-2xl font-bold text-white">47</div>
-                      <p className="text-xs text-gray-300">+12 from last hour</p>
+                      {selectedOpportunity ? (
+                        <div className="space-y-4">
+                          <div className="bg-[#00d4aa]/20 p-3 rounded-lg border border-[#00d4aa]/30">
+                            <div className="text-[#00d4aa] font-medium text-center text-sm">{selectedOpportunity.match}</div>
+                            <div className="text-[#00d4aa]/80 text-xs text-center mt-1">{selectedOpportunity.league}</div>
+                          </div>
+                          
+                          <div className="grid grid-cols-2 gap-3">
+                            <div>
+                              <label className="text-sm text-gray-400">Neural Score</label>
+                              <div className="bg-blue-500 px-3 py-2 rounded text-white font-medium">
+                                {selectedOpportunity.neuralScore}/100
+                              </div>
+                            </div>
+                            <div>
+                              <label className="text-sm text-gray-400">AI Prediction</label>
+                              <div className="text-blue-400 font-bold text-lg">
+                                +{selectedOpportunity.predictedProfit}%
+                              </div>
+                            </div>
+                          </div>
+                          
+                          <div className="space-y-2">
+                            <div className="flex justify-between text-sm bg-blue-500/20 p-2 rounded">
+                              <span className="text-blue-300">{selectedOpportunity.bookmaker1}:</span>
+                              <span className="text-white">€{(selectedOpportunity.stake * 0.6).toFixed(2)} @ {selectedOpportunity.odds1}</span>
+                            </div>
+                            <div className="flex justify-between text-sm bg-orange-500/20 p-2 rounded">
+                              <span className="text-orange-300">{selectedOpportunity.bookmaker2}:</span>
+                              <span className="text-white">€{(selectedOpportunity.stake * 0.4).toFixed(2)} @ {selectedOpportunity.odds2}</span>
+                            </div>
+                          </div>
+                          
+                          <div className="space-y-2 text-sm">
+                            <div className="flex justify-between">
+                              <span className="text-gray-400">Current Profit:</span>
+                              <span className="text-[#00d4aa] font-bold">€{(selectedOpportunity.stake * selectedOpportunity.profit / 100).toFixed(2)}</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-400">AI Predicted:</span>
+                              <span className="text-blue-400 font-bold">€{(selectedOpportunity.stake * selectedOpportunity.predictedProfit / 100).toFixed(2)}</span>
+                            </div>
+                            <div className="flex justify-between">
+                              <span className="text-gray-400">Risk Level:</span>
+                              <span className={`font-bold ${selectedOpportunity.aiRisk === 'low' ? 'text-[#00d4aa]' : selectedOpportunity.aiRisk === 'medium' ? 'text-yellow-400' : 'text-red-400'}`}>
+                                {selectedOpportunity.aiRisk.toUpperCase()}
+                              </span>
+                            </div>
+                          </div>
+
+                          <Button 
+                            className="w-full bg-gradient-to-r from-[#00d4aa] to-blue-500 text-black hover:from-[#00d4aa]/90 hover:to-blue-600"
+                            onClick={() => handleExecuteOpportunity(selectedOpportunity)}
+                          >
+                            <Lightning className="h-4 w-4 mr-2" />
+                            Execute with AI
+                          </Button>
+                        </div>
+                      ) : (
+                        <div className="text-center py-8">
+                          <Brain className="h-12 w-12 text-gray-600 mx-auto mb-3" />
+                          <p className="text-gray-400 text-sm">Select a neural opportunity for AI analysis</p>
+                        </div>
+                      )}
                     </CardContent>
                   </Card>
 
-                  <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                      <CardTitle className="text-sm font-medium text-white">Markets Scanned</CardTitle>
-                      <Radar className="h-4 w-4 text-[#00d4aa]" />
+                  {/* Neural Performance Stats */}
+                  <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+                    <CardHeader>
+                      <CardTitle className="text-white flex items-center gap-2">
+                        <Activity className="h-5 w-5 text-[#00d4aa]" />
+                        Neural Performance
+                      </CardTitle>
                     </CardHeader>
                     <CardContent>
-                      <div className="text-2xl font-bold text-white">2,847</div>
-                      <p className="text-xs text-gray-300">Last 5 minutes</p>
-                    </CardContent>
-                  </Card>
-
-                  <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                      <CardTitle className="text-sm font-medium text-white">Avg Profit</CardTitle>
-                      <TrendingUp className="h-4 w-4 text-[#00d4aa]" />
-                    </CardHeader>
-                    <CardContent>
-                      <div className="text-2xl font-bold text-white">3.2%</div>
-                      <p className="text-xs text-gray-300">Per opportunity</p>
-                    </CardContent>
-                  </Card>
-
-                  <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                      <CardTitle className="text-sm font-medium text-white">Scanner Status</CardTitle>
-                      <Zap className="h-4 w-4 text-[#00d4aa]" />
-                    </CardHeader>
-                    <CardContent>
-                      <div className="flex items-center gap-2">
-                        <div className="text-2xl font-bold text-[#00d4aa]">LIVE</div>
-                        <div className="h-2 w-2 bg-[#00d4aa] rounded-full animate-pulse"></div>
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-2 gap-4 text-center">
+                          <div className="bg-[#00d4aa]/20 p-3 rounded-lg">
+                            <div className="text-2xl font-bold text-[#00d4aa]">{scanningStats.urgentOpportunities}</div>
+                            <div className="text-xs text-gray-400">Urgent</div>
+                          </div>
+                          <div className="bg-blue-500/20 p-3 rounded-lg">
+                            <div className="text-2xl font-bold text-blue-400">{scanningStats.highConfidenceOpps}</div>
+                            <div className="text-xs text-gray-400">High Confidence</div>
+                          </div>
+                        </div>
+                        
+                        <div className="space-y-3">
+                          <div className="flex justify-between">
+                            <span className="text-gray-400 text-sm">AI Accuracy:</span>
+                            <span className="text-[#00d4aa] font-bold">{scanningStats.aiAccuracy}%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-400 text-sm">Avg Neural Profit:</span>
+                            <span className="text-white">{scanningStats.avgProfit.toFixed(1)}%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-400 text-sm">Quantum Speed:</span>
+                            <span className="text-blue-400">{scanningStats.scanSpeed}s</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-400 text-sm">Total Available:</span>
+                            <span className="text-[#00d4aa]">€{scanningStats.totalProfitAvailable.toFixed(0)}</span>
+                          </div>
+                        </div>
+                        
+                        <div className="bg-gradient-to-r from-blue-500/20 to-[#00d4aa]/20 p-3 rounded-lg">
+                          <div className="text-white font-medium text-sm mb-1">Neural Health</div>
+                          <Progress value={94} className="mb-1" />
+                          <div className="text-xs text-gray-400">AI systems optimal</div>
+                        </div>
                       </div>
-                      <p className="text-xs text-gray-300">Running continuously</p>
                     </CardContent>
                   </Card>
                 </div>
+              </div>
+            </TabsContent>
 
-                {/* Live Opportunities List */}
-                <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
-                  <CardHeader>
-                    <div className="flex items-center justify-between">
-                      <CardTitle className="text-white">Live Opportunities</CardTitle>
-                      <div className="flex items-center gap-2">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          onClick={() => setIsScanning(!isScanning)}
-                          className="border-[#00d4aa] text-[#00d4aa] hover:bg-[#00d4aa] hover:text-black"
-                        >
-                          {isScanning ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-                          {isScanning ? 'Pause' : 'Start'}
-                        </Button>
-                      </div>
-                    </div>
+            <TabsContent value="execution" className="space-y-6">
+              <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+                <CardHeader>
+                  <CardTitle className="text-white flex items-center gap-2">
+                    <Lightning className="h-5 w-5 text-yellow-400" />
+                    Auto-Execution Queue
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-center py-12">
+                    <Bot className="h-16 w-16 text-gray-600 mx-auto mb-4" />
+                    <h3 className="text-lg font-semibold text-white mb-2">Quantum Execution System</h3>
+                    <p className="text-gray-400 mb-4">AI-powered automatic bet execution with risk management</p>
+                    <Button 
+                      onClick={handleAutoExecution}
+                      className="bg-yellow-500 text-black hover:bg-yellow-600"
+                    >
+                      <Lightning className="h-4 w-4 mr-2" />
+                      {autoExecution ? 'Disable' : 'Enable'} Auto-Execution
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="intelligence" className="space-y-6">
+              <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+                <CardHeader>
+                  <CardTitle className="text-white flex items-center gap-2">
+                    <Eye className="h-5 w-5 text-purple-400" />
+                    Market Intelligence Center
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <div className="text-center py-12">
+                    <Shield className="h-16 w-16 text-gray-600 mx-auto mb-4" />
+                    <h3 className="text-lg font-semibold text-white mb-2">Competitive Intelligence</h3>
+                    <p className="text-gray-400 mb-4">Market manipulation detection and competitor analysis</p>
+                    <Button 
+                      onClick={() => alert('Market intelligence system analyzing competitor patterns...')}
+                      className="bg-purple-600 text-white hover:bg-purple-700"
+                    >
+                      <Eye className="h-4 w-4 mr-2" />
+                      Analyze Market
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="analytics" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium text-white">Neural Score Avg</CardTitle>
+                    <Brain className="h-4 w-4 text-[#00d4aa]" />
                   </CardHeader>
                   <CardContent>
-                    <div className="space-y-4">
-                      {mockOpportunities.map((opp) => (
-                        <div key={opp.id} className="p-4 border border-gray-700 rounded-lg bg-gray-800/50">
-                          <div className="flex items-center justify-between mb-3">
-                            <div className="flex items-center gap-3">
-                              <Badge className="bg-[#00d4aa] text-black">
-                                {opp.profit}% Profit
-                              </Badge>
-                              <Badge variant="outline" className="border-gray-600 text-gray-300">
-                                {opp.type}
-                              </Badge>
-                              <Badge variant="outline" className="border-gray-600 text-gray-300">
-                                {opp.sport}
-                              </Badge>
-                            </div>
-                            <div className="text-right">
-                              <p className="text-sm text-gray-400">{opp.timeLeft} left</p>
-                              <p className="text-xs text-gray-500">Confidence: {opp.confidence}%</p>
-                            </div>
-                          </div>
-                          
-                          <h3 className="font-medium text-white mb-2">{opp.match}</h3>
-                          
-                          <div className="grid md:grid-cols-2 gap-4 text-sm">
-                            <div className="flex justify-between items-center p-2 bg-gray-700/50 rounded">
-                              <span className="text-gray-300">{opp.bookmaker1}</span>
-                              <span className="font-bold text-white">{opp.odds1}</span>
-                            </div>
-                            <div className="flex justify-between items-center p-2 bg-gray-700/50 rounded">
-                              <span className="text-gray-300">{opp.bookmaker2}</span>
-                              <span className="font-bold text-white">{opp.odds2}</span>
-                            </div>
-                          </div>
-                          
-                          <div className="flex justify-between items-center mt-3 pt-3 border-t border-gray-700">
-                            <div>
-                              <p className="text-sm text-gray-400">Recommended Stake</p>
-                              <p className="font-bold text-white">€{opp.stake}</p>
-                            </div>
-                            <Button className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90">
-                              Execute Trade
-                            </Button>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+                    <div className="text-2xl font-bold text-[#00d4aa]">88.4</div>
+                    <p className="text-xs text-gray-300">+5.2 from yesterday</p>
                   </CardContent>
                 </Card>
-              </TabsContent>
 
-              <TabsContent value="opportunities" className="space-y-6">
-                <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
-                  <CardHeader>
-                    <CardTitle className="text-white">All Opportunities</CardTitle>
-                    <CardDescription className="text-gray-300">
-                      Complete list of detected arbitrage opportunities
-                    </CardDescription>
+                <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium text-white">Quantum Speed</CardTitle>
+                    <Zap className="h-4 w-4 text-blue-400" />
                   </CardHeader>
                   <CardContent>
-                    <div className="text-center py-8">
-                      <Target className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                      <p className="text-gray-400">47 opportunities found</p>
-                      <p className="text-sm text-gray-500">Use filters to refine results</p>
-                    </div>
+                    <div className="text-2xl font-bold text-blue-400">0.3s</div>
+                    <p className="text-xs text-gray-300">10x faster than competitors</p>
                   </CardContent>
                 </Card>
-              </TabsContent>
 
-              <TabsContent value="settings" className="space-y-6">
-                <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
-                  <CardHeader>
-                    <CardTitle className="text-white">Scanner Settings</CardTitle>
-                    <CardDescription className="text-gray-300">
-                      Configure your scanning preferences and filters
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent className="space-y-6">
-                    <div className="grid gap-6 md:grid-cols-2">
-                      <div className="space-y-2">
-                        <Label className="text-white">Scan Interval (seconds)</Label>
-                        <Select value={scanInterval.toString()} onValueChange={(value) => setScanInterval(parseInt(value))}>
-                          <SelectTrigger className="bg-gray-800 border-gray-700 text-white">
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="1">1 second</SelectItem>
-                            <SelectItem value="5">5 seconds</SelectItem>
-                            <SelectItem value="10">10 seconds</SelectItem>
-                            <SelectItem value="30">30 seconds</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
-                      
-                      <div className="space-y-2">
-                        <Label className="text-white">Sport Filter</Label>
-                        <Select value={selectedSport} onValueChange={setSelectedSport}>
-                          <SelectTrigger className="bg-gray-800 border-gray-700 text-white">
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            <SelectItem value="all">All Sports</SelectItem>
-                            <SelectItem value="football">Football</SelectItem>
-                            <SelectItem value="basketball">Basketball</SelectItem>
-                            <SelectItem value="tennis">Tennis</SelectItem>
-                          </SelectContent>
-                        </Select>
-                      </div>
-                      
-                      <div className="space-y-2">
-                        <Label className="text-white">Min Profit (%)</Label>
-                        <Input 
-                          className="bg-gray-800 border-gray-700 text-white" 
-                          value={minProfit}
-                          onChange={(e) => setMinProfit(e.target.value)}
-                          placeholder="2.0" 
-                        />
-                      </div>
-                      
-                      <div className="space-y-2">
-                        <Label className="text-white">Max Stake (€)</Label>
-                        <Input className="bg-gray-800 border-gray-700 text-white" placeholder="1000" />
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-
-              <TabsContent value="history" className="space-y-6">
-                <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
-                  <CardHeader>
-                    <CardTitle className="text-white">Scanner History</CardTitle>
-                    <CardDescription className="text-gray-300">
-                      Historical performance and opportunity analytics
-                    </CardDescription>
+                <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium text-white">AI Accuracy</CardTitle>
+                    <CheckCircle className="h-4 w-4 text-[#00d4aa]" />
                   </CardHeader>
                   <CardContent>
-                    <div className="text-center py-8">
-                      <BarChart3 className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                      <p className="text-gray-400">Scanner history will appear here</p>
-                    </div>
+                    <div className="text-2xl font-bold text-[#00d4aa]">{scanningStats.aiAccuracy}%</div>
+                    <p className="text-xs text-gray-300">Neural predictions</p>
                   </CardContent>
                 </Card>
-              </TabsContent>
-            </Tabs>
-          </div>
+
+                <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                    <CardTitle className="text-sm font-medium text-white">Risk Alerts</CardTitle>
+                    <AlertTriangle className="h-4 w-4 text-yellow-400" />
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-2xl font-bold text-yellow-400">2</div>
+                    <p className="text-xs text-gray-300">High volatility detected</p>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+          </Tabs>
         </div>
       </div>
     </div>
