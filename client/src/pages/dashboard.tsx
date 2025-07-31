@@ -94,6 +94,14 @@ export default function Dashboard() {
     setExpandedEvent(expandedEvent === index ? null : index)
   }
 
+  const handlePlaceAllBets = () => {
+    alert(`Placing all bets for ${activeSection} section!`)
+  }
+
+  const handlePlaceBet = (event: any) => {
+    alert(`Placing bet for ${event.match}!`)
+  }
+
   return (
     <div className="min-h-screen bg-[#0B193D] text-white">
       <GlobalSidebar />
@@ -215,12 +223,12 @@ export default function Dashboard() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {/* Three-Section Bar */}
-              <div className="grid grid-cols-3 gap-0 mb-8">
+              {/* Three-Section Bar - Reduced Height */}
+              <div className="grid grid-cols-3 gap-0 mb-6">
                 <button 
-                  className={`p-4 text-center transition-all border-b-2 ${
+                  className={`p-2 text-center transition-all border-b-2 ${
                     activeSection === 'pre-match' 
-                      ? 'bg-blue-500/20 border-blue-500 text-blue-400' 
+                      ? 'bg-[#00d4aa]/20 border-[#00d4aa] text-[#00d4aa]' 
                       : 'bg-gray-900/30 border-gray-600 text-gray-400 hover:bg-gray-800/50'
                   }`}
                   onClick={() => setActiveSection('pre-match')}
@@ -229,9 +237,9 @@ export default function Dashboard() {
                   <div className="text-sm opacity-75">12 opportunities</div>
                 </button>
                 <button 
-                  className={`p-4 text-center transition-all border-b-2 ${
+                  className={`p-2 text-center transition-all border-b-2 ${
                     activeSection === 'live' 
-                      ? 'bg-red-500/20 border-red-500 text-red-400' 
+                      ? 'bg-[#00d4aa]/20 border-[#00d4aa] text-[#00d4aa]' 
                       : 'bg-gray-900/30 border-gray-600 text-gray-400 hover:bg-gray-800/50'
                   }`}
                   onClick={() => setActiveSection('live')}
@@ -240,7 +248,7 @@ export default function Dashboard() {
                   <div className="text-sm opacity-75">3 active</div>
                 </button>
                 <button 
-                  className={`p-4 text-center transition-all border-b-2 ${
+                  className={`p-2 text-center transition-all border-b-2 ${
                     activeSection === 'hidden' 
                       ? 'bg-[#00d4aa]/20 border-[#00d4aa] text-[#00d4aa]' 
                       : 'bg-gray-900/30 border-gray-600 text-gray-400 hover:bg-gray-800/50'
@@ -273,6 +281,12 @@ export default function Dashboard() {
                   <Filter className="h-4 w-4 mr-2" />
                   AI Filter
                 </Button>
+                <Button 
+                  className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 text-sm"
+                  onClick={handlePlaceAllBets}
+                >
+                  Place all bets
+                </Button>
                 <Button className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 text-sm ml-auto">
                   <Calculator className="h-4 w-4 mr-2" />
                   Open Calculator
@@ -289,18 +303,24 @@ export default function Dashboard() {
                       { match: 'Barcelona vs Real Madrid', sport: 'Football', profit: 4.1, stake: 1200, bookmakers: ['1xBet', 'Unibet'], expiry: '6h 45m', odds: '2.25 vs 1.98' },
                       { match: 'Bayern vs Dortmund', sport: 'Football', profit: 3.7, stake: 950, bookmakers: ['Bet365', 'Betway'], expiry: '8h 15m', odds: '2.05 vs 2.08' }
                     ].map((opp, index) => (
-                      <div key={index} className="p-4 bg-blue-500/10 rounded-lg border border-blue-500/30 hover:border-blue-500/60 transition-all">
+                      <div key={index} className="p-4 bg-[#00d4aa]/10 rounded-lg border border-[#00d4aa]/30 hover:border-[#00d4aa]/60 transition-all">
                         <div className="flex items-center justify-between mb-3">
                           <div className="flex items-center gap-3">
-                            <Badge variant="outline" className="border-blue-500 text-blue-400">
+                            <Badge variant="outline" className="border-[#00d4aa] text-[#00d4aa]">
                               {opp.sport}
                             </Badge>
                             <h3 className="font-medium text-white">{opp.match}</h3>
-                            <div className="text-blue-400 font-bold">+{opp.profit}%</div>
+                            <div className="text-[#00d4aa] font-bold">+{opp.profit}%</div>
                           </div>
                           <div className="flex items-center gap-2">
-                            <div className="bg-blue-500 px-3 py-1 rounded text-white text-sm">+{opp.odds.split(' vs ')[0]}</div>
-                            <div className="bg-blue-600 px-3 py-1 rounded text-white text-sm">{opp.odds.split(' vs ')[1]}</div>
+                            <div className="bg-[#00d4aa] px-3 py-1 rounded text-black text-sm">+{opp.odds.split(' vs ')[0]}</div>
+                            <div className="bg-[#00d4aa]/80 px-3 py-1 rounded text-black text-sm">{opp.odds.split(' vs ')[1]}</div>
+                            <Button 
+                              className="bg-white text-black hover:bg-gray-200 text-sm px-3 py-1 h-auto"
+                              onClick={() => handlePlaceBet(opp)}
+                            >
+                              Place bet
+                            </Button>
                             <div 
                               className="bg-[#00d4aa] px-3 py-1 rounded text-black text-sm font-medium cursor-pointer hover:bg-[#00d4aa]/90 transition-colors"
                               onClick={() => toggleCalculator(index)}
@@ -318,10 +338,10 @@ export default function Dashboard() {
                         
                         {/* Expanded Calculator Section */}
                         {expandedEvent === index && (
-                          <div className="mt-4 pt-4 border-t border-blue-500/30">
+                          <div className="mt-4 pt-4 border-t border-[#00d4aa]/30">
                             <div className="grid grid-cols-2 gap-6">
                               {/* Stake Calculator */}
-                              <div className="bg-blue-500/20 p-4 rounded-lg border border-blue-500/40">
+                              <div className="bg-[#00d4aa]/20 p-4 rounded-lg border border-[#00d4aa]/40">
                                 <h4 className="text-white font-medium mb-3 flex items-center gap-2">
                                   <Calculator className="h-4 w-4" />
                                   Stake Calculator
@@ -329,16 +349,16 @@ export default function Dashboard() {
                                 <div className="space-y-3">
                                   <div>
                                     <label className="text-sm text-gray-400">Total Stake</label>
-                                    <div className="text-blue-400 font-bold text-lg">€{opp.stake}</div>
+                                    <div className="text-[#00d4aa] font-bold text-lg">€{opp.stake}</div>
                                   </div>
                                   <div className="space-y-2">
                                     {opp.bookmakers.map((bookmaker: string, bmIndex: number) => {
                                       const stakes = [opp.stake * 0.65, opp.stake * 0.35]
                                       const odds = opp.odds.split(' vs ')
                                       return (
-                                        <div key={bmIndex} className="flex justify-between text-sm bg-blue-500/20 p-2 rounded">
+                                        <div key={bmIndex} className="flex justify-between text-sm bg-[#00d4aa]/20 p-2 rounded">
                                           <span className="text-white">{bookmaker}:</span>
-                                          <span className="text-blue-400">€{stakes[bmIndex].toFixed(2)}</span>
+                                          <span className="text-[#00d4aa]">€{stakes[bmIndex].toFixed(2)}</span>
                                         </div>
                                       )
                                     })}
@@ -347,7 +367,7 @@ export default function Dashboard() {
                               </div>
 
                               {/* Profit Summary */}
-                              <div className="bg-blue-500/20 p-4 rounded-lg border border-blue-500/40">
+                              <div className="bg-[#00d4aa]/20 p-4 rounded-lg border border-[#00d4aa]/40">
                                 <h4 className="text-white font-medium mb-3">Profit Summary</h4>
                                 <div className="space-y-3">
                                   <div className="space-y-2">
@@ -364,9 +384,15 @@ export default function Dashboard() {
                                       <span className="text-white font-medium">€{(opp.stake + opp.stake * opp.profit / 100).toFixed(2)}</span>
                                     </div>
                                   </div>
-                                  <div className="bg-[#00d4aa]/20 p-2 rounded text-center">
+                                  <div className="bg-[#00d4aa]/30 p-2 rounded text-center">
                                     <div className="text-[#00d4aa] font-medium text-sm">GUARANTEED PROFIT</div>
                                   </div>
+                                  <Button 
+                                    className="w-full bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 mt-3"
+                                    onClick={() => handlePlaceBet(opp)}
+                                  >
+                                    Place all bets
+                                  </Button>
                                 </div>
                               </div>
                             </div>
@@ -384,19 +410,25 @@ export default function Dashboard() {
                       { match: 'Rangers vs Bruins', sport: 'Hockey', profit: 6.1, stake: 900, bookmakers: ['Betway', 'Pinnacle'], expiry: '8m', odds: '2.10 vs 1.95', status: 'P2 18:45' },
                       { match: 'Djokovic vs Nadal', sport: 'Tennis', profit: 4.8, stake: 1100, bookmakers: ['William Hill', 'Unibet'], expiry: '25m', odds: '1.78 vs 2.25', status: 'Set 1 4-3' }
                     ].map((opp, index) => (
-                      <div key={index} className="p-4 bg-red-500/10 rounded-lg border border-red-500/30 hover:border-red-500/60 transition-all">
+                      <div key={index} className="p-4 bg-[#00d4aa]/10 rounded-lg border border-[#00d4aa]/30 hover:border-[#00d4aa]/60 transition-all">
                         <div className="flex items-center justify-between mb-3">
                           <div className="flex items-center gap-3">
-                            <Badge variant="outline" className="border-red-500 text-red-400">
+                            <Badge variant="outline" className="border-[#00d4aa] text-[#00d4aa]">
                               {opp.sport} LIVE
                             </Badge>
                             <h3 className="font-medium text-white">{opp.match}</h3>
-                            <div className="text-red-400 font-bold">+{opp.profit}%</div>
-                            <div className="text-red-300 text-sm">{opp.status}</div>
+                            <div className="text-[#00d4aa] font-bold">+{opp.profit}%</div>
+                            <div className="text-[#00d4aa] text-sm animate-pulse">{opp.status}</div>
                           </div>
                           <div className="flex items-center gap-2">
-                            <div className="bg-red-500 px-3 py-1 rounded text-white text-sm">+{opp.odds.split(' vs ')[0]}</div>
-                            <div className="bg-red-600 px-3 py-1 rounded text-white text-sm">{opp.odds.split(' vs ')[1]}</div>
+                            <div className="bg-[#00d4aa] px-3 py-1 rounded text-black text-sm">+{opp.odds.split(' vs ')[0]}</div>
+                            <div className="bg-[#00d4aa]/80 px-3 py-1 rounded text-black text-sm">{opp.odds.split(' vs ')[1]}</div>
+                            <Button 
+                              className="bg-white text-black hover:bg-gray-200 text-sm px-3 py-1 h-auto"
+                              onClick={() => handlePlaceBet(opp)}
+                            >
+                              Place bet
+                            </Button>
                             <div 
                               className="bg-[#00d4aa] px-3 py-1 rounded text-black text-sm font-medium cursor-pointer hover:bg-[#00d4aa]/90 transition-colors animate-pulse"
                               onClick={() => toggleCalculator(index)}
@@ -414,10 +446,10 @@ export default function Dashboard() {
                         
                         {/* Expanded Calculator Section */}
                         {expandedEvent === index && (
-                          <div className="mt-4 pt-4 border-t border-red-500/30">
+                          <div className="mt-4 pt-4 border-t border-[#00d4aa]/30">
                             <div className="grid grid-cols-2 gap-6">
                               {/* Stake Calculator */}
-                              <div className="bg-red-500/20 p-4 rounded-lg border border-red-500/40">
+                              <div className="bg-[#00d4aa]/20 p-4 rounded-lg border border-[#00d4aa]/40">
                                 <h4 className="text-white font-medium mb-3 flex items-center gap-2">
                                   <Zap className="h-4 w-4" />
                                   Live Calculator
@@ -425,26 +457,26 @@ export default function Dashboard() {
                                 <div className="space-y-3">
                                   <div>
                                     <label className="text-sm text-gray-400">Total Stake</label>
-                                    <div className="text-red-400 font-bold text-lg">€{opp.stake}</div>
+                                    <div className="text-[#00d4aa] font-bold text-lg">€{opp.stake}</div>
                                   </div>
                                   <div className="space-y-2">
                                     {opp.bookmakers.map((bookmaker: string, bmIndex: number) => {
                                       const stakes = [opp.stake * 0.65, opp.stake * 0.35]
                                       const odds = opp.odds.split(' vs ')
                                       return (
-                                        <div key={bmIndex} className="flex justify-between text-sm bg-red-500/20 p-2 rounded">
+                                        <div key={bmIndex} className="flex justify-between text-sm bg-[#00d4aa]/20 p-2 rounded">
                                           <span className="text-white">{bookmaker}:</span>
-                                          <span className="text-red-400">€{stakes[bmIndex].toFixed(2)}</span>
+                                          <span className="text-[#00d4aa]">€{stakes[bmIndex].toFixed(2)}</span>
                                         </div>
                                       )
                                     })}
                                   </div>
-                                  <div className="text-red-300 text-xs animate-pulse">Live: {opp.status}</div>
+                                  <div className="text-[#00d4aa] text-xs animate-pulse">Live: {opp.status}</div>
                                 </div>
                               </div>
 
                               {/* Profit Summary */}
-                              <div className="bg-red-500/20 p-4 rounded-lg border border-red-500/40">
+                              <div className="bg-[#00d4aa]/20 p-4 rounded-lg border border-[#00d4aa]/40">
                                 <h4 className="text-white font-medium mb-3">Live Profit Summary</h4>
                                 <div className="space-y-3">
                                   <div className="space-y-2">
@@ -461,10 +493,16 @@ export default function Dashboard() {
                                       <span className="text-white font-medium">€{(opp.stake + opp.stake * opp.profit / 100).toFixed(2)}</span>
                                     </div>
                                   </div>
-                                  <div className="bg-[#00d4aa]/20 p-2 rounded text-center">
+                                  <div className="bg-[#00d4aa]/30 p-2 rounded text-center">
                                     <div className="text-[#00d4aa] font-medium text-sm">LIVE OPPORTUNITY</div>
-                                    <div className="text-red-400 text-xs">Expires: {opp.expiry}</div>
+                                    <div className="text-[#00d4aa] text-xs animate-pulse">Expires: {opp.expiry}</div>
                                   </div>
+                                  <Button 
+                                    className="w-full bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 mt-3"
+                                    onClick={() => handlePlaceBet(opp)}
+                                  >
+                                    Place all bets
+                                  </Button>
                                 </div>
                               </div>
                             </div>
@@ -560,6 +598,12 @@ export default function Dashboard() {
                                     <div className="text-[#00d4aa] font-medium text-sm">ML VALUE BET</div>
                                     <div className="text-[#00d4aa] text-xs">{opp.value}</div>
                                   </div>
+                                  <Button 
+                                    className="w-full bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 mt-3"
+                                    onClick={() => handlePlaceBet(opp)}
+                                  >
+                                    Place all bets
+                                  </Button>
                                 </div>
                               </div>
                             </div>
