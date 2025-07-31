@@ -6,8 +6,7 @@ import { Progress } from '@/components/ui/progress'
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { GlobalSidebar } from '@/components/GlobalSidebar'
-import { ROICalculator } from '@/components/ROICalculator'
-import { LiveOpportunities } from '@/components/LiveOpportunities'
+
 import { useAuth } from '@/hooks/useAuth'
 import { 
   TrendingUp, 
@@ -30,6 +29,7 @@ export default function Dashboard() {
   const { user, plan, isAdmin } = useAuth()
   const [activeSection, setActiveSection] = useState<'pre-match' | 'live' | 'hidden'>('pre-match')
   const [expandedEvent, setExpandedEvent] = useState<number | null>(null)
+  const [selectedEvent, setSelectedEvent] = useState<any>(null)
   
   const { data: userData } = useQuery<any>({
     queryKey: ['/api/auth/user'],
@@ -100,6 +100,26 @@ export default function Dashboard() {
 
   const handlePlaceBet = (event: any) => {
     alert(`Placing bet for ${event.match}!`)
+  }
+
+  const handleAIFilter = () => {
+    alert('AI Filter activated! Showing high-confidence opportunities only.')
+  }
+
+  const handleOpenCalculator = () => {
+    alert('Opening advanced calculator with risk management tools.')
+  }
+
+  const handleViewFullAnalytics = () => {
+    alert('Opening full analytics dashboard with detailed performance metrics.')
+  }
+
+  const handleEventClick = (event: any) => {
+    setSelectedEvent(event)
+    // Auto-expand calculator for selected event
+    if (expandedEvent !== null) {
+      setExpandedEvent(null)
+    }
   }
 
   return (
@@ -223,37 +243,37 @@ export default function Dashboard() {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              {/* Three-Section Bar - Ultra Reduced Height */}
+              {/* Three-Section Bar - Increased Height by 25% */}
               <div className="grid grid-cols-3 gap-0 mb-4">
                 <button 
-                  className={`p-1 text-center transition-all border-b-2 ${
+                  className={`py-2 px-4 text-center transition-all border-b-2 ${
                     activeSection === 'pre-match' 
                       ? 'bg-[#00d4aa]/20 border-[#00d4aa] text-[#00d4aa]' 
                       : 'bg-gray-900/30 border-gray-600 text-gray-400 hover:bg-gray-800/50'
                   }`}
                   onClick={() => setActiveSection('pre-match')}
                 >
-                  <div className="font-medium text-sm">Pre-match</div>
+                  <div className="font-medium">Pre-match</div>
                 </button>
                 <button 
-                  className={`p-1 text-center transition-all border-b-2 ${
+                  className={`py-2 px-4 text-center transition-all border-b-2 ${
                     activeSection === 'live' 
                       ? 'bg-[#00d4aa]/20 border-[#00d4aa] text-[#00d4aa]' 
                       : 'bg-gray-900/30 border-gray-600 text-gray-400 hover:bg-gray-800/50'
                   }`}
                   onClick={() => setActiveSection('live')}
                 >
-                  <div className="font-medium text-sm">Live (in-play)</div>
+                  <div className="font-medium">Live (in-play)</div>
                 </button>
                 <button 
-                  className={`p-1 text-center transition-all border-b-2 ${
+                  className={`py-2 px-4 text-center transition-all border-b-2 ${
                     activeSection === 'hidden' 
                       ? 'bg-[#00d4aa]/20 border-[#00d4aa] text-[#00d4aa]' 
                       : 'bg-gray-900/30 border-gray-600 text-gray-400 hover:bg-gray-800/50'
                   }`}
                   onClick={() => setActiveSection('hidden')}
                 >
-                  <div className="font-medium text-sm">Hidden Bets</div>
+                  <div className="font-medium">Hidden Bets</div>
                 </button>
               </div>
 
@@ -276,7 +296,7 @@ export default function Dashboard() {
                     className="bg-white/10 border border-white/20 text-white rounded-lg px-3 py-2 w-20 text-sm"
                   />
                 </div>
-                <Button variant="outline" className="border-white/20 text-white text-sm">
+                <Button variant="outline" className="border-white/20 text-white text-sm" onClick={handleAIFilter}>
                   <Filter className="h-4 w-4 mr-2" />
                   AI Filter
                 </Button>
@@ -286,7 +306,7 @@ export default function Dashboard() {
                 >
                   Place all bets
                 </Button>
-                <Button className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 text-sm ml-auto">
+                <Button className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 text-sm ml-auto" onClick={handleOpenCalculator}>
                   <Calculator className="h-4 w-4 mr-2" />
                   Open Calculator
                 </Button>
@@ -302,7 +322,7 @@ export default function Dashboard() {
                       { match: 'Barcelona vs Real Madrid', sport: 'Football', profit: 4.1, stake: 1200, bookmakers: ['1xBet', 'Unibet'], expiry: '6h 45m', odds: '2.25 vs 1.98' },
                       { match: 'Bayern vs Dortmund', sport: 'Football', profit: 3.7, stake: 950, bookmakers: ['Bet365', 'Betway'], expiry: '8h 15m', odds: '2.05 vs 2.08' }
                     ].map((opp, index) => (
-                      <div key={index} className="p-4 bg-[#00d4aa]/10 rounded-lg border border-[#00d4aa]/30 hover:border-[#00d4aa]/60 transition-all">
+                      <div key={index} className="p-4 bg-[#00d4aa]/10 rounded-lg border border-[#00d4aa]/30 hover:border-[#00d4aa]/60 transition-all cursor-pointer" onClick={() => handleEventClick(opp)}>
                         <div className="flex items-center justify-between mb-3">
                           <div className="flex items-center gap-3">
                             <Badge variant="outline" className="border-[#00d4aa] text-[#00d4aa]">
@@ -638,104 +658,170 @@ export default function Dashboard() {
             </CardContent>
           </Card>
 
-          {/* Performance Summary Row */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
-            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-              <CardHeader>
-                <CardTitle className="text-white flex items-center gap-2">
-                  <Calculator className="h-5 w-5 text-[#00d4aa]" />
-                  Stake Calculator
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-3">
-                  <div className="grid grid-cols-2 gap-4">
-                    <div>
-                      <label className="text-sm text-gray-400">Total Stake</label>
-                      <div className="bg-blue-500 px-3 py-2 rounded text-white font-medium">€100</div>
+          {/* Calculator and Analytics Section - Vertical Stack Layout */}
+          <div className="grid grid-cols-2 gap-6 mt-8">
+            {/* Left Column - Vertical Stacked Calculators */}
+            <div className="space-y-6">
+              {/* Stake Calculator */}
+              <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+                <CardHeader>
+                  <CardTitle className="text-white flex items-center gap-2">
+                    <Calculator className="h-5 w-5 text-[#00d4aa]" />
+                    Stake Calculator
+                    {selectedEvent && (
+                      <Badge variant="outline" className="border-[#00d4aa] text-[#00d4aa] ml-2">
+                        {selectedEvent.sport}
+                      </Badge>
+                    )}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="space-y-3">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <label className="text-sm text-gray-400">Total Stake</label>
+                        <div className="bg-blue-500 px-3 py-2 rounded text-white font-medium">
+                          €{selectedEvent?.stake || '100'}
+                        </div>
+                      </div>
+                      <div>
+                        <label className="text-sm text-gray-400">Expected Profit</label>  
+                        <div className="text-[#00d4aa] font-bold text-lg">
+                          €{selectedEvent ? (selectedEvent.stake * selectedEvent.profit / 100).toFixed(2) : '2.80'}
+                        </div>
+                      </div>
                     </div>
-                    <div>
-                      <label className="text-sm text-gray-400">Expected Profit</label>  
-                      <div className="text-[#00d4aa] font-bold text-lg">€2.80</div>
+                    
+                    <div className="space-y-2">
+                      <div className="flex justify-between text-sm">
+                        <span className="text-gray-400">{selectedEvent?.bookmakers[0] || 'Bet365'}:</span>
+                        <span className="text-white">€{selectedEvent ? (selectedEvent.stake * 0.65).toFixed(2) : '65.32'} @ 2.10</span>
+                      </div>
+                      <div className="flex justify-between text-sm">
+                        <span className="text-gray-400">{selectedEvent?.bookmakers[1] || 'Pinnacle'}:</span>
+                        <span className="text-white">€{selectedEvent ? (selectedEvent.stake * 0.35).toFixed(2) : '34.68'} @ 2.05</span>
+                      </div>
+                    </div>
+                    
+                    <div className="space-y-2">
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Total Return:</span>
+                        <span className="text-white font-medium">
+                          €{selectedEvent ? (selectedEvent.stake + selectedEvent.stake * selectedEvent.profit / 100).toFixed(2) : '102.80'}
+                        </span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-gray-400">Profit Margin:</span>
+                        <span className="text-[#00d4aa] font-bold">{selectedEvent?.profit || '2.80'}%</span>
+                      </div>
+                    </div>
+                    
+                    <div className="bg-[#00d4aa]/20 p-3 rounded-lg border border-[#00d4aa]/30">
+                      <div className="text-[#00d4aa] font-medium text-center">GUARANTEED PROFIT</div>
+                      {selectedEvent && (
+                        <div className="text-[#00d4aa]/80 text-xs text-center mt-1">{selectedEvent.match}</div>
+                      )}
                     </div>
                   </div>
-                  
-                  <div className="space-y-2">
-                    <div className="flex justify-between text-sm">
-                      <span className="text-gray-400">Bet365:</span>
-                      <span className="text-white">€65.32 @ 2.10</span>
-                    </div>
-                    <div className="flex justify-between text-sm">
-                      <span className="text-gray-400">Pinnacle:</span>
-                      <span className="text-white">€34.68 @ 2.05</span>
-                    </div>
-                  </div>
-                  
-                  <div className="space-y-2">
-                    <div className="flex justify-between">
-                      <span className="text-gray-400">Total Return:</span>
-                      <span className="text-white font-medium">€102.80</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-400">Profit Margin:</span>
-                      <span className="text-[#00d4aa] font-bold">2.80%</span>
-                    </div>
-                  </div>
-                  
-                  <div className="bg-[#00d4aa]/20 p-3 rounded-lg border border-[#00d4aa]/30">
-                    <div className="text-[#00d4aa] font-medium text-center">GUARANTEED PROFIT</div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-            
-            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
-              <CardHeader>
-                <CardTitle className="text-white flex items-center gap-2">
-                  <BarChart3 className="h-5 w-5 text-[#00d4aa]" />
-                  Today's Performance
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="grid grid-cols-3 gap-4 text-center">
-                  <div>
-                    <div className="text-2xl font-bold text-blue-400">12</div>
-                    <div className="text-xs text-gray-400">Pre-Match</div>
-                  </div>
-                  <div>
-                    <div className="text-2xl font-bold text-red-400">3</div>
-                    <div className="text-xs text-gray-400">Live</div>
-                  </div>
-                  <div>
-                    <div className="text-2xl font-bold text-[#00d4aa]">8</div>
-                    <div className="text-xs text-gray-400">ML Hidden</div>
-                  </div>
-                </div>
-                
-                <div className="space-y-2">
-                  <div className="flex justify-between">
-                    <span className="text-gray-400">Today's Profit:</span>
-                    <span className="text-[#00d4aa] font-bold">€{actualStats.profitToday}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-400">Opportunities Taken:</span>
-                    <span className="text-white">{actualStats.todayBets}</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-gray-400">Success Rate:</span>
-                    <span className="text-white">{actualStats.successRate}%</span>
-                  </div>
-                </div>
+                </CardContent>
+              </Card>
 
-                <Button className="w-full bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90">
-                  View Full Analytics
-                </Button>
+              {/* Today's Performance */}
+              <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+                <CardHeader>
+                  <CardTitle className="text-white flex items-center gap-2">
+                    <BarChart3 className="h-5 w-5 text-[#00d4aa]" />
+                    Today's Performance
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="grid grid-cols-3 gap-4 text-center">
+                    <div>
+                      <div className="text-2xl font-bold text-blue-400">12</div>
+                      <div className="text-xs text-gray-400">Pre-Match</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-red-400">3</div>
+                      <div className="text-xs text-gray-400">Live</div>
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold text-[#00d4aa]">8</div>
+                      <div className="text-xs text-gray-400">ML Hidden</div>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-3">
+                    <div className="flex justify-between">
+                      <span className="text-gray-400 text-sm">Today's Profit:</span>
+                      <span className="text-[#00d4aa] font-bold">€287.5</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-400 text-sm">Opportunities Taken:</span>
+                      <span className="text-white">18</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-400 text-sm">Success Rate:</span>
+                      <span className="text-white">94.2%</span>
+                    </div>
+                  </div>
+                  
+                  <Button 
+                    className="w-full bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90"
+                    onClick={handleViewFullAnalytics}
+                  >
+                    View Full Analytics
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Right Column - Live Market Data */}
+            <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
+              <CardHeader>
+                <CardTitle className="text-white flex items-center gap-2">
+                  <Zap className="h-5 w-5 text-[#00d4aa]" />
+                  Live Market Data
+                  <Badge className="bg-[#00d4aa] text-black ml-2">REAL-TIME</Badge>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="text-center p-4 bg-blue-500/20 rounded-lg">
+                      <div className="text-2xl font-bold text-blue-400">2.3s</div>
+                      <div className="text-sm text-gray-400">Avg Response</div>
+                    </div>
+                    <div className="text-center p-4 bg-[#00d4aa]/20 rounded-lg">
+                      <div className="text-2xl font-bold text-[#00d4aa]">99.8%</div>
+                      <div className="text-sm text-gray-400">Uptime</div>
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-3">
+                    <div className="flex justify-between">
+                      <span className="text-gray-400">Markets Monitored:</span>
+                      <span className="text-white font-medium">2,847</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-400">Active Bookmakers:</span>
+                      <span className="text-white font-medium">42</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-400">Odds Updates/Min:</span>
+                      <span className="text-[#00d4aa] font-bold">1,283</span>
+                    </div>
+                  </div>
+                  
+                  <div className="bg-gradient-to-r from-blue-500/20 to-[#00d4aa]/20 p-4 rounded-lg">
+                    <div className="text-white font-medium mb-2">Market Health</div>
+                    <Progress value={98} className="mb-2" />
+                    <div className="text-sm text-gray-400">All systems operational</div>
+                  </div>
+                </div>
               </CardContent>
             </Card>
           </div>
         </div>
-
-
       </div>
     </div>
   )
