@@ -27,7 +27,6 @@ import {
   AlertTriangle,
   CheckCircle,
   Cpu,
-  Lightning,
   Shield,
   Calculator
 } from 'lucide-react'
@@ -308,7 +307,7 @@ export default function Scanner() {
                   </div>
                   
                   <div className="flex items-center gap-2">
-                    <Lightning className="h-5 w-5 text-yellow-400" />
+                    <Zap className="h-5 w-5 text-yellow-400" />
                     <span className="text-sm text-gray-400">Auto-Execute</span>
                     <Switch 
                       checked={autoExecution} 
@@ -362,7 +361,7 @@ export default function Scanner() {
                 className="text-white data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black"
                 onClick={() => setActiveTab('execution')}
               >
-                <Lightning className="h-4 w-4 mr-2" />
+                <Zap className="h-4 w-4 mr-2" />
                 Auto-Execution
               </TabsTrigger>
               <TabsTrigger 
@@ -575,7 +574,7 @@ export default function Scanner() {
                             className="w-full bg-gradient-to-r from-[#00d4aa] to-blue-500 text-black hover:from-[#00d4aa]/90 hover:to-blue-600"
                             onClick={() => handleExecuteOpportunity(selectedOpportunity)}
                           >
-                            <Lightning className="h-4 w-4 mr-2" />
+                            <Zap className="h-4 w-4 mr-2" />
                             Execute with AI
                           </Button>
                         </div>
@@ -644,7 +643,7 @@ export default function Scanner() {
               <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
                 <CardHeader>
                   <CardTitle className="text-white flex items-center gap-2">
-                    <Lightning className="h-5 w-5 text-yellow-400" />
+                    <Zap className="h-5 w-5 text-yellow-400" />
                     Auto-Execution Queue
                   </CardTitle>
                 </CardHeader>
@@ -657,7 +656,7 @@ export default function Scanner() {
                       onClick={handleAutoExecution}
                       className="bg-yellow-500 text-black hover:bg-yellow-600"
                     >
-                      <Lightning className="h-4 w-4 mr-2" />
+                      <Zap className="h-4 w-4 mr-2" />
                       {autoExecution ? 'Disable' : 'Enable'} Auto-Execution
                     </Button>
                   </div>
