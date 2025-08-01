@@ -40,7 +40,7 @@ import {
   RefreshCw,
   Award,
   Flame,
-  Lightning,
+
   ChevronUp,
   ChevronDown,
   Timer,
@@ -1244,7 +1244,7 @@ export default function Portfolio() {
                 <Card className="bg-white/5 border border-white/10 rounded-xl shadow-lg backdrop-blur-sm">
                   <CardHeader>
                     <CardTitle className="text-lg font-semibold text-white flex items-center">
-                      <Lightning className="h-5 w-5 mr-2 text-blue-400" />
+                      <Zap className="h-5 w-5 mr-2 text-blue-400" />
                       Execution Analytics
                     </CardTitle>
                   </CardHeader>
