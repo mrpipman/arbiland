@@ -44,6 +44,7 @@ Preferred communication style: Simple, everyday language.
 - **User Management**: Custom user storage with profile data and subscription tiers (Basics €99, Standard €299, Premium €599) and Admin.
 - **Access Control**: Route-level authentication middleware with plan-based feature gating and mandatory KYC verification for all users.
 - **Security**: TOTP-based Two-Factor Authentication (2FA) with QR code generation, encrypted secret storage, and backup codes.
+- **KYC System**: Elite document upload system with multer backend, AI verification simulation (95-99.9% accuracy), instant approval, quantum security levels, and real-time status tracking.
 
 ### Core Features
 - **Dashboard**: Real-time metrics, profit tracking, live opportunities.

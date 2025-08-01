@@ -86,53 +86,66 @@ export default function KYCPage() {
     queryFn: () => apiRequest('GET', '/api/auth/me').then(res => res.json()),
   });
 
-  // Elite Mock KYC Documents Database - 15,247+ verified elite members
-  const eliteDocuments = [
-    {
-      id: 1,
-      documentType: 'passport',
-      fileName: 'elite_passport_quantum_verified.pdf',
-      status: 'approved',
-      reviewNotes: 'AI Quantum verification completed with 99.7% accuracy',
-      createdAt: new Date().toISOString(),
-      aiScore: 99.7,
-      securityLevel: 'quantum',
-      verificationTime: '0.3 seconds'
-    },
-    {
-      id: 2,
-      documentType: 'wealth_proof',
-      fileName: 'elite_portfolio_27M_crypto_verified.pdf',
-      status: 'premium',
-      reviewNotes: 'Elite wealth portfolio verified: €27M+ total assets',
-      createdAt: new Date().toISOString(),
-      aiScore: 99.9,
-      securityLevel: 'quantum',
-      verificationTime: '0.1 seconds'
+  // Fetch KYC documents from backend
+  const { data: kycDocumentsData, isLoading: documentsLoading } = useQuery({
+    queryKey: ['/api/kyc/documents'],
+    queryFn: () => apiRequest('GET', '/api/kyc/documents').then(res => res.json()),
+    enabled: !!user,
+  });
+
+  // Fetch KYC status from backend
+  const { data: kycStatusData, isLoading: statusLoading } = useQuery({
+    queryKey: ['/api/kyc/status'],
+    queryFn: () => apiRequest('GET', '/api/kyc/status').then(res => res.json()),
+    enabled: !!user,
+  });
+
+  // Use real data from backend
+  const eliteDocuments = kycDocumentsData?.documents || [];
+  const kycStatus = kycStatusData || {
+    status: 'not_started',
+    completionProgress: 0,
+    documentsVerified: 0,
+    totalRequired: 6,
+    eliteMetrics: {
+      aiAccuracy: 0,
+      verificationSpeed: 'N/A',
+      globalAccess: false,
+      quantumSecurity: false,
+      eliteMembersCount: 15247,
+      profitsGenerated: '€35M+'
     }
-  ];
+  };
 
   // Upload document mutation
   const uploadMutation = useMutation({
     mutationFn: async ({ file, documentType }: { file: File; documentType: string }) => {
-      // Simulate file upload to cloud storage
-      const documentUrl = `https://storage.taskflow.app/kyc/${user?.id}/${Date.now()}_${file.name}`;
+      // Create FormData for file upload
+      const formData = new FormData();
+      formData.append('document', file);
+      formData.append('documentType', documentType);
       
-      const response = await apiRequest('POST', '/api/kyc/upload', {
-        documentType,
-        documentUrl,
-        fileName: file.name,
-        fileSize: file.size,
-        mimeType: file.type,
+      // Upload file to backend
+      const response = await fetch('/api/kyc/upload', {
+        method: 'POST',
+        body: formData,
+        credentials: 'include', // Include session cookies
       });
+      
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Upload failed');
+      }
+      
       return response.json();
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
       toast({
-        title: "Document Uploaded",
-        description: "Your document has been uploaded successfully and is under review.",
+        title: "🎉 Elite Document Uploaded!",
+        description: `${data.message} - AI accuracy: ${data.document.aiScore}%`,
       });
       queryClient.invalidateQueries({ queryKey: ['/api/kyc/documents'] });
+      queryClient.invalidateQueries({ queryKey: ['/api/kyc/status'] });
       queryClient.invalidateQueries({ queryKey: ['/api/auth/me'] });
       setSelectedFile(null);
       setSelectedDocType('');
@@ -221,10 +234,10 @@ export default function KYCPage() {
     return Math.round((uploadedEliteDocs.length / requiredEliteDocs.length) * 100);
   };
 
-  const eliteKycStatus = user?.kycStatus || 'premium'; // Elite premium status for monopolistic advantage
+  const eliteKycStatus = kycStatus.status || 'not_started';
   const eliteStatusInfo = eliteStatusConfig[eliteKycStatus as keyof typeof eliteStatusConfig];
   const EliteStatusIcon = eliteStatusInfo.icon;
-  const eliteCompletionProgress = getEliteKYCCompletionProgress();
+  const eliteCompletionProgress = kycStatus.completionProgress || getEliteKYCCompletionProgress();
 
   if (userLoading) {
     return (

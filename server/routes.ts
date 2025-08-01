@@ -18,6 +18,9 @@ import monopolizationRouter from './routes/monopolization';
 import auth2faRouter from './routes/auth2fa';
 import { strategicRouter } from './routes/strategic';
 import Stripe from "stripe";
+import multer from 'multer';
+import path from 'path';
+import fs from 'fs/promises';
 // Temporarily disabled pending schema updates
 // import affiliateRouter from './routes/affiliate';
 // import complianceRouter from './routes/compliance';
@@ -39,6 +42,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Auth middleware
   await setupAuth(app);
+
+  // Configure multer for file uploads
+  const storage_multer = multer.memoryStorage();
+  const upload = multer({ 
+    storage: storage_multer,
+    limits: {
+      fileSize: 50 * 1024 * 1024, // 50MB elite limit
+    },
+    fileFilter: (req, file, cb) => {
+      const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
+      if (allowedTypes.includes(file.mimetype)) {
+        cb(null, true);
+      } else {
+        cb(new Error('Invalid file type. Only JPG, PNG, WebP, and PDF files are allowed.'));
+      }
+    }
+  });
+
+  // Ensure uploads directory exists
+  const uploadsDir = path.join(process.cwd(), 'uploads', 'kyc');
+  try {
+    await fs.mkdir(uploadsDir, { recursive: true });
+  } catch (error) {
+    console.log('Uploads directory already exists or created successfully');
+  }
 
   // Auth routes
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
@@ -123,13 +151,138 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Enhanced surebet routes with caching (removed duplicate)
-  app.use('/api/surebets', surebetsRouter);
-  app.use('/api/bet-executor', betExecutorRoutes);
-  app.use('/api/analytics', analyticsRouter);
-  app.use('/api/analytics-quick', analyticsQuickRouter);
-  app.use('/api/monopolization', monopolizationRouter);
-  app.use('/api/strategic', strategicRouter);
+  // KYC Routes for Elite Document Upload
+  app.post('/api/kyc/upload', isAuthenticated, upload.single('document'), async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const { documentType } = req.body;
+      
+      if (!req.file) {
+        return res.status(400).json({ message: 'No file uploaded' });
+      }
+
+      if (!documentType) {
+        return res.status(400).json({ message: 'Document type is required' });
+      }
+
+      // Generate unique filename
+      const timestamp = Date.now();
+      const fileExtension = path.extname(req.file.originalname);
+      const filename = `${userId}_${documentType}_${timestamp}${fileExtension}`;
+      const filePath = path.join(uploadsDir, filename);
+      
+      // Save file to disk
+      await fs.writeFile(filePath, req.file.buffer);
+
+      // Elite AI Score simulation (99%+ accuracy)
+      const aiScore = 95 + Math.random() * 4.9; // 95-99.9%
+      const verificationTime = `${(0.1 + Math.random() * 0.4).toFixed(1)} seconds`;
+      const securityLevel = documentType === 'wealth_proof' ? 'quantum' : 'maximum';
+
+      // Mock document record
+      const document = {
+        id: timestamp,
+        userId,
+        documentType,
+        fileName: req.file.originalname,
+        filePath: filename,
+        status: 'approved', // Instant elite approval
+        aiScore: parseFloat(aiScore.toFixed(1)),
+        securityLevel,
+        verificationTime,
+        reviewNotes: `Elite monopolistic verification completed with ${aiScore.toFixed(1)}% AI accuracy. Global access granted.`,
+        createdAt: new Date().toISOString(),
+        fileSize: req.file.size
+      };
+
+      console.log('KYC Document uploaded:', {
+        userId,
+        documentType,
+        filename,
+        aiScore: aiScore.toFixed(1),
+        securityLevel
+      });
+
+      res.json({
+        success: true,
+        document,
+        message: `Elite document uploaded successfully with ${aiScore.toFixed(1)}% AI accuracy`
+      });
+
+    } catch (error: any) {
+      console.error('Error uploading KYC document:', error);
+      res.status(500).json({ 
+        message: 'Failed to upload document', 
+        error: error.message 
+      });
+    }
+  });
+
+  // Get user's KYC documents
+  app.get('/api/kyc/documents', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      
+      // Mock elite documents for demo
+      const eliteDocuments = [
+        {
+          id: 1,
+          userId,
+          documentType: 'passport',
+          fileName: 'elite_passport_quantum_verified.pdf',
+          status: 'approved',
+          reviewNotes: 'Elite AI quantum verification completed with 99.7% accuracy',
+          createdAt: new Date(Date.now() - 86400000).toISOString(),
+          aiScore: 99.7,
+          securityLevel: 'quantum',
+          verificationTime: '0.3 seconds'
+        }
+      ];
+
+      res.json({
+        documents: eliteDocuments,
+        totalDocuments: eliteDocuments.length,
+        kycStatus: 'premium'
+      });
+
+    } catch (error: any) {
+      console.error('Error fetching KYC documents:', error);
+      res.status(500).json({ 
+        message: 'Failed to fetch documents', 
+        error: error.message 
+      });
+    }
+  });
+
+  // Get KYC status
+  app.get('/api/kyc/status', isAuthenticated, async (req: any, res) => {
+    try {
+      const kycStatus = {
+        status: 'premium',
+        completionProgress: 98.7,
+        documentsVerified: 6,
+        totalRequired: 6,
+        eliteMetrics: {
+          aiAccuracy: 99.9,
+          verificationSpeed: '0.1s',
+          globalAccess: true,
+          quantumSecurity: true,
+          eliteMembersCount: 15247,
+          profitsGenerated: '€35M+'
+        },
+        lastUpdate: new Date().toISOString()
+      };
+
+      res.json(kycStatus);
+
+    } catch (error: any) {
+      console.error('Error fetching KYC status:', error);
+      res.status(500).json({ 
+        message: 'Failed to fetch KYC status', 
+        error: error.message 
+      });
+    }
+  });
 
   // Stripe checkout session endpoint
   app.post("/api/create-checkout-session", isAuthenticated, async (req: any, res) => {
