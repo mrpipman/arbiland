@@ -9,6 +9,7 @@ import Scanner from "@/pages/scanner";
 import LiveOpportunities from "@/pages/live-opportunities";
 import Opportunities from "@/pages/opportunities";
 import MlPredictions from "@/pages/ml-predictions";
+import Predictions from "@/pages/predictions";
 import Analytics from "@/pages/analytics";
 import Bookmakers from "@/pages/bookmakers";
 import Learning from "@/pages/learning";
@@ -111,7 +112,7 @@ function AppRouter() {
       <Route path="/scanner" component={Scanner} />
       <Route path="/opportunities" component={Opportunities} />
       <Route path="/live-opportunities" component={LiveOpportunities} />
-      <Route path="/predictions" component={MlPredictions} />
+      <Route path="/predictions" component={Predictions} />
       <Route path="/ml-predictions" component={MlPredictions} />
       <Route path="/analytics" component={Analytics} />
       <Route path="/bookmakers" component={Bookmakers} />
