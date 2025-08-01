@@ -70,6 +70,17 @@ function useAuth() {
       } catch (error) {
         localStorage.removeItem('currentUser')
       }
+    } else {
+      // Auto-login for demo purposes
+      const demoUser = {
+        id: 'demo-user',
+        name: 'Demo Trader',
+        email: 'demo@arbiboard.com',
+        plan: 'Premium',
+        role: 'user'
+      }
+      setUser(demoUser)
+      localStorage.setItem('currentUser', JSON.stringify(demoUser))
     }
     setLoading(false)
   }, [])
