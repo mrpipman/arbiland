@@ -528,7 +528,7 @@ export default function Learning() {
 
           {/* Elite Academy Main Tabs */}
           <Tabs value={activeTab} onValueChange={setActiveTab} className="mb-6">
-            <TabsList className="bg-white/10 border-white/20 rounded-lg">
+            <TabsList className="bg-white/10 border-white/20 rounded-lg w-full grid grid-cols-3">
               <TabsTrigger value="elite-courses" className="data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
                 <Crown className="h-4 w-4 mr-2" />
                 Elite Courses
