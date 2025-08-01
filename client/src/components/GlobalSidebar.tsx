@@ -214,9 +214,10 @@ export function GlobalSidebar() {
             
             <button
               onClick={() => {
-                // Clear localStorage and reload page
+                // Clear localStorage and redirect to landing page
                 localStorage.removeItem('currentUser');
-                window.location.reload();
+                localStorage.setItem('loggedOut', 'true');
+                window.location.href = '/';
               }}
               className="w-full flex items-center px-3 py-2 rounded-xl font-medium transition-all duration-200 text-red-400 hover:bg-red-500/20 hover:text-red-300"
             >

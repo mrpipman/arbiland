@@ -64,14 +64,16 @@ function useAuth() {
 
   useEffect(() => {
     const storedUser = localStorage.getItem('currentUser')
-    if (storedUser) {
+    const isLoggedOut = localStorage.getItem('loggedOut')
+    
+    if (storedUser && !isLoggedOut) {
       try {
         setUser(JSON.parse(storedUser))
       } catch (error) {
         localStorage.removeItem('currentUser')
       }
-    } else {
-      // Auto-login for demo purposes
+    } else if (!isLoggedOut) {
+      // Auto-login for demo purposes only if user hasn't explicitly logged out
       const demoUser = {
         id: 'demo-user',
         name: 'Demo Trader',
@@ -88,11 +90,13 @@ function useAuth() {
   const login = (userData: any) => {
     setUser(userData)
     localStorage.setItem('currentUser', JSON.stringify(userData))
+    localStorage.removeItem('loggedOut') // Clear logout flag when logging in
   }
 
   const logout = () => {
     setUser(null)
     localStorage.removeItem('currentUser')
+    localStorage.setItem('loggedOut', 'true') // Set logout flag
   }
 
   return { user, loading, login, logout, isAuthenticated: !!user }

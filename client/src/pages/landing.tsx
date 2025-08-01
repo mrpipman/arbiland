@@ -77,6 +77,8 @@ export default function Landing({ onLogin }: LandingProps) {
       plan: planName.toLowerCase(),
       role: 'user'
     }))
+    // Remove logout flag when selecting a plan
+    localStorage.removeItem('loggedOut')
     // Reload page to trigger authentication
     window.location.reload()
   }
@@ -90,6 +92,8 @@ export default function Landing({ onLogin }: LandingProps) {
         plan: 'premium',
         role: 'admin'
       }))
+      // Remove logout flag when admin logs in
+      localStorage.removeItem('loggedOut')
       // Reload page to trigger authentication
       window.location.reload()
     } else {
