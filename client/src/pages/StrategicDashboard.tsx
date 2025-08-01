@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { GlobalSidebar } from '@/components/GlobalSidebar';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -239,7 +240,11 @@ export function StrategicDashboard() {
   const effectiveMetrics = strategicMetrics || fallbackMetrics;
 
   return (
-    <div className="p-6 space-y-6">
+    <div className="min-h-screen bg-[#0B193D] text-white">
+      <GlobalSidebar />
+      
+      <div className="pl-64">
+        <div className="p-6 space-y-6">
       {/* Elite Monopolistic Header */}
       <Card className="bg-gradient-to-r from-gray-900/90 via-purple-900/30 to-gray-900/90 backdrop-blur-sm border-purple-500/30 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-r from-[#00d4aa]/5 via-purple-500/5 to-[#00d4aa]/5"></div>
@@ -679,6 +684,8 @@ export function StrategicDashboard() {
           </Card>
         </TabsContent>
       </Tabs>
+        </div>
+      </div>
     </div>
   );
 }
