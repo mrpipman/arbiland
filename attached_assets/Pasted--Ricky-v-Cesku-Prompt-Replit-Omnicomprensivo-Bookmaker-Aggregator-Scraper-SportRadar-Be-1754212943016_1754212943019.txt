@@ -1,0 +1,151 @@
+> Ricky v Cesku:
+# 📦 Prompt Replit Omnicomprensivo – Bookmaker Aggregator Scraper (SportRadar / BetRadar / BetConstruct / +500 Bookmakers)
+
+## 🎯 Obiettivo finale
+Creare un sistema di scraping/API aggregation partendo da 10-20 bookmaker top, estensibile fino a 500+ con:
+- Zero rilevamento da parte dei bookmaker
+- Capacità di gestire 15+ milioni di chiamate mensili
+- Architettura scalabile, resiliente, e modulare
+
+---
+
+## ✅ Funzionalità principali richieste
+
+- Scraping/API wrapper per ciascun bookmaker
+- Proxy rotation avanzata (residenziali/mobile)
+- Headless browser con protezione fingerprint
+- Parsing e normalizzazione quote/mercati/team
+- Sistema di matching fuzzy AI-driven
+- Database + cache real-time per gestione quote
+- Motore surebet/arbitraggio
+- Task orchestrator per bilanciare scraping
+- Sistema di ban detection & cooldown
+
+---
+
+## 🧠 Architettura proposta
+
+📦 scraper-engine/
+├── scraping/
+│   ├── pinnacle.py
+│   ├── bet365.py
+│   ├── betconstruct.py
+│   └── sportradar.py
+├── core/
+│   ├── proxy_manager.py
+│   ├── browser_stealth.py
+│   ├── normalizer.py
+│   ├── fuzzy_matcher.py
+│   ├── scheduler.py
+│   └── detection_handler.py
+├── db/
+│   ├── models.py
+│   ├── postgres.py
+│   ├── redis_cache.py
+│   └── migrations/
+├── api/
+│   └── ingest_api.py
+├── orchestrator.py
+├── requirements.txt
+└── main.py
+
+
+---
+
+## ⚙️ Stack tecnologico consigliato
+
+### Linguaggi & Framework:
+- Python 3.11+
+- Playwright (scraping stealth)
+- aiohttp, httpx (API async)
+- mitmproxy (reverse API sniffing)
+- Celery + Redis (task queue)
+- PostgreSQL / TimescaleDB (quote)
+- ClickHouse (analytics velocissime)
+- spaCy, fuzzywuzzy, rapidfuzz (matching)
+
+### Proxy & Sicurezza:
+- ScraperAPI, BrightData, Oxylabs o Smartproxy
+- Captcha solver (2Captcha / CapMonster / AntiCaptcha)
+- tls-client, puppeteer-extra, fingerprintjs-proxy
+
+---
+
+## 🔐 Strategia anti-detection
+
+| Tecnica                        | Descrizione                                                                 |
+|-------------------------------|-----------------------------------------------------------------------------|
+| Proxy residential/mobile      | Pool rotanti, IP "umani", geo-targeting                                    |
+| Browser stealth completo      | Playwright headless + fingerprint evasion                                  |
+| Token/session management      | Estrazione cookie/token runtime, replay headers                            |
+| Randomizzazione comportamentale| Delay random, mouse jitter, scroll simulato                                |
+| Rate limit control            | Max call/IP/host/minuto. Limite dinamico + cooldown dopo 429, 403          |
+| Multi-region IP routing       | Accesso parallelo da continenti diversi                                    |
+
+---
+
+## 🚀 Bookmakers iniziali (Top 20 consigliati)
+
+1. Pinnacle (API semi-pubblica)
+2. Betfair Exchange (API ufficiale)
+3. Bet365 (scraping stealth)
+4. 1xBet
+5. Marathonbet
+6. Unibet
+7. William Hill
+8. 888Sport
+9. Betano
+10. Bwin
+11. Sportingbet
+12. 22Bet
+13. Vbet (BetConstruct)
+14. Parimatch
+15. Betway
+16. Sbobet
+17. Dafabet
+18. Betika
+19. LeoVegas
+20. Betfred
+
+---
+
+## 🔁 Ciclo di scraping per singolo modulo
+
+1. Carica configurazione bookmaker (endpoint, tipo, frequenza)
+2. Attiva proxy valido (non bannato, rotazione IP/ASN)
+3. Avvia scraping o chiamata API
+4. Applica parsing quote + mercati + nomi
+5. Applica normalizzazione & fuzzy matching
+6. Salva quote in DB + cache
+7. Logga errori o segni di ban (cooldown IP/proxy/host)
+
+---
+
+## 📊 Database structure semplificata
+
+TABLE bookmaker (
+  id SERIAL, name TEXT, slug TEXT, type TEXT
+)
+
+TABLE event (
+  id SERIAL, home_team TEXT, away_team TEXT, sport TEXT, timestamp TIMESTAMP
+)
+
+TABLE odds (
+  id SERIAL, bookmaker_id INT, event_id INT, market TEXT, outcome TEXT, odd DECIMAL, timestamp TIMESTAMP
+)
+
+
+---
+
+## 🧠 Matching & AI
+
+- Embedding sentence-transformers per squadre & mercati
+- Matching eventi: fuzzy match + distanza tempo + location
+- Normalizzazione mercati: "Full Time Result" = "1X2"
+
+---
+
+## 🧪 Testing e ban detection
+
+- Ogni modulo include health_check() che testa:
