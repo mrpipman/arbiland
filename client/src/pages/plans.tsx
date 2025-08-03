@@ -93,7 +93,7 @@ export default function Plans() {
     },
     {
       name: 'Elite Premium',
-      price: 599,
+      price: 499,
       period: 'month',
       description: 'Ultimate monopolistic trading suite for global market domination',
       subtitle: 'Complete monopoly package for maximum ROI',
