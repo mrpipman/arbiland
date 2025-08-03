@@ -39,55 +39,44 @@ const professionalPlans = [
     name: 'Basics',
     price: '€99',
     period: '/month',
-    description: 'Essential arbitrage tools for individual traders',
+    description: 'Perfect for beginners',
     features: [
-      'Live arbitrage opportunities',
-      'Basic scanner (50 events/day)',
-      'Standard bookmaker coverage',
+      'Live opportunities',
+      'Basic scanner',
       'Email support',
-      'Basic analytics dashboard',
-      'Mobile app access',
-      'Risk management tools'
+      'Mobile access'
     ],
-    cta: 'Start 7-Day Trial',
+    cta: 'Start Free Trial',
     popular: false
   },
   {
     name: 'Standard',
     price: '€299',
     period: '/month',
-    description: 'Advanced tools for professional traders',
+    description: 'Most popular choice',
     features: [
       'Everything in Basics',
-      'Unlimited arbitrage opportunities',
-      'Advanced scanner (500 events/day)',
-      'Premium bookmaker coverage',
+      'Unlimited opportunities',
       'Priority support',
-      'Advanced analytics & insights',
-      'ML predictions access',
-      'API access',
-      'Portfolio optimization'
+      'Advanced analytics',
+      'API access'
     ],
-    cta: 'Start 7-Day Trial',
+    cta: 'Start Free Trial',
     popular: true
   },
   {
     name: 'Premium',
     price: '€499',
     period: '/month',
-    description: 'Complete suite for trading professionals',
+    description: 'For professionals',
     features: [
       'Everything in Standard',
-      'Unlimited scanner access',
       'All 400+ bookmakers',
       '24/7 phone support',
-      'Advanced ML predictions',
       'White-label solutions',
-      'Full API access',
-      'Custom integrations',
-      'Dedicated account manager'
+      'Account manager'
     ],
-    cta: 'Start 7-Day Trial',
+    cta: 'Start Free Trial',
     popular: false
   }
 ]
@@ -109,9 +98,7 @@ const realTestimonials = [
     location: 'Italy',
     plan: 'Standard',
     profit: '€4,250',
-    timeframe: '3 months',
-    roi: '+127%',
-    quote: "ArbiBoard helped me achieve consistent profits with professional tools and reliable support.",
+    quote: "Reliable platform with consistent profit opportunities.",
     avatar: '🇮🇹'
   },
   {
@@ -119,20 +106,8 @@ const realTestimonials = [
     location: 'Germany',
     plan: 'Premium',
     profit: '€8,750',
-    timeframe: '4 months',
-    roi: '+205%',
-    quote: "The ML predictions and advanced analytics gave me a significant edge in the market.",
+    quote: "Professional tools and excellent customer support.",
     avatar: '🇩🇪'
-  },
-  {
-    name: 'James T.',
-    location: 'UK',
-    plan: 'Basics',
-    profit: '€1,850',
-    timeframe: '2 months',
-    roi: '+85%',
-    quote: "Great platform for beginners. Clean interface and reliable opportunity detection.",
-    avatar: '🇬🇧'
   }
 ]
 
@@ -273,52 +248,33 @@ export default function Landing({ onLogin }: LandingProps) {
               Professional Sports Betting
               <span className="text-[#00d4aa]"> Arbitrage Platform</span>
             </h1>
-            <p className="text-xl text-gray-300 mb-8 max-w-4xl mx-auto">
-              Find guaranteed profit opportunities across 400+ bookmakers with AI-powered predictions, 
-              real-time odds tracking, and professional trading tools.
+            <p className="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
+              Real-time arbitrage opportunities with guaranteed profits. Start your 7-day free trial today.
             </p>
 
-            {/* Statistics Bar - Similar to Profit Optimization Center */}
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-12 max-w-6xl mx-auto">
-              <div className="bg-gray-900/50 backdrop-blur-sm border border-gray-700 rounded-lg p-4 text-center">
-                <div className="text-2xl font-bold text-[#00d4aa]">{platformStats.totalUsers}</div>
-                <div className="text-sm text-gray-400">Active Users</div>
+            {/* Key Statistics - Focused */}
+            <div className="grid grid-cols-3 gap-8 mb-12 max-w-3xl mx-auto">
+              <div className="bg-gray-900/50 backdrop-blur-sm border border-gray-700 rounded-lg p-6 text-center">
+                <div className="text-3xl font-bold text-[#00d4aa]">{platformStats.totalProfits}</div>
+                <div className="text-sm text-gray-400">Today's Profit</div>
               </div>
-              <div className="bg-gray-900/50 backdrop-blur-sm border border-gray-700 rounded-lg p-4 text-center">
-                <div className="text-2xl font-bold text-[#00d4aa]">{platformStats.totalProfits}</div>
-                <div className="text-sm text-gray-400">Total Profits</div>
+              <div className="bg-gray-900/50 backdrop-blur-sm border border-gray-700 rounded-lg p-6 text-center">
+                <div className="text-3xl font-bold text-[#00d4aa]">23</div>
+                <div className="text-sm text-gray-400">Live Opportunities</div>
               </div>
-              <div className="bg-gray-900/50 backdrop-blur-sm border border-gray-700 rounded-lg p-4 text-center">
-                <div className="text-2xl font-bold text-[#00d4aa]">{platformStats.averageROI}</div>
-                <div className="text-sm text-gray-400">Average ROI</div>
-              </div>
-              <div className="bg-gray-900/50 backdrop-blur-sm border border-gray-700 rounded-lg p-4 text-center">
-                <div className="text-2xl font-bold text-[#00d4aa]">{platformStats.successRate}</div>
+              <div className="bg-gray-900/50 backdrop-blur-sm border border-gray-700 rounded-lg p-6 text-center">
+                <div className="text-3xl font-bold text-[#00d4aa]">{platformStats.successRate}</div>
                 <div className="text-sm text-gray-400">Success Rate</div>
-              </div>
-              <div className="bg-gray-900/50 backdrop-blur-sm border border-gray-700 rounded-lg p-4 text-center">
-                <div className="text-2xl font-bold text-[#00d4aa]">{platformStats.bookmakers}</div>
-                <div className="text-sm text-gray-400">Bookmakers</div>
-              </div>
-              <div className="bg-gray-900/50 backdrop-blur-sm border border-gray-700 rounded-lg p-4 text-center">
-                <div className="text-2xl font-bold text-[#00d4aa]">{platformStats.countries}</div>
-                <div className="text-sm text-gray-400">Markets</div>
               </div>
             </div>
 
-            <div className="flex flex-wrap justify-center gap-8 text-lg">
-              <div className="flex items-center text-[#00d4aa]">
-                <Shield className="h-5 w-5 mr-2" />
-                <span>Guaranteed Profits</span>
-              </div>
-              <div className="flex items-center text-[#00d4aa]">
-                <Zap className="h-5 w-5 mr-2" />
-                <span>Real-time Scanning</span>
-              </div>
-              <div className="flex items-center text-[#00d4aa]">
-                <Globe className="h-5 w-5 mr-2" />
-                <span>400+ Bookmakers</span>
-              </div>
+            <div className="flex justify-center">
+              <Button 
+                className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 py-3 px-8 text-lg font-semibold rounded-lg"
+                onClick={() => document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' })}
+              >
+                Start Free Trial
+              </Button>
             </div>
           </div>
         </div>
@@ -334,42 +290,24 @@ export default function Landing({ onLogin }: LandingProps) {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <Card className="bg-gray-900/50 backdrop-blur-sm border border-gray-700">
-              <CardHeader className="text-center">
-                <TrendingUp className="h-12 w-12 text-[#00d4aa] mx-auto mb-4" />
-                <CardTitle className="text-xl font-bold text-white">Real-time Opportunities</CardTitle>
-              </CardHeader>
-              <CardContent className="text-center">
-                <p className="text-gray-300">
-                  Live scanning across 400+ bookmakers with instant notifications and guaranteed profit calculations.
-                </p>
-              </CardContent>
-            </Card>
+          <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+            <div className="text-center">
+              <TrendingUp className="h-12 w-12 text-[#00d4aa] mx-auto mb-4" />
+              <h3 className="text-xl font-bold text-white mb-2">Live Opportunities</h3>
+              <p className="text-gray-300">Real-time scanning across 400+ bookmakers</p>
+            </div>
 
-            <Card className="bg-gray-900/50 backdrop-blur-sm border border-gray-700">
-              <CardHeader className="text-center">
-                <Shield className="h-12 w-12 text-[#00d4aa] mx-auto mb-4" />
-                <CardTitle className="text-xl font-bold text-white">Guaranteed Profits</CardTitle>
-              </CardHeader>
-              <CardContent className="text-center">
-                <p className="text-gray-300">
-                  Mathematical certainty with automated stake calculations and risk management tools.
-                </p>
-              </CardContent>
-            </Card>
+            <div className="text-center">
+              <Shield className="h-12 w-12 text-[#00d4aa] mx-auto mb-4" />
+              <h3 className="text-xl font-bold text-white mb-2">Guaranteed Returns</h3>
+              <p className="text-gray-300">Mathematical certainty with risk management</p>
+            </div>
 
-            <Card className="bg-gray-900/50 backdrop-blur-sm border border-gray-700">
-              <CardHeader className="text-center">
-                <Brain className="h-12 w-12 text-[#00d4aa] mx-auto mb-4" />
-                <CardTitle className="text-xl font-bold text-white">AI Predictions</CardTitle>
-              </CardHeader>
-              <CardContent className="text-center">
-                <p className="text-gray-300">
-                  Advanced machine learning algorithms with 94.2% accuracy for enhanced profit opportunities.
-                </p>
-              </CardContent>
-            </Card>
+            <div className="text-center">
+              <Brain className="h-12 w-12 text-[#00d4aa] mx-auto mb-4" />
+              <h3 className="text-xl font-bold text-white mb-2">AI Predictions</h3>
+              <p className="text-gray-300">94.2% accuracy for profit optimization</p>
+            </div>
           </div>
         </div>
       </section>
@@ -377,11 +315,10 @@ export default function Landing({ onLogin }: LandingProps) {
       {/* Professional Pricing Section */}
       <section id="pricing" className="py-20 px-6 bg-black/20">
         <div className="container mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4 text-white">Choose Your Plan</h2>
-            <p className="text-gray-300 text-lg max-w-3xl mx-auto">
-              All plans include a 7-day free trial. No credit card required. 
-              Start finding profitable arbitrage opportunities today.
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold mb-4 text-white">Start Your Free Trial</h2>
+            <p className="text-gray-300 max-w-2xl mx-auto">
+              7 days free, then choose your plan. No credit card required.
             </p>
           </div>
 
@@ -433,7 +370,7 @@ export default function Landing({ onLogin }: LandingProps) {
                   </Button>
                   
                   <p className="text-center text-xs text-gray-400 mt-4">
-                    7-day free trial • No credit card required
+                    7 days free
                   </p>
                 </CardContent>
               </Card>
@@ -452,39 +389,22 @@ export default function Landing({ onLogin }: LandingProps) {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {realTestimonials.map((testimonial, index) => (
               <Card key={index} className="bg-gray-900/50 backdrop-blur-sm border border-gray-700">
-                <CardHeader>
+                <CardContent className="pt-6">
                   <div className="flex items-center mb-4">
-                    <div className="text-3xl mr-3">{testimonial.avatar}</div>
+                    <div className="text-2xl mr-3">{testimonial.avatar}</div>
                     <div>
-                      <CardTitle className="text-lg font-bold text-white">{testimonial.name}</CardTitle>
-                      <p className="text-sm text-gray-400">{testimonial.location}</p>
+                      <div className="font-bold text-white">{testimonial.name}</div>
+                      <div className="text-sm text-gray-400">{testimonial.location} • {testimonial.plan}</div>
                     </div>
-                  </div>
-                  <Badge className="bg-[#00d4aa] text-black w-fit">
-                    {testimonial.plan}
-                  </Badge>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-3 gap-2 mb-4">
-                    <div className="text-center">
+                    <div className="ml-auto text-right">
                       <div className="text-lg font-bold text-[#00d4aa]">{testimonial.profit}</div>
                       <div className="text-xs text-gray-400">Profit</div>
                     </div>
-                    <div className="text-center">
-                      <div className="text-lg font-bold text-[#00d4aa]">{testimonial.roi}</div>
-                      <div className="text-xs text-gray-400">ROI</div>
-                    </div>
-                    <div className="text-center">
-                      <div className="text-lg font-bold text-[#00d4aa]">{testimonial.timeframe}</div>
-                      <div className="text-xs text-gray-400">Period</div>
-                    </div>
                   </div>
-                  <blockquote className="text-gray-300 italic">
-                    "{testimonial.quote}"
-                  </blockquote>
+                  <p className="text-gray-300 italic">"{testimonial.quote}"</p>
                 </CardContent>
               </Card>
             ))}
@@ -492,60 +412,16 @@ export default function Landing({ onLogin }: LandingProps) {
         </div>
       </section>
 
-      {/* Professional Footer */}
-      <footer className="border-t border-gray-800 py-12 px-6 bg-[#0B193D]">
-        <div className="container mx-auto">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
-            <div>
-              <div className="flex items-center space-x-3 mb-4">
-                <TrendingUp className="h-6 w-6 text-[#00d4aa]" />
-                <div>
-                  <span className="text-xl font-bold">ArbiBoard</span>
-                  <div className="text-sm text-gray-400">Beat the Odds</div>
-                </div>
-              </div>
-              <p className="text-gray-400 text-sm">
-                Professional sports betting arbitrage platform for serious traders.
-                Find guaranteed profit opportunities with advanced AI technology.
-              </p>
-            </div>
-            
-            <div>
-              <h4 className="text-white font-bold mb-4">Features</h4>
-              <ul className="space-y-2 text-gray-400 text-sm">
-                <li>Real-time Opportunities</li>
-                <li>AI Predictions</li>
-                <li>Risk Management</li>
-                <li>Portfolio Analytics</li>
-              </ul>
-            </div>
-            
-            <div>
-              <h4 className="text-white font-bold mb-4">Platform Stats</h4>
-              <ul className="space-y-2 text-gray-400 text-sm">
-                <li>{platformStats.totalUsers} Active Users</li>
-                <li>{platformStats.totalProfits} Total Profits</li>
-                <li>{platformStats.averageROI} Average ROI</li>
-                <li>{platformStats.successRate} Success Rate</li>
-              </ul>
-            </div>
-            
-            <div>
-              <h4 className="text-white font-bold mb-4">Coverage</h4>
-              <ul className="space-y-2 text-gray-400 text-sm">
-                <li>{platformStats.bookmakers} Bookmakers</li>
-                <li>{platformStats.countries} Global Markets</li>
-                <li>24/7 Monitoring</li>
-                <li>Instant Alerts</li>
-              </ul>
-            </div>
+      {/* Minimal Footer */}
+      <footer className="border-t border-gray-800 py-8 px-6 bg-[#0B193D]">
+        <div className="container mx-auto text-center">
+          <div className="flex items-center justify-center space-x-3 mb-4">
+            <TrendingUp className="h-6 w-6 text-[#00d4aa]" />
+            <span className="text-xl font-bold">ArbiBoard</span>
           </div>
-          
-          <div className="border-t border-gray-700 pt-8 text-center">
-            <p className="text-gray-400">
-              © 2025 ArbiBoard. Professional sports betting arbitrage platform.
-            </p>
-          </div>
+          <p className="text-gray-400 text-sm">
+            © 2025 ArbiBoard. Professional arbitrage trading platform.
+          </p>
         </div>
       </footer>
     </div>
