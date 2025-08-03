@@ -24,7 +24,8 @@ import {
   Filter,
   Zap,
   Lock,
-  Crown
+  Crown,
+  Diamond
 } from 'lucide-react'
 
 export default function Analytics() {
@@ -72,7 +73,6 @@ export default function Analytics() {
   const features = planFeatures[userPlan as keyof typeof planFeatures] || planFeatures.basics
 
   const handleUpgrade = (plan: string) => {
-    // Simulate upgrade - in real app, this would integrate with payment system
     const newUser = { ...currentUser, plan: plan }
     localStorage.setItem('currentUser', JSON.stringify(newUser))
     setCurrentUser(newUser)
@@ -85,10 +85,8 @@ export default function Analytics() {
     setShowUpgradeModal(true)
   }
 
-  // Filter time ranges based on plan
   const availableTimeRanges = features.timeRanges
   
-  // Data based on plan and time range
   const getDataForTimeRange = (range: string) => {
     const baseStats = {
       totalProfit: 12750.50,
@@ -101,7 +99,6 @@ export default function Analytics() {
       roiChange: -0.3
     }
 
-    // Basics users only see limited data
     if (userPlan === 'basics') {
       return {
         ...baseStats,
@@ -267,16 +264,22 @@ export default function Analytics() {
 
           {/* Analytics Tabs with Tier Restrictions */}
           <Tabs defaultValue="overview" className="space-y-6">
-            <TabsList className="bg-gray-800 border-gray-700">
-              <TabsTrigger value="overview" className="data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
+            <TabsList className="grid w-full grid-cols-4 bg-gray-900/50 backdrop-blur-sm border-gray-700 p-1 rounded-lg">
+              <TabsTrigger 
+                value="overview" 
+                className="data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black text-white hover:text-gray-300 transition-colors"
+              >
                 Overview
               </TabsTrigger>
-              <TabsTrigger value="performance" className="data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black">
+              <TabsTrigger 
+                value="performance" 
+                className="data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black text-white hover:text-gray-300 transition-colors"
+              >
                 Performance
               </TabsTrigger>
               <TabsTrigger 
                 value="predictions" 
-                className="data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black relative"
+                className="data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black text-white hover:text-gray-300 transition-colors relative"
                 disabled={!features.mlAccess}
               >
                 ML Predictions 
@@ -284,7 +287,7 @@ export default function Analytics() {
               </TabsTrigger>
               <TabsTrigger 
                 value="advanced" 
-                className="data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black relative"
+                className="data-[state=active]:bg-[#00d4aa] data-[state=active]:text-black text-white hover:text-gray-300 transition-colors relative"
                 disabled={userPlan === 'basics'}
               >
                 Advanced Analytics
@@ -294,7 +297,7 @@ export default function Analytics() {
 
             {/* Overview Tab */}
             <TabsContent value="overview" className="space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
                   <CardHeader>
                     <CardTitle className="text-lg text-white flex items-center">
@@ -303,28 +306,34 @@ export default function Analytics() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="space-y-4">
-                      {mockSportsData.slice(0, userPlan === 'basics' ? 1 : mockSportsData.length).map((sport, index) => (
-                        <div key={index} className="flex items-center justify-between p-3 bg-gray-800/50 rounded-lg">
-                          <div>
-                            <p className="font-medium text-white">{sport.sport}</p>
-                            <p className="text-sm text-gray-400">{sport.bets} bets</p>
+                    <div className="space-y-3">
+                      {mockSportsData.slice(0, userPlan === 'basics' ? 2 : 4).map((sport, index) => (
+                        <div key={index} className="flex items-center justify-between p-3 bg-gray-800/30 rounded-lg">
+                          <div className="flex items-center">
+                            <div 
+                              className="w-3 h-3 rounded-full mr-3"
+                              style={{ backgroundColor: sport.color }}
+                            ></div>
+                            <div>
+                              <p className="font-medium text-white text-sm">{sport.sport}</p>
+                              <p className="text-xs text-gray-400">{sport.bets} bets</p>
+                            </div>
                           </div>
                           <div className="text-right">
-                            <p className="font-bold text-[#00d4aa]">€{sport.profit.toLocaleString()}</p>
-                            <p className="text-sm text-gray-400">{sport.roi}% ROI</p>
+                            <p className="font-bold text-[#00d4aa] text-sm">€{sport.profit.toLocaleString()}</p>
+                            <p className="text-xs text-gray-400">{sport.roi}%</p>
                           </div>
                         </div>
                       ))}
                       {userPlan === 'basics' && (
-                        <div className="text-center p-4 border-2 border-dashed border-gray-600 rounded-lg">
-                          <p className="text-gray-400 mb-2">View all sports analytics</p>
+                        <div className="text-center p-3 border-2 border-dashed border-gray-600 rounded-lg">
+                          <p className="text-gray-400 text-sm mb-2">View all sports</p>
                           <Button 
                             size="sm" 
                             onClick={() => openUpgradeModal('standard')}
-                            className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90"
+                            className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 text-xs"
                           >
-                            Upgrade to Standard
+                            Upgrade
                           </Button>
                         </div>
                       )}
@@ -336,83 +345,265 @@ export default function Analytics() {
                   <CardHeader>
                     <CardTitle className="text-lg text-white flex items-center">
                       <Calendar className="h-5 w-5 text-[#00d4aa] mr-2" />
-                      Monthly Trends
+                      Monthly Progress
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="space-y-4">
-                      {mockPerformanceTrends.map((month, index) => (
-                        <div key={index} className="flex items-center justify-between">
-                          <span className="text-gray-300">{month.month}</span>
-                          <div className="flex items-center space-x-4">
-                            <span className="text-[#00d4aa] font-medium">€{month.profit}</span>
-                            <span className="text-gray-400">{month.roi}%</span>
+                    <div className="space-y-3">
+                      {mockPerformanceTrends.slice(-3).map((month, index) => (
+                        <div key={index} className="flex items-center justify-between p-3 bg-gray-800/30 rounded-lg">
+                          <div>
+                            <p className="font-medium text-white text-sm">{month.month} 2024</p>
+                            <p className="text-xs text-gray-400">{month.bets} trades</p>
+                          </div>
+                          <div className="text-right">
+                            <p className="font-bold text-[#00d4aa] text-sm">€{month.profit}</p>
+                            <p className="text-xs text-gray-400">{month.roi}% ROI</p>
                           </div>
                         </div>
                       ))}
                     </div>
                   </CardContent>
                 </Card>
-              </div>
 
-              {/* Export Section */}
-              <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
-                <CardHeader>
-                  <CardTitle className="text-lg text-white flex items-center justify-between">
-                    <div className="flex items-center">
-                      <Download className="h-5 w-5 text-[#00d4aa] mr-2" />
-                      Data Export
-                    </div>
-                    <Badge className="bg-gray-700 text-white">
-                      Limit: {features.exportLimit === 'unlimited' ? 'Unlimited' : `${features.exportLimit} rows`}
-                    </Badge>
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex items-center justify-between">
-                    <p className="text-gray-300">Export your analytics data for external analysis</p>
-                    <Button className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90">
-                      <Download className="h-4 w-4 mr-2" />
-                      Export CSV
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            {/* Performance Tab */}
-            <TabsContent value="performance" className="space-y-6">
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700 lg:col-span-2">
+                <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
                   <CardHeader>
                     <CardTitle className="text-lg text-white flex items-center">
-                      <BarChart3 className="h-5 w-5 text-[#00d4aa] mr-2" />
-                      Performance Chart
+                      <Target className="h-5 w-5 text-[#00d4aa] mr-2" />
+                      Top Bookmakers
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="h-64 flex items-center justify-center bg-gray-800/30 rounded-lg">
-                      <p className="text-gray-400">Interactive performance chart would be here</p>
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between p-3 bg-gray-800/30 rounded-lg">
+                        <div>
+                          <p className="font-medium text-white text-sm">Pinnacle</p>
+                          <p className="text-xs text-gray-400">47 bets</p>
+                        </div>
+                        <div className="text-right">
+                          <p className="font-bold text-[#00d4aa] text-sm">€2,340</p>
+                          <p className="text-xs text-gray-400">7.2% ROI</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-800/30 rounded-lg">
+                        <div>
+                          <p className="font-medium text-white text-sm">Bet365</p>
+                          <p className="text-xs text-gray-400">38 bets</p>
+                        </div>
+                        <div className="text-right">
+                          <p className="font-bold text-[#00d4aa] text-sm">€1,890</p>
+                          <p className="text-xs text-gray-400">6.8% ROI</p>
+                        </div>
+                      </div>
+                      <div className="flex items-center justify-between p-3 bg-gray-800/30 rounded-lg">
+                        <div>
+                          <p className="font-medium text-white text-sm">William Hill</p>
+                          <p className="text-xs text-gray-400">29 bets</p>
+                        </div>
+                        <div className="text-right">
+                          <p className="font-bold text-[#00d4aa] text-sm">€1,520</p>
+                          <p className="text-xs text-gray-400">6.1% ROI</p>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
+                  <CardHeader>
+                    <CardTitle className="text-lg text-white flex items-center">
+                      <Brain className="h-5 w-5 text-[#00d4aa] mr-2" />
+                      AI Insights
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="p-4 bg-green-900/20 border border-green-600/30 rounded-lg">
+                      <div className="flex items-center mb-2">
+                        <ArrowUp className="h-4 w-4 text-green-400 mr-2" />
+                        <span className="text-green-400 font-medium">Opportunity Detected</span>
+                      </div>
+                      <p className="text-sm text-gray-300">Football arbitrage opportunities increased by 23% this week. Consider increasing allocation.</p>
+                    </div>
+                    <div className="p-4 bg-blue-900/20 border border-blue-600/30 rounded-lg">
+                      <div className="flex items-center mb-2">
+                        <Target className="h-4 w-4 text-blue-400 mr-2" />
+                        <span className="text-blue-400 font-medium">Performance Alert</span>
+                      </div>
+                      <p className="text-sm text-gray-300">Your success rate is 4.2% above average. Current strategy is performing excellently.</p>
+                    </div>
+                    <div className="p-4 bg-yellow-900/20 border border-yellow-600/30 rounded-lg">
+                      <div className="flex items-center mb-2">
+                        <Shield className="h-4 w-4 text-yellow-400 mr-2" />
+                        <span className="text-yellow-400 font-medium">Risk Management</span>
+                      </div>
+                      <p className="text-sm text-gray-300">Consider diversifying into tennis markets to reduce portfolio concentration risk.</p>
                     </div>
                   </CardContent>
                 </Card>
 
                 <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
                   <CardHeader>
-                    <CardTitle className="text-lg text-white">Key Metrics</CardTitle>
+                    <CardTitle className="text-lg text-white flex items-center justify-between">
+                      <div className="flex items-center">
+                        <Download className="h-5 w-5 text-[#00d4aa] mr-2" />
+                        Data Export & Tools
+                      </div>
+                      <Badge className="bg-gray-700 text-white text-xs">
+                        {features.exportLimit === 'unlimited' ? 'Unlimited' : `${features.exportLimit} rows`}
+                      </Badge>
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid grid-cols-2 gap-3">
+                      <Button 
+                        className="bg-[#00d4aa] text-black hover:bg-[#00d4aa]/90 text-sm"
+                        size="sm"
+                      >
+                        <Download className="h-4 w-4 mr-2" />
+                        Export CSV
+                      </Button>
+                      <Button 
+                        variant="outline" 
+                        className="border-gray-600 text-white hover:bg-gray-800 text-sm"
+                        size="sm"
+                      >
+                        <BarChart3 className="h-4 w-4 mr-2" />
+                        Report
+                      </Button>
+                    </div>
+                    <div className="pt-2 border-t border-gray-700">
+                      <p className="text-sm text-gray-400 mb-3">Quick Actions</p>
+                      <div className="space-y-2">
+                        <button className="w-full text-left p-2 bg-gray-800/30 rounded-lg hover:bg-gray-700/30 transition-colors">
+                          <div className="flex items-center text-xs">
+                            <Activity className="h-3 w-3 text-[#00d4aa] mr-2" />
+                            <span className="text-white">Set profit targets</span>
+                          </div>
+                        </button>
+                        <button className="w-full text-left p-2 bg-gray-800/30 rounded-lg hover:bg-gray-700/30 transition-colors">
+                          <div className="flex items-center text-xs">
+                            <Filter className="h-3 w-3 text-[#00d4aa] mr-2" />
+                            <span className="text-white">Configure alerts</span>
+                          </div>
+                        </button>
+                        <button className="w-full text-left p-2 bg-gray-800/30 rounded-lg hover:bg-gray-700/30 transition-colors">
+                          <div className="flex items-center text-xs">
+                            <Calendar className="h-3 w-3 text-[#00d4aa] mr-2" />
+                            <span className="text-white">Schedule reports</span>
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </TabsContent>
+
+            {/* Performance Tab */}
+            <TabsContent value="performance" className="space-y-6">
+              <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
+                  <CardContent className="p-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm text-gray-400">Sharpe Ratio</p>
+                        <p className="text-xl font-bold text-[#00d4aa]">2.34</p>
+                      </div>
+                      <ArrowUp className="h-4 w-4 text-green-500" />
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
+                  <CardContent className="p-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm text-gray-400">Max Drawdown</p>
+                        <p className="text-xl font-bold text-red-400">-5.2%</p>
+                      </div>
+                      <ArrowDown className="h-4 w-4 text-red-500" />
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
+                  <CardContent className="p-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm text-gray-400">Profit Factor</p>
+                        <p className="text-xl font-bold text-[#00d4aa]">1.87</p>
+                      </div>
+                      <ArrowUp className="h-4 w-4 text-green-500" />
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
+                  <CardContent className="p-4">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="text-sm text-gray-400">Win Rate</p>
+                        <p className="text-xl font-bold text-white">{mockStats.successRate}%</p>
+                      </div>
+                      <ArrowUp className="h-4 w-4 text-green-500" />
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700 lg:col-span-2">
+                  <CardHeader>
+                    <CardTitle className="text-lg text-white flex items-center">
+                      <BarChart3 className="h-5 w-5 text-[#00d4aa] mr-2" />
+                      Profit Trend Analysis
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="h-64 bg-gray-800/30 rounded-lg flex items-center justify-center">
+                      <div className="text-center">
+                        <TrendingUp className="h-12 w-12 text-[#00d4aa] mx-auto mb-3" />
+                        <p className="text-gray-400 text-sm mb-2">Interactive Performance Chart</p>
+                        <p className="text-xs text-gray-500">Monthly profit progression with trend analysis</p>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card className="bg-gray-900/50 backdrop-blur-sm border-gray-700">
+                  <CardHeader>
+                    <CardTitle className="text-lg text-white">Risk Metrics</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
                     <div>
-                      <p className="text-sm text-gray-400">Sharpe Ratio</p>
-                      <p className="text-xl font-bold text-[#00d4aa]">2.34</p>
+                      <div className="flex justify-between items-center mb-2">
+                        <span className="text-sm text-gray-400">Volatility</span>
+                        <span className="text-sm text-yellow-400">Medium</span>
+                      </div>
+                      <Progress value={45} className="h-2" />
                     </div>
                     <div>
-                      <p className="text-sm text-gray-400">Max Drawdown</p>
-                      <p className="text-xl font-bold text-red-400">-5.2%</p>
+                      <div className="flex justify-between items-center mb-2">
+                        <span className="text-sm text-gray-400">Consistency</span>
+                        <span className="text-sm text-green-400">High</span>
+                      </div>
+                      <Progress value={87} className="h-2" />
                     </div>
                     <div>
-                      <p className="text-sm text-gray-400">Profit Factor</p>
-                      <p className="text-xl font-bold text-[#00d4aa]">1.87</p>
+                      <div className="flex justify-between items-center mb-2">
+                        <span className="text-sm text-gray-400">Diversification</span>
+                        <span className="text-sm text-[#00d4aa]">Excellent</span>
+                      </div>
+                      <Progress value={92} className="h-2" />
+                    </div>
+                    <div className="pt-2 border-t border-gray-700">
+                      <p className="text-xs text-gray-400 mb-2">Risk Score</p>
+                      <div className="flex items-center">
+                        <span className="text-2xl font-bold text-green-400">7.8</span>
+                        <span className="text-sm text-gray-400 ml-2">/10</span>
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
@@ -438,21 +629,25 @@ export default function Analytics() {
                   </p>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     <Card className="bg-gray-800/50 border-gray-600">
                       <CardContent className="p-4">
                         <div className="flex items-center justify-between mb-3">
-                          <span className="text-white font-medium">Football ML Model</span>
-                          <Badge className="bg-green-600 text-white">94.2% Accuracy</Badge>
+                          <span className="text-white font-medium text-sm">Football Neural Network</span>
+                          <Badge className="bg-green-600 text-white text-xs">94.2%</Badge>
                         </div>
                         <div className="space-y-2">
                           <div className="flex justify-between">
-                            <span className="text-gray-400">Next Week Prediction</span>
-                            <span className="text-[#00d4aa]">+3.4% ROI</span>
+                            <span className="text-gray-400 text-xs">7-Day Forecast</span>
+                            <span className="text-[#00d4aa] font-bold text-sm">+3.4% ROI</span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-gray-400">Confidence</span>
-                            <span className="text-white">87.5%</span>
+                            <span className="text-gray-400 text-xs">Confidence Level</span>
+                            <span className="text-white text-sm">87.5%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-400 text-xs">Model Status</span>
+                            <span className="text-green-400 text-xs">Active</span>
                           </div>
                         </div>
                       </CardContent>
@@ -461,17 +656,44 @@ export default function Analytics() {
                     <Card className="bg-gray-800/50 border-gray-600">
                       <CardContent className="p-4">
                         <div className="flex items-center justify-between mb-3">
-                          <span className="text-white font-medium">Tennis ML Model</span>
-                          <Badge className="bg-blue-600 text-white">91.8% Accuracy</Badge>
+                          <span className="text-white font-medium text-sm">Tennis AI Engine</span>
+                          <Badge className="bg-blue-600 text-white text-xs">91.8%</Badge>
                         </div>
                         <div className="space-y-2">
                           <div className="flex justify-between">
-                            <span className="text-gray-400">Next Week Prediction</span>
-                            <span className="text-[#00d4aa]">+4.1% ROI</span>
+                            <span className="text-gray-400 text-xs">7-Day Forecast</span>
+                            <span className="text-[#00d4aa] font-bold text-sm">+4.1% ROI</span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-gray-400">Confidence</span>
-                            <span className="text-white">92.1%</span>
+                            <span className="text-gray-400 text-xs">Confidence Level</span>
+                            <span className="text-white text-sm">92.1%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-400 text-xs">Model Status</span>
+                            <span className="text-green-400 text-xs">Active</span>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-gray-800/50 border-gray-600">
+                      <CardContent className="p-4">
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="text-white font-medium text-sm">Basketball ML</span>
+                          <Badge className="bg-purple-600 text-white text-xs">89.3%</Badge>
+                        </div>
+                        <div className="space-y-2">
+                          <div className="flex justify-between">
+                            <span className="text-gray-400 text-xs">7-Day Forecast</span>
+                            <span className="text-[#00d4aa] font-bold text-sm">+2.8% ROI</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-400 text-xs">Confidence Level</span>
+                            <span className="text-white text-sm">84.2%</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-gray-400 text-xs">Model Status</span>
+                            <span className="text-green-400 text-xs">Active</span>
                           </div>
                         </div>
                       </CardContent>
@@ -500,44 +722,44 @@ export default function Analytics() {
                   </p>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
                     <Card className="bg-gray-800/50 border-gray-600">
-                      <CardHeader>
-                        <CardTitle className="text-lg text-white">Risk Analysis</CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="space-y-4">
-                          <div className="flex justify-between items-center">
-                            <span className="text-gray-400">Value at Risk (95%)</span>
-                            <span className="text-red-400 font-bold">€247.50</span>
-                          </div>
-                          <div className="flex justify-between items-center">
-                            <span className="text-gray-400">Portfolio Beta</span>
-                            <span className="text-[#00d4aa] font-bold">0.87</span>
-                          </div>
-                          <div className="flex justify-between items-center">
-                            <span className="text-gray-400">Correlation Score</span>
-                            <span className="text-blue-400 font-bold">0.23</span>
-                          </div>
+                      <CardContent className="p-4 text-center">
+                        <div className="mb-2">
+                          <Shield className="h-6 w-6 text-red-400 mx-auto" />
                         </div>
+                        <p className="text-xs text-gray-400 mb-1">Value at Risk (95%)</p>
+                        <p className="text-lg font-bold text-red-400">€247.50</p>
                       </CardContent>
                     </Card>
 
                     <Card className="bg-gray-800/50 border-gray-600">
-                      <CardHeader>
-                        <CardTitle className="text-lg text-white">Optimization Insights</CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="space-y-3">
-                          <div className="p-3 bg-green-900/20 border border-green-600/30 rounded-lg">
-                            <p className="text-green-400 font-medium">Opportunity Detected</p>
-                            <p className="text-sm text-gray-300">Increase Football allocation by 15%</p>
-                          </div>
-                          <div className="p-3 bg-yellow-900/20 border border-yellow-600/30 rounded-lg">
-                            <p className="text-yellow-400 font-medium">Risk Warning</p>
-                            <p className="text-sm text-gray-300">Tennis exposure above optimal range</p>
-                          </div>
+                      <CardContent className="p-4 text-center">
+                        <div className="mb-2">
+                          <TrendingUp className="h-6 w-6 text-[#00d4aa] mx-auto" />
                         </div>
+                        <p className="text-xs text-gray-400 mb-1">Portfolio Beta</p>
+                        <p className="text-lg font-bold text-[#00d4aa]">0.87</p>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-gray-800/50 border-gray-600">
+                      <CardContent className="p-4 text-center">
+                        <div className="mb-2">
+                          <Activity className="h-6 w-6 text-blue-400 mx-auto" />
+                        </div>
+                        <p className="text-xs text-gray-400 mb-1">Correlation Score</p>
+                        <p className="text-lg font-bold text-blue-400">0.23</p>
+                      </CardContent>
+                    </Card>
+
+                    <Card className="bg-gray-800/50 border-gray-600">
+                      <CardContent className="p-4 text-center">
+                        <div className="mb-2">
+                          <Crown className="h-6 w-6 text-yellow-400 mx-auto" />
+                        </div>
+                        <p className="text-xs text-gray-400 mb-1">Alpha Score</p>
+                        <p className="text-lg font-bold text-yellow-400">1.34</p>
                       </CardContent>
                     </Card>
                   </div>
