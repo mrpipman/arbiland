@@ -1,0 +1,54 @@
+ Nuovo Prompt Operativo per il Progetto
+Ecco cosa dobbiamo implementare nel tuo progetto per creare il sistema di scraping/API aggregation:
+
+Fase 1: Core Scraping Engine
+server/services/scraperEngine.ts
+Create main scraper engine with stealth capabilities
+Fase 2: Fuzzy Matcher per Normalizzazione
+server/services/fuzzyMatcher.ts
+Create AI-driven fuzzy matching for teams and markets
+Fase 3: Task Orchestrator
+server/services/scrapingOrchestrator.ts
+Create task orchestrator for balanced scraping across bookmakers
+Fase 4: Aggiornamenti al Storage per supportare gli Odds
+server/storage.ts
+Add methods for managing scraped odds and events
+Fase 5: Route API per Monitoraggio
+server/routes/scraping.ts
+Create API routes for monitoring and controlling scraping system
+Fase 6: Integrazione nel Router Principale
+server/routes.ts
+Add scraping routes to main router Add scraping routes to main router
+Fase 7: Dependencies e Setup
+npm install puppeteer-extra puppeteer-extra-plugin-stealth random-useragent proxy-chain fuse.js natural node-cron
+Fase 8: Environment Variables Setup
+.env.template
+Add scraping and proxy environment variables
+🎯 Roadmap di Implementazione
+Settimana 1-2: Foundation
+✅ Implementare ScraperEngine con stealth capabilities
+✅ Setup proxy rotation system
+✅ Creare FuzzyMatcher per normalizzazione
+✅ Testing basic scraping su 2-3 bookmaker
+Settimana 3-4: Orchestration
+✅ Implementare ScrapingOrchestrator
+✅ Sistema di task scheduling
+✅ Ban detection e cooldown management
+✅ API routes per monitoring
+Settimana 5-6: Scale & Optimization
+Aggiungere più bookmaker (target: 10-15)
+Ottimizzare performance e memoria
+Implementare caching avanzato
+Sistema di alerting per problemi
+Settimana 7-8: Production Ready
+Load testing con volumi reali
+Monitoring e analytics dettagliati
+Backup e disaster recovery
+Deploy su Replit con scaling
+🚀 Vantaggi del Sistema Proposto
+Anti-Detection: Proxy rotation + browser stealth + comportamento umano simulato
+Scalabilità: Architettura modulare per aggiungere facilmente nuovi bookmaker
+Resilienza: Circuit breaker, retry logic, ban detection automatico
+Performance: Task orchestration bilanciato, caching intelligente
+Monitoraggio: API complete per status, health check, controllo
+Questo sistema ti permetterà di raggiungere l'obiettivo di 15+ milioni di chiamate mensili distribuendole su centinaia di proxy e gestendo intelligentemente rate limiting e ban detection.

@@ -1,0 +1,93 @@
+ Sistema di Scraping Bookmaker - Implementazione Completa
+Obiettivo: Creare un sistema di scraping/API aggregation per bookmaker con capacità anti-detection, gestione 15+ milioni chiamate/mese, architettura scalabile fino a 500+ bookmaker.
+
+Fase 1: Core Scraping Engine
+Crea server/services/scraperEngine.ts con:
+
+Puppeteer stealth capabilities
+Proxy rotation system
+Browser fingerprint evasion
+Rate limiting dinamico
+Session management avanzato
+Captcha solving integration
+Fase 2: Fuzzy Matcher AI
+Crea server/services/fuzzyMatcher.ts con:
+
+Normalizzazione team names usando AI
+Market standardization
+Fuzzy matching con fuse.js + natural
+Confidence scoring
+Learning system per migliorare matching
+Fase 3: Task Orchestrator
+Crea server/services/scrapingOrchestrator.ts con:
+
+Task scheduling bilanciato
+Circuit breaker pattern
+Ban detection automatico
+Cooldown management intelligente
+Load balancing tra proxy
+Health monitoring per bookmaker
+Fase 4: Storage Enhancement
+Aggiorna server/storage.ts con:
+
+Tabelle per odds, events, bookmakers
+Metodi per gestire scraped data
+Cache layer con Redis
+Data retention policies
+Bulk insert/update operations
+Fase 5: API Routes Monitoring
+Crea server/routes/scraping.ts con:
+
+GET /api/scraping/status - monitoring generale
+GET /api/scraping/bookmakers - stato per bookmaker
+POST /api/scraping/start/:bookmaker - avvio manuale
+POST /api/scraping/stop/:bookmaker - stop manuale
+GET /api/scraping/metrics - metriche performance
+GET /api/scraping/health - health check
+Fase 6: Router Integration
+Aggiorna server/routes.ts per integrare le route scraping nel sistema principale.
+
+Fase 7: Dependencies
+Installa i pacchetti necessari:
+
+npm install puppeteer-extra puppeteer-extra-plugin-stealth random-useragent proxy-chain fuse.js natural node-cron playwright-extra
+Fase 8: Environment Setup
+Aggiungi a .env.template:
+
+# Scraping Configuration
+PROXY_ENDPOINTS=proxy1:port,proxy2:port
+PROXY_USERNAME=username
+PROXY_PASSWORD=password
+SCRAPING_CONCURRENCY=10
+RATE_LIMIT_PER_MINUTE=120
+BAN_DETECTION_THRESHOLD=3
+COOLDOWN_MINUTES=30
+CAPTCHA_SERVICE_KEY=your_key
+🎯 Bookmaker Target Iniziali (Fase 1)
+Pinnacle (API semi-pubblica)
+Betfair Exchange (API ufficiale)
+Bet365 (scraping avanzato)
+1xBet (scraping)
+Marathonbet (scraping)
+🛡️ Strategia Anti-Detection
+Proxy residenziali rotanti
+User-Agent randomization
+Mouse movement simulation
+Typing delays realistici
+Viewport randomization
+Request header variation
+Session cookies management
+📊 Monitoring & Analytics
+Success rate per bookmaker
+Response time tracking
+Ban detection alerts
+Proxy health monitoring
+Data quality metrics
+Error classification
+🚀 Roadmap Implementazione
+Settimana 1-2: Foundation (ScraperEngine + FuzzyMatcher)
+Settimana 3-4: Orchestration (TaskOrchestrator + API routes)
+Settimana 5-6: Scale (10-15 bookmaker + optimization)
+Settimana 7-8: Production Ready (monitoring + deploy)
+
+Implementa tutto il sistema seguendo l'architettura modulare per garantire scalabilità e resilienza. Ogni componente deve essere testabile indipendentemente e con fallback appropriati.
