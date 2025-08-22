@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArbiBoard - Professional Sports Betting Arbitrage Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: {
+                    'inter': ['Inter', 'sans-serif'],
+                    'roboto': ['Roboto', 'sans-serif'],
+                    'mono': ['Roboto Mono', 'monospace']
+                },
+                colors: {
+                    primary: {
+                        50: '#E3F2FD',
+                        100: '#BBDEFB',
+                        500: '#1976D2',
+                        600: '#1565C0',
+                        700: '#0D47A1'
+                    },
+                    success: {
+                        50: '#E8F5E8',
+                        100: '#C8E6C9',
+                        500: '#388E3C',
+                        600: '#2E7D32',
+                        700: '#1B5E20'
+                    },
+                    warning: {
+                        50: '#FFF3E0',
+                        100: '#FFE0B2',
+                        500: '#F57C00',
+                        600: '#EF6C00',
+                        700: '#E65100'
+                    },
+                    error: {
+                        50: '#FFEBEE',
+                        100: '#FFCDD2',
+                        500: '#D32F2F',
+                        600: '#C62828',
+                        700: '#B71C1C'
+                    },
+                    surface: {
+                        50: '#FAFAFA',
+                        100: '#F5F5F5',
+                        200: '#EEEEEE',
+                        300: '#E0E0E0'
+                    },
+                    dark: {
+                        800: '#424242',
+                        900: '#212121'
+                    }
+                }
+            }
+        }
+    };
+    </script>
+</head>
+<body class="bg-surface-50 font-roboto text-gray-900">
+    <!-- @COMPONENT: AppLayout -->
+    <div class="flex h-screen">
+        <!-- Sidebar Navigation -->
+        <!-- @COMPONENT: Sidebar -->
+        <aside class="w-64 bg-white shadow-lg border-r border-surface-200 flex flex-col">
+            <!-- Logo -->
+            <div class="p-6 border-b border-surface-200">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-primary-500 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-chart-line text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-inter font-bold text-gray-900">ArbiBoard</h1>
+                        <p class="text-sm text-gray-500">Professional</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Menu -->
+            <nav class="flex-1 py-4">
+                <div class="px-4 space-y-1">
+                    <a href="#" class="flex items-center px-3 py-2 bg-primary-50 text-primary-700 rounded-lg font-medium">
+                        <i class="fas fa-tachometer-alt w-5 h-5 mr-3"></i>
+                        Dashboard
+                    </a>
+                    <a href="#" class="flex items-center px-3 py-2 text-gray-700 hover:bg-surface-100 rounded-lg font-medium">
+                        <i class="fas fa-search-plus w-5 h-5 mr-3"></i>
+                        Live Opportunities
+                        <span class="ml-auto bg-success-500 text-white text-xs px-2 py-1 rounded-full">47</span>
+                    </a>
+                    <a href="#" class="flex items-center px-3 py-2 text-gray-700 hover:bg-surface-100 rounded-lg font-medium">
+                        <i class="fas fa-calculator w-5 h-5 mr-3"></i>
+                        Dutch Matcher
+                        <span class="ml-auto bg-warning-500 text-white text-xs px-1 py-0.5 rounded text-[10px]">PRO</span>
+                    </a>
+                    <a href="#" class="flex items-center px-3 py-2 text-gray-700 hover:bg-surface-100 rounded-lg font-medium">
+                        <i class="fas fa-building w-5 h-5 mr-3"></i>
+                        Bookmakers
+                    </a>
+                    <a href="#" class="flex items-center px-3 py-2 text-gray-700 hover:bg-surface-100 rounded-lg font-medium">
+                        <i class="fas fa-chart-bar w-5 h-5 mr-3"></i>
+                        Analytics
+                    </a>
+                    <a href="#" class="flex items-center px-3 py-2 text-gray-700 hover:bg-surface-100 rounded-lg font-medium">
+                        <i class="fas fa-brain w-5 h-5 mr-3"></i>
+                        ML Predictions
+                        <span class="ml-auto bg-warning-500 text-white text-xs px-1 py-0.5 rounded text-[10px]">PRO</span>
+                    </a>
+                    <a href="#" class="flex items-center px-3 py-2 text-gray-700 hover:bg-surface-100 rounded-lg font-medium">
+                        <i class="fas fa-users w-5 h-5 mr-3"></i>
+                        Referrals
+                    </a>
+                </div>
+
+                <div class="px-4 mt-8">
+                    <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3">Tools</h3>
+                    <div class="space-y-1">
+                        <a href="#" class="flex items-center px-3 py-2 text-gray-700 hover:bg-surface-100 rounded-lg font-medium">
+                            <i class="fas fa-book w-5 h-5 mr-3"></i>
+                            API Docs
+                        </a>
+                        <a href="#" class="flex items-center px-3 py-2 text-gray-700 hover:bg-surface-100 rounded-lg font-medium">
+                            <i class="fas fa-cog w-5 h-5 mr-3"></i>
+                            Settings
+                        </a>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- User Profile -->
+            <div class="p-4 border-t border-surface-200">
+                <div class="flex items-center space-x-3">
+                    <!-- Professional trader profile image -->
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&h=100" alt="User profile" class="w-10 h-10 rounded-full object-cover">
+                    <div class="flex-1">
+                        <p class="text-sm font-medium text-gray-900" data-bind="user.name">Alex Thompson</p>
+                        <p class="text-xs text-gray-500">Pro Trader</p>
+                    </div>
+                    <button class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-ellipsis-v"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+        <!-- @END_COMPONENT: Sidebar -->
+
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Top Header Bar -->
+            <!-- @COMPONENT: TopHeader -->
+            <header class="bg-white shadow-sm border-b border-surface-200 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-4">
+                        <h2 class="text-2xl font-inter font-bold text-gray-900">Dashboard</h2>
+                        <div class="flex items-center space-x-2 text-sm text-gray-500">
+                            <div class="flex items-center">
+                                <div class="w-2 h-2 bg-success-500 rounded-full mr-2 animate-pulse"></div>
+                                Live Data
+                            </div>
+                            <span>•</span>
+                            <span data-bind="lastUpdate">Updated 2s ago</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <!-- Language Switcher -->
+                        <div class="relative">
+                            <select class="appearance-none bg-white border border-surface-300 rounded-lg px-3 py-2 pr-8 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+                                <option value="en">🇺🇸 English</option>
+                                <option value="es">🇪🇸 Español</option>
+                                <option value="fr">🇫🇷 Français</option>
+                                <option value="it">🇮🇹 Italiano</option>
+                                <option value="pt">🇧🇷 Português</option>
+                                <option value="zh">🇨🇳 中文</option>
+                                <option value="ar">🇸🇦 العربية</option>
+                            </select>
+                        </div>
+
+                        <!-- Notifications -->
+                        <button class="relative p-2 text-gray-400 hover:text-gray-600 hover:bg-surface-100 rounded-lg">
+                            <i class="fas fa-bell text-lg"></i>
+                            <span class="absolute -top-1 -right-1 w-5 h-5 bg-error-500 text-white text-xs rounded-full flex items-center justify-center">3</span>
+                        </button>
+
+                        <!-- Account Balance -->
+                        <div class="bg-success-50 px-4 py-2 rounded-lg">
+                            <div class="text-xs text-success-700 font-medium">Balance</div>
+                            <div class="text-lg font-mono font-bold text-success-700" data-bind="user.balance">$12,847.92</div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <!-- @END_COMPONENT: TopHeader -->
+
+            <!-- Main Dashboard Content -->
+            <!-- @COMPONENT: DashboardMain -->
+            <main class="flex-1 overflow-auto p-6">
+                <!-- Key Metrics Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <!-- @COMPONENT: MetricCard [type="profit"] -->
+                    <div class="bg-white rounded-xl shadow-sm border border-surface-200 p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Today's Profit</p>
+                                <p class="text-2xl font-bold text-success-600 font-mono" data-bind="metrics.todayProfit">+$247.83</p>
+                                <p class="text-xs text-success-600 mt-1">
+                                    <i class="fas fa-arrow-up mr-1"></i>+12.4% from yesterday
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 bg-success-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-arrow-trend-up text-success-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: MetricCard -->
+
+                    <!-- @COMPONENT: MetricCard [type="opportunities"] -->
+                    <div class="bg-white rounded-xl shadow-sm border border-surface-200 p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Live Opportunities</p>
+                                <p class="text-2xl font-bold text-primary-600 font-mono" data-bind="metrics.liveOpportunities">47</p>
+                                <p class="text-xs text-gray-500 mt-1">
+                                    Across 15 sports
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-search-plus text-primary-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: MetricCard -->
+
+                    <!-- @COMPONENT: MetricCard [type="roi"] -->
+                    <div class="bg-white rounded-xl shadow-sm border border-surface-200 p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">30d ROI</p>
+                                <p class="text-2xl font-bold text-warning-600 font-mono" data-bind="metrics.monthlyROI">8.7%</p>
+                                <p class="text-xs text-success-600 mt-1">
+                                    <i class="fas fa-arrow-up mr-1"></i>Above target (5%)
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 bg-warning-100 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-percentage text-warning-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: MetricCard -->
+
+                    <!-- @COMPONENT: MetricCard [type="bookmakers"] -->
+                    <div class="bg-white rounded-xl shadow-sm border border-surface-200 p-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Active Bookmakers</p>
+                                <p class="text-2xl font-bold text-dark-800 font-mono" data-bind="metrics.activeBookmakers">23/47</p>
+                                <p class="text-xs text-gray-500 mt-1">
+                                    API connections stable
+                                </p>
+                            </div>
+                            <div class="w-12 h-12 bg-surface-200 rounded-lg flex items-center justify-center">
+                                <i class="fas fa-building text-dark-800 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: MetricCard -->
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- Live vs Pre-match Statistics Chart -->
+                    <!-- @COMPONENT: StatisticsChart -->
+                    <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-surface-200 p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-inter font-semibold text-gray-900">Live vs Pre-match Performance</h3>
+                            <div class="flex items-center space-x-4 text-sm">
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-primary-500 rounded-full mr-2"></div>
+                                    <span class="text-gray-600">Live</span>
+                                    <span class="text-xs text-gray-500 ml-2" data-bind="liveStats.lastUpdate">Updated 5s ago</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <div class="w-3 h-3 bg-success-500 rounded-full mr-2"></div>
+                                    <span class="text-gray-600">Pre-match</span>
+                                    <span class="text-xs text-gray-500 ml-2" data-bind="prematchStats.lastUpdate">Updated 30s ago</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Chart placeholder - would integrate Chart.js in real implementation -->
+                        <div class="h-64 bg-gradient-to-br from-primary-50 to-success-50 rounded-lg flex items-center justify-center relative overflow-hidden">
+                            <!-- @FUNCTIONALITY: This chart should display two series (live vs pre-match) using Chart.js with real-time updates -->
+                            <div class="absolute inset-0 opacity-20">
+                                <svg class="w-full h-full" viewBox="0 0 400 200">
+                                    <path d="M0,150 Q100,120 200,100 T400,80" stroke="#1976D2" stroke-width="3" fill="none"/>
+                                    <path d="M0,160 Q100,140 200,130 T400,110" stroke="#388E3C" stroke-width="3" fill="none"/>
+                                </svg>
+                            </div>
+                            <div class="text-center">
+                                <i class="fas fa-chart-line text-4xl text-gray-400 mb-3"></i>
+                                <p class="text-gray-600 font-medium">Real-time performance data</p>
+                                <p class="text-sm text-gray-500">Chart updates every 5 seconds</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 mt-6">
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-primary-600 font-mono" data-bind="liveStats.profit">$1,247</p>
+                                <p class="text-sm text-gray-600">Live Profit (24h)</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-success-600 font-mono" data-bind="prematchStats.profit">$823</p>
+                                <p class="text-sm text-gray-600">Pre-match Profit (24h)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: StatisticsChart -->
+
+                    <!-- Quick Actions & Premium Features -->
+                    <!-- @COMPONENT: QuickActions -->
+                    <div class="space-y-6">
+                        <!-- Premium Feature Access -->
+                        <div class="bg-gradient-to-br from-warning-500 to-warning-600 rounded-xl p-6 text-white">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <h4 class="font-inter font-semibold mb-2">Premium Features</h4>
+                                    <p class="text-sm text-warning-100 mb-4">Unlock ML predictions & advanced tools</p>
+                                    <button class="bg-white text-warning-600 px-4 py-2 rounded-lg font-medium text-sm hover:bg-warning-50">
+                                        Upgrade Now
+                                    </button>
+                                </div>
+                                <i class="fas fa-crown text-3xl text-warning-200"></i>
+                            </div>
+                        </div>
+
+                        <!-- Quick Dutch Matcher -->
+                        <div class="bg-white rounded-xl shadow-sm border border-surface-200 p-6">
+                            <h4 class="font-inter font-semibold text-gray-900 mb-4">Quick Dutch Matcher</h4>
+                            <div class="space-y-3">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Bankroll</label>
+                                    <input type="number" placeholder="1000" class="w-full px-3 py-2 border border-surface-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-1">Market</label>
+                                    <select class="w-full px-3 py-2 border border-surface-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+                                        <option>Match Winner</option>
+                                        <option>Over/Under 2.5</option>
+                                        <option>Both Teams to Score</option>
+                                    </select>
+                                </div>
+                                <button class="w-full bg-primary-500 text-white py-2 rounded-lg font-medium hover:bg-primary-600">
+                                    Calculate Stakes
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: QuickActions -->
+                </div>
+
+                <!-- Live Arbitrage Opportunities Table -->
+                <!-- @COMPONENT: OpportunitiesTable -->
+                <div class="bg-white rounded-xl shadow-sm border border-surface-200">
+                    <div class="px-6 py-4 border-b border-surface-200">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-inter font-semibold text-gray-900 flex items-center">
+                                <i class="fas fa-bolt text-warning-500 mr-2"></i>
+                                Live Arbitrage Opportunities
+                            </h3>
+                            <div class="flex items-center space-x-3">
+                                <!-- Filters -->
+                                <select class="px-3 py-2 border border-surface-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+                                    <option>All Sports</option>
+                                    <option>Football</option>
+                                    <option>Tennis</option>
+                                    <option>Basketball</option>
+                                </select>
+                                <select class="px-3 py-2 border border-surface-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500">
+                                    <option>Min 1% Profit</option>
+                                    <option>Min 2% Profit</option>
+                                    <option>Min 3% Profit</option>
+                                </select>
+                                <div class="flex items-center space-x-2 text-sm text-gray-500">
+                                    <div class="w-2 h-2 bg-success-500 rounded-full animate-pulse"></div>
+                                    <span>Auto-refresh: 5s</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- @FUNCTIONALITY: This table should implement virtualization using react-window for handling 400+ records -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-surface-50 border-b border-surface-200">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Event</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Market</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Bookmaker A</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Bookmaker B</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Profit</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Time Left</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-surface-200" data-mock="true">
+                                <!-- @MAP: opportunities.map(opportunity => ( -->
+                                <tr class="hover:bg-surface-50 transition-colors" data-bind="opportunity.id">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="w-8 h-8 bg-surface-200 rounded-full flex items-center justify-center mr-3">
+                                                <i class="fas fa-futbol text-gray-600 text-sm"></i>
+                                            </div>
+                                            <div>
+                                                <div class="text-sm font-medium text-gray-900" data-bind="opportunity.event">Liverpool vs Arsenal</div>
+                                                <div class="text-sm text-gray-500" data-bind="opportunity.league">Premier League</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="text-sm text-gray-900" data-bind="opportunity.market">Match Winner</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <!-- Bet365 logo placeholder -->
+                                            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=32&h=32" alt="Bet365" class="w-6 h-6 rounded mr-2 object-cover">
+                                            <div>
+                                                <div class="text-sm font-medium text-gray-900">Bet365</div>
+                                                <div class="text-sm font-mono text-primary-600" data-bind="opportunity.oddsA">2.45</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <!-- Pinnacle logo placeholder -->
+                                            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=32&h=32" alt="Pinnacle" class="w-6 h-6 rounded mr-2 object-cover">
+                                            <div>
+                                                <div class="text-sm font-medium text-gray-900">Pinnacle</div>
+                                                <div class="text-sm font-mono text-primary-600" data-bind="opportunity.oddsB">1.85</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success-100 text-success-800" data-bind="opportunity.profit">
+                                            +2.3%
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-clock text-warning-500 mr-1"></i>
+                                            <span class="text-sm text-gray-900 font-mono" data-bind="opportunity.timeLeft">47m</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                        <button class="bg-primary-500 text-white px-3 py-1 rounded-lg text-sm hover:bg-primary-600 mr-2" data-event="click:handleQuickBet">
+                                            Quick Bet
+                                        </button>
+                                        <button class="text-primary-600 hover:text-primary-700" data-event="click:handleViewDetails">
+                                            <i class="fas fa-external-link-alt"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr class="hover:bg-surface-50 transition-colors">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="w-8 h-8 bg-surface-200 rounded-full flex items-center justify-center mr-3">
+                                                <i class="fas fa-basketball-ball text-gray-600 text-sm"></i>
+                                            </div>
+                                            <div>
+                                                <div class="text-sm font-medium text-gray-900">Lakers vs Warriors</div>
+                                                <div class="text-sm text-gray-500">NBA</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="text-sm text-gray-900">Point Spread</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <!-- DraftKings logo placeholder -->
+                                            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=32&h=32" alt="DraftKings" class="w-6 h-6 rounded mr-2 object-cover">
+                                            <div>
+                                                <div class="text-sm font-medium text-gray-900">DraftKings</div>
+                                                <div class="text-sm font-mono text-primary-600">1.95</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <!-- FanDuel logo placeholder -->
+                                            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=32&h=32" alt="FanDuel" class="w-6 h-6 rounded mr-2 object-cover">
+                                            <div>
+                                                <div class="text-sm font-medium text-gray-900">FanDuel</div>
+                                                <div class="text-sm font-mono text-primary-600">2.10</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success-100 text-success-800">
+                                            +1.8%
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-clock text-warning-500 mr-1"></i>
+                                            <span class="text-sm text-gray-900 font-mono">2h 15m</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                        <button class="bg-primary-500 text-white px-3 py-1 rounded-lg text-sm hover:bg-primary-600 mr-2">
+                                            Quick Bet
+                                        </button>
+                                        <button class="text-primary-600 hover:text-primary-700">
+                                            <i class="fas fa-external-link-alt"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr class="hover:bg-surface-50 transition-colors">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="w-8 h-8 bg-surface-200 rounded-full flex items-center justify-center mr-3">
+                                                <i class="fas fa-table-tennis text-gray-600 text-sm"></i>
+                                            </div>
+                                            <div>
+                                                <div class="text-sm font-medium text-gray-900">Djokovic vs Nadal</div>
+                                                <div class="text-sm text-gray-500">ATP Masters</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="text-sm text-gray-900">Match Winner</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <!-- William Hill logo placeholder -->
+                                            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=32&h=32" alt="William Hill" class="w-6 h-6 rounded mr-2 object-cover">
+                                            <div>
+                                                <div class="text-sm font-medium text-gray-900">William Hill</div>
+                                                <div class="text-sm font-mono text-primary-600">1.75</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <!-- Betfair logo placeholder -->
+                                            <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=32&h=32" alt="Betfair" class="w-6 h-6 rounded mr-2 object-cover">
+                                            <div>
+                                                <div class="text-sm font-medium text-gray-900">Betfair</div>
+                                                <div class="text-sm font-mono text-primary-600">2.35</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success-100 text-success-800">
+                                            +3.1%
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-clock text-error-500 mr-1"></i>
+                                            <span class="text-sm text-error-600 font-mono">12m</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                                        <button class="bg-error-500 text-white px-3 py-1 rounded-lg text-sm hover:bg-error-600 mr-2">
+                                            Urgent
+                                        </button>
+                                        <button class="text-primary-600 hover:text-primary-700">
+                                            <i class="fas fa-external-link-alt"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <!-- @END_MAP )) -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Load More / Pagination -->
+                    <div class="px-6 py-4 border-t border-surface-200 flex items-center justify-between">
+                        <div class="text-sm text-gray-500">
+                            Showing <span class="font-medium">1-10</span> of <span class="font-medium">47</span> opportunities
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button class="px-3 py-2 border border-surface-300 rounded-lg text-sm text-gray-600 hover:bg-surface-50 disabled:opacity-50" disabled>
+                                Previous
+                            </button>
+                            <span class="px-3 py-2 bg-primary-500 text-white rounded-lg text-sm">1</span>
+                            <span class="px-3 py-2 text-gray-600 hover:bg-surface-100 rounded-lg text-sm cursor-pointer">2</span>
+                            <span class="px-3 py-2 text-gray-600 hover:bg-surface-100 rounded-lg text-sm cursor-pointer">3</span>
+                            <button class="px-3 py-2 border border-surface-300 rounded-lg text-sm text-gray-600 hover:bg-surface-50">
+                                Next
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: OpportunitiesTable -->
+
+                <!-- Recent Activity & Bookmaker Status -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
+                    <!-- Recent Trades -->
+                    <!-- @COMPONENT: RecentTrades -->
+                    <div class="bg-white rounded-xl shadow-sm border border-surface-200 p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-inter font-semibold text-gray-900">Recent Trades</h3>
+                            <a href="#" class="text-primary-600 hover:text-primary-700 text-sm font-medium">View All</a>
+                        </div>
+                        
+                        <div class="space-y-4" data-mock="true">
+                            <!-- @MAP: recentTrades.map(trade => ( -->
+                            <div class="flex items-center justify-between py-3 border-b border-surface-100 last:border-b-0" data-bind="trade.id">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-success-100 rounded-lg flex items-center justify-center mr-3">
+                                        <i class="fas fa-check text-success-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-900" data-bind="trade.event">Liverpool vs Arsenal</p>
+                                        <p class="text-xs text-gray-500" data-bind="trade.timestamp">2 minutes ago</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-bold text-success-600 font-mono" data-bind="trade.profit">+$42.50</p>
+                                    <p class="text-xs text-gray-500" data-bind="trade.roi">2.1% ROI</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between py-3 border-b border-surface-100 last:border-b-0">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-success-100 rounded-lg flex items-center justify-center mr-3">
+                                        <i class="fas fa-check text-success-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-900">Lakers vs Warriors</p>
+                                        <p class="text-xs text-gray-500">15 minutes ago</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-bold text-success-600 font-mono">+$78.30</p>
+                                    <p class="text-xs text-gray-500">3.2% ROI</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between py-3 border-b border-surface-100 last:border-b-0">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-warning-100 rounded-lg flex items-center justify-center mr-3">
+                                        <i class="fas fa-clock text-warning-600"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-900">Djokovic vs Nadal</p>
+                                        <p class="text-xs text-gray-500">1 hour ago</p>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-sm font-medium text-warning-600 font-mono">Pending</p>
+                                    <p class="text-xs text-gray-500">In play</p>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: RecentTrades -->
+
+                    <!-- Bookmaker Connection Status -->
+                    <!-- @COMPONENT: BookmakerStatus -->
+                    <div class="bg-white rounded-xl shadow-sm border border-surface-200 p-6">
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-lg font-inter font-semibold text-gray-900">Bookmaker Status</h3>
+                            <button class="text-primary-600 hover:text-primary-700 text-sm font-medium">
+                                <i class="fas fa-sync mr-1"></i>
+                                Refresh
+                            </button>
+                        </div>
+                        
+                        <!-- @FUNCTIONALITY: This should display real-time connection status for all bookmakers -->
+                        <div class="space-y-3" data-mock="true">
+                            <!-- @MAP: bookmakers.map(bookmaker => ( -->
+                            <div class="flex items-center justify-between" data-bind="bookmaker.id">
+                                <div class="flex items-center">
+                                    <!-- Bet365 logo placeholder -->
+                                    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=32&h=32" alt="Bet365" class="w-8 h-8 rounded mr-3 object-cover">
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-900" data-bind="bookmaker.name">Bet365</p>
+                                        <p class="text-xs text-gray-500" data-bind="bookmaker.lastUpdate">Updated 2s ago</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-2 h-2 bg-success-500 rounded-full mr-2"></span>
+                                    <span class="text-sm text-success-600 font-medium">Online</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <!-- Pinnacle logo placeholder -->
+                                    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=32&h=32" alt="Pinnacle" class="w-8 h-8 rounded mr-3 object-cover">
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-900">Pinnacle</p>
+                                        <p class="text-xs text-gray-500">Updated 1s ago</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-2 h-2 bg-success-500 rounded-full mr-2"></span>
+                                    <span class="text-sm text-success-600 font-medium">Online</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <!-- DraftKings logo placeholder -->
+                                    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=32&h=32" alt="DraftKings" class="w-8 h-8 rounded mr-3 object-cover">
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-900">DraftKings</p>
+                                        <p class="text-xs text-gray-500">Updated 45s ago</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-2 h-2 bg-warning-500 rounded-full mr-2"></span>
+                                    <span class="text-sm text-warning-600 font-medium">Slow</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <!-- Betfair logo placeholder -->
+                                    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=32&h=32" alt="Betfair" class="w-8 h-8 rounded mr-3 object-cover">
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-900">Betfair</p>
+                                        <p class="text-xs text-gray-500">Connection failed</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-2 h-2 bg-error-500 rounded-full mr-2"></span>
+                                    <span class="text-sm text-error-600 font-medium">Offline</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <!-- William Hill logo placeholder -->
+                                    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=32&h=32" alt="William Hill" class="w-8 h-8 rounded mr-3 object-cover">
+                                    <div>
+                                        <p class="text-sm font-medium text-gray-900">William Hill</p>
+                                        <p class="text-xs text-gray-500">Updated 3s ago</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-2 h-2 bg-success-500 rounded-full mr-2"></span>
+                                    <span class="text-sm text-success-600 font-medium">Online</span>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-surface-200">
+                            <div class="flex items-center justify-between text-sm">
+                                <span class="text-gray-600">Overall Status</span>
+                                <span class="text-success-600 font-medium">23/25 Active</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: BookmakerStatus -->
+                </div>
+            </main>
+            <!-- @END_COMPONENT: DashboardMain -->
+        </div>
+    </div>
+    <!-- @END_COMPONENT: AppLayout -->
+
+    <!-- Paywall Modal (Hidden by default) -->
+    <!-- @COMPONENT: PaywallModal [feature="ml-predictions"] -->
+    <div id="paywall-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center" data-mock="true">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md mx-4 p-8">
+            <div class="text-center">
+                <div class="w-16 h-16 bg-warning-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-crown text-warning-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-inter font-bold text-gray-900 mb-2">Premium Feature</h3>
+                <p class="text-gray-600 mb-6">Upgrade to Pro to access ML predictions and advanced analytics.</p>
+                
+                <div class="space-y-4 mb-6">
+                    <div class="flex items-center text-sm text-gray-700">
+                        <i class="fas fa-check text-success-500 mr-3"></i>
+                        ML-powered probability predictions
+                    </div>
+                    <div class="flex items-center text-sm text-gray-700">
+                        <i class="fas fa-check text-success-500 mr-3"></i>
+                        Advanced Dutch matcher
+                    </div>
+                    <div class="flex items-center text-sm text-gray-700">
+                        <i class="fas fa-check text-success-500 mr-3"></i>
+                        Priority support & API access
+                    </div>
+                </div>
+                
+                <div class="flex space-x-3">
+                    <button onclick="document.getElementById('paywall-modal').classList.add('hidden')" class="flex-1 px-4 py-2 border border-surface-300 rounded-lg text-gray-700 font-medium hover:bg-surface-50">
+                        Maybe Later
+                    </button>
+                    <button class="flex-1 px-4 py-2 bg-primary-500 text-white rounded-lg font-medium hover:bg-primary-600">
+                        Upgrade Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: PaywallModal -->
+
+    <!-- Toast Notifications Container -->
+    <!-- @COMPONENT: ToastContainer -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2" data-mock="true">
+        <!-- Success Toast -->
+        <div class="bg-white border border-success-200 rounded-lg shadow-lg p-4 flex items-center max-w-sm transform transition-all duration-300">
+            <div class="w-8 h-8 bg-success-100 rounded-full flex items-center justify-center mr-3">
+                <i class="fas fa-check text-success-600"></i>
+            </div>
+            <div class="flex-1">
+                <p class="text-sm font-medium text-gray-900">Bet placed successfully</p>
+                <p class="text-xs text-gray-500">Liverpool vs Arsenal - 2.3% profit</p>
+            </div>
+            <button onclick="this.parentElement.remove()" class="text-gray-400 hover:text-gray-600 ml-2">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: ToastContainer -->
+
+    <script>
+    // TODO: Implement business logic, API calls, and state management
+    (function() {
+        // IIFE to avoid polluting global namespace
+        
+        // Simulated real-time updates for demonstration
+        function updateLiveData() {
+            const liveIndicators = document.querySelectorAll('.animate-pulse');
+            liveIndicators.forEach(indicator => {
+                // Simulate data freshness
+                indicator.style.animationDuration = Math.random() * 2 + 1 + 's';
+            });
+            
+            // Update "last updated" timestamps
+            const timestamps = document.querySelectorAll('[data-bind*="lastUpdate"]');
+            timestamps.forEach(timestamp => {
+                if (timestamp.textContent.includes('ago')) {
+                    const seconds = Math.floor(Math.random() * 60) + 1;
+                    timestamp.textContent = `Updated ${seconds}s ago`;
+                }
+            });
+        }
+        
+        // Update data every 5 seconds (simulated)
+        setInterval(updateLiveData, 5000);
+        
+        // Handle paywall modal demonstration
+        const premiumFeatures = document.querySelectorAll('[href="#"]:has(.fa-brain), [href="#"]:has(.fa-calculator)');
+        premiumFeatures.forEach(link => {
+            if (link.textContent.includes('PRO')) {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    document.getElementById('paywall-modal').classList.remove('hidden');
+                });
+            }
+        });
+        
+        // Language switcher handler
+        const langSelect = document.querySelector('select[class*="appearance-none"]');
+        if (langSelect) {
+            langSelect.addEventListener('change', (e) => {
+                const isRTL = e.target.value === 'ar';
+                document.documentElement.setAttribute('dir', isRTL ? 'rtl' : 'ltr');
+                
+                // Show language change notification
+                showToast('Language updated successfully', 'success');
+            });
+        }
+        
+        // Toast notification system
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `bg-white border border-${type === 'success' ? 'success' : 'primary'}-200 rounded-lg shadow-lg p-4 flex items-center max-w-sm transform transition-all duration-300`;
+            toast.innerHTML = `
+                <div class="w-8 h-8 bg-${type === 'success' ? 'success' : 'primary'}-100 rounded-full flex items-center justify-center mr-3">
+                    <i class="fas fa-${type === 'success' ? 'check' : 'info'} text-${type === 'success' ? 'success' : 'primary'}-600"></i>
+                </div>
+                <div class="flex-1">
+                    <p class="text-sm font-medium text-gray-900">${message}</p>
+                </div>
+                <button onclick="this.parentElement.remove()" class="text-gray-400 hover:text-gray-600 ml-2">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            
+            container.appendChild(toast);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (toast.parentElement) {
+                    toast.remove();
+                }
+            }, 5000);
+        }
+        
+        // Simulate new opportunity notifications
+        function simulateNewOpportunity() {
+            const opportunityCount = document.querySelector('[data-bind="metrics.liveOpportunities"]');
+            if (opportunityCount) {
+                const current = parseInt(opportunityCount.textContent);
+                opportunityCount.textContent = current + Math.floor(Math.random() * 3) + 1;
+                showToast('New arbitrage opportunity found!', 'success');
+            }
+        }
+        
+        // Simulate new opportunities every 30 seconds
+        setInterval(simulateNewOpportunity, 30000);
+        
+        // Add click handlers for demonstration
+        document.addEventListener('click', (e) => {
+            if (e.target.matches('[data-event*="handleQuickBet"]') || e.target.closest('[data-event*="handleQuickBet"]')) {
+                e.preventDefault();
+                showToast('Quick bet processing...', 'info');
+                
+                setTimeout(() => {
+                    showToast('Bet placed successfully!', 'success');
+                }, 2000);
+            }
+            
+            if (e.target.matches('[data-event*="handleViewDetails"]') || e.target.closest('[data-event*="handleViewDetails"]')) {
+                e.preventDefault();
+                showToast('Opening detailed view...', 'info');
+            }
+        });
+        
+    })();
+    </script>
+</body>
+</html>
